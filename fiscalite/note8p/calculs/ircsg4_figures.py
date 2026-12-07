@@ -56,29 +56,72 @@ ax.legend(loc="lower right", fontsize=7)
 axes(ax)
 sauver(fig, "g1_taux_moyens", SRC_OF, "Salarié vivant seul, sans enfant, sans niche ni frais réels. " + CONV)
 
-# ------------------------------------------------------------------ g2 : taux marginaux
-fig, ax = plt.subplots(figsize=(PLEINE, 2.5))
-ax.plot(z, T["auj_tm"], color=AUJ, lw=1.5, label="Aujourd'hui", drawstyle="steps-post")
-_irs = np.array([0.0, 11600.0, 29579.0, 84577.0, 181917.0])
-_irt = np.array([0.0, 0.11, 0.30, 0.41, 0.45])
-ax.plot(z, 100 * (_irt[np.searchsorted(_irs, z, side="right") - 1] + 0.043), color=NAIF, lw=1.5,
-        label="Fusion naïve (barème de l'IR + 4,3 points)", drawstyle="steps-post")
-ax.plot(z, T["final_tm"], color=PROP, lw=2.3, label="Nouvel impôt")
-for zz, tk in zip(J["bareme"]["points"], J["bareme"]["taux"]):
-    y = 100 * tk
-    ax.plot(zz, y, "o", color=PROP, ms=3.5)
-    ax.text(zz + 3000, y - 4.5, _fr(y, 1) + " %", color=PROP, fontsize=7)
-XM = max(280e3, J["bareme"]["points"][-1] + 30e3)
-reperes(ax, XM, 56)
-ax.set_xlim(0, XM)
-ax.set_ylim(0, 60)
-ax.xaxis.set_major_formatter(keur)
-ax.yaxis.set_major_formatter(pctf)
-ax.set_xlabel("Revenu annuel après cotisations sociales", fontsize=7.5)
-ax.legend(loc="lower right", fontsize=7)
-axes(ax)
-sauver(fig, "g2_taux_marginaux", SRC_OF, "Salarié seul : prélèvement sur 100 € de revenu après cotisations en plus. Points :"
-       " taux de référence du nouveau barème, reliés en ligne droite. " + CONV)
+# ------------------------------------------------------------------ g2 : impôt payé et taux marginal (deux panneaux)
+# Fusion naïve : IR actuel (abattements, décote) avec la recette de la CSG et de la CRDS reportée sur son barème
+# (+ x points sur chaque tranche imposée, CSG supprimée) ; sorties/fusion_naive.json (ircsg6_fusion_naive.py).
+# Calcul sur le simulateur du droit actuel (ircsg3_droit), vérifié contre OpenFisca à 0,2 point près pour ce cas-type.
+import ircsg3_droit as DR  # noqa: E402
+FN = json.loads((RACINE / "note8p/sorties/fusion_naive.json").read_text(encoding="utf-8"))
+RA = 1.082 / 1.20                      # revenu après cotisations / salaire brut d'un salarié (modèle)
+TN = np.array(FN["points"]["taux"])
+
+
+def _naif(zz):
+    DR.TAUX_IR = TN
+    ch = DR.charge([("A", zz, RA)], 0, False, dict(csg_ded=False))
+    DR.TAUX_IR = np.array(FN["taux_actuels"])
+    return ch["ir"]
+
+
+zg = z[z <= 280e3]
+nv = _naif(zg)
+naif_ta = 100 * nv / zg
+naif_tm = 100 * np.gradient(nv, zg)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(PLEINE, 2.55), gridspec_kw=dict(wspace=0.28))
+XM = 250e3
+# (a) taux moyen : ce que l'on paie
+a1.plot(z, T["auj_ta"], color=AUJ, lw=1.6, label="Aujourd'hui")
+a1.plot(zg, naif_ta, color=NAIF, lw=1.4, label="Fusion naïve")
+a1.plot(z, T["final_ta"], color=PROP, lw=2.2, label="Nouvel impôt")
+for zz in (3 * SZ, 120e3, 210e3):
+    i = int(np.argmin(np.abs(z - zz)))
+    a1.text(zz, T["auj_ta"][i] + 1.6, _fr(T["auj_ta"][i], 1) + " %", color=AUJ, fontsize=6, ha="center")
+    a1.text(zz, T["final_ta"][i] - 4.2, _fr(T["final_ta"][i], 1) + " %", color=PROP, fontsize=6, ha="center")
+a1.set_title("Impôt payé, en % du revenu", fontsize=7.5, loc="left", color=ENCRE2)
+a1.set_ylim(0, 52)
+# (b) taux marginal : ce que l'on paie sur 100 € de plus
+a2.plot(z, T["auj_tm"], color=AUJ, lw=1.4, drawstyle="steps-post", label="Aujourd'hui")
+a2.plot(zg, naif_tm, color=NAIF, lw=1.4, drawstyle="steps-post", label="Fusion naïve")
+a2.plot(z, T["final_tm"], color=PROP, lw=2.2, label="Nouvel impôt")
+au, fi = np.array(T["auj_tm"]), np.array(T["final_tm"])
+a2.fill_between(z, au, fi, where=(fi > au + 0.05) & (z <= XM), color=HAUSSE, alpha=0.25, lw=0, step=None)
+a2.set_title("Prélèvement sur 100 € de plus", fontsize=7.5, loc="left", color=ENCRE2)
+a2.set_ylim(0, 68)
+k = int(np.argmin(np.abs(zg - 150e3)))
+a2.text(150e3, naif_tm[k] + 2, _fr(naif_tm[k], 0) + " %", color=NAIF, fontsize=6.5, ha="center")
+a2.text(232e3, 49.5, "48 %", color=PROP, fontsize=6.5, ha="center")
+for ax in (a1, a2):
+    for m_, lab_ in ((1, "Smic"), (3, "3 Smic")):
+        ax.axvline(m_ * SZ, color="#bbbbbb", lw=0.6, ls=":", zorder=0)
+        ax.text(m_ * SZ, ax.get_ylim()[1] * 0.94, lab_, fontsize=6, color=ENCRE2, ha="center", va="bottom")
+    ax.set_xlim(0, XM)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _fr(v / 1000) + " k€"))
+    ax.yaxis.set_major_formatter(pctf)
+    ax.tick_params(labelsize=6.5)
+    axes(ax)
+fig.text(0.5, 0.0, "Revenu annuel après cotisations sociales", fontsize=6.8, ha="center", color=ENCRE2)
+h, l = a2.get_legend_handles_labels()
+from matplotlib.patches import Patch  # noqa: E402
+h.append(Patch(color=HAUSSE, alpha=0.25, lw=0))
+l.append("Taux marginal supérieur à aujourd'hui")
+fig.legend(h, l, loc="upper center", ncol=4, fontsize=6.5, bbox_to_anchor=(0.5, -0.04))
+pn = FN["points"]
+sauver(fig, "g2_taux_marginaux", SRC_OF,
+       "Salarié vivant seul, sans enfant, sans niche ni frais réels. Fusion naïve : l'impôt sur le revenu actuel est gardé"
+       " (abattement de 10 %, décote, quotient familial) et la recette de la CSG et de la CRDS est reportée sur son barème,"
+       " à recette égale : " + _fr(100 * pn["parametre"], 1) + " points de plus sur chaque tranche imposée (taux de "
+       + " / ".join(_fr(100 * t, 0) for t in pn["taux"][1:]) + " %). Zones orangées : le nouveau taux marginal, qui monte en"
+       " ligne droite, dépasse les marches d'aujourd'hui juste avant chacune d'elles. " + CONV)
 
 # ------------------------------------------------------------------ g3 : cas-types nets des niches (€ par mois, + = gain)
 C = J["cas_types_nets"]

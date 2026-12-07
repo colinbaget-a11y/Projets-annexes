@@ -38,6 +38,8 @@ Effets : recette du périmètre 229,9 → 224,3 Md€ ; écart inexpliqué 2,7 �
 obtenus par solde (sous-estimés d'environ 20 Md€), loyers non séparés des bénéfices et rattachés aux actifs, revenus de
 source étrangère retirés uniformément.
 
+**Figure 2 de la note (décembre 2026).** Deux panneaux (impôt payé, taux marginal) pour un salarié seul. La « fusion naïve » est désormais une vraie fusion à droit constant : IR actuel gardé, recette de la CSG et de la CRDS reportée sur son barème (+17,2 points par tranche imposée : 28 / 47 / 58 / 62 %), `note8p/calculs/ircsg6_fusion_naive.py` → `note8p/sorties/fusion_naive.json`. L'ancienne courbe (barème de l'IR + 4,3 points) portait sur une assiette déjà élargie.
+
 **Note courte (novembre 2026).** `note-efficace.pdf` (et `.docx` par `python3 tex2docx.py note-efficace`),
 3 pages : « L'impôt sur le revenu le plus efficace possible ». Objectif : perte sèche minimale, travail et
 familles favorisés, redistribution indifférente, même recette (220 Md€). Programme `systeme_efficace.py`
