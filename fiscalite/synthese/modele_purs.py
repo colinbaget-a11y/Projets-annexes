@@ -71,6 +71,13 @@ BASE = os.environ.get("BASE_IRCSG", "2025")
 if BASE == "2025":
     G_ACT, G_REMP = 1.023, 1.033              # assiette de la CSG : revenus d'activité, de remplacement (2025 / 2024)
     F_IR = 103.626 / 96.018                   # IR des comptes nationaux (Insee, comptes de la Nation 2025)
+    if m.BASE_V8:
+        # Version corrigée (décembre 2026) : impôt au barème net des réductions et crédits, mesuré sur les revenus de
+        # 2025 et de 2024 (DGFiP Statistiques n° 53, tableaux 2 et 3, graphique 1) : (101,704 − 19,609) / (98,877 −
+        # 19,465) = 82,10 / 79,41. Les comptes nationaux enregistrent l'impôt encaissé dans l'année : en 2025, le solde
+        # de l'impôt sur les revenus de 2024 (revenus financiers et plus-values exceptionnels, impôt hors barème et
+        # CEHR) gonflait la hausse (+7,9 %), que l'ancienne version appliquait à tort à l'impôt au barème.
+        F_IR = (101.704 - 19.609) / (m.HORS_BAREME_2024["bareme"] - m.HORS_BAREME_2024["rici"])
     F_CRDS = 9.270 / 9.070                    # CRDS des comptes nationaux
     # droit de l'IR des revenus 2025 (OpenFisca-France 176.1) : barème, décote, plafonds du quotient familial
     ex.IR_SEUILS = [0.0, 11600.0, 29579.0, 84577.0, 181917.0]

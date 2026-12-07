@@ -34,10 +34,36 @@ ETAPES = [("niches", "Réductions, crédits, exonérations et autres niches", {}
           ("forfait", "Forfait de 10 % (frais réels gardés)", dict(forfait=False))]
 
 
+# ------------------------------------------------------------------ composition du revenu des actifs (version corrigée)
+# Décembre 2026 (IRCSG_BASE=v8, défaut ; v7 pour l'ancienne version). Le revenu d'un foyer d'actifs du modèle mêle, dans
+# les proportions de sa tranche de RFR, salaires, rémunérations de gérants, allocations chômage, bénéfices des
+# indépendants et loyers. Le simulateur du droit actuel traitait tout comme un salaire. Deux corrections :
+# - la déduction de 10 % ne s'applique qu'aux salaires, gérants et chômage (PFORF) ;
+# - la CSG-CRDS du chômage est prise à son taux effectif (T_CHO), calé sur la CSG « chômage et activité partielle » de
+#   2025 (0,560 Md€, CCSS d'octobre 2026, fiche 1.3, tableau 3) ; CRDS supposée dans le rapport des taux (0,5 / 6,2) [H] ;
+#   part déductible 3,8 / 6,2 de la CSG.
+BASE_V8 = M.m.BASE_V8
+if BASE_V8:
+    _x, _m, _v = M.x, M.m, M.v
+    _cho_n, _cho_b = _v.F_CHO_N * _x.cho, _m.F_CHO * _x.cho
+    _den_n = M.G_ACT * (M.ACT_N - _cho_n) + M.G_REMP * _cho_n
+    _den_b = M.G_ACT * (M.ACT_B - _cho_b) + M.G_REMP * _cho_b
+    PCHO_N = M.par_tranche(M.G_REMP * _cho_n / _den_n)                 # part du chômage dans le revenu net des actifs
+    PIND_N = M.par_tranche(M.G_ACT * _v.F_AUT_N * _x.ind / _den_n)     # part des indépendants et des loyers
+    PFORF = 1.0 - PIND_N
+    PCHO_B = M.par_tranche(M.G_REMP * _cho_b / _den_b)                 # part du chômage dans le brut
+    CSG_CHO_2025, CRDS_CHO_2025 = 0.560, 0.560 * 0.5 / 6.2
+    CHO_BRUT_MD = float((M.W_A * M.Z_A * PCHO_B).sum() / 1e9)
+    T_CHO = (CSG_CHO_2025 + CRDS_CHO_2025) / CHO_BRUT_MD
+    D_CHO = CSG_CHO_2025 * 3.8 / 6.2 / CHO_BRUT_MD
+else:
+    PCHO_N = PIND_N = PCHO_B = None
+
+
 def _foyer(g, parts, fl, fe=0.0, kids=0):
     zn = M.ZNG[g]
     if g == "A":
-        ad = [("A", sh * zn, M.R_A) for sh in parts]
+        ad = [("A", sh * zn, M.R_A) + ((PFORF, (PCHO_B, T_CHO, D_CHO)) if BASE_V8 else ()) for sh in parts]
         fr = [sh * N.FR for sh in parts]
         per = [sh * N.DED_PER0 for sh in parts]       # épargne retraite déductible, avant et après
     else:

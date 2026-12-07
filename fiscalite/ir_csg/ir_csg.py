@@ -142,6 +142,21 @@ CSG_CHO_CCSS = 0.561
 # autres revenus dans chaque tranche), CAPITAL=haut (revenus au PFU logés d'abord dans les tranches
 # les plus hautes, jusqu'à 90 % de leurs autres revenus), CAPITAL=mixte (moyenne, scénario central).
 CAP_PFU_TOT, F_AUT = 90.0, 1.15
+# Décomposition de l'impôt sur les revenus de 2024 (Md€), DGFiP Statistiques n° 53 (novembre 2026), tableau 2 (niveaux
+# de 2025 : barème 101,704 ; hors barème 8,43 ; CEHR 1,39 ; CDHR 0,623) et graphique 1 (variations 2025 : barème +2,827 ;
+# hors barème −1,822 ; CEHR −0,548 ; réductions et crédits +0,144, de 19,465 à 19,609 d'après le tableau 3) :
+# 2024 = barème 98,877 ; hors barème 10,25 ; CEHR 1,94 ; réductions et crédits 19,465 ; « autres » par solde (0,12) ;
+# total net 91,719 = « impôt net » de l'IRCOM. Impôt au barème net des réductions et crédits : 79,41.
+HORS_BAREME_2024 = dict(hors_bareme=10.25, cehr=1.94, autres=0.12, bareme=98.877, rici=19.465)
+BASE_V8 = os.environ.get("IRCSG_BASE", "v8") != "v7"
+# Revenus hors barème compris dans le RFR (revenus 2024), d'après le tableau « répartition des revenus catégoriels
+# déclarés » de la DGFiP (impots.gouv.fr, revenus 2024 ; donnees/dgfip_revenus_categoriels_2024.csv) : revenus de
+# capitaux mobiliers 70,50 + plus-values de valeurs mobilières 26,72 + plus-values professionnelles à long terme 0,95,
+# plus les plus-values immobilières (case 3VZ, 1,67) : 99,8 Md€. L'ancienne valeur (90) oubliait notamment les
+# plus-values avant abattement (3UA, 4,7 Md€) : ces revenus étaient alors comptés dans le barème, tout en haut de la
+# distribution. Rapporté à ces 99,8 Md€, l'impôt hors barème mesuré (10,25 Md€) fait 10,3 %.
+if BASE_V8:
+    CAP_PFU_TOT = 70.50 + 26.72 + 0.95 + 1.67
 # CSG sur les pensions de retraite et d'invalidité, cible CCSS 2024 : retraites 24,81 Md€, plus
 # environ un tiers des 1,84 Md€ « invalidité et IJ » (les IJ sont dans les salaires) : 25,4 Md€.
 CSG_PENS_CCSS = 25.4
@@ -189,9 +204,25 @@ def distribution(npts=60, split=None, parts=None, forme="puissance", indep=None)
     x["assiette"] = F_SAL * x.sal + F_GER * x.ger + F_CHO * x.cho + F_PENS * x.pens + F_AUT * x.ind
     x["csg"] = (T_CSG_ACT * (F_SAL * x.sal + F_GER * x.ger + F_AUT * x.ind)
                 + t_cho * F_CHO * x.cho + x.t_pens * F_PENS * x.pens)
-    # IR imputé aux revenus du capital (restés au PFU) : deux bornes, 12,8 % ou prorata du RFR
+    # IR qui ne relève pas du barème, à retirer de l'« impôt net » de l'IRCOM (lequel est l'impôt total net de la DGFiP :
+    # barème + hors barème + CEHR + autres − réductions et crédits).
+    # Version corrigée (décembre 2026, IRCSG_BASE=v8, défaut) : montants mesurés par la DGFiP (HORS_BAREME_2024) ; l'impôt
+    # hors barème est réparti comme les revenus au PFU (convention « mixte », dont la concentration reproduit celle que
+    # publie la DGFiP : voir note8p/sorties/ircsg6_rapprochement.md), la CEHR selon son barème appliqué au RFR moyen de
+    # chaque tranche (moyenne des seuils d'une personne seule et d'un couple [H], calée sur le total), les « autres »
+    # impositions au prorata de l'impôt.
+    # Ancienne convention (IRCSG_BASE=v7, ou split) : 12,8 % des revenus au PFU, ou prorata du RFR.
     if (split or os.environ.get("SPLIT")) == "prorata":
         x["ir_autres"] = x.ir.clip(lower=0) * x.capital / x.rfr
+    elif split is None and BASE_V8:
+        hb = HORS_BAREME_2024["hors_bareme"] * x.capital / x.capital.sum()
+
+        def _c(r, seuil):
+            return 0.03 * np.clip(np.minimum(r, 2 * seuil) - seuil, 0, None) + 0.04 * np.clip(r - 2 * seuil, 0, None)
+        ce = x.foyers * 0.5 * (_c(x.moy, 250e3) + _c(x.moy, 500e3))
+        ce = HORS_BAREME_2024["cehr"] * ce / ce.sum()
+        irp = x.ir.clip(lower=0)
+        x["ir_autres"] = np.minimum(hb + ce + HORS_BAREME_2024["autres"] * irp / irp.sum(), irp)
     else:
         x["ir_autres"] = np.minimum(0.128 * x.capital, x.ir.clip(lower=0))
     x["ir_trav"] = x.ir - x.ir_autres

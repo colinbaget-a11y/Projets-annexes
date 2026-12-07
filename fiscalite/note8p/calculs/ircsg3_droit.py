@@ -72,17 +72,31 @@ def charge(adultes, kids=0, isole=False, fl=None, frais_reels=None, deduc=None):
     csg = 0.0
     ri = []
     pens_ab = []
-    for j, (nat, z, ra) in enumerate(adultes):
+    for j, _ad in enumerate(adultes):
+        nat, z, ra = _ad[:3]
+        # Compléments facultatifs (version corrigée de décembre 2026, fournis par ircsg3_cascade._foyer) :
+        # pf = part du revenu qui ouvre droit à la déduction de 10 % (salaires, gérants, chômage ; pas les bénéfices des
+        #      indépendants ni les loyers, que l'ancienne version traitait comme des salaires) ;
+        # pc = (part du chômage dans le brut, taux effectif de CSG-CRDS du chômage, taux effectif déductible) : les
+        #      allocations chômage sont pour la plupart exonérées de CSG (0,56 Md€ de CSG en 2025, CCSS), alors que
+        #      l'ancienne version leur appliquait les 9,7 % des salaires.
+        pf = _ad[3] if len(_ad) > 3 else None
+        pc = _ad[4] if len(_ad) > 4 else None
         z = np.asarray(z, float)
         if nat == "A":
             brut = z / ra
-            c = (0.092 + 0.005) * ACT * brut
-            ded = 0.068 * ACT * brut if fl["csg_ded"] else 0.0 * z
+            if pc is None:
+                c = (0.092 + 0.005) * ACT * brut
+                ded = 0.068 * ACT * brut if fl["csg_ded"] else 0.0 * z
+            else:
+                sc, tc, dc = pc
+                c = (0.092 + 0.005) * ACT * brut * (1 - sc) + tc * brut * sc
+                ded = (0.068 * ACT * brut * (1 - sc) + dc * brut * sc) if fl["csg_ded"] else 0.0 * z
             x = z - ded
             if deduc is not None:
                 x = x - deduc[j]
             if fl["forfait"]:
-                x = x - _abat(x, ABATPRO)
+                x = x - (_abat(x, ABATPRO) if pf is None else _abat(pf * x, ABATPRO))
             elif frais_reels is not None:
                 x = np.clip(x - frais_reels[j], 0, None)
             csg = csg + c
@@ -138,7 +152,7 @@ def charge(adultes, kids=0, isole=False, fl=None, frais_reels=None, deduc=None):
               + np.where(haut, ir_foyer(ri[1], False, 0), ir_foyer(ri[1], False, kids, False, fl["qf"])))
     else:
         ir = ir_foyer(ri[0], False, kids, isole, fl["qf"])
-    return dict(ir=ir, csg=csg, total=ir + csg)
+    return dict(ir=ir, csg=csg, total=ir + csg, rni=sum(ri))
 
 
 def _abat_pens(rp, fl):

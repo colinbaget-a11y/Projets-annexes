@@ -1,0 +1,191 @@
+{
+ "assiette_2024": [
+  {
+   "categorie": "Salaires soumis à la CSG (y c. heures supplémentaires exonérées et salariés des particuliers)",
+   "source": 823.9122776649999,
+   "modele": 828.4516542876263
+  },
+  {
+   "categorie": "Rémunérations des gérants et associés (cases 1GB, 1HB)",
+   "source": 30.717889341000003,
+   "modele": 30.869602848197758
+  },
+  {
+   "categorie": "Chômage, préretraites (« autres revenus imposables », 1AP…)",
+   "source": 37.037217283000004,
+   "modele": 37.20440734147612
+  },
+  {
+   "categorie": "Salaires de source étrangère (1AF, 1AG…)",
+   "source": 33.07270601500001,
+   "modele": 33.98672886869989
+  },
+  {
+   "categorie": "Pensions soumises à la CSG (1AS…, invalidité 1AZ…)",
+   "source": 383.82960152399994,
+   "modele": 385.1907434152457
+  },
+  {
+   "categorie": "Autres pensions (source étrangère, pensions alimentaires reçues, rentes)",
+   "source": 16.964298476000067,
+   "modele": 7.625552617754295
+  },
+  {
+   "categorie": "Bénéfices des indépendants (BIC, BNC, BA) et revenus fonciers, nets",
+   "source": 113.905,
+   "modele": 91.87883112219997
+  },
+  {
+   "categorie": "Revenus hors barème : capitaux mobiliers, plus-values",
+   "source": 99.845542424,
+   "modele": 99.84000000000002
+  }
+ ],
+ "ir": {
+  "dgfip_2024": {
+   "bareme": 98.877,
+   "hors_bareme": 10.251999999999999,
+   "cehr": 1.938,
+   "cdhr": 0.0,
+   "rici": 19.465000000000003,
+   "autres": 0.11699448200000973,
+   "total": 91.718994482,
+   "bareme_net": 79.41199999999999
+  },
+  "dgfip_2025": {
+   "bareme": 101.704,
+   "hors_bareme": 8.43,
+   "cehr": 1.39,
+   "cdhr": 0.623,
+   "rici": 19.609,
+   "autres": 0.10299448200000973,
+   "total": 92.640994482,
+   "bareme_net": 82.095
+  },
+  "modele_2024": 79.408994482,
+  "modele_2025": 82.09189293809236,
+  "simule_sans_niche": 109.53215306939632,
+  "simule_bareme": 102.94338776446632,
+  "simule_rici": 17.3585,
+  "ecart_ir": 3.4929948263739754,
+  "ecart_csg": 0.15540729333520176,
+  "foyers_par_taux_dgfip": [
+   0.3169982429631383,
+   0.5052506164884927,
+   0.16578809191126734,
+   0.010479073282544021,
+   0.0014839753545575248
+  ],
+  "foyers_par_taux_modele": [
+   0.3568469382995253,
+   0.44664681064142064,
+   0.18784482425066343,
+   0.008137116260493911,
+   0.0005243105478965088
+  ]
+ },
+ "csg": {
+  "ccss": {
+   "activite": [
+    108175,
+    110670
+   ],
+   "prive": [
+    72183,
+    73673
+   ],
+   "public": [
+    19833,
+    19998
+   ],
+   "independants": [
+    12189,
+    12756
+   ],
+   "autres_activite": [
+    3970,
+    4243
+   ],
+   "remplacement": [
+    27353,
+    28259
+   ],
+   "retraites": [
+    24812,
+    25439
+   ],
+   "chomage": [
+    561,
+    560
+   ],
+   "capital": [
+    17627,
+    17590
+   ],
+   "patrimoine": [
+    6899,
+    7438
+   ],
+   "placement": [
+    10728,
+    10153
+   ]
+  },
+  "modele_2025": {
+   "salaires": 93.56466707392109,
+   "gerants": 3.9221867812423232,
+   "independants_et_loyers": 9.944358280381516,
+   "activite": 107.4312121355449,
+   "pensions": 26.676761483602004,
+   "chomage": 0.5795130000000001,
+   "csg": 134.68748661914688,
+   "crds": 7.551245222068544
+  },
+  "simule": {
+   "actifs": 111.89516347125375,
+   "retraites": 30.498975663296868
+  },
+  "taux_effectif_chomage": 0.015140273330494397,
+  "chomage_brut_Md": 39.9703015337055
+ },
+ "avant_apres": {
+  "recette_a_tenir_v7": {
+   "cible_v3": 231.52244716892136,
+   "gardes_non_supprimables": 3.7063499999999987,
+   "ecart_inexplique": 2.741338254044057,
+   "ecart_retenu": 2.741338254044057,
+   "recettes_hors_modele": 3.28325,
+   "ir_non_attribue_prudence": 0.0,
+   "financement": -1.2989199527014401,
+   "cible_finale": 235.98580537566687,
+   "cible_sans_financement": 234.68688542296542
+  },
+  "recette_a_tenir_v8": {
+   "cible_v3": 225.90757566990422,
+   "gardes_non_supprimables": 3.706349999999999,
+   "ecart_inexplique": 3.648402119709177,
+   "ecart_retenu": 3.648402119709177,
+   "recettes_hors_modele": 3.2832500000000007,
+   "ir_non_attribue_prudence": 0.0,
+   "financement": -1.2963979147642704,
+   "cible_finale": 231.27547570437767,
+   "cible_sans_financement": 229.9790777896134
+  },
+  "bareme_v7": [
+   0.014459301248872408,
+   0.15445930124887242,
+   0.22445930124887242,
+   0.2871010158260291,
+   0.363289881118423,
+   0.48
+  ],
+  "bareme_v8": [
+   0.014048118986482339,
+   0.15404811898648235,
+   0.22404811898648236,
+   0.2866898335636391,
+   0.3628793597746246,
+   0.48
+  ]
+ }
+}

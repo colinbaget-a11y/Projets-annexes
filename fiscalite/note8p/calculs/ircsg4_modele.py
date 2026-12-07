@@ -110,7 +110,10 @@ for n, g, f, w, pp, k in TYPES:
         for j, sh in enumerate(pp):
             x = sh * M.ZNA * (1 - 0.068 * 0.9825 / M.R_A) - (per[j] if per is not None else 0)
             ws = sh * M.SAL_A * (1 - 0.068 * 0.9825 / M.R_A)
-            fr.append(DED_ACT[n][j] + np.minimum(np.clip(0.10 * np.clip(x - ws, 0, None), 0, None), 14555.0))
+            reste = np.clip(x - ws, 0, None)
+            if C.BASE_V8:   # version corrigée : dans le reste (chômage, indépendants, loyers), seul le chômage a les 10 %
+                reste = reste * C.PCHO_N / np.maximum(C.PCHO_N + C.PIND_N, 1e-9)
+            fr.append(DED_ACT[n][j] + np.minimum(np.clip(0.10 * reste, 0, None), 14555.0))
         SIMA[n] = DR.charge(ad, k, n.startswith("parent_isole"), dict(forfait=False), frais_reels=fr, deduc=per)["total"]
     else:
         SIMA[n] = SIMF[n]
@@ -121,7 +124,7 @@ for n, g, f, w, pp, k in TYPES:
     ad, fr, per = C._foyer(g, pp, {})
     IRSIM[n] = DR.charge(ad, k, n.startswith("parent_isole"), {}, frais_reels=fr, deduc=per)["ir"]
     if g == "A":
-        ad2 = [(a[0], a[1] * 1.01, a[2]) for a in ad]
+        ad2 = [(a[0], a[1] * 1.01) + tuple(a[2:]) for a in ad]
         ir2 = DR.charge(ad2, k, n.startswith("parent_isole"), {}, frais_reels=fr, deduc=per)["ir"]
         TAUIR[n] = np.clip((ir2 - IRSIM[n]) / (0.01 * sum(a[1] for a in ad)), 0, 0.5)
     else:
@@ -644,5 +647,7 @@ J.update(
              "repartition_niches": "[S] coût par groupe de RFR par part (CPO) appliqué aux quantiles de RFR du modèle [H]",
              "frais": "[H] modèle de frais calé sur les déclarations [E]", "bareme": "[C]", "efficacite": "[S]"},
 )
-json.dump(J, open(OUT / "ircsg4.json", "w"), ensure_ascii=False, indent=1, default=float)
-(OUT / "ircsg4_calculs.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+# version corrigée (IRCSG_BASE=v8) : sorties ircsg6.* tant que la note n'a pas été régénérée ; v7 : ircsg4.* (note v7)
+_NOM = os.environ.get("IRCSG_SORTIE", "ircsg6" if C.BASE_V8 else "ircsg4")
+json.dump(J, open(OUT / f"{_NOM}.json", "w"), ensure_ascii=False, indent=1, default=float)
+(OUT / f"{_NOM}_calculs.txt").write_text("\n".join(L) + "\n", encoding="utf-8")

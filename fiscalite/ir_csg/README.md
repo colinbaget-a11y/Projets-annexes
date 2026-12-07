@@ -23,6 +23,21 @@ l'impôt fusionné (aide 3,6 Md€, 8,1). Coût du QF des enfants : 13,9 Md€ (
 13,3 Md€ pour les familles avec enfants en 2017 (André et Sireyjol, Économie et Statistique 526-527, 2021).
 Choix de l'auteur : les retraités financent la réforme (pas de dispositif pour les épargner).
 
+**Correction de décembre 2026 (relecture du coauteur, `IRCSG_BASE=v8`, défaut ; `IRCSG_BASE=v7` redonne l'ancienne version
+à l'identique).** Rapprochement de l'assiette et des recettes avec les tableaux statistiques de la DGFiP (revenus
+catégoriels 2024, foyers par taux marginal, DGFiP Statistiques n° 53) et la CCSS d'octobre 2026 :
+`note8p/calculs/ircsg6_rapprochement.py`, sortie `note8p/sorties/ircsg6_rapprochement.md`. Quatre corrections :
+1. revenus hors barème (PFU, plus-values) : 99,8 Md€ au lieu de 90 (`ir_csg.py`, `CAP_PFU_TOT`) ;
+2. impôt hors barème et CEHR mesurés (10,25 et 1,94 Md€ en 2024) au lieu de 12,8 % × 90 ; IR au barème net de 2024 : 79,41 Md€ ;
+3. passage à 2025 par l'impôt au barème net mesuré (82,10 Md€, +3,4 %) et non par l'IR des comptes nationaux (+7,9 %)
+   (`synthese/modele_purs.py`, `F_IR`) ;
+4. simulateur du droit actuel (`note8p/calculs/ircsg3_droit.py`, `ircsg3_cascade.py`) : CSG du chômage à son taux effectif
+   (1,5 %), déduction de 10 % réservée aux salaires, gérants et chômage.
+Effets : recette du périmètre 229,9 → 224,3 Md€ ; écart inexpliqué 2,7 → 3,6 Md€ ; barème −0,05 point
+(`note8p/sorties/ircsg6.json`, la note v7 lit toujours `ircsg4.json`). Limites non corrigées : indépendants et loyers
+obtenus par solde (sous-estimés d'environ 20 Md€), loyers non séparés des bénéfices et rattachés aux actifs, revenus de
+source étrangère retirés uniformément.
+
 **Note courte (novembre 2026).** `note-efficace.pdf` (et `.docx` par `python3 tex2docx.py note-efficace`),
 3 pages : « L'impôt sur le revenu le plus efficace possible ». Objectif : perte sèche minimale, travail et
 familles favorisés, redistribution indifférente, même recette (220 Md€). Programme `systeme_efficace.py`
