@@ -32,7 +32,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     import foncier_calculs as fc  # noqa: E402
 
 J3 = json.loads((OUT / "foncier3.json").read_text(encoding="utf-8"))
-REC, E = "B_E10", 10.0
+REC, E = "B_E15", 15.0
 L, W, T, PART_CHAMP = fc.L, fc.W, fc.T, fc.PART_CHAMP
 DT = T / 2                                          # baisse du taux des droits : 2,90 points
 lignes, J = [], {"scenario": REC}

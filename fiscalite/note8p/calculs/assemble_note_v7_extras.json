@@ -118,6 +118,18 @@
   [
    "La suppression du taux réduit d’IS et de divers dispositifs dérogatoires dégagerait ainsi 4,1 milliards d’euros par an",
    "La suppression du taux réduit d’IS et des crédits d’impôt culturels dégagerait ainsi 2,4 milliards d’euros par an"
+  ],
+  [
+   "Cette distinction n’a rien d’utopique : depuis 2025, le Bade-Wurtemberg applique une fiscalité foncière dont l’assiette repose sur la valeur du seul terrain.",
+   "Cette distinction n’a rien d’utopique : depuis le 1\\textsuperscript{er} janvier 2025, le Bade-Wurtemberg assoit sa taxe foncière sur la seule valeur du terrain (surface multipliée par une valeur de référence du sol fixée par zone), avec un taux réduit de 30~\\% pour le logement. Introduite à recette presque constante, elle a déplacé la charge vers les maisons sur grand terrain et les terrains nus\\footnote{À Karlsruhe, selon les projections de la ville (2024), la taxe augmente de 76~\\% pour les maisons individuelles et baisse de 20~\\% pour les appartements en copropriété et de 40~\\% pour les commerces. La Cour fédérale des finances a rejeté les recours contre la réforme le 20 mai 2026 ; des recours constitutionnels restent pendants.} ; ses effets sur les prix, les loyers et la construction n’ont pas encore été évalués."
+  ],
+  [
+   "un acheteur qui anticipe un impôt annuel plus élevé sera disposé à payer moins cher son logement ou son terrain.",
+   "un acheteur qui anticipe un impôt annuel plus élevé sera disposé à payer moins cher son logement ou son terrain. L’effet est mesuré en France : entre 2014 et 2024, les hausses de taxe foncière se sont reportées presque entièrement sur les prix\\footnote{A. Bozio et al., \\emph{Taxe foncière et marché de l’immobilier}, rapport IPP n\\textsuperscript{o}~71, novembre 2026, tableau 2.6 : une hausse de 1~\\% du taux a réduit le prix au m² de 0,09~\\%, soit 93 à 96~\\% de la baisse théorique si l’on actualise à 3~\\% (62 à 64~\\% à 2~\\%). Le calcul théorique est simple. Un terrain vaut la somme actualisée de ce qu’il rapporte chaque année : avec un rendement de 3~\\%, il vaut 33 fois son revenu annuel. Un impôt de \\(t\\)~\\% de sa valeur ampute ce revenu, et la valeur est multipliée par \\(3/(3+t)\\). Au taux national de 0,24~\\%, elle baisse de 0,24/3,24, soit 7,5~\\%. Au taux de 2,5~\\% proposé par David Spector (entretien à \\emph{L’Express}, 8 novembre 2026), elle baisserait de 2,5/5,5, soit 45~\\% : une assiette d’environ 6\\,000 milliards d’euros tomberait vers 3\\,300 milliards, et le rendement de 2,5~\\% de 6\\,000, soit 150 milliards, se ramènerait à environ 80 milliards, le chiffre qu’il avance. Une taxe de cette ampleur transférerait à l’État près de la moitié de la valeur du sol privé.}."
+  ],
+  [
+   "annexe C (ordre de grandeur extrapolé du scénario à 10 milliards).",
+   "annexe C."
   ]
  ],
  "bilan_ir": "\\textbf{L'élargissement de l'assiette de l'impôt sur le revenu dégage 110~Md€, entièrement rendus aux contribuables}\n(figure~\\ref{fig:bilan}). La suppression des niches n'en représente qu'un sixième. L'essentiel vient de la refonte\nelle-même, avec l'imposition des pensions comme des salaires, l'impôt individuel, la fin du quotient familial, et le\nremplacement de la déduction de la CSG et de l'abattement pour frais par un forfait de 500 euros. Ces ressources\nfinancent la baisse de tous les taux, pour 94~Md€, et la franchise par enfant, pour 15~Md€.",

@@ -1,4 +1,4 @@
-"""Écrit note8p/annexes/annexe_foncier.tex (version 4), centrée sur le scénario central B_E10, à partir de
+"""Écrit note8p/annexes/annexe_foncier.tex (version 4), centrée sur le scénario central B_E15 (aligné sur la note, décembre 2026), à partir de
 sorties/foncier3.json (taux, logements, trajectoire, cas-types, variantes), sorties/foncier4.json (capitalisation selon la
 rotation, loyers et taux, IFI) et sorties/foncier.json (droits de mutation).
 
@@ -13,7 +13,7 @@ J = json.loads((S_ / "foncier3.json").read_text(encoding="utf-8"))
 K = json.loads((S_ / "foncier4.json").read_text(encoding="utf-8"))
 J0 = json.loads((S_ / "foncier.json").read_text(encoding="utf-8"))
 OUT = ICI.parent / "annexes/annexe_foncier.tex"
-REC = "B_E10"
+REC = "B_E15"
 
 
 def f(x, d=0, signe=False):
@@ -54,7 +54,7 @@ rows_cap = "\n".join([
     ligne_cap("(b) Le vendeur capte l'économie de son acheteur", "b"),
     ligne_cap("(c) Les prix intègrent toutes les ventes futures", "c")])
 
-# ------------------------------------------------------------------ tableau 3 : trajectoire B_E10
+# ------------------------------------------------------------------ tableau 3 : trajectoire du scénario central
 sel = ["2027", "2028", "2029", "2030", "2031", "2032", "2033", "2035", "2040"]
 postes = [("taxe_fonciere_nouvelle", "Taxe sur le sol"), ("dmto", "Droits de mutation"),
           ("calendrier_ventes", "Achats différés"), ("report_paiement", "Report de paiement"),
@@ -77,11 +77,11 @@ g6 = J["g6"]
 
 # ------------------------------------------------------------------ tableau 5 : variantes (une ligne par scénario)
 rows_var = []
-for k in ("B_E9", "B_E10", "B_E12", "B_E15", "B_E18", "A_E10"):
+for k in ("B_E9", "B_E10", "B_E12", "B_E15", "B_E18", "A_E15"):
     s, l_, tr = S[k], S[k]["logements"], TR[k]
     cp = s["capitalisation"]["r3_k0"]
-    nom = ("\\textbf{B, 10 (central)}" if k == REC else
-           (f"B, {k[3:]}" if k[0] == "B" else "A, 10 (base unique)"))
+    nom = (f"\\textbf{{B, {k[3:]} (central)}}" if k == REC else
+           (f"B, {k[3:]}" if k[0] == "B" else f"A, {k[3:]} (base unique)"))
     rows_var.append(
         f"{nom} & {f(s['taux']['tn_sol'], 3)} & {f(l_['moyenne'], signe=True)} & {f(l_['pctl']['50'], signe=True)} & "
         f"{f(l_['pctl']['90'], signe=True)} & {f(l_['plus600'])} & {f(l_['paris_a'], signe=True)} & "
@@ -94,7 +94,7 @@ conso = {k: (0.007 * v, 0.014 * v) for k, v in (("a", perte_men), ("b", -C3["b"]
 
 tex = rf"""% Annexe du bloc « fiscalité immobilière » (version 4, note8p/CONSIGNES_V4.md). Générée par
 % note8p/calculs/foncier4_annexe.py à partir de note8p/sorties/foncier3.json (foncier3_calculs.py), foncier4.json
-% (foncier4_calculs.py) et foncier.json. Compte rendu : note8p/sorties/foncier4.md. Scénario central B_E10.
+% (foncier4_calculs.py) et foncier.json. Compte rendu : note8p/sorties/foncier4.md. Scénario central B_E15.
 % Md€ de 2025, années de caisse.
 
 \subsection{{Données, champ et droits de mutation}}
@@ -112,11 +112,11 @@ ventes de 2025 : {f(D['total_fr'], 1)}~Md€, dont {f(D['logements_fr'], 1)} sur
 coûte \textbf{{{f(D['demi'], 2)}~Md€}} (7,2 aux ventes de 2023-2024, 10,0 à celles de 2022) [S]. Aucune reprise durable
 des ventes n'est comptée.
 
-\subsection{{Le scénario central : double taux communal et 10~Md€ sur le seul sol}}
+\subsection{{Le scénario central : double taux communal et 15~Md€ sur le seul sol}}
 
 Chaque bien $i$ a un sol $S_i$ (bâti ou non) et un bâti $B_i$. Part communale [C] : base $S_i + B_i/4$, taux $t_c$ voté
 par la commune et fixé à la bascule pour garder sa recette ($t_c = \sum_{{i\in c}}\mathrm{{TF}}_i^0/\sum_{{i\in c}}(S_i+B_i/4)$).
-Part nationale [C] : $t_n = E/\sum_i S_i$ sur le seul sol, avec $E$ = 10~Md€ de recette nationale nouvelle. Le rapport
+Part nationale [C] : $t_n = E/\sum_i S_i$ sur le seul sol, avec $E$ = 15~Md€ de recette nationale nouvelle. Le rapport
 effectif entre le taux du sol et celui du bâti vaut $4\,(1 + t_n/t_c)$ : {f(lg['rapport_sol_bati']['p10'], 1)} (1\textsuperscript{{er}} décile
 des logements), {f(lg['rapport_sol_bati']['p50'], 1)} (médiane), {f(lg['rapport_sol_bati']['p90'], 1)} (9\textsuperscript{{e}}
 décile), {f(lg['rapport_sol_bati']['paris'], 1)} à Paris. Taux national après capitalisation de la taxe : \textbf{{{f(tx['tn_sol'], 3)}~\%}}
@@ -255,7 +255,7 @@ moitié, intérêt de 3~\%, remboursement de 1/15 du stock par an. Déductibilit
 {rows_tr}
 \bottomrule
 \end{{tabular}}
-\par\vspace{{2pt}}{{\raggedright\scriptsize Toutes les années : \texttt{{annuel\_par\_scenario["B\_E10"]}} de
+\par\vspace{{2pt}}{{\raggedright\scriptsize Toutes les années : \texttt{{annuel\_par\_scenario["B\_E15"]}} de
 foncier3.json. Chaque milliard de recette nationale en plus rapporte 0,90~Md€ net (déductibilité).\par}}
 \end{{table}}
 
@@ -281,7 +281,7 @@ Famille mutée d'Orléans (maison de {f(M['vend'])}~€) à Sainte-Geneviève-de
 {f(M['droits_2026'])}~€ en 2026 (6,32~\%), {f(M['droits_permanent'])}~€ au taux permanent, {f(M['droits_apres'])}~€ après
 réforme ; taxe foncière de la nouvelle maison {f(M['dtf_sgdb'], signe=True)}~€/an. Construction (g6) : sur un terrain de
 {f(g6['sol'])}~€, un immeuble de {f(g6['bati'])}~€ ajoute {f(g6['aujourdhui']['construire'])}~€ d'impôt par an aujourd'hui,
-{f(g6[REC]['construire'])}~€ dans le scénario central et {f(g6['A_E10']['construire'])}~€ si la part nationale portait aussi
+{f(g6[REC]['construire'])}~€ dans le scénario central et {f(g6['A_E15']['construire'])}~€ si la part nationale portait aussi
 sur le bâti/4 ; garder le terrain nu coûte {f(g6['aujourdhui']['nu'])}~€, puis {f(g6[REC]['nu'])}~€.
 
 \subsection{{Variantes d'enveloppe et d'architecture}}
