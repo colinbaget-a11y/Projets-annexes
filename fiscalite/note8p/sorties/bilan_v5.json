@@ -29,15 +29,15 @@
     },
     {
      "libelle": "Niches : autres (scolarité, outre-mer, indemnités…)",
-     "Md": 2.2403999999999957
+     "Md": 2.2403999999999993
     },
     {
      "libelle": "Retraités : fin de l'abattement de 10 % sur les pensions",
-     "Md": 5.942949004573492
+     "Md": 5.9502920494771345
     },
     {
      "libelle": "Retraités : CSG alignée sur celle des actifs",
-     "Md": 9.259237741221959
+     "Md": 9.261044629058835
     },
     {
      "libelle": "Retraités : fin de l'abattement des personnes âgées",
@@ -45,34 +45,34 @@
     },
     {
      "libelle": "Salariés : forfait de 500 € au lieu de l'abattement de 10 %",
-     "Md": 25.729708564869966
+     "Md": 22.722279321739457
     },
     {
      "libelle": "Fin de la CSG déductible",
-     "Md": 24.082721691567304
+     "Md": 23.442309548027755
     },
     {
      "libelle": "Impôt individuel : fin du quotient conjugal",
-     "Md": 12.120642298943036
+     "Md": 12.097544308687734
     },
     {
      "libelle": "Fin du quotient familial",
-     "Md": 16.233105856809022
+     "Md": 16.359893939581077
     },
     {
      "libelle": "Franchise de 4 700 € par enfant",
-     "Md": -15.116330622235093
+     "Md": -15.051402089171624
     },
     {
      "libelle": "Baisse des taux (nouveau barème)",
-     "Md": -97.05247521967983
+     "Md": -93.61530185944518
     },
     {
      "libelle": "Minimum vieillesse ; contribution sur les hauts revenus",
-     "Md": -0.8342176836913854
+     "Md": -0.8013488053607174
     }
    ],
-   "sous_total": -0.0002583676215482944
+   "sous_total": -0.0002889574055300326
   },
   {
    "titre": "Fiscalité foncière",
@@ -119,7 +119,7 @@
    "sous_total": -5.715627990961313
   }
  ],
- "solde": -0.5608863585828594,
+ "solde": -0.5609169483668417,
  "annee": 2032,
  "unite": "Md€ de 2025"
 }

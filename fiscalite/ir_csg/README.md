@@ -34,7 +34,7 @@ catégoriels 2024, foyers par taux marginal, DGFiP Statistiques n° 53) et la CC
 4. simulateur du droit actuel (`note8p/calculs/ircsg3_droit.py`, `ircsg3_cascade.py`) : CSG du chômage à son taux effectif
    (1,5 %), déduction de 10 % réservée aux salaires, gérants et chômage.
 Effets : recette du périmètre 229,9 → 224,3 Md€ ; écart inexpliqué 2,7 → 3,6 Md€ ; barème −0,05 point
-(`note8p/sorties/ircsg6.json`, la note v7 lit toujours `ircsg4.json`). Limites non corrigées : indépendants et loyers
+(`note8p/sorties/ircsg4.json`, lu par la note, régénérée le 7/12/2026 ; ancienne version dans `ircsg4_v7.json`). Limites non corrigées : indépendants et loyers
 obtenus par solde (sous-estimés d'environ 20 Md€), loyers non séparés des bénéfices et rattachés aux actifs, revenus de
 source étrangère retirés uniformément.
 

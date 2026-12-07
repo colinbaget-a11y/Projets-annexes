@@ -167,8 +167,8 @@ p()
 
 # ================================================================== 2. impôt sur le revenu
 R24, R25 = M.RECETTES["2024"], M.RECETTES["2025"]
-V7 = json.loads((OUT / "ircsg4.json").read_text(encoding="utf-8"))
-V8 = json.loads((OUT / "ircsg6.json").read_text(encoding="utf-8"))
+V7 = json.loads((OUT / "ircsg4_v7.json").read_text(encoding="utf-8"))
+V8 = json.loads((OUT / "ircsg4.json").read_text(encoding="utf-8"))
 p("## 2. L'impôt sur le revenu, Md€")
 p()
 p("| | Revenus 2024 | Revenus 2025 | Source |")

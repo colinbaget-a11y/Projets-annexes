@@ -647,7 +647,8 @@ J.update(
              "repartition_niches": "[S] coût par groupe de RFR par part (CPO) appliqué aux quantiles de RFR du modèle [H]",
              "frais": "[H] modèle de frais calé sur les déclarations [E]", "bareme": "[C]", "efficacite": "[S]"},
 )
-# version corrigée (IRCSG_BASE=v8) : sorties ircsg6.* tant que la note n'a pas été régénérée ; v7 : ircsg4.* (note v7)
-_NOM = os.environ.get("IRCSG_SORTIE", "ircsg6" if C.BASE_V8 else "ircsg4")
+# version corrigée (IRCSG_BASE=v8, défaut) : sorties ircsg4.* (lues par la note) ; ancienne version (IRCSG_BASE=v7) :
+# ircsg4_v7.* (conservées pour la comparaison de ircsg6_rapprochement.py)
+_NOM = os.environ.get("IRCSG_SORTIE", "ircsg4" if C.BASE_V8 else "ircsg4_v7")
 json.dump(J, open(OUT / f"{_NOM}.json", "w"), ensure_ascii=False, indent=1, default=float)
 (OUT / f"{_NOM}_calculs.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
