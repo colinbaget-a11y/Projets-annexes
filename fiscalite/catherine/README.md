@@ -55,3 +55,7 @@ de 169 h à 151,67 h par mois (35 heures) ; par heure, il passe de 12,17 € à 
 à la fin des années 1960 ou au début des années 1970, non vérifié). Non représentés : prime pour l'emploi (environ 440 à
 950 € par an au SMIC temps plein selon les années) et prime d'activité (environ 240 € par mois en 2019, DREES), qui
 réduisent le prélèvement net au SMIC.
+
+## Allemagne et comparaison France-Allemagne
+
+Voir `allemagne/README.md` ; figure `sorties/cout_employeur_france_allemagne.png` (`figure_fr_de.py`).

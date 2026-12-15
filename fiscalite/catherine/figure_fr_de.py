@@ -73,20 +73,20 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.spines.
 fig, ((f1, f2), (d1, d2)) = plt.subplots(2, 2, figsize=(11, 8.4), gridspec_kw=dict(wspace=0.18, hspace=0.28))
 Y1, Y2 = 7000, 2900
 panneau(f1, france("reconstitution.csv", "moy"), "France, salaire moyen (non cadre)", Y1,
-        [(1995, *AUT("Autres cotisations")), (2005, *RET("Retraite")), (1985, *NET("Net après impôt"))])
+        [(1984, *AUT("Autres cotisations")), (2005, *RET("Retraite")), (1985, *NET("Net après impôt"))])
 panneau(f2, france("reconstitution_smic.csv", "smic"), "France, SMIC", Y2,
         [(1985, *AUT("Autres\ncotisations")), (1992, *RET("Retraite")), (1980, *NET("Net"))])
 panneau(d1, allemagne("moyen"), "Allemagne (Ouest), salaire moyen à temps plein", Y1,
-        [(1995, *AUT("Maladie, chômage,\ndépendance")), (2005, *RET("Retraite")), (1985, *NET("Net après impôt"))])
+        [(2012, *AUT("Maladie, chômage,\ndépendance")), (2003, *RET("Retraite")), (1985, *NET("Net après impôt"))])
 panneau(d2, allemagne("bas"), "Allemagne (Ouest), 40 % du salaire moyen à temps plein", Y2,
-        [(1990, *AUT("Maladie, chômage,\ndépendance")), (2005, *RET("Retraite")), (1985, *NET("Net après impôt"))])
+        [(2008, *AUT("Maladie, chômage,\ndépendance")), (2003, *RET("Retraite")), (1985, *NET("Net après impôt"))])
 for ax in (f1, d1):
     ax.set_ylabel("Euros de 2026 par mois")
 for ax in (f1, f2):
     R = list(csv.DictReader(open(D / ("reconstitution.csv" if ax is f1 else "reconstitution_smic.csv"), encoding="utf-8")))
     r = R[[int(x["annee"]) for x in R].index(2012)]
     y = float(r["net"]) + float(r["ret"]) + float(r["csg"]) / 2
-    ax.annotate("CSG-CRDS", xy=(2012, y), xytext=(2016, y + (900 if ax is f1 else 330)), fontsize=7.3, color=VIOLET,
+    ax.annotate("CSG-CRDS", xy=(2012, y), xytext=((1999, 4150) if ax is f1 else (2008, 2200)), fontsize=7.3, color=VIOLET,
                 fontweight="bold", ha="center", arrowprops=dict(arrowstyle="-", color=VIOLET, lw=0.8))
 for ax in (f1, f2, d1, d2):
     ax.text(0.99, 0.02, "bande bleue : impôt sur le revenu", transform=ax.transAxes, ha="right", fontsize=6.3,
