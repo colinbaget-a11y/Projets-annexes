@@ -10,6 +10,9 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ir_serie import serie_ir  # noqa: E402
 
 D = Path(__file__).resolve().parent / "sorties"
 INK, GRIS, ROUGE, VIOLET, BLEU = "#181a1d", "#e9e5db", "#cc3625", "#7a4fa0", "#1f3a5f"
@@ -21,14 +24,7 @@ def series(fichier, cle_ir):
     a = [int(r["annee"]) for r in R]
     g = lambda k: [float(r[k]) for r in R]  # noqa: E731
     net, csg, ret, cout, brut = g("net"), g("csg"), g("ret"), g("cout"), g("brut")
-    ir = []
-    for y, r, n, b in zip(a, R, net, brut):
-        if y in IRO:                                   # OpenFisca : euros courants par an -> euros de 2026 par mois
-            ir.append(float(IRO[y][cle_ir]) / 12 * b / (float(IRO[y][cle_ir.replace("ir_", "") + "_brut"]) / 12))
-        elif cle_ir == "ir_moy":
-            ir.append(n * (1 - float(r["cath_net_apres_ir"]) / float(r["cath_net"])))
-        else:
-            ir.append(None)
+    ir = serie_ir(R, cle_ir.replace("ir_", ""))
     return a, net, csg, ret, cout, ir
 
 
@@ -83,7 +79,7 @@ g1.set_ylabel("Euros de 2026 par mois")
 g2.axvline(1993, color="#999999", lw=0.6, ls=":")
 g2.text(1992.5, 2260, "1993 : premiers\nallègements", fontsize=6.5, color="#555555", va="top", ha="right")
 g2.axvline(2000, color="#999999", lw=0.6, ls=":")
-g2.text(2000.5, 260, "2000 :\n35 heures", fontsize=6.5, color="#555555", va="center")
+g2.text(2000.5, 260, "2000-2005 :\n35 heures\n(GMR)", fontsize=6.5, color="#555555", va="center")
 
 
 def csg_fleche(ax, a, cle, x_txt, y_txt):
@@ -97,11 +93,13 @@ def csg_fleche(ax, a, cle, x_txt, y_txt):
 csg_fleche(g1, None, "reconstitution.csv", 2004, 4200)
 csg_fleche(g2, None, "reconstitution_smic.csv", 2008, 2200)
 fig.text(0.01, 0.0,
-         "Salarié à temps plein, non cadre. Salaire net moyen à temps complet, SMIC brut et net, taux de cotisations par cotisation : Insee, "
-         "séries longues sur les salaires.\nCoût employeur au SMIC après allègements généraux (Insee), hors CICE ; allègements imputés au prorata "
-         "des cotisations qu'ils couvrent. Hors accidents du travail.\nImpôt sur le revenu (bande bleutée, célibataire sans enfant) : OpenFisca-France "
-         "de 2002 à 2020 ; avant 2002, salaire moyen : part reprise du graphique\nde S. Catherine ; SMIC : non reconstitué. Prime pour l'emploi et "
-         "prime d'activité non représentées. Avant 1968, assurance sociale partagée selon le barème de 1968.",
+         "Salarié à temps plein, non cadre. Salaire net moyen à temps complet, SMIC brut et net, taux de cotisations : Insee, séries longues sur les "
+         "salaires. Coût employeur au SMIC après allègements\ngénéraux (Insee) ; 2000-2005 : garantie mensuelle (GMR) interpolée de 169 h à 151,67 h. "
+         "CICE déduit du coût en 2013-2018. Allègements imputés d'abord aux cotisations non contributives (famille,\nmaladie, puis CSA, FNAL, chômage), "
+         "le reste à la vieillesse puis à la retraite complémentaire. Hors accidents du travail, versement mobilité, prévoyance. Impôt sur le revenu "
+         "(célibataire sans enfant) :\nOpenFisca-France de 2002 à 2020 (après décote et réductions, non perçu sous 61 €) ; avant 2002, salaire moyen : "
+         "part lue sur le graphique de S. Catherine, recalée sur OpenFisca 2002-2006 ; SMIC : non\nreconstitué. Prime pour l'emploi et prime d'activité "
+         "non représentées. Avant 1968, assurance sociale partagée selon le barème de 1968 (hypothèse ; Catherine semble retenir environ moitié-moitié).",
          fontsize=6.5, color="#555555", va="top")
 for ext in ("png", "pdf"):
     fig.savefig(D / f"cout_employeur_moyen_smic.{ext}", dpi=200, bbox_inches="tight")

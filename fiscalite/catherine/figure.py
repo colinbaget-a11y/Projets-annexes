@@ -9,14 +9,16 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ir_serie import serie_ir  # noqa: E402
 
 D = Path(__file__).resolve().parent / "sorties"
 R = list(csv.DictReader(open(D / "reconstitution.csv", encoding="utf-8")))
 a = [int(r["annee"]) for r in R]
 f = lambda k: [float(r[k]) for r in R]  # noqa: E731
 net, csg, ret, cout = f("net"), f("csg"), f("ret"), f("cout")
-part_ir = [1 - float(r["cath_net_apres_ir"]) / float(r["cath_net"]) for r in R]
-net_ir = [n * (1 - p) for n, p in zip(net, part_ir)]
+net_ir = [n - i for n, i in zip(net, serie_ir(R, "moy"))]
 l_ret = [n + r_ for n, r_ in zip(net, ret)]
 l_csg = [x + c for x, c in zip(l_ret, csg)]
 
@@ -57,7 +59,7 @@ ax.grid(axis="y", color="#e2ded4", lw=0.8)
 ax.set_axisbelow(True)
 fig.subplots_adjust(right=0.78)
 fig.text(0.01, 0.005, "Salarié non cadre à temps plein au salaire net moyen (Insee). Taux légaux de cotisations (Insee, séries longues), "
-         "hors accidents du travail et allègements généraux.\nImpôt sur le revenu : part reprise du graphique de S. Catherine. "
+         "hors accidents du travail et allègements généraux ; CICE déduit en 2013-2018.\nImpôt sur le revenu : OpenFisca-France de 2002 à 2020 ; avant, part lue sur le graphique de S. Catherine, recalée sur OpenFisca 2002-2006. "
          "Avant 1968, assurance sociale partagée entre maladie et vieillesse selon le barème de 1968.", fontsize=6.3, color="#555555")
 for ext in ("png", "pdf"):
     fig.savefig(D / f"cout_employeur_csg.{ext}", dpi=200, bbox_inches="tight")

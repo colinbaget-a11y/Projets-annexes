@@ -16,12 +16,18 @@ Hypothèses [H] :
   selon le poids de la vieillesse dans le premier barème séparé (1968) ;
 - 2020 : salaire de 2019 prolongé par l'évolution du salaire en EQTP (le salaire à temps complet intègre le chômage
   partiel) ;
-- euros de 2026 : inflation 2024 +2,0 % (Insee), 2025 +0,9 % (Insee), 2026 +1,0 % [H].
+- euros de 2026 et CICE : voir commun.py (le coût employeur de 2013-2018 est net du CICE, à la différence du
+  graphique de S. Catherine).
 """
 import csv
 import json
 import sys
 from pathlib import Path
+
+sys_path_ici = str(Path(__file__).resolve().parent)
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, sys_path_ici)
+from commun import INFL_2024_2026, CICE, part_globale_ss1  # noqa: E402
 
 SRC = Path(sys.argv[1])
 CATH = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
@@ -60,7 +66,7 @@ with open(SRC / "EQTP01.csv", encoding="utf-8") as f:
     EQ = {int(r[0]): float(r[2]) for r in csv.reader(f, delimiter=";") if r[0].isdigit() and r[1] == "E"}
 TC[2020] = TC[2019] * EQ[2020] / EQ[2019]
 ANNEES = [a for a in range(1951, 2021) if a in TC and a in CS1 and a in CP1 and a in PLF and a in INF]
-I26 = INF[2023]["INFLATION"] * 1.020 * 1.009 * 1.010          # indice 2026 [H pour 2026]
+I26 = INF[2023]["INFLATION"] * INFL_2024_2026          # indice 2026 (commun.py)
 
 # partage de l'ancienne cotisation d'assurances sociales (maladie + vieillesse), d'après le barème de 1968
 V_SAL = CS1[1968]["SS3"] / (CS1[1968]["SS1"] + CS1[1968]["SS3"])
@@ -98,13 +104,12 @@ for a in ANNEES:
              + f2 * (c1["SS4"] + c1["SS6"] + c1["RET2"] + c1["AGFF2"] + c1["RET6"] + c1["RET8"] + c1["RET9"]))
     ret_p = (f1 * (p1["SS3"] + p1["RET1"] + p1["AGFF1"] + p1["RET5"] + p1["RET7"])
              + f2 * (p1["SS4"] + p1["RET2"] + p1["AGFF2"] + p1["RET6"] + p1["RET8"] + p1["RET9"]))
-    if a < 1968 and c1["SS3"] == 0:                         # assurances sociales globales avant 1967-1968 [H]
-        ret_s += f1 * c1["SS1"] * V_SAL
-        ret_p += f1 * p1["SS1"] * V_PAT
+    ret_s += f1 * part_globale_ss1(CS1, a) * V_SAL          # assurance sociale globale avant octobre 1967 [H]
+    ret_p += f1 * part_globale_ss1(CP1, a) * V_PAT
     csg = c1["CSG1"] if g <= 4 * plaf else c1["CSG2"]        # CSG et CRDS, % du brut (abattement d'assiette compris)
     k = I26 / INF[a]["INFLATION"]                            # passage en euros de 2026
     brut = g * k
-    cout = brut * (1 + tp)
+    cout = brut * (1 + tp - CICE.get(a, 0.0) / 100)          # coût net du CICE (2013-2018)
     r = dict(annee=a, net=net * k, brut=brut, cout=cout, csg=brut * csg / 100, ret=brut * (ret_s + ret_p) / 100,
              cot_sal_hors=brut * (ts - csg / 100), cot_pat=brut * tp)
     r["autres"] = cout - r["net"] - r["csg"] - r["ret"]
