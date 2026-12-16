@@ -24,247 +24,606 @@
 \newcommand{\pb}[1]{\par\smallskip\textbf{\color{brique}Problème.} #1}
 \newcommand{\sol}[1]{\par\textbf{\color{bleu}Solution simple.} #1\par}
 \newtcolorbox{fait}{colback=fond,colframe=fond,arc=0pt,boxrule=0pt,left=8pt,right=8pt,top=5pt,bottom=5pt}
+\newcommand{\qr}[1]{\par\smallskip\textbf{\color{gris}À vérifier par le relecteur.} #1\par}
+\newcommand{\st}[1]{\leavevmode{\footnotesize\color{gris}[#1]}}
+\usepackage{longtable}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \frenchsetup{StandardLists=true}
 
+
 \begin{document}
 
-{\footnotesize\color{brique}\bfseries AUDIT DES CHIFFRAGES\quad·\quad 16 DÉCEMBRE 2026\par}
+{\footnotesize\color{brique}\bfseries AUDIT DES CHIFFRAGES\quad·\quad DOSSIER COMPLET POUR RELECTURE EXTERNE\quad·\quad 16 DÉCEMBRE 2026\par}
 \vspace{3pt}
-{\fontsize{19}{23}\selectfont\bfseries\color{bleu}Taxer mieux plutôt que davantage : ce qui tient, ce qui ne tient pas\par}
+{\fontsize{19}{23}\selectfont\bfseries\color{bleu}Taxer mieux plutôt que davantage : d'où vient chaque chiffre\par}
 \vspace{3pt}
-{\large Impôt sur le revenu, foncier, impôt sur les sociétés, prélèvement forfaitaire unique. Montants en Md€ de 2025.\par}
+{\large Nouvel impôt sur le revenu, fiscalité foncière, impôt sur les sociétés, prélèvement forfaitaire unique.\par}
 \vspace{4pt}{\color{bleu}\hrule height 1pt}\vspace{6pt}
 
-Ce document ne retient que les problèmes qui déplacent un chiffre d'au moins un demi-milliard ou qui changent la
-lecture d'un résultat : mauvaise assiette, mauvaise année, risque non compté. Les écarts d'arrondi et les
-incohérences de rédaction sont laissés de côté (ils sont listés dans \texttt{AUDIT\_CHIFFRAGES.md}). Pour chaque
-problème, la solution proposée est la plus simple qui le règle.
+\section*{Mode d'emploi}
 
-\section*{L'essentiel}
+Ce document se lit seul. Il sert à faire relire par un tiers les quatre chiffrages d'une note de politique fiscale
+française. Pour chaque réforme, il donne dans cet ordre : le point de départ (ce que l'impôt rapporte aujourd'hui et sur
+quelle assiette), ce que la réforme change, le calcul ligne par ligne, les hypothèses, les problèmes repérés à l'audit
+et la solution la plus simple, puis les questions laissées au relecteur.
 
-\textbf{Aucune des quatre assiettes n'est fausse.} Les calculs de base tombent juste quand on les refait à la main.
-Les gros problèmes sont ailleurs : dans le calendrier de l'impôt sur les sociétés, dans ce que le tableau de synthèse
-laisse croire sur l'impôt sur le revenu, et dans trois risques qui ne sont pas comptés.
+\textbf{Ce qu'on demande au relecteur.} Chercher les erreurs qui comptent : une assiette qui n'est pas la bonne, une
+année qui n'est pas la bonne, un double compte, un effet oublié qui vaut plus d'un demi-milliard, une règle de droit
+mal décrite. Les écarts d'arrondi n'ont pas d'intérêt.
+
+\textbf{Conventions.}
+\begin{itemize}
+\item Montants en milliards d'euros de 2025 (Md€), sauf mention contraire. PIB 2025 : 2\,991~Md€ ; prélèvements
+obligatoires : 1\,305~Md€. Croissance nominale supposée : 3~\% par an. Les séries futures sont ramenées en euros de
+2025 en divisant par $1{,}03^{\,n}$.
+\item Signe : + = recette publique supplémentaire, $-$ = coût.
+\item « 2032 » est l'année de référence de la note (réformes votées en 2027, montées en charge terminées). « À terme »
+désigne 2040.
+\item Statut de chaque chiffre : \st{O} observé dans une source publiée ; \st{C} calcul refaisable à la main à partir
+des chiffres donnés ; \st{H} hypothèse de l'auteur ; \st{M} sortie d'un modèle, non refaisable en une ligne ; \st{N}
+non vérifié.
+\item Règle de prudence de la note : les réactions favorables (plus d'investissement, plus de ventes immobilières,
+plus d'activité) ne sont pas comptées ; les réactions défavorables devraient l'être.
+\end{itemize}
+
+\textbf{Les quatre mesures et leur solde.}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}Yrrl@{}}\toprule
+Md€ de 2025 & 2032 & 2040 & Nature du calcul \\ \midrule
+1. Nouvel impôt sur le revenu (fusion de l'impôt au barème, de la CSG et de la CRDS) & 0 & 0 & neutre par construction \\
+2. Fiscalité foncière : taxe nationale sur le sol & +15,0 & +15,0 & recette fixée, taux déduit \\
+\quad droits de mutation divisés par deux & $-$8,1 & $-$8,1 & règle de trois \\
+\quad déductibilité de la taxe, report de paiement & $-$1,8 & $-$1,5 & règle de trois \\
+3. Impôt sur les sociétés : fin du taux réduit, fin des crédits culture & +2,4 & +2,4 & règle de trois, décote \\
+\quad déduction immédiate des investissements & $-$7,0 & $-$1,4 & modèle de calendrier \\
+\quad déficits reportables revalorisés & $-$1,1 & $-$1,1 & règle de trois \\
+4. Prélèvement forfaitaire unique ramené de 31,4 à 30~\% & $-$1,2 & $-$1,2 & règle de trois \\ \midrule
+\textbf{Solde} & \textbf{$-$1,8} & \textbf{+4,1} & \\ \bottomrule
+\end{tabularx}\end{center}
+
+\textbf{Verdict de l'audit.} Aucune des quatre assiettes n'est fausse et les calculs de base se refont à la main. Huit
+problèmes dépassent le demi-milliard ou changent la lecture d'un résultat :
 
 \begin{center}\small\setlength{\tabcolsep}{5pt}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{3.3cm}Y@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{3.6cm}Y@{}}
 \toprule
 \textbf{Problème} & \textbf{Enjeu} & \textbf{Solution la plus simple} \\ \midrule
-1. La déduction immédiate à 100~\% creuse un trou pendant six ans & Jusqu'à $-$12~Md€ cumulés en 2035 & S'en tenir à 50~\%, comme le dit déjà le texte \\
-2. Le tableau 1 annonce 260~Md€ fusionnés & 35~Md€ ne sont pas dans le nouvel impôt & Scinder la ligne : 225 fusionnés, 35 inchangés \\
-3. 40~Md€ de loyers sont dans la base & Contredit « pas de revenus du capital » & Les garder et l'écrire : « tout ce qui est au barème » \\
-4. La neutralité de l'impôt sur le revenu n'est garantie qu'à quelques milliards près & $\pm$5~Md€, soit $\pm$0,4 point sur tous les taux & Le dire, et prévoir un recalage du barème sur les données de la DGFiP \\
-5. La valeur du sol baisse depuis 2022 & $-$11~\% en trois ans ; $\pm$1,5~Md€ pour 10~\% & Fixer la recette (15~Md€), laisser le taux s'ajuster \\
-6. Sociétés et HLM paient la taxe sur le sol sans que la note le dise & 4,3 et 1,4~Md€ sur 15 & Le dire ; trancher l'exonération des HLM \\
-7. La CRDS doit s'éteindre fin 2033 & 7,6~Md€ par an « à terme » & Écrire que la réforme la pérennise \\
-8. Fin du crédit d'impôt pour l'emploi à domicile, sans réaction & 7~Md€ comptés en entier & Appliquer une décote, comme pour l'impôt sur les sociétés \\
+1. Le chiffrage passe la déduction immédiate à 100~\% alors que le texte dit 50~\% (§~3.4) & Trou cumulé de 12~Md€ en 2035 & Chiffrer 50~\% \\
+2. Le tableau de synthèse annonce 260~Md€ fusionnés (§~1.2) & 35~Md€ restent hors du nouvel impôt & Scinder la ligne \\
+3. 40~Md€ de loyers sont dans la base (§~1.3) & Contredit « pas de revenus du capital » & Les garder, écrire « tout ce qui est au barème » \\
+4. Neutralité de l'impôt sur le revenu connue à quelques milliards près (§~1.6) & $\pm$5~Md€ (ordre de grandeur) & Le dire ; recalage par la DGFiP \\
+5. Valeur du sol volatile (§~2.6) & $-$11~\% de 2022 à 2025 ; $\pm$1,5~Md€ pour 10~\% & Fixer la recette, pas le taux \\
+6. Sociétés et HLM paient la taxe sur le sol (§~2.6) & 4,3 et 1,4~Md€ sur 15 & Le dire ; trancher pour les HLM \\
+7. La CRDS s'éteint fin 2033 en droit actuel (§~1.6) & 7,6~Md€ par an après 2033 & Écrire que la réforme la pérennise \\
+8. Fin du crédit emploi à domicile comptée sans réaction (§~1.6) & 7~Md€ comptés en entier & Décote de 20~\% \\
 \bottomrule
 \end{tabularx}\end{center}
 
-Quatre décisions vous reviennent ; elles sont rassemblées page~\pageref{sec:decisions}.
-
+% =====================================================================================================
 \section{Nouvel impôt sur le revenu}
 
-\begin{fait}\textbf{Ce qui a été fait.} Le nouvel impôt remplace ce que l'impôt sur le revenu au barème (82,1~Md€), la CSG
-(134,7) et la CRDS (7,6) prélèvent en 2025 sur les salaires, les pensions, les allocations chômage, les bénéfices des
-indépendants et les loyers, soit 224~Md€. Les revenus au prélèvement forfaitaire unique restent à part. Un modèle de
-foyers, construit sur les 25 tranches de revenu publiées par la DGFiP pour 2024, calcule ce que rapporte chaque
-suppression (niches, abattements, quotients) : 110~Md€ au total. Le barème est ensuite réglé pour tout rendre : 94~Md€
-de baisse des taux, 15~Md€ de franchise par enfant.\end{fait}
+\subsection{1.1 La réforme en trois phrases}
 
-\textbf{Ce qui tient.} L'assiette est la bonne : le modèle retrouve les salaires, les pensions et le chômage déclarés
-à moins de 1~\% près, l'impôt au barème à 1~\% près, et les revenus au prélèvement forfaitaire (99,8~Md€) sont bien
-exclus. Il n'y a pas de double compte entre les lignes du tableau 2.
+Aujourd'hui, un salaire, une pension ou un bénéfice d'indépendant paie deux impôts : la CSG et la CRDS, à taux
+proportionnel dès le premier euro, puis l'impôt sur le revenu, à barème progressif, calculé par foyer avec de nombreux
+abattements, réductions et crédits. La réforme les remplace par un seul impôt, individuel, à barème progressif continu,
+sans niches. Elle est réglée pour rapporter exactement autant que les trois impôts remplacés : son solde budgétaire est
+nul par construction.
 
-\subsection{Le tableau 1 laisse croire que 260~Md€ sont fusionnés}
-\pb{La première ligne du tableau additionne tout l'impôt sur le revenu, toute la CSG et toute la CRDS (260,2~Md€) et
-les donne comme « fusionnés ». Or 35~Md€ ne sont pas touchés : la CSG et la CRDS sur les revenus du capital et sur des revenus absents des
-déclarations, comme l'épargne salariale (23,6, dont 17,6 de CSG sur le capital), et l'impôt payé hors barème, écarts de
-calendrier compris (11,7, dont 8,4 au prélèvement forfaitaire et aux autres taux proportionnels). Le solde n'est pas faux, mais un lecteur comprend que la CSG disparaît
-entièrement, capital compris.}
-\sol{Scinder la ligne en trois : fusionné 224,9 (avec 0,5 de contribution sur les hauts revenus) ; CSG et CRDS
-maintenues 23,6 ; impôt hors barème maintenu 11,7.}
+Les revenus financiers (dividendes, intérêts, plus-values), imposés au prélèvement forfaitaire unique, ne sont pas
+touchés.
 
-\subsection{Les loyers sont dans la base}
-\pb{Le modèle fusionne tout ce qui est imposé au barème aujourd'hui. Cela inclut 28~Md€ de revenus fonciers et 12~Md€
-de location meublée, qui sont des revenus du capital. Leur CSG et leur CRDS (de l'ordre de 4~Md€) sont absorbées par le
-nouvel impôt ; seul le prélèvement de solidarité de 7,5~\% subsiste à côté.}
-\sol{Les garder. Les sortir obligerait à inventer un régime pour les loyers, puisque le barème auquel ils sont soumis
-disparaît, et à refaire le calage. La règle devient : « le nouvel impôt reprend tout ce qui est aujourd'hui au barème ;
-ce qui est au prélèvement forfaitaire n'y entre pas ». Il suffit de l'écrire ainsi, au lieu de « hors revenus
-financiers », et de signaler que les loyers gardent le prélèvement de solidarité.}
+\subsection{1.2 Point de départ : ce que rapportent les trois impôts, et la part concernée}
 
-\subsection{La neutralité n'est garantie qu'à quelques milliards près}
-\pb{Le modèle ne dispose pas des déclarations individuelles. Il représente chaque tranche de revenu par quelques
-foyers types. Deux écarts montrent la marge d'erreur : il lui manque 22~Md€ de bénéfices d'indépendants et de loyers
-(92~Md€ au lieu de 114), et il laisse 3,6~Md€ d'impôt inexpliqués en haut de la distribution. Le barème est réglé pour
-rendre exactement ce qui est pris \emph{dans le modèle}. Dans la réalité, l'écart peut atteindre quelques milliards,
-dans un sens ou dans l'autre.}
-\sol{L'écrire : la refonte est neutre à environ 5~Md€ près, soit 0,4 point sur tous les taux (un point de tous les taux
-vaut environ 13~Md€). Ce chiffre de 5~Md€ est un ordre de grandeur tiré des deux écarts ci-dessus, pas un calcul. Et prévoir la règle qui règle le problème en pratique : le barème définitif est recalé par la DGFiP sur
-les déclarations, à recette constante.}
+Les comptes nationaux de l'Insee donnent pour 2025 \st{O} : impôt sur le revenu net 94,31 (103,63 d'impôt, moins 7,17
+de crédits imputés et 2,14 de crédits restitués) ; CSG 156,58 ; CRDS 9,27. Total : \textbf{260,16}.
 
-\subsection{La CRDS est censée disparaître fin 2033}
-\pb{La loi organique du 7 août 2020 fixe au 31 décembre 2033 la fin du remboursement de la dette sociale, que la CRDS
-finance. La réforme est réglée pour remplacer la CRDS. En 2032, c'est neutre. « À terme », elle prélève donc 7,6~Md€ de
-plus que le droit actuel. L'annexe F le signale ; la note ne le dit pas.}
-\sol{Une phrase : « la réforme pérennise la CRDS, que le droit actuel éteint fin 2033 ; la neutralité s'entend par
-rapport au droit de 2032 ». Personne ne parie sur sa disparition : créée en 1996 pour treize ans, elle a été prolongée
-à chaque échéance. Non vérifié : une éventuelle modification de cette date depuis 2020.}
+Tout n'est pas fusionné. Le tableau ci-dessous passe du total au périmètre de la réforme. Sources : DGFiP,
+\emph{Statistiques} n\textsuperscript{o}~53 (impôt sur les revenus de 2024) ; rapport de la Commission des comptes de la sécurité
+sociale d'octobre 2026.
 
-\subsection{La fin du crédit pour l'emploi à domicile est comptée sans réaction}
-\pb{Les 19,2~Md€ de niches supprimées sont des coûts officiels, repris tels quels. Le plus gros poste est le crédit
-d'impôt pour l'emploi à domicile : 7~Md€. Il rembourse la moitié de la dépense. Sans lui, une partie des ménages
-renoncera ou paiera sans déclarer, et les cotisations sociales correspondantes disparaîtront. Pour l'impôt sur les
-sociétés, la note applique une décote de 10 à 25~\% à ce type de recette ; ici, aucune. Ce risque n'est pas
-chiffré : c'est un jugement, pas un calcul.}
-\sol{Appliquer la même prudence : une décote de 20~\% sur ce poste retire 1,4~Md€, à compenser par 0,1 point sur les
-taux. À défaut, écrire que la ligne est un majorant.}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}Yrl@{}}\toprule
+ & Md€ & Pourquoi c'est hors périmètre \\ \midrule
+Impôt sur le revenu, CSG, CRDS (Insee, 2025) & 260,16 & \\ \midrule
+Impôt sur le revenu hors barème (prélèvement forfaitaire, plus-values, autres taux proportionnels) & $-$8,43 & revenus du capital, non fusionnés \\
+Contribution exceptionnelle sur les hauts revenus & $-$1,39 & maintenue (0,55 porte sur des revenus du barème, voir plus bas) \\
+Contribution différentielle sur les hauts revenus & $-$0,62 & maintenue \\
+Autres & $-$0,10 & \\
+Écart entre l'impôt encaissé dans l'année et l'impôt dû au titre de l'année & $-$1,67 & calendrier \\
+CSG sur les revenus du capital (patrimoine 7,44 ; placements 10,15) & $-$17,59 & non fusionnée \\
+Écart Insee / Commission des comptes & $-$0,06 & \\
+CSG sur des revenus absents des déclarations (épargne salariale notamment) & $-$4,24 & non modélisable, laissée en l'état \\
+CRDS hors périmètre (capital, jeux, ventes de métaux précieux…) & $-$1,72 & non fusionnée \\ \midrule
+\textbf{Périmètre fusionné} & \textbf{224,33} & \\
+\quad dont impôt au barème net (101,70 avant réductions et crédits, moins 19,61) & 82,09 & \\
+\quad dont CSG & 134,7 & \\
+\quad dont CRDS & 7,6 & \\ \bottomrule
+\end{tabularx}\end{center}
 
-\subsection{Deux phrases du texte ne disent pas ce que dit le calcul}
-\begin{itemize}
-\item \textbf{Pensions.} Le texte annonce que l'alignement des pensions sur les salaires « dégagera 9,9~Md€ ». Le
-calcul donne 15,6~Md€. Les 9,9~Md€ sont ce que les retraités paient en plus au total, baisse des taux déduite et
-niches perdues comprises.
-\item \textbf{Frais professionnels.} Le texte dit que le forfait de 500~€ rapporte « plus de 11~Md€ par rapport au
-maintien des frais réels ». C'est environ 6~Md€. Les 11~Md€ comparent à un scénario où la suppression du forfait de
-10~\% pousserait 18 millions de salariés à déclarer leurs frais.
-\end{itemize}
+La recette que le nouvel impôt doit tenir est de \textbf{225,9} : les 224,3, plus 0,55 de contribution sur les hauts
+revenus assise sur des revenus du barème (absorbée par le nouveau taux supérieur), plus 1,03 lié aux pensions
+d'invalidité \st{C}.
 
-\section{Fiscalité foncière}
+\pb{Le tableau de synthèse de la note additionne 260,2~Md€ et les présente comme « fusionnés ». Or 35,8~Md€ ne sont
+pas touchés : 23,6 de CSG et de CRDS (capital et revenus hors déclarations) et 12,2 d'impôt sur le revenu (hors
+barème, contributions sur les hauts revenus, calendrier). Le solde n'est pas faux, mais le lecteur comprend que toute
+la CSG disparaît, capital compris.}
+\sol{Scinder la ligne : périmètre fusionné 224,3 ; CSG et CRDS maintenues 23,6 ; impôt sur le revenu maintenu 12,2.}
 
-\begin{fait}\textbf{Ce qui a été fait.} La taxe nationale frappe la valeur du sol privé : terrains des ménages, des sociétés
-et des associations, hors administrations et terres agricoles. Les comptes de patrimoine de l'Insee la donnent à
-6\,656~Md€ fin 2025. La taxe fait baisser cette valeur, puisqu'un acheteur paie moins cher un terrain qui supporte un
-impôt chaque année : $-$7,5~\%, soit 6\,156~Md€. Au taux de 0,24~\%, cela fait 15~Md€. Diviser par deux les droits de
-mutation coûte 8,1~Md€ (16,1~Md€ de droits au taux permanent). La taxe est déductible des bénéfices et des revenus
-fonciers, ce qui coûte 1,3~Md€.\end{fait}
+\subsection{1.3 L'assiette : quels revenus entrent dans le nouvel impôt}
 
-\textbf{Ce qui tient.} L'arithmétique est exacte. La baisse de valeur provoquée par la taxe est bien dans le calcul, et
-le résultat y est peu sensible : entre 14,5 et 15,3~Md€ selon que l'on actualise à 2~\% ou à 4~\%. L'année est la bonne
-(fin 2025), donc la baisse des prix depuis 2022 est déjà dans la base.
+\textbf{Règle retenue.} Entre dans le nouvel impôt tout revenu qui est aujourd'hui imposé au barème de l'impôt sur le
+revenu. N'y entre pas ce qui est imposé à un taux proportionnel (prélèvement forfaitaire unique, plus-values).
 
-\subsection{La valeur du sol bouge beaucoup}
-\pb{C'est le vrai risque de ce bloc. La valeur du sol n'est pas observée : l'Insee la calcule comme la valeur des biens
-moins celle des bâtiments. Tout mouvement des prix immobiliers s'y retrouve amplifié. Les terrains bâtis ont perdu
-11~\% entre 2022 et 2025, et l'Insee a révisé sa propre estimation de 2024 de près de 5~\%. Dix pour cent de valeur en
-moins, c'est 1,5~Md€ de recette en moins à taux inchangé.}
-\sol{Chiffrer une recette, pas un taux : la loi fixe 15~Md€, et le taux est recalculé chaque année sur la valeur
-constatée (0,24~\% aujourd'hui, 0,27~\% si le sol perd encore 10~\%). C'est ainsi que les communes votent déjà la taxe
-foncière.}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}Yrrl@{}}\toprule
+Revenus de 2024, Md€ & Source & Modèle & Écart \\ \midrule
+Salaires soumis à CSG & 823,9 & 828,5 & +0,6~\% \\
+Rémunérations des gérants & 30,7 & 30,9 & \\
+Allocations chômage et préretraites & 37,0 & 37,2 & \\
+Pensions de retraite & 383,8 & 385,2 & +0,4~\% \\
+Bénéfices des indépendants et loyers & 113,9 & 91,9 & \textbf{$-$22,0} \\
+\quad bénéfices non commerciaux 52,6 ; industriels et commerciaux 26,4 ; agricoles 6,7 ; revenus fonciers 28,3 & & & \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Exclus de la base}} \\
+Salaires de source étrangère (imposés ailleurs, crédit d'impôt en France) & 33,1 & & \\
+Autres pensions (alimentaires, rentes) & 17,0 & & \\
+Revenus hors barème : capitaux mobiliers 70,5 ; plus-values mobilières 26,7 ; plus-values professionnelles à long
+terme 0,9 ; plus-values immobilières 1,7 & 99,8 & & \\ \bottomrule
+\end{tabularx}\end{center}
+{\footnotesize\color{gris}Source : totaux par case des déclarations de revenus (DGFiP), rapport de la Commission des comptes pour
+les assiettes de CSG. « Modèle » = ce que le modèle de foyers (§~1.4) reconstitue.\par}
 
-\subsection{Les effets de la baisse des prix sur les autres impôts ne sont pas comptés}
-\pb{Si la valeur des logements baisse de 1 à 3,5~\%, les droits de mutation qui restent, les droits de succession et
-l'impôt sur la fortune immobilière rapportent moins : entre 0,2 et 0,8~Md€ de perte. La règle de prudence de la note
-voudrait que ces pertes figurent dans le scénario central.}
-\sol{Ajouter une ligne « pertes d'assiette sur les autres impôts immobiliers : $-$0,5~Md€ ». La part immobilière des
-successions n'a pas été vérifiée.}
+\pb{La base contient des revenus du capital : 28,3~Md€ de revenus fonciers et 12,1~Md€ de location meublée (classée
+dans les bénéfices industriels et commerciaux non professionnels), soit 40~Md€ de loyers. Ils sont au barème
+aujourd'hui, donc ils suivent la règle. Leur CSG et leur CRDS (9,7~\%, de l'ordre de 4~Md€) sont absorbées par le
+nouvel impôt ; le prélèvement de solidarité de 7,5~\% est supposé maintenu à côté \st{H}. Cela contredit la formule de
+la note, « hors revenus du capital ».}
+\sol{Garder les loyers. Les sortir obligerait à inventer un régime d'imposition pour eux, puisque le barème auquel
+ils sont soumis disparaît, et à refaire tout le calage. Écrire la règle telle qu'elle est : « tout ce qui est
+aujourd'hui au barème ; rien de ce qui est au prélèvement forfaitaire ».}
 
-\subsection{Les droits de mutation de 2025 ne sont pas une année moyenne}
-\pb{Le coût de 8,1~Md€ repose sur les ventes de 2025. Avec celles de 2022, il serait de 10~Md€ ; avec celles de
-2023-2024, de 7,2. Par ailleurs, la base de 16,1~Md€ vient de l'OFGL, alors que le tableau 1 affiche 17,7~Md€ (Insee) :
-la majoration temporaire n'explique que 0,6~Md€ de l'écart, il reste près de 1~Md€ inexpliqué.}
-\sol{Garder 8,1 en central et afficher la fourchette de 7 à 10 dans la note, pas seulement en annexe. Afficher
-16,1~Md€ dans le tableau 1, avec une seule source.}
+\subsection{1.4 La méthode : pourquoi ce n'est pas une règle de trois, et ce que c'est}
 
-\subsection{Qui paie : les sociétés et les HLM aussi}
-\pb{La note parle d'environ 300~€ par logement. Mais les ménages ne paient que 62~\% de la taxe. Les sociétés en
-paient 29~\%, soit 4,3~Md€ : c'est un nouvel impôt sur l'outil de production, dans un rapport qui en supprime 49~Md€
-par ailleurs. Les bailleurs sociaux en paient environ 1,4~Md€ (majorant).}
-\sol{Pour les sociétés, l'assumer et le dire : le sol est la moins nocive des assiettes, y compris pour une
-entreprise. Pour les HLM, trancher : les exonérer ramène la recette à 13,6~Md€, ou porte le taux de 0,24 à 0,27~\%.}
+Un impôt progressif ne se chiffre pas en multipliant une assiette par un taux : supprimer un abattement rapporte plus
+ou moins selon le taux marginal de chaque foyer concerné. Il faut donc une population de foyers.
 
-\section{Impôt sur les sociétés}
+\textbf{Le modèle.} La DGFiP publie pour les revenus de 2024 une répartition des 41,6~millions de foyers fiscaux en 25
+tranches de revenu fiscal de référence, avec pour chaque tranche le nombre de foyers, les salaires, les pensions et
+l'impôt payé \st{O}. Le modèle représente chaque tranche par quelques foyers types (célibataire, couple, avec ou sans
+enfants, actif ou retraité) \st{H}. Il n'utilise pas de données individuelles : l'auteur n'y a pas accès.
 
-\begin{fait}\textbf{Ce qui a été fait.}
-\begin{itemize}
-\item \textbf{Fin du taux réduit des petites entreprises} : 10 points sur 30,6~Md€ de bénéfices imposés à 15~\%, soit
-3,1~Md€ ; 2,0 retenus par prudence.
-\item \textbf{Déduction immédiate des investissements} : l'entreprise déduit tout de suite ce qu'elle aurait amorti
-sur plusieurs années. L'État avance l'argent. En régime établi, cela coûte environ 1,5~Md€ par an (84~Md€
-d'équipements, dont 75~\% dans des sociétés bénéficiaires, à 25~\%, pour un gain de trésorerie de 8~\%). Pendant la
-transition, bien davantage.
-\item \textbf{Déficits reportables revalorisés} : 1,1~Md€ (25~\% de 32~Md€ de déficits imputés par an, revalorisés de
-14~\%).
-\end{itemize}\end{fait}
+Sur cette population, le modèle fait trois choses.
+\begin{enumerate}
+\item Il applique le droit actuel (barème, décote, quotient familial et conjugal, abattement de 10~\%, CSG et CRDS)
+et vérifie qu'il retrouve les recettes observées.
+\item Il retire les dispositifs un à un et mesure ce que chaque retrait rapporte. C'est la « cascade ».
+\item Il cherche le barème du nouvel impôt qui rend exactement ce que la cascade a pris.
+\end{enumerate}
 
-\textbf{Ce qui tient.} Les assiettes sont les bonnes : les bénéfices au taux normal et au taux réduit sont bien séparés,
-la surtaxe des grandes entreprises est bien éteinte à l'horizon retenu, les doublons avec la partie III sont retirés.
+\textbf{Approximation sur la CSG.} La CSG des salariés est calculée comme 9,2~\% de 1,20 fois le salaire imposable
+(le facteur 1,20 reconstitue le salaire brut à partir du net imposable) \st{H}. Pour les retraités, le modèle applique
+les taux de CSG selon le revenu fiscal de référence du foyer.
 
-\subsection{Le chiffrage ne suit pas le texte, et c'est lui qui creuse le trou}
-\pb{Le texte propose une déduction de 50~\% « dans un premier temps ». Le chiffrage, lui, passe à 100~\% dès l'exercice
-2032. L'annexe décrit un troisième calendrier (75~\% en 2033, 100~\% en 2036). Ce n'est pas un détail de rédaction : le
-passage à 100~\% est le poste qui fait plonger le bilan. La colonne « 2032 » du tableau ne le montre pas, parce que
-l'impôt d'une année est encaissé l'année suivante : le choc arrive en 2033.
+\textbf{Contrôles : le modèle retrouve-t-il le droit actuel ?}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}Yrrl@{}}\toprule
+ & Observé & Modèle & \\ \midrule
+Impôt au barème avant réductions et crédits & 101,7 & 102,9 & +1~\% \\
+Impôt au barème net & 82,1 & 85,6 & +3,5, tout dans le dixième le plus aisé \\
+CSG et CRDS du périmètre & 142,2 & 142,4 & \\
+Foyers à 0 / 11 / 30~\% et plus de taux marginal (\%) & 32 / 51 / 17 & 36 / 45 / 19 & trop de foyers aux extrêmes \\
+Part de l'impôt payée par les 10~\% / 1~\% les plus aisés (\%) & 67 / 24 & 64 / 22 & \\ \bottomrule
+\end{tabularx}\end{center}
+
+Dans le modèle, la recette à tenir n'est pas 225,9 mais \textbf{231,3}. L'écart (5,4) vient de ce que le modèle ne
+représente pas tout : il surestime l'impôt actuel de 3,65 (écart inexpliqué, traité comme tel et non comme une
+recette), il laisse en place 3,7 d'avantages conservés, et 3,28 de niches supprimées sont comptées hors modèle ; le
+solde (1,3) regroupe des ajustements plus petits \st{M}.
+
+\subsection{1.5 Le calcul, ligne par ligne}
+
+Chaque ligne dit ce qui est supprimé, sur quelle masse, et donne quand c'est possible un contrôle à la main. Les
+montants dépendent de l'ordre dans lequel les mesures sont retirées : une suppression rapporte plus si l'assiette a
+déjà été élargie par les précédentes. Seul le total est indépendant de l'ordre.
+
+\begin{center}\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.1cm}r>{\raggedright\arraybackslash}p{9.6cm}@{}}\toprule
+Ligne & Md€ & D'où vient le chiffre \\ \midrule\endhead
+Réductions et crédits d'impôt supprimés & +19,2 & \st{O} Coûts officiels (annexe « Voies et moyens » du budget, étude du Conseil des prélèvements obligatoires de septembre 2026), repris tels quels, sans réaction des ménages : emploi à domicile 7,03 ; épargne salariale 2,46 ; heures supplémentaires 2,21 ; dons 2,20 ; garde d'enfants 1,80 ; demi-parts 1,27 ; autres 2,24. Ce sont des additions, pas une simulation. \\[3pt]
+Pensions alignées sur les salaires & +15,6 & \st{M} Trois morceaux. (a) Fin de l'abattement de 10~\% sur les pensions : 5,95. Contrôle : 10~\% de 385~Md€ de pensions font 38,5~Md€ d'abattement au plus ; 5,95 correspond à un taux marginal moyen de 15~\%. (b) CSG des pensions portée au niveau de celle des salaires : 9,26, soit 2,4~points sur 385~Md€. (c) Fin de l'abattement des personnes âgées : 0,42. \\[3pt]
+Frais professionnels : forfait de 500~€ par salarié & +22,7 & \st{M} Aujourd'hui, les salariés déduisent 10~\% forfaitaires (environ 73~Md€) ou leurs frais réels (environ 36~Md€). Le forfait de 500~€ représente 17~Md€ de déduction, ce qui correspond à 34 millions de salariés. L'assiette s'élargit donc de 92~Md€ ; 22,7 correspond à un taux marginal moyen de 25~\%. \\[3pt]
+CSG non déductible & +23,4 & \st{M} Aujourd'hui, 6,8 points de CSG sont déduits du revenu imposable. Dans le nouvel impôt, il n'y a plus de CSG à déduire : le revenu imposable augmente d'autant. La mesure vaut 16 prise seule, 23,4 dans la cascade (assiette déjà élargie). \\[3pt]
+Fin du quotient conjugal & +12,1 & \st{M} L'impôt devient individuel : un couple ne divise plus son revenu par deux. Repère externe : 11,1 selon la Cour des comptes. \\[3pt]
+Fin du quotient familial & +16,4 & \st{M} Les demi-parts pour enfants disparaissent. Repère externe : 16,5 selon la Cour des comptes. \\ \midrule
+\textbf{Total repris} & \textbf{+109,4} & \\ \midrule
+Franchise de 4\,700~€ par enfant & $-$15,1 & \st{M} Remplace le quotient familial : un parent déduit 4\,700~€ de son revenu par enfant. Environ 3,2~Md€ par tranche de 1\,000~€ ; le montant de 4\,700~€ est le paramètre libre. \\[3pt]
+Baisse du barème & $-$93,6 & \st{M} Solde : ce qu'il reste à rendre. Repère : un point sur tous les taux marginaux vaut environ 13~Md€. \\[3pt]
+Minimum vieillesse et contribution sur les hauts revenus & $-$0,8 & \st{C} 0,25 pour neutraliser l'effet sur les allocataires du minimum vieillesse ; 0,55 de contribution sur les hauts revenus absorbée. \\ \midrule
+\textbf{Solde} & \textbf{0} & à 0,1 près \\ \bottomrule
+\end{longtable}\end{center}
+
+\textbf{Le barème obtenu.} Il s'applique au revenu après cotisations sociales de chaque adulte. Il est défini par le
+taux marginal en six points ; entre deux points, le taux monte en ligne droite ; l'impôt est l'aire sous la courbe.
 
 \begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
-Solde des quatre mesures (Md€) & 2032 & 2033 & 2034 & 2035 & 2036 & 2040 \\ \midrule
-Déduction à 100~\% (chiffrage actuel) & $-$1,8 & $-$8,9 & $-$4,6 & $-$1,3 & +0,9 & +4,1 \\
+Revenu annuel (€) & 0 & 19\,176 & 28\,765 & 38\,353 & 67\,118 & 163\,425 \\
+Repère & & 1 Smic & 1,5 Smic & 2 Smic & 3,5 Smic & \\ \midrule
+Taux marginal & 1,40~\% & 15,40~\% & 22,40~\% & 28,67~\% & 36,29~\% & 48~\% \\ \bottomrule
+\end{tabular}\end{center}
+
+Exemple \st{C} : au Smic (19\,176~€ après cotisations, moins le forfait de 500~€, soit 18\,676~€), le taux marginal
+est de 15,0~\% et l'impôt vaut $18\,676 \times (1{,}40~\% + 15{,}03~\%)/2 = 1\,535$~€, soit 8,0~\% du revenu. Aujourd'hui,
+la CSG et la CRDS seules prélèvent 9,7~\% de 98,25~\% du salaire brut, soit 2\,061~€ au Smic (21\,622~€ brut).
+
+\textbf{Qui gagne, qui perd} \st{M}. Les retraités paient 9,9~Md€ de plus au total (+689~€ par foyer en moyenne), les
+actifs 8,3~Md€ de moins. Les allocations chômage, presque exonérées de CSG aujourd'hui (0,56~Md€ pour 40~Md€
+d'allocations), paient environ 3~Md€ de plus.
+
+\subsection{1.6 Les problèmes}
+
+\pb{\textbf{La neutralité n'est connue qu'à quelques milliards près.} Le barème rend exactement ce qui est pris
+\emph{dans le modèle}. Deux écarts donnent la mesure de l'imprécision : il manque au modèle 22~Md€ de bénéfices
+d'indépendants et de loyers (91,9 au lieu de 113,9), et il laisse 3,65~Md€ d'impôt inexpliqués en haut de la
+distribution. Le modèle place aussi trop de foyers aux taux extrêmes, donc il peut mal évaluer ce que rapporte chaque
+suppression.}
+\sol{Écrire que la refonte est neutre à environ 5~Md€ près, soit 0,4 point sur tous les taux. Ce chiffre est un ordre
+de grandeur tiré des deux écarts, pas un calcul. Prévoir que le barème définitif soit recalé par la DGFiP sur les
+déclarations individuelles, à recette constante : c'est la seule vraie réponse.}
+
+\pb{\textbf{La CRDS s'éteint fin 2033 en droit actuel.} La loi organique du 7 août 2020 fixe au 31 décembre 2033 la
+fin de l'amortissement de la dette sociale, que la CRDS finance \st{O, vérifié sur vie-publique.fr ; une modification
+postérieure n'a pas été recherchée}. La réforme remplace la CRDS (7,6~Md€) par de l'impôt permanent. Neutre en 2032,
+elle prélève 7,6~Md€ de plus que le droit actuel à partir de 2034.}
+\sol{Une phrase : « la réforme pérennise la CRDS ; la neutralité s'entend par rapport au droit de 2032 ».}
+
+\pb{\textbf{La fin du crédit d'impôt pour l'emploi à domicile est comptée sans réaction.} C'est le plus gros poste des
+niches : 7,03~Md€. Le crédit rembourse la moitié de la dépense. Sans lui, une partie des ménages renoncera ou cessera
+de déclarer, et les cotisations sociales correspondantes disparaîtront. La note applique une décote de 10 à 25~\% aux
+recettes de ce type pour l'impôt sur les sociétés ; ici, aucune. L'ampleur de la réaction n'est pas chiffrée : c'est
+un jugement.}
+\sol{Appliquer une décote de 20~\% à ce poste ($-$1,4~Md€), compensée par 0,1 point sur les taux. À défaut, écrire
+que la ligne est un majorant.}
+
+\pb{\textbf{Deux phrases du texte ne disent pas ce que dit le calcul.} Le texte annonce que l'alignement des pensions
+« dégagera 9,9~Md€ » : le calcul donne 15,6 ; les 9,9 sont l'effort net des retraités une fois la baisse du barème
+déduite. Le texte dit que le forfait de 500~€ rapporte « plus de 11~Md€ par rapport au maintien des frais réels » :
+c'est environ 6 ; les 11 supposent que 18 millions de salariés passeraient aux frais réels si le forfait de 10~\%
+disparaissait seul.}
+\sol{Corriger les deux phrases.}
+
+\qr{(1) La règle « tout ce qui est au barème » décrit-elle bien le périmètre, et le pont de 260,2 à 224,3 oublie-t-il
+quelque chose ? (2) Un taux marginal moyen de 25~\% sur les 92~Md€ de frais professionnels réintégrés est-il plausible,
+sachant que le taux marginal moyen implicite de l'abattement des pensions est de 15~\% ? (3) L'écart entre 16 et 23,4
+pour la CSG déductible est-il un effet d'ordre crédible ? (4) Supprimer les demi-parts (1,27) puis le quotient familial
+(16,4) : y a-t-il un double compte ? L'audit n'en a pas trouvé. (5) Le facteur 1,20 entre salaire imposable et salaire
+brut. (6) Les 22~Md€ de bénéfices manquants biaisent-ils le barème dans un sens connu ?}
+
+% =====================================================================================================
+\section{Fiscalité foncière}
+
+\subsection{2.1 La réforme en trois phrases}
+
+Une taxe nationale nouvelle frappe chaque année la valeur du sol, bâti ou non, pour 15~Md€. En échange, les droits de
+mutation (payés à chaque vente d'un bien immobilier) sont divisés par deux. Par ailleurs, la taxe foncière communale
+existante change d'assiette (valeur du sol, plus un quart de la valeur du bâti) sans changer de rendement : 44,2~Md€
+avant comme après, donc rien à chiffrer de ce côté.
+
+\subsection{2.2 Point de départ}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}Yrl@{}}\toprule
+ & Md€ & Source \\ \midrule
+Taxe foncière des communes et intercommunalités, 2025 (bâti 43,13 ; non bâti 1,20) & 44,2 & fichiers de la DGFiP sur les impôts locaux \st{O} \\
+Droits de mutation, 2025, tous taux & 16,70 & Observatoire des finances locales \st{O} \\
+\quad ramenés au taux permanent de 5,81~\% (× 0,9655) & 16,1 & \st{C} \\
+Droits de mutation, 2025, comptes nationaux & 17,66 & Insee \st{O} \\ \bottomrule
+\end{tabularx}\end{center}
+
+Le taux permanent de 5,81~\% se décompose en 4,50~\% pour le département, 1,20~\% pour la commune et des frais
+d'assiette de 2,37~\% de la part départementale. Une majoration temporaire (taux départemental porté à 5~\%) s'applique
+jusqu'au 31 mars 2028 ; le facteur 0,9655 la retire.
+
+\subsection{2.3 L'assiette : la valeur du sol privé}
+
+Source : comptes de patrimoine de l'Insee, tableau 8.200, fin 2025 \st{O}. Il n'existe pas de valeur du sol observée
+parcelle par parcelle : l'Insee l'obtient en retranchant la valeur des bâtiments de la valeur de marché des biens.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Md€, fin 2025 & Terrains bâtis & Autres terrains & Total \\ \midrule
+Ménages & 4\,136,1 & 451,9 & 4\,588,0 \\
+Sociétés non financières & 1\,700,7 & 113,0 & 1\,813,7 \\
+Sociétés financières & 200,3 & 0 & 200,3 \\
+Associations & 53,9 & 0 & 53,9 \\ \midrule
+\textbf{Assiette de la taxe} & 6\,091,0 & 564,9 & \textbf{6\,655,9} \\ \midrule
+\emph{Exclu} : administrations publiques & 941,4 & 147,1 & 1\,088,5 \\
+\emph{Exclu} : terres cultivées (tous secteurs) & & & 902,1 \\ \bottomrule
+\end{tabular}\end{center}
+
+\subsection{2.4 Le calcul de la taxe : 15~Md€, taux de 0,24~\%}
+
+La recette est fixée à 15~Md€ \st{H, choix de l'auteur}. Le taux s'en déduit, en tenant compte du fait que la taxe
+fait baisser la valeur taxée.
+
+\textbf{Pourquoi la valeur baisse.} Un terrain vaut ce que les acheteurs sont prêts à payer pour les loyers futurs
+qu'il procure. S'il supporte une taxe chaque année, l'acheteur retranche du prix la valeur de toutes les taxes à
+venir. Une taxe de $T$ par an, pour toujours, actualisée à 3~\%, vaut $T/0{,}03$.
+
+\textbf{Le calcul} \st{C}.
+\begin{itemize}
+\item Valeur de toutes les taxes futures : $15 / 0{,}03 = 500$~Md€.
+\item Nouvelle valeur du sol : $6\,656 - 500 = 6\,156$~Md€, soit une baisse de 7,5~\%.
+\item Taux : $15 / 6\,156 = 0{,}244~\%$ de la nouvelle valeur (0,225~\% de la valeur actuelle).
+\end{itemize}
+
+\textbf{Hypothèses} \st{H}. (a) La taxe se répercute entièrement dans le prix, parce que la quantité de sol ne peut
+pas diminuer. C'est le résultat théorique standard pour une taxe sur le sol ; ce n'est pas mesuré sur données
+françaises. (b) Taux d'actualisation de 3~\%. (c) Les acheteurs croient la taxe permanente.
+
+\textbf{Sensibilité} \st{C}. À taux de 0,244~\% inchangé, la recette vaut 14,5 si l'on actualise à 2~\% et 15,3 à 4~\%.
+Si l'on ne compte aucune baisse de valeur, 16,2. Le résultat dépend donc peu du taux d'actualisation. Il dépend
+davantage du niveau de l'assiette : 10~\% de valeur en plus ou en moins, c'est 1,5~Md€.
+
+\textbf{Qui paie} \st{C, parts de l'assiette}. Terrains bâtis des ménages 62,1~\% (9,3~Md€) ; terrains bâtis des
+sociétés 28,6~\% (4,3) ; terrains non bâtis 8,5~\% (1,3) ; associations 0,8~\%. Les bailleurs sociaux détiennent environ
+603~Md€ de sol (majorant) et paieraient environ 1,4~Md€. Par logement de particulier, un modèle communal distinct
+(30,5~millions de logements, prix des ventes de 2023-2024) donne une hausse moyenne de 290~€ par an et médiane de
+200~€ \st{M}.
+
+\textbf{Calendrier.} Un tiers en 2029, deux tiers en 2030, plein régime en 2031 : 5, 10, 15~Md€.
+
+\subsection{2.5 Les autres lignes : des règles de trois}
+
+\begin{center}\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.1cm}r>{\raggedright\arraybackslash}p{9.6cm}@{}}\toprule
+Ligne & Md€ & Calcul \\ \midrule\endhead
+Droits de mutation divisés par deux & $-$8,07 & \st{C} $16{,}1 / 2$. Le taux passe de 5,81 à 2,9~\%. Un point de taux vaut 2,78~Md€, ce qui correspond à 277~Md€ de ventes en 2025. Aucune hausse du nombre de ventes n'est comptée (prudence). \\[3pt]
+Déductibilité de la taxe par les sociétés & $-$0,64 & \st{C}\st{H} Les sociétés soumises à l'impôt sur les sociétés, hors bailleurs sociaux, paient 20~\% de la taxe : $0{,}20 \times 15 = 3{,}0$~Md€ de charge déductible, à un taux effectif de 21,2~\% (toutes ne sont pas bénéficiaires). \\[3pt]
+Déductibilité par les bailleurs particuliers & $-$0,62 & \st{C}\st{H} 2,49~Md€ de taxe payée sur des logements loués, déduite des revenus fonciers à un taux marginal moyen de 25~\%. \\[3pt]
+Report de paiement pour les propriétaires âgés à faibles revenus & $-$0,51 & \st{H} Avance de trésorerie : 0,51 en 2032, 0,25 à terme. \\ \midrule
+Ventes retardées en 2028 & $-$0,47 & \st{H} Une seule fois : des vendeurs attendent la baisse des droits annoncée pour 2029. \\ \midrule
+\textbf{Solde du bloc, 2032} & \textbf{+5,2} & $15 - 8{,}07 - 1{,}26 - 0{,}51$ \\ \bottomrule
+\end{longtable}\end{center}
+
+\subsection{2.6 Les problèmes}
+
+\pb{\textbf{La valeur du sol bouge beaucoup.} C'est le vrai risque du bloc. Comme la valeur du sol est un résidu
+(valeur des biens moins valeur des bâtiments), tout mouvement des prix immobiliers s'y retrouve amplifié. Les terrains
+bâtis valaient 7\,914~Md€ fin 2022 et 7\,032 fin 2025 (tous secteurs) : $-$11~\% en trois ans. L'Insee a révisé son
+estimation de 2024 de 6\,729 à 7\,044, soit près de 5~\%. L'année retenue (fin 2025) est la bonne et intègre déjà cette
+baisse, mais rien ne garantit le niveau de 2032.}
+\sol{Chiffrer une recette et non un taux : la loi fixe 15~Md€ et le taux est recalculé chaque année sur la valeur
+constatée (0,24~\% aujourd'hui, 0,27~\% si le sol perd 10~\%). C'est ainsi que les communes votent déjà la taxe
+foncière. Le risque passe du budget au taux.}
+
+\pb{\textbf{La baisse des prix réduit d'autres impôts, et ce n'est pas compté.} Si le sol perd 7,5~\%, les logements
+perdent 1 à 3,5~\% selon la part du sol dans leur valeur. Les droits de mutation restants, les droits de succession et
+l'impôt sur la fortune immobilière baissent d'autant : entre 0,2 et 0,8~Md€ \st{C, la part de l'immobilier dans les
+successions n'a pas été vérifiée}. La règle de prudence voudrait que cette perte soit dans le scénario central.}
+\sol{Ajouter une ligne de $-$0,5~Md€.}
+
+\pb{\textbf{Les ventes de 2025 ne sont pas une année moyenne.} Avec les ventes de 2022, diviser les droits par deux
+coûterait 10,0 ; avec celles de 2023-2024, 7,2. Par ailleurs, le tableau de synthèse affiche 17,7~Md€ de droits
+(Insee) alors que le calcul part de 16,1 : la majoration temporaire n'explique que 0,57 de l'écart ; près de 1~Md€
+reste inexpliqué.}
+\sol{Garder 8,1 en central, afficher la fourchette de 7 à 10 dans le texte, et n'utiliser qu'une source dans le
+tableau.}
+
+\pb{\textbf{La note ne dit pas que les sociétés et les HLM paient.} Elle parle de 300~€ par logement. Or les ménages
+ne paient que 62~\% de la taxe. Les sociétés en paient 4,3~Md€ : c'est un impôt nouveau sur les entreprises, dans un
+rapport qui propose ailleurs de supprimer 49~Md€ d'impôts de production. Les bailleurs sociaux en paient environ 1,4.}
+\sol{Pour les sociétés, le dire et l'assumer. Pour les HLM, trancher : les exonérer ramène la recette à 13,6~Md€, ou
+porte le taux de 0,24 à 0,27~\%.}
+
+\qr{(1) Le champ : faut-il exclure les terres cultivées (902~Md€), et les 565~Md€ d'« autres terrains » sont-ils bien
+taxables ? (2) La capitalisation intégrale à 3~\% : l'effet sur la recette est faible, mais la baisse de 7,5~\% du
+prix du sol est-elle correctement présentée comme une hypothèse ? (3) Les droits de mutation portent sur la valeur
+totale des biens, qui baisse aussi : le coût de 8,07 est-il légèrement surestimé, et la recette restante surestimée
+d'autant ? (4) Le taux effectif de 21,2~\% et la part de 20~\% pour la déductibilité. (5) L'interaction avec la taxe
+communale réformée, supposée neutre commune par commune.}
+
+% =====================================================================================================
+\section{Impôt sur les sociétés}
+
+\subsection{3.1 La réforme en trois phrases}
+
+Le taux normal reste à 25~\%. Le taux réduit de 15~\% des petites sociétés et les crédits d'impôt culturels sont
+supprimés. En échange, les entreprises déduisent tout de suite une partie du prix de leurs équipements au lieu de
+l'amortir sur plusieurs années, et leurs déficits reportés sont revalorisés.
+
+\subsection{3.2 Point de départ}
+
+Source : DGFiP, \emph{Statistiques} n\textsuperscript{o}~51 (2025) \st{O}.
+\begin{itemize}
+\item Bénéfices imposés au taux normal : 256,8~Md€. Impôt brut : $25~\% \times 256{,}8 = 64{,}2$.
+\item Bénéfices imposés au taux réduit de 15~\% : 30,6~Md€, soit 4,6 d'impôt. Le taux réduit s'applique aux 42\,500
+premiers euros de bénéfice des sociétés de moins de 10~M€ de chiffre d'affaires détenues à 75~\% par des personnes
+physiques.
+\item Impôt net : 59,3, après 3,9 de crédits imputés et 6,2 de crédits restitués.
+\item Repère : un point de taux normal vaut 2,57~Md€ en 2025.
+\item La contribution exceptionnelle sur les grandes entreprises, prolongée d'un an par la loi de finances pour 2026,
+est éteinte à l'horizon du chiffrage : elle n'est ni comptée ni supprimée.
+\end{itemize}
+
+\subsection{3.3 Les lignes en règle de trois}
+
+\begin{center}\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.1cm}r>{\raggedright\arraybackslash}p{9.6cm}@{}}\toprule
+Ligne & Md€ & Calcul \\ \midrule\endhead
+Fin du taux réduit & +2,0 & \st{C} Mécanique : 10 points sur 30,6~Md€, soit 3,1. \st{H} Retenu : 2,0. Le Conseil des prélèvements obligatoires chiffrait le coût du taux réduit à 2,2~Md€ en 2019, quand l'écart de taux était de 13 points ; ramené à 10 points puis actualisé, cela donne 2,0. L'écart avec 3,1 sert de décote pour les réactions (bénéfices moindres, rémunération du dirigeant relevée). Calendrier : 20~\% en 2027, 25~\% en 2028. \\[3pt]
+Fin des crédits d'impôt culturels & +0,4 & \st{O} Coûts officiels (cinéma, audiovisuel, jeu vidéo, spectacle), avec décote. 0,5 à terme. \\[3pt]
+Déficits reportables revalorisés & $-$1,1 & \st{C}\st{H} Aujourd'hui, une perte se reporte sur les bénéfices futurs sans intérêt : 100 de perte en 2026 ne déduisent que 100 en 2030. La réforme les revalorise au taux des emprunts d'État. Calcul : 32~Md€ de déficits imputés chaque année \st{H, extrapolé de données de 2007-2010} × 14~\% de revalorisation (3,37~\% par an pendant quatre ans en moyenne \st{H}) × 25~\% = 1,1. Fourchette : 0,4 à 2,2. \\ \bottomrule
+\end{longtable}\end{center}
+
+\subsection{3.4 La déduction immédiate : une avance de trésorerie, pas une règle de trois}
+
+\textbf{Le mécanisme.} Une machine de 100 amortie sur sept ans réduit le bénéfice imposable d'environ 14 par an
+pendant sept ans. Avec la déduction immédiate, elle le réduit de 100 la première année et de rien ensuite. Le total
+déduit est le même : l'État ne renonce à aucun impôt, il l'encaisse plus tard. Ce que la mesure coûte, c'est ce
+décalage.
+
+\textbf{L'assiette} \st{O}\st{H}. Investissement des sociétés non financières en machines et équipements (75,5~Md€) et
+en matériel informatique (8,5), soit 84,1~Md€ en 2025 (Insee, tableau 8.212). Bâtiments, véhicules de tourisme et biens
+d'occasion exclus. S'y ajoutent les logiciels achetés : 40~\% de 77,5~Md€ \st{H}. On suppose que 75~\% de
+l'investissement est fait par des sociétés bénéficiaires, qui seules profitent de la déduction \st{H, non mesuré}.
+
+\textbf{La première année} \st{C}. Si tout l'investissement devient déductible d'un coup, l'impôt baisse de
+$25~\% \times 75~\% \times 89$~Md€ (investissement de 2027) $= 16{,}7$~Md€, moins ce que l'amortissement ordinaire aurait
+de toute façon déduit la première année. Le modèle donne 14,8~Md€ (euros de 2027), ce qui revient à 11~\% d'amortissement ordinaire la première année. Pour une déduction de moitié, 7,4.
+
+\textbf{Les années suivantes.} Le coût retombe, parce que les machines achetées sous le nouveau régime n'ont plus
+d'amortissement à déduire : chaque année, l'État perd la déduction immédiate des achats de l'année et regagne les
+amortissements qui n'ont plus lieu sur les achats passés.
+
+\textbf{En régime établi} \st{C}. Si l'investissement ne croissait pas, les deux s'annuleraient exactement et le coût
+serait nul. Comme il croît de 3~\% par an, les achats de l'année sont toujours un peu supérieurs à la moyenne des
+achats passés : l'écart vaut environ 8~\% de l'investissement. D'où
+$25~\% \times 75~\% \times 84{,}1 \times 8~\% = 1{,}3$~Md€, plus 0,25 pour les logiciels : 1,5~Md€ par an pour une
+déduction intégrale, la moitié pour 50~\%.
+
+\textbf{Ce que le chiffrage contient, année par année} \st{M}. L'impôt d'un exercice est encaissé l'année suivante.
+Hypothèse sur l'amortissement actuel : moitié linéaire, moitié dégressif, sur sept ans \st{H}.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Md€ de 2025, année d'encaissement & 2030 & 2031 & 2032 & 2033 & 2034 & 2035 & 2036 & 2040 \\ \midrule
+Déduction de 50~\% (25~\% la 1\textsuperscript{re} année) & $-$3,4 & $-$6,0 & $-$4,6 & $-$3,6 & $-$2,7 & $-$2,0 & $-$1,2 & $-$0,6 \\
+Extension aux logiciels & 0 & 0 & $-$2,4 & $-$3,8 & $-$2,0 & $-$0,7 & $-$0,2 & $-$0,2 \\
+Passage à 100~\% & 0 & 0 & 0 & $-$6,8 & $-$5,2 & $-$4,1 & $-$3,1 & $-$0,6 \\ \midrule
+Total & $-$3,4 & $-$6,0 & $-$7,0 & $-$14,2 & $-$9,9 & $-$6,8 & $-$4,5 & $-$1,4 \\ \bottomrule
+\end{tabular}\end{center}
+
+\pb{\textbf{Le chiffrage ne suit pas le texte, et c'est ce qui creuse le trou.} Le texte de la note propose une
+déduction de 50~\% « dans un premier temps ». Le chiffrage passe à 100~\% dès l'exercice 2032 (troisième ligne du
+tableau). L'annexe décrit un troisième calendrier (75~\% en 2033, 100~\% en 2036). La colonne 2032 du tableau de
+synthèse ne montre rien, puisque l'impôt de 2032 est encaissé en 2033 : le choc arrive juste après l'année affichée.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Solde des quatre réformes (Md€) & 2032 & 2033 & 2034 & 2035 & 2036 & 2040 \\ \midrule
+Chiffrage actuel (100~\%) & $-$1,8 & $-$8,9 & $-$4,6 & $-$1,3 & +0,9 & +4,1 \\
 \quad cumulé depuis 2028 & +2,4 & $-$6,5 & $-$11,1 & $-$12,4 & $-$11,5 & +1,6 \\
 Déduction à 50~\% seulement & $-$1,8 & $-$2,1 & +0,6 & +2,8 & +4,0 & +4,7 \\
 \quad cumulé depuis 2028 & +2,4 & +0,3 & +0,9 & +3,7 & +7,6 & +26,1 \\ \bottomrule
 \end{tabular}\end{center}
 
-Le cadre que vous vous étiez fixé était la neutralité budgétaire chaque année, sans dette de transition. Le
-chiffrage actuel s'en écarte de 12~Md€.}
+La règle que l'auteur s'était fixée est l'équilibre budgétaire chaque année, sans dette de transition. Le chiffrage
+actuel s'en écarte de 12~Md€ cumulés.}
 \sol{Chiffrer ce que le texte dit : 50~\%, logiciels compris. Le passage à 100~\% devient une étape ultérieure, non
-financée ici, conditionnée à l'évaluation. La ligne « 50~\% seulement » est obtenue en retirant du bouclage la série
-du passage à 100~\% ; le modèle n'a pas été relancé.}
+financée ici. La ligne « 50~\% seulement » est obtenue en retirant la troisième série du tableau ; le modèle n'a pas été
+relancé.}
 
-\subsection{Deux paramètres ne sont pas mesurés}
-\pb{La part de l'investissement réalisée par des sociétés bénéficiaires (75~\%) et le volume de déficits imputés
-chaque année (32~Md€, extrapolé de chiffres de 2007-2010) sont des hypothèses. Le coût de la déduction est
-proportionnel à la première ; celui des déficits varie de 0,4 à 2,2~Md€ selon la seconde.}
-\sol{Rien de plus simple que ce qui est fait : la note donne déjà la fourchette. Ces deux chiffres existent à la
-DGFiP ; c'est la première donnée à demander.}
+\pb{\textbf{Deux paramètres ne sont pas mesurés.} La part de l'investissement faite par des sociétés bénéficiaires
+(75~\%) et le volume de déficits imputés chaque année (32~Md€). Le coût de la déduction est proportionnel au premier ;
+celui des déficits varie de 0,4 à 2,2 selon le second.}
+\sol{Rien de plus simple que la fourchette déjà donnée. Les deux chiffres existent à la DGFiP : c'est la première
+donnée à demander.}
 
+\qr{(1) Le coût de régime établi : le facteur de 8~\% est-il cohérent avec un amortissement sur sept ans et une
+croissance de 3~\% ? Repère : pour un amortissement linéaire sur sept ans, l'âge moyen d'une déduction est d'environ
+trois ans, et $1 - 1{,}03^{-3} = 8{,}5~\%$. (2) Les 14,8~Md€ de première année supposent 11~\% d'amortissement ordinaire
+la première année. (3) La déduction immédiate ne concerne-t-elle que les achats neufs postérieurs à l'entrée en
+vigueur ? Oui dans le calcul. (4) Sociétés soumises à l'impôt sur le revenu (entrepreneurs individuels) : non comptées.
+(5) Interaction entre déduction immédiate et déficits revalorisés : une société rendue déficitaire par la déduction
+voit son déficit revalorisé ; non compté. (6) La fin du taux réduit rapporte-t-elle bien dès 2028 en plein, sachant
+qu'elle touche plus de 700\,000 sociétés ?}
+
+% =====================================================================================================
 \section{Prélèvement forfaitaire unique}
 
-\begin{fait}\textbf{Ce qui a été fait.} Le prélèvement est ramené de 31,4~\% à 30~\%, comme le prévoit le plan du 14 décembre.
-C'est l'annulation de la hausse de 1,4 point de CSG sur les revenus du capital de 2026. Coût : 1,2~Md€ par an. Deux
-calculs concordent : 1,4~\% de 82~Md€ de dividendes, intérêts et plus-values donne 1,15~Md€ ; la hausse de 2026 rapporte
-1,2 à 1,3~Md€ selon le Sénat.\end{fait}
+\subsection{4.1 La réforme et le point de départ}
 
-\textbf{Ce qui tient.} L'assiette est la bonne : la hausse de 2026 épargnait déjà les loyers, l'assurance-vie et
-l'épargne logement, qui restent hors du calcul. L'ancien chiffre (1,1~Md€) mélangeait deux assiettes ; il est corrigé.
+Les dividendes, intérêts et plus-values mobilières paient un prélèvement forfaitaire de 30~\% depuis 2018 : 12,8~\%
+d'impôt sur le revenu et 17,2~\% de prélèvements sociaux. En 2026, la CSG sur ces revenus a été relevée de 1,4 point :
+les prélèvements sociaux passent à 18,6~\% (CSG 10,6 ; CRDS 0,5 ; prélèvement de solidarité 7,5) et le total à 31,4~\%
+\st{O, service-public.gouv.fr}. La réforme revient à 30~\%.
 
-\pb{La baisse est comptée dès 2027, alors que la taxe sur le sol, qui la finance, n'arrive qu'en 2029. Le solde est
-négatif en 2027 ($-$1,2) et en 2028 ($-$0,7).}
-\sol{Faire démarrer la baisse en 2029, avec la taxe sur le sol.}
+La hausse de 2026 ne touchait pas les revenus fonciers, les plus-values immobilières, l'assurance-vie ni l'épargne
+logement, qui restent à 17,2~\%. Ils sont donc hors du calcul.
 
-\section{Bilan d'ensemble}
+\subsection{4.2 Le calcul}
 
-Avec le prélèvement forfaitaire à 30~\%, les quatre mesures coûtent 1,8~Md€ en 2032 et rapportent 4,1~Md€ à terme.
-Si l'on retient les solutions proposées, le tableau change ainsi :
+\begin{itemize}
+\item \textbf{Assiette} \st{O}. Revenus déclarés de 2024 : dividendes 50,1 ; intérêts 10,4 ; plus-values mobilières
+18,8. Total 79,6~Md€, porté à 82 en 2025 (+3~\%) \st{H}.
+\item \textbf{Règle de trois} \st{C}. $1{,}4~\% \times 82 = 1{,}15$~Md€.
+\item \textbf{Recoupement} \st{O}. Le rapport n\textsuperscript{o}~205 du Sénat attendait 1,5~Md€ de la hausse de 2026
+et constate 1,2 à 1,3.
+\item \textbf{Retenu} : $-$1,2~Md€ par an, à partir de 2027. Aucune hausse des dividendes distribués n'est comptée
+(prudence).
+\end{itemize}
+
+Taux cumulé sur un bénéfice distribué (impôt sur les sociétés, puis prélèvement forfaitaire) \st{C} :
+$25~\% + 75~\% \times 31{,}4~\% = 48{,}55~\%$ aujourd'hui ; 47,5~\% à 30~\%. Variante non retenue : à 25~\%, le taux
+cumulé serait de 43,75~\% et le coût de 3,8~Md€ (5,2 en statique, moins une hausse supposée des dividendes).
+
+\pb{\textbf{La baisse démarre avant son financement.} Elle est comptée dès 2027 ; la taxe sur le sol, qui la finance,
+arrive en 2029. Le solde est négatif en 2027 ($-$1,2) et en 2028 ($-$0,7).}
+\sol{Faire démarrer la baisse en 2029.}
+
+\qr{(1) L'assiette de la hausse de 2026 : le plan d'épargne en actions et les revenus qui échappent à la déclaration
+(prélèvement à la source par les banques) sont-ils correctement couverts par les 79,6~Md€ ? Non vérifié. (2) Le texte
+exact de l'article de la loi de financement de la sécurité sociale pour 2026 n'a pas pu être consulté. (3) Les
+contribuables qui optent pour le barème de l'impôt sur le revenu paient aussi la CSG relevée : ils sont dans le
+rendement observé par le Sénat, pas dans les 79,6.}
+
+% =====================================================================================================
+\section{Bilan année par année}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Md€ de 2025 & 2027 & 2028 & 2029 & 2030 & 2031 & 2032 & 2033 & 2034 & 2036 & 2040 \\ \midrule
+Taxe sur le sol & 0 & 0 & +5,0 & +10,0 & +15,0 & +15,0 & +15,0 & +15,0 & +15,0 & +15,0 \\
+Droits de mutation & 0 & 0 & $-$2,7 & $-$5,4 & $-$8,1 & $-$8,1 & $-$8,1 & $-$8,1 & $-$8,1 & $-$8,1 \\
+Déductibilité, report, ventes retardées & 0 & $-$0,5 & $-$0,2 & $-$0,8 & $-$1,2 & $-$1,8 & $-$1,7 & $-$1,7 & $-$1,6 & $-$1,5 \\
+Impôt sur les sociétés (hors déficits) & 0 & +1,0 & +2,3 & $-$1,0 & $-$3,6 & $-$4,6 & $-$11,7 & $-$7,5 & $-$2,1 & +1,0 \\
+Déficits revalorisés & 0 & 0 & $-$0,1 & $-$0,3 & $-$0,6 & $-$1,1 & $-$1,1 & $-$1,1 & $-$1,1 & $-$1,1 \\
+Prélèvement forfaitaire & $-$1,2 & $-$1,2 & $-$1,2 & $-$1,2 & $-$1,2 & $-$1,2 & $-$1,2 & $-$1,2 & $-$1,2 & $-$1,2 \\
+Impôt sur le revenu & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \midrule
+\textbf{Solde} & $-$1,2 & $-$0,7 & +3,1 & +1,3 & +0,3 & $-$1,8 & $-$8,9 & $-$4,6 & +0,9 & +4,1 \\ \bottomrule
+\end{tabular}\end{center}
+{\footnotesize\color{gris}La ligne « impôt sur les sociétés » additionne la fin du taux réduit (+2,0), la fin des crédits culture
+(+0,4) et la déduction immédiate (tableau du §~3.4). Exemple 2033 : $2{,}0 + 0{,}4 - 14{,}2 = -11{,}7$.\par}
+
+Si l'on retient les solutions proposées :
 
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
- & Solde 2033 (pire année) & Solde à terme \\ \midrule
+ & Solde 2033 (pire année) & Solde 2040 \\ \midrule
 Chiffrage actuel & $-$8,9 & +4,1 \\
 Déduction immédiate à 50~\% & $-$2,1 & +4,7 \\
-\quad puis pertes d'assiette sur les autres impôts immobiliers ($-$0,5) & $-$2,6 & +4,2 \\
+\quad puis pertes sur les autres impôts immobiliers ($-$0,5) & $-$2,6 & +4,2 \\
 \quad puis décote sur l'emploi à domicile (compensée par le barème) & $-$2,6 & +4,2 \\ \bottomrule
 \end{tabularx}\end{center}
-{\footnotesize\color{gris}L'exonération éventuelle des HLM ($-$1,4~Md€, ou taux relevé) n'est pas comptée.\par}
+{\footnotesize\color{gris}L'exonération éventuelle des HLM ($-$1,4~Md€, ou taux relevé) n'est pas comptée. Après 2033, la
+pérennisation de la CRDS ajoute 7,6~Md€ par rapport au droit actuel ; elle n'est pas dans ce tableau.\par}
 
-\textbf{Le risque qui reste entier} est celui de la valeur du sol. Aucune correction de calcul ne le fait disparaître ;
-seule la règle « recette fixée, taux ajusté » le neutralise pour le budget, en le reportant sur le taux.
+\textbf{Ce qui n'est compté nulle part} (choix de prudence ou limite du travail) : hausse de l'investissement et de
+l'activité due à la déduction immédiate ; hausse des ventes immobilières due à la baisse des droits de mutation ;
+effets de la baisse du barème sur l'offre de travail ; interactions avec les autres parties du rapport (impôts de
+production, TVA, successions), rédigées par un coauteur.
+
+\section*{Ce qui n'a pas été vérifié}\label{sec:nonverif}
+\begin{itemize}
+\item Le texte de l'article de la loi de financement de la sécurité sociale pour 2026 relevant la CSG sur le capital,
+et le traitement du plan d'épargne en actions.
+\item Une éventuelle modification, depuis 2020, de la date d'extinction de la CRDS.
+\item La part de l'immobilier dans les successions (pertes de second tour du bloc foncier).
+\item La part de l'investissement faite par des sociétés bénéficiaires (75~\%) et le volume annuel de déficits
+imputés (32~Md€) : hypothèses, aucune source publique trouvée.
+\item L'effet de la fin du crédit d'impôt sur l'emploi à domicile déclaré.
+\item Le modèle d'impôt sur le revenu repose sur des données par tranche, pas sur des déclarations individuelles :
+aucune de ses lignes n'a pu être confrontée à un modèle de microsimulation officiel, sauf les deux quotients (Cour des
+comptes).
+\end{itemize}
 
 \section*{Quatre décisions à prendre}\label{sec:decisions}
 \begin{enumerate}
 \item \textbf{Loyers} : restent-ils dans la base du nouvel impôt ? Recommandation : oui, avec la règle « tout ce qui est
 au barème ».
-\item \textbf{Déduction immédiate} : chiffre-t-on 50~\% ou 100~\% ? Recommandation : 50~\%, c'est ce que dit le texte et
-c'est ce qui respecte la neutralité annuelle.
-\item \textbf{HLM} : paient-ils la taxe sur le sol ? Pas de recommandation ; c'est 1,4~Md€ de recette, ou un taux porté de 0,24 à 0,27~\%.
+\item \textbf{Déduction immédiate} : 50~\% ou 100~\% ? Recommandation : 50~\%.
+\item \textbf{HLM} : paient-ils la taxe sur le sol ? Pas de recommandation ; c'est 1,4~Md€ de recette, ou un taux porté
+de 0,24 à 0,27~\%.
 \item \textbf{Calendrier du prélèvement forfaitaire} : 2027 ou 2029 ? Recommandation : 2029.
 \end{enumerate}
 
 \vspace{4pt}{\color{gris}\hrule}\vspace{3pt}
-{\footnotesize\color{gris}Méthode : trois relectures indépendantes (une par bloc) des programmes de calcul, des sorties et
-du texte, puis vérification des points principaux. Sources externes consultées : service-public.gouv.fr (prélèvements
-sociaux 2026), Sénat (rapport n\textsuperscript{o}~205), BOFiP (BOI-IS-AUT-60), vie-publique.fr (loi organique du 7 août
-2020 sur la dette sociale). Non vérifié sur les textes : l'article de la loi de financement pour 2026 relevant la CSG
-(Légifrance inaccessible). Détail complet : \texttt{fiscalite/note8p/AUDIT\_CHIFFRAGES.md}.\par}
+{\footnotesize\color{gris}Méthode de l'audit : trois relectures indépendantes (une par bloc) des programmes de calcul, de leurs
+sorties et du texte, puis vérification des points principaux. Sources externes consultées : service-public.gouv.fr
+(prélèvements sociaux 2026), Sénat (rapport n\textsuperscript{o}~205), BOFiP (BOI-IS-AUT-60), vie-publique.fr (loi organique du
+7 août 2020). Fichiers : \texttt{fiscalite/note8p/AUDIT\_CHIFFRAGES.md} (détail), \texttt{sorties/ircsg6\_rapprochement.md},
+\texttt{sorties/bouclage4.json}, \texttt{sorties/is4.json}, \texttt{annexes/annexe\_foncier.tex}.\par}
 
 \end{document}
