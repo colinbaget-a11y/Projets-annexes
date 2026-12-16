@@ -4,11 +4,11 @@ Produit par `note8p/calculs/ircsg7_assiette.py`. Revenus de 2024, Md€. Statuts
 
 ## 1. Comment le modèle construit l'assiette de chaque tranche
 
-La DGFiP publie par tranche de revenu fiscal de référence (RFR) le nombre de foyers, le RFR, les salaires, les pensions et l'impôt net [E]. Elle ne publie pas les autres revenus par tranche. Le modèle les obtient par solde [C] : RFR − 90 % × (salaires + pensions), ramené à zéro s'il est négatif. De ce solde, il retire les revenus hors barème (dividendes, intérêts, plus-values : 99,8 Md€ au total [E]) ; le reste est traité comme des bénéfices d'indépendants et des loyers, qui entrent dans le nouvel impôt.
+La DGFiP publie par tranche de revenu fiscal de référence (RFR) le nombre de foyers, le RFR, les salaires, les pensions et l'impôt net [E]. Elle ne publie pas les autres revenus par tranche. Le modèle les obtient par solde [C] : RFR − 90 % × (salaires + pensions), ramené à zéro s'il est négatif. De ce solde, il retire les revenus hors barème (dividendes, intérêts, plus-values : 99,8 Md€ au total [E]) ; le reste est traité comme des bénéfices d'indépendants et des loyers, qui entrent dans le nouvel impôt. C'était la base du scénario central jusqu'au 16/12/2026 ; le scénario central utilise désormais la colonne « calés » du tableau.
 
-La répartition des revenus hors barème entre tranches n'est pas publiée. Trois conventions [H] : « prorata » (même part du solde dans chaque tranche), « haut » (logés d'abord dans les tranches les plus hautes), « mixte » (moyenne des deux, scénario central).
+La répartition des revenus hors barème entre tranches n'est pas publiée. Trois conventions [H] : « prorata » (même part du solde dans chaque tranche), « haut » (logés d'abord dans les tranches les plus hautes), « mixte » (moyenne des deux, retenue dans le scénario central).
 
-| Tranche de RFR (€) | Foyers (M) | RFR | Salaires | Pensions | Solde | Hors barème, prorata | mixte | haut | Bénéfices et loyers (central) | idem, calés | IR net | dont hors barème |
+| Tranche de RFR (€) | Foyers (M) | RFR | Salaires | Pensions | Solde | Hors barème, prorata | mixte | haut | Bénéfices et loyers (solde) | idem, calés (central) | IR net | dont hors barème |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 à 10 000 | 8,07 | 27,9 | 18,4 | 16,8 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 1,7 | -0,3 | 0,0 |
 | 10 001 à 12 000 | 1,58 | 17,4 | 10,8 | 9,7 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 1,1 | -0,1 | 0,0 |
@@ -40,7 +40,7 @@ La répartition des revenus hors barème entre tranches n'est pas publiée. Troi
 **Deux défauts visibles dans ce tableau.**
 
 - Sous 20 000 € de RFR (17,5 millions de foyers), le solde est nul : le modèle n'y place aucun indépendant, aucun loyer, aucun revenu financier. Or la DGFiP attribue aux foyers non imposés 21,8 Md€ de bénéfices et de loyers et 5,5 Md€ de revenus hors barème [E]. Le solde est nul parce que le RFR est diminué de charges que le calcul ignore (frais réels, pensions alimentaires versées, épargne retraite, déficits).
-- Au total, les bénéfices et loyers du modèle valent 91,9 Md€, pour 113,9 Md€ publiés [E].
+- Au total, les bénéfices et loyers obtenus par solde valent 91,9 Md€, pour 113,9 Md€ publiés [E].
 
 La colonne « calés » corrige les deux : total porté à 113,9 Md€ ; part des foyers non imposés répartie comme leur RFR [H] ; le reste garde la forme du solde.
 
@@ -50,9 +50,9 @@ La colonne « calés » corrige les deux : total porté à 113,9 Md€ ; part de
 |---|---:|---:|---:|
 | Impôt hors barème, DGFiP | 92 % | 78 % | 55 % |
 | Revenus hors barème, convention prorata | 81 % | 53 % | 30 % |
-| convention mixte (central) | 91 % | 71 % | 41 % |
+| convention mixte, sans calage (ancien central) | 91 % | 71 % | 41 % |
 | convention haut | 100 % | 90 % | 52 % |
-| mixte, calé sur les non-imposés | 86 % | 68 % | 39 % |
+| mixte, calé sur les non-imposés (central) | 86 % | 68 % | 39 % |
 
 ## 2. Ce que ces choix changent au barème
 
@@ -60,19 +60,21 @@ Chaque ligne relance le modèle complet avec une seule modification. Le barème 
 
 | Variante | Taux à 0 € | à 1 Smic | à 2 Smic | à 3,5 Smic | Écart inexpliqué (Md€) | Quotient conjugal | Quotient familial | Franchise | Effort net des retraités (€ par foyer) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Scénario central | 1,40 % | 15,40 % | 28,67 % | 36,29 % | 3,6 | 12,1 | 16,4 | -15,1 | 689 |
-| Hors barème réparti au prorata | 1,45 % | 15,45 % | 28,71 % | 36,33 % | 7,1 | 11,8 | 16,0 | -14,9 | 702 |
-| Hors barème logé en haut | 1,37 % | 15,37 % | 28,64 % | 36,26 % | 0,6 | 12,3 | 16,7 | -15,2 | 675 |
-| Bénéfices et loyers calés sur les totaux publiés | 1,46 % | 15,46 % | 28,73 % | 36,35 % | 6,4 | 12,3 | 16,6 | -15,2 | 706 |
-| Concubins avec enfants séparés des couples | 1,36 % | 15,36 % | 28,63 % | 36,25 % | 4,6 | 13,0 | 14,6 | -13,6 | 677 |
-| Les deux précédentes | 1,42 % | 15,42 % | 28,69 % | 36,31 % | 7,3 | 13,2 | 14,8 | -13,8 | 693 |
-| Salaires étrangers imposables en France (1AG) réintégrés, CSG comprise (majorant) | 1,42 % | 15,42 % | 28,68 % | 36,30 % | 6,2 | 12,3 | 16,5 | -15,2 | 690 |
+| Scénario central (base calée, concubins séparés) | 1,42 % | 15,42 % | 28,69 % | 36,31 % | 7,5 | 13,2 | 14,8 | -13,8 | 693 |
+| Ancien scénario central (solde, tous les enfants aux couples) | 1,40 % | 15,40 % | 28,67 % | 36,29 % | 3,6 | 12,1 | 16,4 | -15,1 | 689 |
+| Ancien, hors barème réparti au prorata | 1,45 % | 15,45 % | 28,71 % | 36,33 % | 7,1 | 11,8 | 16,0 | -14,9 | 702 |
+| Ancien, hors barème logé en haut | 1,37 % | 15,37 % | 28,64 % | 36,26 % | 0,6 | 12,3 | 16,7 | -15,2 | 675 |
+| Ancien, bénéfices et loyers calés seuls | 1,46 % | 15,46 % | 28,73 % | 36,35 % | 6,6 | 12,3 | 16,6 | -15,2 | 706 |
+| Ancien, concubins séparés seuls | 1,36 % | 15,36 % | 28,63 % | 36,25 % | 4,6 | 13,0 | 14,6 | -13,6 | 677 |
+| Central, hors barème logé en haut | 1,39 % | 15,39 % | 28,66 % | 36,28 % | 4,5 | 13,4 | 15,1 | -13,9 | 681 |
+| Central, hors barème réparti au prorata | 1,45 % | 15,45 % | 28,72 % | 36,34 % | 10,8 | 12,9 | 14,5 | -13,6 | 705 |
+| Salaires étrangers imposables en France (1AG) réintégrés, CSG comprise (majorant) | 1,43 % | 15,43 % | 28,70 % | 36,32 % | 10,1 | 13,4 | 15,0 | -13,9 | 694 |
 
-**Lecture.** D'une variante à l'autre, tous les taux bougent ensemble de -0,04 à +0,06 point autour du scénario central. Un point vaut environ 13 Md€ : la bande représente moins de 1 Md€.
+**Lecture.** D'une variante à l'autre, tous les taux bougent ensemble de -0,06 à +0,04 point autour du scénario central. Un point vaut environ 13 Md€ : la bande représente moins de 1 Md€.
 
 **Pourquoi le barème bouge si peu.** Le barème n'est pas réglé sur la recette observée, mais sur ce que le droit actuel rapporte *dans le modèle*, niches déduites. Quand une variante ajoute de l'assiette ou la déplace, l'impôt actuel simulé et le nouvel impôt simulé montent ou baissent ensemble.
 
-**Ce qui bouge : l'écart inexpliqué**, de 0,6 à 7,3 Md€. C'est l'impôt que le droit actuel rapporterait dans le modèle au-delà de ce que la DGFiP constate, une fois toutes les niches connues retirées. Le modèle suppose que le nouvel impôt est surestimé du même montant [H]. Si cet écart venait au contraire d'avantages du droit actuel absents du modèle et que la réforme supprime, le nouvel impôt rapporterait ce montant en plus : la réforme serait une hausse d'impôt de cet ordre : le budget y gagne, le contribuable y perd. Le cas inverse (un nouvel impôt surestimé de plus que cet écart) n'est pas exclu, mais aucune variante ne l'indique.
+**Ce qui bouge : l'écart inexpliqué**, de 0,6 à 10,8 Md€. C'est l'impôt que le droit actuel rapporterait dans le modèle au-delà de ce que la DGFiP constate, une fois toutes les niches connues retirées. Le modèle suppose que le nouvel impôt est surestimé du même montant [H]. Si cet écart venait au contraire d'avantages du droit actuel absents du modèle et que la réforme supprime, le nouvel impôt rapporterait ce montant en plus : la réforme serait une hausse d'impôt de cet ordre : le budget y gagne, le contribuable y perd. Le cas inverse (un nouvel impôt surestimé de plus que cet écart) n'est pas exclu, mais aucune variante ne l'indique.
 
 ## 3. Salaires de source étrangère : une exclusion trop large
 
@@ -90,5 +92,5 @@ Conséquence sur le chiffrage : réintégrer les 13,3 Md€ déplace le barème 
 
 ## 5. Familles
 
-Dans le scénario central, 87 % des couples d'actifs ont des enfants, parce que tous les enfants hors parents isolés leur sont attribués. Or 57 % des foyers mariés ou pacsés n'ont personne à charge (DGFiP Analyses n° 8, janvier 2025, revenus 2022) [E]. La variante « concubins » cale la part des couples avec enfants sur ce chiffre et donne les enfants restants à des déclarants seuls sans la case T [H]. Le barème bouge de −0,04 point. Le quotient familial tombe de 16,4 à 14,6 Md€ et la franchise de 15,1 à 13,6 Md€. Les résultats par type de famille du scénario central (gains et pertes des couples avec un, deux ou trois enfants) ne sont donc pas fiables à ce niveau de détail ; les totaux le sont.
+Dans l'ancien scénario central, 87 % des couples d'actifs ont des enfants, parce que tous les enfants hors parents isolés leur sont attribués. Or 57 % des foyers mariés ou pacsés n'ont personne à charge (DGFiP Analyses n° 8, janvier 2025, revenus 2022) [E]. La variante « concubins » cale la part des couples avec enfants sur ce chiffre et donne les enfants restants à des déclarants seuls sans la case T [H] ; elle est désormais dans le scénario central. Seule, elle déplace le barème de −0,04 point. Le quotient familial tombe de 16,4 à 14,8 Md€ et la franchise de 15,1 à 13,8 Md€. Les résultats par type de famille (gains et pertes des couples avec un, deux ou trois enfants) restent fragiles à ce niveau de détail ; les totaux le sont moins.
 

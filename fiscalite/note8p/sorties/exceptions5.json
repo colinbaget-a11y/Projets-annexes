@@ -2,156 +2,156 @@
  "version": "v5 exceptions (17/11/2026)",
  "frais": {
   "v4_frais_reels_sans_forfait": {
-   "recette_Md": 219.8605000236582,
-   "deduction_Md": 65.03125083980356,
-   "declarants_M": 17.947170435434984,
-   "frais_reels_Md": 65.03125083980356,
+   "recette_Md": 226.0751075589477,
+   "deduction_Md": 65.19459461294824,
+   "declarants_M": 17.98505879643325,
+   "frais_reels_Md": 65.19459461294824,
    "recette_vs_v4_Md": 0.0,
-   "recette_vs_aucune_Md": -14.995789572913964,
+   "recette_vs_aucune_Md": -15.238380697680014,
    "baisse_uniforme_pts_0_3_5_smic": null,
    "baisse_uniforme_pts_tous": null
   },
   "aucune_deduction": {
-   "recette_Md": 234.85628959657217,
+   "recette_Md": 241.31348825662772,
    "deduction_Md": 0.0,
    "declarants_M": 0.0,
    "frais_reels_Md": 0.0,
-   "recette_vs_v4_Md": 14.995789572913964,
+   "recette_vs_v4_Md": 15.238380697680014,
    "recette_vs_aucune_Md": 0.0,
-   "baisse_uniforme_pts_0_3_5_smic": 1.0961278766270515,
-   "baisse_uniforme_pts_tous": 1.058455526137507
+   "baisse_uniforme_pts_0_3_5_smic": 1.0939420455385829,
+   "baisse_uniforme_pts_tous": 1.0561156240964213
   },
   "forfait_seul_300": {
-   "recette_Md": 232.70157835714477,
-   "deduction_Md": 10.396732551249654,
+   "recette_Md": 239.11804343611183,
+   "deduction_Md": 10.543352916003805,
    "declarants_M": 0.0,
    "frais_reels_Md": 0.0,
-   "recette_vs_v4_Md": 12.841078333486564,
-   "recette_vs_aucune_Md": -2.1547112394273995,
-   "baisse_uniforme_pts_0_3_5_smic": 0.9454951808712763,
-   "baisse_uniforme_pts_tous": 0.9129699581753667
+   "recette_vs_v4_Md": 13.042935877164126,
+   "recette_vs_aucune_Md": -2.1954448205158883,
+   "baisse_uniforme_pts_0_3_5_smic": 0.9430817570396501,
+   "baisse_uniforme_pts_tous": 0.9104469316765319
   },
   "forfait_seul_500": {
-   "recette_Md": 231.2754757043772,
-   "deduction_Md": 17.3278875854161,
+   "recette_Md": 237.6647820839856,
+   "deduction_Md": 17.572254860006343,
    "declarants_M": 0.0,
    "frais_reels_Md": 0.0,
-   "recette_vs_v4_Md": 11.414975680718982,
-   "recette_vs_aucune_Md": -3.580813892194982,
-   "baisse_uniforme_pts_0_3_5_smic": 0.8446096578344254,
-   "baisse_uniforme_pts_tous": 0.8155355382421449
+   "recette_vs_v4_Md": 11.589674525037907,
+   "recette_vs_aucune_Md": -3.6487061726421075,
+   "baisse_uniforme_pts_0_3_5_smic": 0.8420459036509703,
+   "baisse_uniforme_pts_tous": 0.8128910790782838
   },
   "forfait_seul_1000": {
-   "recette_Md": 227.74760133236552,
-   "deduction_Md": 34.58369082580683,
+   "recette_Md": 234.06898133928348,
+   "deduction_Md": 35.060299370996205,
    "declarants_M": 0.0,
    "frais_reels_Md": 0.0,
-   "recette_vs_v4_Md": 7.887101308707315,
-   "recette_vs_aucune_Md": -7.1086882642066485,
-   "baisse_uniforme_pts_0_3_5_smic": 0.590786468974116,
-   "baisse_uniforme_pts_tous": 0.570412911831326
+   "recette_vs_v4_Md": 7.993873780335775,
+   "recette_vs_aucune_Md": -7.244506917344239,
+   "baisse_uniforme_pts_0_3_5_smic": 0.5878542720632396,
+   "baisse_uniforme_pts_tous": 0.56746931169819
   },
   "abattement_1_75_pct_plaf_4pass": {
-   "recette_Md": 230.83108299964627,
-   "deduction_Md": 15.364359758756725,
+   "recette_Md": 237.2420737952008,
+   "deduction_Md": 15.364985887343579,
    "declarants_M": 0.0,
    "frais_reels_Md": 0.0,
-   "recette_vs_v4_Md": 10.970582975988066,
-   "recette_vs_aucune_Md": -4.025206596925898,
-   "baisse_uniforme_pts_0_3_5_smic": 0.8102459951533799,
-   "baisse_uniforme_pts_tous": 0.7827970007591744
+   "recette_vs_v4_Md": 11.166966236253103,
+   "recette_vs_aucune_Md": -4.071414461426912,
+   "baisse_uniforme_pts_0_3_5_smic": 0.8098259078675341,
+   "baisse_uniforme_pts_tous": 0.7822319099452808
   },
   "franchise_1000": {
-   "recette_Md": 224.4388648705811,
-   "deduction_Md": 44.43598169844334,
-   "declarants_M": 12.043302597742885,
-   "frais_reels_Md": 56.479284296186236,
-   "recette_vs_v4_Md": 4.578364846922909,
-   "recette_vs_aucune_Md": -10.417424725991054,
-   "baisse_uniforme_pts_0_3_5_smic": 0.34537064809889256,
-   "baisse_uniforme_pts_tous": 0.3335683290932679
+   "recette_Md": 230.73334239056518,
+   "deduction_Md": 44.51919450108958,
+   "declarants_M": 12.068117708886751,
+   "frais_reels_Md": 56.58731220997633,
+   "recette_vs_v4_Md": 4.658234831617477,
+   "recette_vs_aucune_Md": -10.580145866062537,
+   "baisse_uniforme_pts_0_3_5_smic": 0.344931434072393,
+   "baisse_uniforme_pts_tous": 0.33308174475060076
   },
   "franchise_2000": {
-   "recette_Md": 227.47475268594297,
-   "deduction_Md": 31.04485783164997,
-   "declarants_M": 9.02249804574568,
-   "frais_reels_Md": 49.08985392314135,
-   "recette_vs_v4_Md": 7.61425266228477,
-   "recette_vs_aucune_Md": -7.381536910629194,
-   "baisse_uniforme_pts_0_3_5_smic": 0.5688820295302577,
-   "baisse_uniforme_pts_tous": 0.5494288247093239
+   "recette_Md": 233.82122402627897,
+   "deduction_Md": 31.075673245089703,
+   "declarants_M": 9.034800668712629,
+   "frais_reels_Md": 49.145274582514936,
+   "recette_vs_v4_Md": 7.746116467331262,
+   "recette_vs_aucune_Md": -7.492264230348752,
+   "baisse_uniforme_pts_0_3_5_smic": 0.5681693646832998,
+   "baisse_uniforme_pts_tous": 0.5486332585577005
   },
   "franchise_3000": {
-   "recette_Md": 229.806088379312,
-   "deduction_Md": 20.957562033780533,
-   "declarants_M": 6.69599727264434,
-   "frais_reels_Md": 41.04555385171356,
-   "recette_vs_v4_Md": 9.945588355653797,
-   "recette_vs_aucune_Md": -5.050201217260167,
-   "baisse_uniforme_pts_0_3_5_smic": 0.73774314371839,
-   "baisse_uniforme_pts_tous": 0.712493586641827
+   "recette_Md": 236.1909912899659,
+   "deduction_Md": 20.958319663618784,
+   "declarants_M": 6.700949553026031,
+   "frais_reels_Md": 41.06116832269687,
+   "recette_vs_v4_Md": 10.115883731018187,
+   "recette_vs_aucune_Md": -5.122496966661828,
+   "baisse_uniforme_pts_0_3_5_smic": 0.7367590981571226,
+   "baisse_uniforme_pts_tous": 0.7113996107980115
   },
   "franchise_5000": {
-   "recette_Md": 232.8399734732336,
-   "deduction_Md": 8.158251155071403,
-   "declarants_M": 3.688909342948973,
-   "frais_reels_Md": 26.602797869816264,
-   "recette_vs_v4_Md": 12.979473449575408,
-   "recette_vs_aucune_Md": -2.016316123338555,
-   "baisse_uniforme_pts_0_3_5_smic": 0.9541463643879668,
-   "baisse_uniforme_pts_tous": 0.9214264450397281
+   "recette_Md": 239.27259218672106,
+   "deduction_Md": 8.127836428215376,
+   "declarants_M": 3.675960094813108,
+   "frais_reels_Md": 26.507636902280918,
+   "recette_vs_v4_Md": 13.197484627773349,
+   "recette_vs_aucune_Md": -2.0408960699066654,
+   "baisse_uniforme_pts_0_3_5_smic": 0.9527040671917317,
+   "baisse_uniforme_pts_tous": 0.9198402571853846
   },
   "forfait_500_ou_reels": {
-   "recette_Md": 218.904949547162,
-   "deduction_Md": 71.00989462974267,
-   "declarants_M": 14.979522734234347,
-   "frais_reels_Md": 61.17176841144374,
-   "recette_vs_v4_Md": -0.9555504764961995,
-   "recette_vs_aucune_Md": -15.951340049410163,
+   "recette_Md": 225.09528026461217,
+   "deduction_Md": 71.36832281725643,
+   "declarants_M": 15.00478324351346,
+   "frais_reels_Md": 61.29845957900681,
+   "recette_vs_v4_Md": -0.9798272943355357,
+   "recette_vs_aucune_Md": -16.21820799201555,
    "baisse_uniforme_pts_0_3_5_smic": null,
    "baisse_uniforme_pts_tous": null
   },
   "sensibilite_v4_seuil_double": {
-   "recette_Md": 221.36059960432044,
-   "deduction_Md": 56.72583840784672,
-   "declarants_M": 12.896972928869518,
-   "frais_reels_Md": 56.72583840784672,
-   "recette_vs_v4_Md": 1.500099580662237
+   "recette_Md": 227.61463213372969,
+   "deduction_Md": 56.76611632412255,
+   "declarants_M": 12.896768770584906,
+   "frais_reels_Md": 56.76611632412255,
+   "recette_vs_v4_Md": 1.5395245747819786
   },
-  "taux_marginal_moyen_apparent_v4": 0.23059358968589172,
-  "part_salaries_frais_sup_5000": 0.14052648991865296
+  "taux_marginal_moyen_apparent_v4": 0.23373687325073933,
+  "part_salaries_frais_sup_5000": 0.13886360042416065
  },
  "per": {
   "v4": {
-   "recette_Md": 219.8605000236582,
-   "deduction_Md": 65.03125083980356,
-   "declarants_M": 17.947170435434984,
-   "frais_reels_Md": 65.03125083980356,
+   "recette_Md": 226.0751075589477,
+   "deduction_Md": 65.19459461294824,
+   "declarants_M": 17.98505879643325,
+   "frais_reels_Md": 65.19459461294824,
    "recette_vs_v4_Md": 0.0
   },
   "suppression_6NS_6RU": {
-   "recette_Md": 222.29357644830762,
-   "deduction_Md": 65.03125083980356,
-   "declarants_M": 17.947170435434984,
-   "frais_reels_Md": 65.03125083980356,
-   "recette_vs_v4_Md": 2.433076424649414
+   "recette_Md": 228.5314100546012,
+   "deduction_Md": 65.19459461294824,
+   "declarants_M": 17.98505879643325,
+   "frais_reels_Md": 65.19459461294824,
+   "recette_vs_v4_Md": 2.456302495653489
   },
   "suppression_tout_DED_PER": {
-   "recette_Md": 223.04346459094324,
-   "deduction_Md": 65.03125083980356,
-   "declarants_M": 17.947170435434984,
-   "frais_reels_Md": 65.03125083980356,
-   "recette_vs_v4_Md": 3.1829645672850404
+   "recette_Md": 229.28837683008555,
+   "deduction_Md": 65.19459461294824,
+   "declarants_M": 17.98505879643325,
+   "frais_reels_Md": 65.19459461294824,
+   "recette_vs_v4_Md": 3.2132692711378468
   },
   "suppression_6NS_6RU_et_frais": {
-   "recette_Md": 237.36364114532043,
+   "recette_Md": 243.84293988119455,
    "deduction_Md": 0.0,
    "declarants_M": 0.0,
    "frais_reels_Md": 0.0,
-   "recette_vs_v4_Md": 17.503141121662225
+   "recette_vs_v4_Md": 17.767832322246846
   },
   "deduction_individuelle_2025_Md": 8.27991999233415,
-  "taux_marginal_moyen_apparent": 0.2938526491683548,
+  "taux_marginal_moyen_apparent": 0.2966577573125855,
   "part_individuelle_des_cases": 0.7650059955923172,
   "cases_2024_Md": {
    "c6N": 7.097718501,
@@ -159,16 +159,16 @@
    "c6Q": 1.546611625,
    "c6O": 0.939323469
   },
-  "baisse_uniforme_pts_0_3_5_smic": 0.18528783112181196,
+  "baisse_uniforme_pts_0_3_5_smic": 0.183593455529163,
   "taux_marginal_bareme_final": {
-   "20000": 0.16006031726270406,
-   "30000": 0.2321184277379185,
-   "40000": 0.291052372022228,
-   "60000": 0.3440266587255128,
-   "80000": 0.3785457775926598,
-   "120000": 0.427190486986729
+   "20000": 0.16022265730634783,
+   "30000": 0.23228076778156226,
+   "40000": 0.2912156748016408,
+   "60000": 0.3442016520014408,
+   "80000": 0.37870096717326757,
+   "120000": 0.427271267125615
   },
-  "tee_croisiere_Md_indicatif": 0.03963456671048911
+  "tee_croisiere_Md_indicatif": 0.061478895432942014
  },
  "locatif": {
   "voies_et_moyens_M": {

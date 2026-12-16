@@ -430,7 +430,28 @@
  },
  "variantes": {
   "central": {
-   "libelle": "Scénario central",
+   "libelle": "Scénario central (base calée, concubins séparés)",
+   "taux": [
+    0.014210459030126119,
+    0.15421045903012612,
+    0.22421045903012612,
+    0.2868521736072829,
+    0.36305851351121443,
+    0.48
+   ],
+   "ecart_inexplique": 7.517357552728729,
+   "cible": 237.66478208398587,
+   "observe": 226.84403513062412,
+   "conjugal": 13.182750024917697,
+   "qf": 14.821414924838082,
+   "franchise": -13.775248535932473,
+   "bareme": -95.07318132312184,
+   "retraites": 693.1574069562859,
+   "actifs": -307.8026404991423,
+   "couples_sans_enfant_M": 3.744921011737761
+  },
+  "ancien": {
+   "libelle": "Ancien scénario central (solde, tous les enfants aux couples)",
    "taux": [
     0.014048118986482339,
     0.15404811898648235,
@@ -451,7 +472,7 @@
    "couples_sans_enfant_M": 1.2085396857051585
   },
   "prorata": {
-   "libelle": "Hors barème réparti au prorata",
+   "libelle": "Ancien, hors barème réparti au prorata",
    "taux": [
     0.014473589026354717,
     0.15447358902635475,
@@ -472,7 +493,7 @@
    "couples_sans_enfant_M": 1.1678290814117147
   },
   "haut": {
-   "libelle": "Hors barème logé en haut",
+   "libelle": "Ancien, hors barème logé en haut",
    "taux": [
     0.013728330284948811,
     0.15372833028494884,
@@ -493,7 +514,7 @@
    "couples_sans_enfant_M": 1.2462323876722876
   },
   "cale": {
-   "libelle": "Bénéfices et loyers calés sur les totaux publiés",
+   "libelle": "Ancien, bénéfices et loyers calés seuls",
    "taux": [
     0.01463074604836777,
     0.1546307460483678,
@@ -502,9 +523,9 @@
     0.3634779484430603,
     0.48
    ],
-   "ecart_inexplique": 6.386891746722598,
+   "ecart_inexplique": 6.626771941787398,
    "cible": 236.7763160480376,
-   "observe": 227.08391532568896,
+   "observe": 226.84403513062418,
    "conjugal": 12.288613839956371,
    "qf": 16.594474521369893,
    "franchise": -15.23101132211351,
@@ -514,7 +535,7 @@
    "couples_sans_enfant_M": 1.2771171545949003
   },
   "fam": {
-   "libelle": "Concubins avec enfants séparés des couples",
+   "libelle": "Ancien, concubins séparés seuls",
    "taux": [
     0.013634128932861814,
     0.15363412893286182,
@@ -534,47 +555,68 @@
    "actifs": -314.3309973890631,
    "couples_sans_enfant_M": 3.676343542848019
   },
-  "cale_fam": {
-   "libelle": "Les deux précédentes",
+  "central_haut": {
+   "libelle": "Central, hors barème logé en haut",
    "taux": [
-    0.014210459030126119,
-    0.15421045903012612,
-    0.22421045903012612,
-    0.2868521736072829,
-    0.36305851351121443,
+    0.013931511130429614,
+    0.15393151113042963,
+    0.22393151113042964,
+    0.2865732257075863,
+    0.3627808148206352,
     0.48
    ],
-   "ecart_inexplique": 7.277477357663926,
-   "cible": 237.66478208398587,
-   "observe": 227.0839153256889,
-   "conjugal": 13.182750024917697,
-   "qf": 14.821414924838082,
-   "franchise": -13.775248535932473,
-   "bareme": -95.07318132312184,
-   "retraites": 693.1574069562859,
-   "actifs": -307.8026404991423,
-   "couples_sans_enfant_M": 3.744921011737761
+   "ecart_inexplique": 4.527626753436667,
+   "cible": 234.46187749330937,
+   "observe": 226.84403513062412,
+   "conjugal": 13.368960903728375,
+   "qf": 15.108208187796915,
+   "franchise": -13.909447682265329,
+   "bareme": -95.63895614841152,
+   "retraites": 681.4351552984315,
+   "actifs": -299.492738022442,
+   "couples_sans_enfant_M": 3.78198075080944
+  },
+  "central_prorata": {
+   "libelle": "Central, hors barème réparti au prorata",
+   "taux": [
+    0.014539067904578361,
+    0.1545390679045784,
+    0.2245390679045784,
+    0.28718078248173506,
+    0.3633857025657158,
+    0.48
+   ],
+   "ecart_inexplique": 10.767148359989177,
+   "cible": 241.1279964227155,
+   "observe": 226.84403513062412,
+   "conjugal": 12.9302763618165,
+   "qf": 14.519543366484246,
+   "franchise": -13.623533322748957,
+   "bareme": -94.44629364730729,
+   "retraites": 704.9082987281035,
+   "actifs": -316.36474043567944,
+   "couples_sans_enfant_M": 3.7048732628183485
   },
   "etr": {
    "libelle": "Salaires étrangers imposables en France (1AG) réintégrés, CSG comprise (majorant)",
    "taux": [
-    0.014192484611877491,
-    0.1541924846118775,
-    0.22419248461187752,
-    0.2868341991890342,
-    0.36302804726597676,
+    0.01434875423365213,
+    0.15434875423365216,
+    0.22434875423365216,
+    0.28699046881080886,
+    0.36319823423278785,
     0.48
    ],
-   "ecart_inexplique": 6.2149305792348635,
-   "cible": 235.42542549131235,
-   "observe": 225.92302470250198,
-   "conjugal": 12.263579901350546,
-   "qf": 16.545231551605372,
-   "franchise": -15.19354804707313,
-   "bareme": -94.60791154352289,
-   "retraites": 689.5744109544986,
-   "actifs": -316.3756695704858,
-   "couples_sans_enfant_M": 1.2449772010857663
+   "ecart_inexplique": 10.111850969319928,
+   "cible": 241.8497645167157,
+   "observe": 228.4364350538182,
+   "conjugal": 13.350437824681574,
+   "qf": 15.004429951688904,
+   "franchise": -13.91646196450881,
+   "bareme": -96.07242358811037,
+   "retraites": 693.9929144640588,
+   "actifs": -303.8058646623608,
+   "couples_sans_enfant_M": 3.7800849563736385
   }
  }
 }

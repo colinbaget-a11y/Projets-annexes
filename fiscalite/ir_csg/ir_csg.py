@@ -189,13 +189,13 @@ def distribution(npts=60, split=None, parts=None, forme="puissance", indep=None)
         reste -= haut[i]
     x["capital"] = {"prorata": prorata, "haut": haut, "mixte": 0.5 * (prorata + haut)}[mode]
     x["ind"] = x.autres - x.capital          # revenus au barème hors salaires et pensions
-    # Variante de contrôle (IRCSG_IND=cale, décembre 2026 ; défaut : inchangé). Le solde ci-dessus vaut zéro sous 20 000 €
+    # Base calée (défaut depuis le 16/12/2026 ; IRCSG_IND=solde pour retrouver l'ancienne). Le solde ci-dessus vaut zéro sous 20 000 €
     # de RFR et il lui manque 22 Md€ : le modèle ne place alors ni indépendant ni loyer en bas de la distribution. Ici,
     # les bénéfices et loyers sont calés sur le total publié (113,9 Md€, DGFiP Statistiques n° 53, tableau 1). La part des
     # foyers non imposés (publiée par catégorie, dgfip_revenus_categoriels_2024.csv) est répartie entre tranches comme le
     # RFR des foyers non imposés de l'IRCOM [H] ; celle des foyers imposés garde la forme du solde. Même traitement pour
     # les revenus hors barème.
-    if os.environ.get("IRCSG_IND") == "cale":
+    if os.environ.get("IRCSG_IND", "cale") == "cale":
         c = pd.read_csv(RACINE / "donnees/dgfip_revenus_categoriels_2024.csv").fillna("")
         sg = np.where(c.sous_categorie.str.startswith("déficits"), -1.0, 1.0)
 
@@ -247,7 +247,13 @@ def distribution(npts=60, split=None, parts=None, forme="puissance", indep=None)
         ce = x.foyers * 0.5 * (_c(x.moy, 250e3) + _c(x.moy, 500e3))
         ce = HORS_BAREME_2024["cehr"] * ce / ce.sum()
         irp = x.ir.clip(lower=0)
-        x["ir_autres"] = np.minimum(hb + ce + HORS_BAREME_2024["autres"] * irp / irp.sum(), irp)
+        brut = hb + ce + HORS_BAREME_2024["autres"] * irp / irp.sum()
+        x["ir_autres"] = np.minimum(brut, irp)
+        # Une tranche ne peut pas rendre plus d'impôt hors barème qu'elle ne paie d'impôt : ce qui dépasse (tranches
+        # basses, depuis que la base calée y place des revenus financiers) est reporté sur les autres tranches, pour
+        # que le total retiré reste celui que mesure la DGFiP.
+        marge = irp - x.ir_autres
+        x["ir_autres"] += (brut.sum() - x.ir_autres.sum()) * marge / marge.sum()
     else:
         x["ir_autres"] = np.minimum(0.128 * x.capital, x.ir.clip(lower=0))
     x["ir_trav"] = x.ir - x.ir_autres

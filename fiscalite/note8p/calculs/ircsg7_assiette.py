@@ -36,10 +36,10 @@ def fr(a, n=1):
 
 
 # ------------------------------------------------------------------ 1. tableau par tranche
-D = {mode: m.distribution(indep=mode)[0] for mode in ("prorata", "mixte", "haut")}
+xc = m.distribution(indep="mixte")[0]                      # base calée (défaut)
+os.environ["IRCSG_IND"] = "solde"
+D = {mode: m.distribution(indep=mode)[0] for mode in ("prorata", "mixte", "haut")}   # ancienne base (solde)
 x = D["mixte"]
-os.environ["IRCSG_IND"] = "cale"
-xc = m.distribution(indep="mixte")[0]
 del os.environ["IRCSG_IND"]
 T = pd.DataFrame(dict(tranche=x.tranche, foyers_M=x.foyers / 1e6, rfr=x.rfr, salaires=x.sal_ircom, pensions=x.pens_ircom,
                       solde=x.autres, hb_prorata=D["prorata"].capital, hb_mixte=x.capital, hb_haut=D["haut"].capital,
@@ -72,14 +72,15 @@ p("La DGFiP publie par tranche de revenu fiscal de référence (RFR) le nombre d
   "et l'impôt net [E]. Elle ne publie pas les autres revenus par tranche. Le modèle les obtient par solde [C] : "
   "RFR − 90 % × (salaires + pensions), ramené à zéro s'il est négatif. De ce solde, il retire les revenus hors barème "
   f"(dividendes, intérêts, plus-values : {fr(m.CAP_PFU_TOT)} Md€ au total [E]) ; le reste est traité comme des bénéfices "
-  "d'indépendants et des loyers, qui entrent dans le nouvel impôt.")
+  "d'indépendants et des loyers, qui entrent dans le nouvel impôt. C'était la base du scénario central jusqu'au "
+  "16/12/2026 ; le scénario central utilise désormais la colonne « calés » du tableau.")
 p()
 p("La répartition des revenus hors barème entre tranches n'est pas publiée. Trois conventions [H] : « prorata » (même "
   "part du solde dans chaque tranche), « haut » (logés d'abord dans les tranches les plus hautes), « mixte » (moyenne des "
-  "deux, scénario central).")
+  "deux, retenue dans le scénario central).")
 p()
 p("| Tranche de RFR (€) | Foyers (M) | RFR | Salaires | Pensions | Solde | Hors barème, prorata | mixte | haut | "
-  "Bénéfices et loyers (central) | idem, calés | IR net | dont hors barème |")
+  "Bénéfices et loyers (solde) | idem, calés (central) | IR net | dont hors barème |")
 p("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
 for _, r in T.iterrows():
     p(f"| {r.tranche} | {fr(r.foyers_M, 2)} | {fr(r.rfr)} | {fr(r.salaires)} | {fr(r.pensions)} | {fr(r.solde)} | "
@@ -98,7 +99,7 @@ p(f"- Sous 20 000 € de RFR ({fr(T.foyers_M[bas].sum(), 1)} millions de foyers)
   f"{fr(xc.attrs['ind_cale']['non_imposes_ind'])} Md€ de bénéfices et de loyers et "
   f"{fr(xc.attrs['ind_cale']['non_imposes_capital'])} Md€ de revenus hors barème [E]. Le solde est nul parce que le RFR "
   "est diminué de charges que le calcul ignore (frais réels, pensions alimentaires versées, épargne retraite, déficits).")
-p(f"- Au total, les bénéfices et loyers du modèle valent {fr(s.benef_loyers)} Md€, pour 113,9 Md€ publiés [E].")
+p(f"- Au total, les bénéfices et loyers obtenus par solde valent {fr(s.benef_loyers)} Md€, pour 113,9 Md€ publiés [E].")
 p()
 p("La colonne « calés » corrige les deux : total porté à 113,9 Md€ ; part des foyers non imposés répartie comme leur RFR "
   "[H] ; le reste garde la forme du solde.")
@@ -110,18 +111,21 @@ p()
 p("| Part détenue par les foyers les plus aisés | 10 % | 1 % | 0,1 % |")
 p("|---|---:|---:|---:|")
 p(f"| Impôt hors barème, DGFiP | {fr(100 * CONC_DGFIP[0], 0)} % | {fr(100 * CONC_DGFIP[1], 0)} % | {fr(100 * CONC_DGFIP[2], 0)} % |")
-for k, lib in (("hb_prorata", "Revenus hors barème, convention prorata"), ("hb_mixte", "convention mixte (central)"),
-               ("hb_haut", "convention haut"), ("hb_cale", "mixte, calé sur les non-imposés")):
+for k, lib in (("hb_prorata", "Revenus hors barème, convention prorata"), ("hb_mixte", "convention mixte, sans calage (ancien central)"),
+               ("hb_haut", "convention haut"), ("hb_cale", "mixte, calé sur les non-imposés (central)")):
     p(f"| {lib} | {fr(100 * CONC[k][0], 0)} % | {fr(100 * CONC[k][1], 0)} % | {fr(100 * CONC[k][2], 0)} % |")
 p()
 
 # ------------------------------------------------------------------ 2. sensibilité du barème
-VARIANTES = [("central", "Scénario central", {}),
-             ("prorata", "Hors barème réparti au prorata", {"CAPITAL": "prorata"}),
-             ("haut", "Hors barème logé en haut", {"CAPITAL": "haut"}),
-             ("cale", "Bénéfices et loyers calés sur les totaux publiés", {"IRCSG_IND": "cale"}),
-             ("fam", "Concubins avec enfants séparés des couples", {"IRCSG_FAM": "concubins"}),
-             ("cale_fam", "Les deux précédentes", {"IRCSG_IND": "cale", "IRCSG_FAM": "concubins"}),
+_ANC = {"IRCSG_IND": "solde", "IRCSG_FAM": "couples"}
+VARIANTES = [("central", "Scénario central (base calée, concubins séparés)", {}),
+             ("ancien", "Ancien scénario central (solde, tous les enfants aux couples)", _ANC),
+             ("prorata", "Ancien, hors barème réparti au prorata", dict(_ANC, CAPITAL="prorata")),
+             ("haut", "Ancien, hors barème logé en haut", dict(_ANC, CAPITAL="haut")),
+             ("cale", "Ancien, bénéfices et loyers calés seuls", dict(_ANC, IRCSG_IND="cale")),
+             ("fam", "Ancien, concubins séparés seuls", dict(_ANC, IRCSG_FAM="couples") | {"IRCSG_FAM": "concubins"}),
+             ("central_haut", "Central, hors barème logé en haut", {"CAPITAL": "haut"}),
+             ("central_prorata", "Central, hors barème réparti au prorata", {"CAPITAL": "prorata"}),
              ("etr", "Salaires étrangers imposables en France (1AG) réintégrés, CSG comprise (majorant)", {"_PATCH": "1"})]
 RES = {}
 for cle, lib, env in VARIANTES:
@@ -207,13 +211,13 @@ p("2 540 106 foyers ont coché la case 2OP pour les revenus de 2024 (881 000 en 
 p()
 p("## 5. Familles")
 p()
-p("Dans le scénario central, 87 % des couples d'actifs ont des enfants, parce que tous les enfants hors parents isolés "
+p("Dans l'ancien scénario central, 87 % des couples d'actifs ont des enfants, parce que tous les enfants hors parents isolés "
   "leur sont attribués. Or 57 % des foyers mariés ou pacsés n'ont personne à charge (DGFiP Analyses n° 8, janvier 2025, "
   "revenus 2022) [E]. La variante « concubins » cale la part des couples avec enfants sur ce chiffre et donne les enfants "
-  "restants à des déclarants seuls sans la case T [H]. Le barème bouge de −0,04 point. Le quotient familial tombe de "
-  f"{fr(RES['central']['qf'])} à {fr(RES['fam']['qf'])} Md€ et la franchise de {fr(-RES['central']['franchise'])} à "
-  f"{fr(-RES['fam']['franchise'])} Md€. Les résultats par type de famille du scénario central (gains et pertes des "
-  "couples avec un, deux ou trois enfants) ne sont donc pas fiables à ce niveau de détail ; les totaux le sont.")
+  "restants à des déclarants seuls sans la case T [H] ; elle est désormais dans le scénario central. Seule, elle déplace le barème de −0,04 point. Le quotient familial tombe de "
+  f"{fr(RES['ancien']['qf'])} à {fr(RES['central']['qf'])} Md€ et la franchise de {fr(-RES['ancien']['franchise'])} à "
+  f"{fr(-RES['central']['franchise'])} Md€. Les résultats par type de famille (gains et pertes des "
+  "couples avec un, deux ou trois enfants) restent fragiles à ce niveau de détail ; les totaux le sont moins.")
 p()
 (OUT / "ircsg7_assiette.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 json.dump(dict(tableau=T.to_dict(orient="records"), concentration=dict(dgfip_impot_hors_bareme=CONC_DGFIP, **CONC),
