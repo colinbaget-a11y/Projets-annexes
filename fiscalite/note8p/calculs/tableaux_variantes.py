@@ -43,8 +43,8 @@ table("tab6", "Variantes du nouvel impôt sur le revenu, à recettes constantes 
       "ccc rrX", R,
       f"Source : calculs des auteurs (modèle de foyers calé sur les déclarations de 2024). En gras : scénario central"
       f" (franchise de {IR['franchise']:.0f} € par enfant). Coût : ce que la variante coûte (+) ou rapporte ($-$) au barème"
-      " central, à comportements inchangés. Barème : points ajoutés (+) ou retirés ($-$) aux taux jusqu'à 3,5 Smic"
-      " (moitié au point suivant) pour garder la recette ; le taux maximal de 48~\\% ne bouge pas. Seuils : 1, 1,5, 2 et"
+      " central, à comportements inchangés. Barème : points ajoutés (+) ou retirés ($-$) aux taux jusqu'à 2 Smic"
+      " (moitié à 3,5 Smic) pour garder la recette ; le taux maximal de 48~\\% ne bouge pas. Seuils : 1, 1,5, 2 et"
       " 3,5 Smic. Quotient familial : une demi-part par enfant chez le parent qui gagne le plus, avantage plafonné comme"
       " aujourd'hui, sans quotient conjugal.", "tab:t6")
 
