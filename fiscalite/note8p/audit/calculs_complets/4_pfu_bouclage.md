@@ -1,5 +1,7 @@
 # 4. PFU à 30 % et bouclage annuel (scénario central)
 
+> **Avertissement (16 décembre 2026).** Ce fichier décrit le chiffrage du commit `a1bd33b`, c'est-à-dire l'ancien scénario foncier : taxe nationale calibrée sur 15 Md€ et droits de mutation divisés par deux. Le scénario central est désormais une taxe de 0,5 % de la valeur du sol (28,5 Md€ après capitalisation) avec suppression intégrale des droits, chiffrée selon trois calendriers. Les calculs à jour sont dans `note8p/calculs/foncier6_calendriers.py` (`sorties/foncier6.json`), `foncier3_calculs.py` et `bouclage4.py`. Le résumé, les conventions et la façon de transposer les effets de ce fichier sont dans `note8p/POUR_CORENTIN.md`. Les parties IR-CSG, IS et PFU restent valables, sauf le solde d'ensemble (+4,7 en 2032 et +8,9 à terme au lieu de +0,2 et +4,8).
+
 Fichier généré par `audit/calculs_complets/generer_4_pfu_bouclage.py` à partir de `sorties/*.json`. Unité : Md€ de 2025 (AREF = 2025, G = 0.03, K25 = (1+G)^(AREF−2025) = 1). Années = années d'encaissement.
 
 ## 4.1 PFU ramené à 30 % (`calculs/pfu_options.py`, 30 lignes)

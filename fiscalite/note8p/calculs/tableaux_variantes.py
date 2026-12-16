@@ -56,7 +56,9 @@ for k, v in FO["variantes"].items():
              + f(v["taux_sol"], 3, False) + r"~\% & " + f"{v['moyenne_logement']:.0f}" + " & "
              + f(a["2032"]["net"]) + " & " + f(v["E_avec_deductibilite"], 1, False) + " (" + f(v["taux_avec_deductibilite"], 3, False)
              + r"~\%) \\")
-table("tab7", "Baisse des droits de mutation et taxe sur le sol qui la finance (Md€ de 2025)",
+# Scénario du 16/12/2026 : le tableau 7 de la note est désormais écrit par foncier6_calendriers.py (trois
+# calendriers) ; l'ancien tableau (baisse partielle des droits) reste disponible sous le nom tab7_variantes_dmto.
+table("tab7_variantes_dmto", "Baisse des droits de mutation et taxe sur le sol qui la finance (Md€ de 2025)",
       r"\textbf{Baisse des droits} & \textbf{Coût} & \textbf{Taxe sur le sol} & \textbf{Taux} & \textbf{€ par logement}"
       r" & \textbf{Solde 2032} & \textbf{Si la taxe est déductible}",
       "lrrrrrX", R,
@@ -65,7 +67,7 @@ table("tab7", "Baisse des droits de mutation et taxe sur le sol qui la finance (
       " valeur du sol après la baisse de valeur que la taxe provoque. € par logement : hausse moyenne de la taxe des"
       " logements des ménages. Dernière colonne : taxe nécessaire si elle est déductible du bénéfice des entreprises et"
       " des revenus fonciers. Le solde de 2032 reste légèrement négatif à cause du report de paiement offert aux"
-      " propriétaires modestes.", "tab:t7")
+      " propriétaires modestes.", "tab:t7b")
 
 # ---------------------------------------------------------------- IS
 ANS = ["2029", "2030", "2031", "2032", "2035", "2040"]
@@ -89,4 +91,4 @@ table("tab8", "Réforme de l'impôt sur les sociétés selon le taux de déducti
       " calculs des auteurs. Années d'encaissement, réforme votée pour les exercices 2028 et suivants. Déduction : 25~\\%"
       " la première année, 50~\\% la deuxième, puis 50 ou 100~\\% ; logiciels acquis inclus. Le recentrage du crédit"
       " d'impôt recherche, compté en partie III, n'est pas repris.", "tab:t8")
-print("tab6, tab7, tab8 écrits")
+print("tab6, tab7_variantes_dmto, tab8 écrits")

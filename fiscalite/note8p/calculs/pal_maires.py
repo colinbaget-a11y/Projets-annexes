@@ -1,6 +1,6 @@
 """« Pour aller plus loin », piste 1 : ce que rapporte un logement neuf à sa commune, aujourd'hui et après la réforme
-foncière (scénario central B_E10 : part communale à double taux, sol taxé 4 fois plus que le bâti, à recette communale
-constante ; taxe nationale de 10 Md€ sur le seul sol, qui ne va pas à la commune).
+foncière (scénario central de parametres.json : part communale à double taux, sol taxé 4 fois plus que le bâti, à
+recette communale constante ; taxe nationale de 0,5 % sur le seul sol, qui ne va pas à la commune).
 
 Taux moyens (taxe / valeur vénale) lus dans sorties/foncier3.json : aujourd'hui, taxe foncière du bloc communal sur
 les logements ≈ 0,358 % de la valeur, sol et bâti confondus ; après réforme, part communale 0,569 % du sol et 0,142 % du
@@ -18,7 +18,7 @@ from pathlib import Path
 
 N8 = Path(__file__).resolve().parents[1]
 F3 = json.loads((N8 / "sorties" / "foncier3.json").read_text(encoding="utf-8"))
-TX = F3["scenarios"]["B_E10"]["taux"]
+TX = F3["scenarios"][json.loads((N8 / "parametres.json").read_text(encoding="utf-8"))["scenario_foncier"]]["taux"]   # scénario central
 T0 = F3["g6"]["aujourdhui"]["t_sol"] / 100            # 0,358 %
 TC_SOL, TC_BATI, TN_SOL = TX["tc_sol"] / 100, TX["tc_bati"] / 100, TX["tn_sol"] / 100
 T_NU = 0.0008

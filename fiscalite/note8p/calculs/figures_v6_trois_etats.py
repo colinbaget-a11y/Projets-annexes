@@ -2,15 +2,17 @@
 
 g14_menages : impôt mensuel (impôt sur le revenu, CSG, CRDS aujourd'hui ; nouvel impôt demain) de cinq ménages médians.
   - Aujourd'hui : OpenFisca-France 176.1, droit des revenus 2025 (sorties/cas_medians_of.csv, calculs/cas_medians_of.py).
-  - Réforme « froide » : fusion et barème lissé, impôt individuel, sans franchise par enfant ; taux des repères 0 à 3,5 Smic
-    abaissés uniformément pour que la recette égale celle de notre réforme (même modèle de foyers).
-  - Notre réforme : barème final (sorties/ircsg4.json), franchise de 6 000 € par enfant chez le parent qui gagne le plus.
+  - Réforme « froide » : fusion et barème lissé, impôt individuel, sans franchise par enfant ; taux abaissés à recette
+    égale selon la variante de ircsg8 (sans franchise, avec forfait, sans quotient : −1,2 point jusqu'à 2 Smic, moitié
+    à 3,5 Smic).
+  - Notre réforme : barème final (sorties/ircsg4.json), franchise de 4 700 € par enfant (parametres.json) chez le
+    parent qui gagne le plus.
   Forfait de 500 € déduit de chaque salaire dans les deux réformes.
 g15_foncier : prélèvements immobiliers, Md€ par an (droits de mutation, taxe foncière sur le bâti, sur le sol, taxe
   nationale sur le sol). Aujourd'hui : taxe foncière répartie entre sol et bâti au prorata de leur valeur (convention :
-  taux unique sur la valeur totale) ; réforme naïve : droits divisés par deux, financés par une hausse uniforme de la taxe
-  foncière actuelle ; notre réforme : taux communal à deux taux à recette communale inchangée + taxe nationale sur le sol
-  (sorties/foncier3.json, montants nationaux du scénario B_E15 ; taxe communale inchangée).
+  taux unique sur la valeur totale) ; réforme naïve : droits supprimés, financés par une hausse uniforme de la taxe
+  foncière actuelle ; notre réforme : taxe communale à deux taux (sol = 4 × bâti) à recette communale inchangée + taxe
+  nationale de 0,5 % sur le sol (sorties/foncier3.json, scénario central de parametres.json).
 g16_seuil : rendement avant impôt minimal pour qu'une machine neuve financée sur fonds propres soit rentable, quand
   l'actionnaire exige 5 % réels (convention Devereux-Griffith, sorties/is3.json : taux_effectifs).
 """
@@ -32,14 +34,13 @@ S_ = D / "sorties"
 J = json.loads((S_ / "ircsg4.json").read_text(encoding="utf-8"))
 P0, T = J["bareme"]["points"], J["bareme"]["taux"]
 S_FIN = N.continu(P0, T)
-O6, O0 = N.options(6000.0), N.options(0.0)
-W = np.array([1, 1, 1, 1, 1, 0.0])
-cible = N.recette(S_FIN, O6)
-lo, hi = -0.05, 0.05
-for _ in range(45):
-    m = (lo + hi) / 2
-    lo, hi = (m, hi) if N.recette(N.continu(P0, list(np.array(T) - m * W)), O0) > cible else (lo, m)
-BAISSE_NAIF = (lo + hi) / 2
+FR = json.loads((D / "parametres.json").read_text(encoding="utf-8"))["franchise_enfant"]
+O6, O0 = N.options(FR), N.options(0.0)      # O6 : franchise du scénario central (4 700 €), nom historique conservé
+# Réforme « froide » = variante sans franchise, avec forfait, sans quotient familial de ircsg8 (même profil de baisse
+# que le tableau des variantes : points entiers jusqu'à 2 Smic, moitié à 3,5 Smic, plafond inchangé)
+_V = json.loads((S_ / "ircsg8.json").read_text(encoding="utf-8"))["variantes"]["franchise_non__forfait_oui__qf_non"]
+W = np.array([1.0, 1.0, 1.0, 1.0, 0.5, 0.0])
+BAISSE_NAIF = -_V["deplacement_points"] / 100
 S_NAIF = N.continu(P0, list(np.array(T) - BAISSE_NAIF * W))
 FORFAIT = 500.0
 
@@ -91,24 +92,26 @@ sauver(fig, "g14_menages",
        "Salaire médian : 2 183 € net par mois (secteur privé, 2023, Insee), soit 33 100 € brut par an ; pension médiane :"
        " 1 500 € brut par mois, ordre de grandeur (la DREES publie la moyenne, 1 666 € brut fin 2023, pas la médiane) ;"
        " enfants de 7 et 10 ans ; aucune niche. Fusion et lissage sans franchise : même barème continu, impôt individuel,"
-       f" taux abaissés de {_fr(100 * BAISSE_NAIF, 1)} point à recette égale. Forfait de 500 € par salaire dans les deux"
+       f" taux abaissés de {_fr(100 * BAISSE_NAIF, 1)} point jusqu'à 2~Smic (moitié à 3,5~Smic) à recette égale (tableau des variantes). Forfait de 500 € par salaire dans les deux"
        " réformes.")
 
 # ------------------------------------------------------------------ g15 foncier
 F = json.loads((S_ / "foncier3.json").read_text(encoding="utf-8"))
-sc = F["scenarios"]["B_E10"]["taux"]
+SCF = json.loads((D / "parametres.json").read_text(encoding="utf-8"))["scenario_foncier"]
+sc = F["scenarios"][SCF]["taux"]
 A = F["assiette"]
 dmto = F["dmto_total"]
 com_sol = sc["tc_sol"] / 100 * sc["sol_apres"]
 com_bati = sc["tc_bati"] / 100 * A["bati"]
 com = com_sol + com_bati
 part_sol = A["sol"] / (A["sol"] + A["bati"])
-nat = F["scenarios"]["B_E10"]["E"]
+nat = F["scenarios"][SCF]["E"]
 nat = float(json.loads((D / "parametres.json").read_text(encoding="utf-8"))["scenario_foncier"].split("_E")[1])
+XD = F["scenarios"][SCF].get("x_dmto", 0.5)             # part des droits supprimée (1 dans le scénario central)
 ETATS = [("Aujourd'hui", dmto, com * (1 - part_sol), com * part_sol, 0.0),
-         ("Naïve :\ntaxe\nfoncière\nrelevée", dmto / 2, (com + nat) * (1 - part_sol),
+         ("Naïve :\ntaxe\nfoncière\nrelevée", dmto * (1 - XD), (com + nat) * (1 - part_sol),
           (com + nat) * part_sol, 0.0),
-         ("Notre\nréforme :\ntaxe sur\nle sol", dmto / 2, com * (1 - part_sol), com * part_sol, nat)]
+         ("Notre\nréforme :\ntaxe sur\nle sol", dmto * (1 - XD), com_bati, com_sol, nat)]
 COUL = [("Droits de mutation", "#6b6b6b"), ("Taxe foncière : bâti", NAIF), ("Taxe foncière : sol", HAUSSE),
         ("Taxe nationale sur le sol", "#7a3a12")]
 fig, ax = plt.subplots(figsize=(DEMI, 2.9))
@@ -125,16 +128,16 @@ for i, (lab, *vals) in enumerate(ETATS):
 ax.set_xticks(x)
 ax.set_xticklabels([e[0] for e in ETATS], fontsize=7)
 ax.set_ylabel("Md€ par an", fontsize=7.4)
-ax.set_ylim(0, 75)
+ax.set_ylim(0, 85)
 ax.legend(handles=[Patch(color=c, label=n) for n, c in COUL], fontsize=6.8, loc="upper center", bbox_to_anchor=(0.45, -0.42), ncol=2)
 axes(ax)
 sauver(fig, "g15_foncier",
-       "calculs des auteurs (note8p/calculs/foncier3_calculs.py, taxe nationale de 15 Md€) ; DVF ; comptes de patrimoine (Insee).",
-       "Droits de mutation à titre onéreux de 2025 ; taxe foncière communale à recette inchangée, répartie aujourd'hui"
-       " entre sol et bâti au prorata de leur valeur (convention : taux unique sur la valeur totale du bien). Réforme"
-       " naïve : la même hausse porte sur la taxe actuelle, bâti compris. Notre réforme : taxe communale inchangée, plus une"
-       " taxe nationale d'environ 0,24 % sur la seule valeur du sol."
-       " Montants arrondis au milliard ; hors report de paiement et déductibilité.")
+       f"calculs des auteurs (note8p/calculs/foncier3_calculs.py, taxe nationale de {_fr(nat, 1)} Md€) ; DVF ; comptes de patrimoine (Insee).",
+       "Droits de mutation à titre onéreux de 2025 au taux permanent ; taxe foncière communale à recette inchangée,"
+       " répartie aujourd'hui entre sol et bâti au prorata de leur valeur (convention : taux unique sur la valeur totale"
+       " du bien). Réforme naïve : droits supprimés et la même recette obtenue en relevant la taxe actuelle, bâti compris."
+       f" Notre réforme : taxe communale en deux parts, le sol taxé quatre fois plus que le bâti, plus une taxe nationale de"
+       f" {_fr(100 * sc['tn_sol'] / 100, 1)} % sur la seule valeur du sol. Montants arrondis au milliard ; hors report de paiement et déductibilité.")
 
 # ------------------------------------------------------------------ g16 seuil de rentabilité
 TE = json.loads((S_ / "is3.json").read_text(encoding="utf-8"))["taux_effectifs"]
@@ -183,9 +186,10 @@ SOL, BATI = G6["sol"], G6["bati"]
 t0 = G6["aujourdhui"]["t_sol"] / 100                       # taxe actuelle, taux unique sur la valeur totale (convention)
 k_naif = (com + nat) / com
 tn = F["scenarios"][json.loads((D / "parametres.json").read_text(encoding="utf-8"))["scenario_foncier"]]["taux"]["tn_sol"] / 100
+G6R = G6[SCF]                                             # taxe communale à double taux + taxe nationale (foncier3)
 CASG = [("Aujourd'hui", t0 * SOL, t0 * (SOL + BATI)),
         ("Naïve :\ntaxe foncière\nrelevée", k_naif * t0 * SOL, k_naif * t0 * (SOL + BATI)),
-        ("Notre réforme :\ntaxe sur\nle sol", t0 * SOL + tn * SOL, t0 * (SOL + BATI) + tn * SOL)]
+        ("Notre réforme :\ntaxe sur\nle sol", G6R["nu"], G6R["bati"])]
 fig, ax = plt.subplots(figsize=(DEMI, 2.9))
 for i, (lab, nu, ba) in enumerate(CASG):
     ax.bar(i - 0.2, nu, width=0.38, color=HAUSSE, zorder=2)
@@ -198,7 +202,7 @@ for i, (lab, nu, ba) in enumerate(CASG):
 ax.set_xticks(range(3))
 ax.set_xticklabels([c[0] for c in CASG], fontsize=7)
 
-ax.set_ylim(0, 4300)
+ax.set_ylim(0, 5300)
 ax.set_ylabel("Impôt foncier annuel, €", fontsize=7)
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: _fr(v)))
 ax.legend(handles=[Patch(color=HAUSSE, label="Terrain de 200 000 € vide"),
@@ -209,6 +213,7 @@ axes(ax)
 sauver(fig, "g17_construire", "calcul illustratif des auteurs (note8p/calculs/figures_v6_trois_etats.py).",
        f"Aujourd'hui : {_fr(100 * t0, 2)} % de la valeur totale du bien (taxe foncière rapportée à la valeur des logements,"
        f" 2025 ; un terrain nu paie aujourd'hui la taxe sur le non-bâti, souvent plus basse). Réforme naïve : la même recette"
-       f" de 15 Md€ obtenue en relevant la taxe actuelle (+{_fr(100 * (k_naif - 1))} %). Notre réforme : taxe nationale de"
-       f" {_fr(100 * tn, 2)} % sur la seule valeur du sol.")
+       f" de {_fr(nat, 1)} Md€ obtenue en relevant la taxe actuelle (+{_fr(100 * (k_naif - 1))} %). Notre réforme : taxe"
+       f" communale à recette inchangée en deux parts ({_fr(G6R['t_sol'] - 100 * tn, 2)} % du sol, {_fr(G6R['t_bati'], 2)} %"
+       f" du bâti en moyenne), plus une taxe nationale de {_fr(100 * tn, 1)} % sur la seule valeur du sol.")
 print("g17", [(c[0].split(chr(10))[0], round(c[1]), round(c[2]), round(c[2] - c[1])) for c in CASG])

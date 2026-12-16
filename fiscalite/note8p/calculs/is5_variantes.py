@@ -8,8 +8,12 @@ la convention « toutes les réformes démarrent en 2028 » par un simple décal
   - déduction immédiate (équipements et logiciels) : premier exercice 2029 dans is4 -> 2028 (série avancée d'un an) ;
   - fin du taux réduit : premier exercice 2027 dans is4 -> 2028 (série retardée d'un an) ;
   - crédits d'impôt culture et revalorisation des déficits : démarrent déjà sur l'exercice 2028, inchangés.
-Le décalage conserve chaque montant en euros de 2025 (une année de croissance en plus ou en moins est négligée : à
-3 % près sur la ligne décalée). « À terme » = 2040, comme le tableau 1.
+Crédits culture : série propre (is3.json, niches_paquet.credits_culture, exercice N encaissé en N+1) × facteur prudent
+0,75, et non plus une part fixe (poids 2026) de la série des quatre niches, dont les profils diffèrent (correction du
+16/12/2026). Déficits : la montée en charge de pal.json est indexée par exercice ; l'économie d'impôt est encaissée
+l'année suivante (exercice N -> caisse N+1, correction du 16/12/2026).
+Le décalage conserve chaque montant en euros de 2025 ; il est exact (vérifié : la déduction décalée égale la série
+native « départ 2028 » de is3.json, ramenée en euros de 2025, à 0,001 Md€ près). « À terme » = 2040, comme le tableau 1.
 À la fin, is4 est relancé avec la valeur de parametres.json pour que is4.json reste celui du scénario retenu.
 """
 import json
@@ -50,10 +54,10 @@ def lignes(c):
     for a in ANS:
         x = c[str(a)]
         out[a] = dict(taux_reduit=x["is_fin_taux_reduit_prudent"] / D(a),
-                      culture=PART_NICHES * x["is_niches_rendement_prudent_realisable"] / D(a),
+                      culture=F["credits_culture"] * NP["credits_culture"]["serie"].get(str(a - 1), 0.0) / D(a),
                       deduction=(x["is_deduction_50_depart_2029"] + x["is_reinvest_logiciels_acquis"]
                                  + x["is_reinvest_deduction_75_puis_100"]) / D(a),
-                      deficits=-K25 * DEF.get(a, PAL["central"] if a >= 2032 else 0.0))
+                      deficits=-K25 * DEF.get(a - 1, PAL["central"] if a - 1 >= 2032 else 0.0))
     return out
 
 
@@ -94,7 +98,8 @@ md += ["## Revalorisation des déficits reportables : à quoi elle sert, ce qu'e
        f" (hypothèse : 25 Md€ mesurés en 2007-2010, non publiés depuis) et un âge moyen de 4 ans à l'imputation"
        f" (hypothèse), 25 % × 32 × {(1+i)**4-1:.3f} = {PAL['central']:.2f} Md€ par an en régime permanent ; de"
        f" {PAL['grille']['C25_a2']:.1f} à {PAL['grille']['C40_a6']:.1f} Md€ selon ces deux paramètres. Seuls les"
-       " déficits nés à partir de 2028 sont revalorisés : le coût monte de 2029 à 2032.", ""]
+       " déficits nés à partir de 2028 sont revalorisés ; l'économie d'impôt est encaissée l'année qui suit l'exercice :"
+       " le coût monte de 2030 à 2033.", ""]
 
 lance(None)   # rétablit is4.json pour le scénario de parametres.json
 (S / "is5.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

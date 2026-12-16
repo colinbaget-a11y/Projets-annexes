@@ -49,8 +49,9 @@ F32, FC = fon("2032"), fon(CR)
 ir, csg, crds = I["irpp_avant_credits"] + I["irpp_credits_imputes"] + I["irpp_credits_restitues"], I["csg"], I["crds"]
 tf, dm = I["taxe_fonciere"], I["dmto_collectivites"]
 is_ = I["is_avant_credits"] + I["is_credits_imputes"] + I["is_credits_restitues"]
-dm_perm = -2 * FC["dmto"]                       # droits au taux permanent (hors majoration temporaire de 2025-2028)
-apres = {"ir": ir + csg + crds, "tf": tf, "sol": FC["sol"], "dm": dm_perm / 2, "is": is_ + sum(ISC.values()) - ISC["pertes"] + ISC["pertes"]}
+F3J = L("foncier3.json")
+dm_perm = F3J["dmto_total"]                     # droits au taux permanent (hors majoration temporaire de 2025-2028)
+apres = {"ir": ir + csg + crds, "tf": tf, "sol": FC["sol"], "dm": dm_perm + FC["dmto"], "is": is_ + sum(ISC.values()) - ISC["pertes"] + ISC["pertes"]}
 s32 = {"ir": 0.0, "fon": sum(F32.values()), "is": sum(IS32.values()), "pfu": B["2032"]["pfu_30"]}
 scr = {"ir": 0.0, "fon": sum(FC.values()), "is": sum(ISC.values()), "pfu": B[CR]["pfu_30"]}
 assert abs(sum(s32.values()) - B["2032"]["solde"]) < 0.01 and abs(sum(scr.values()) - B[CR]["solde"]) < 0.01
@@ -72,7 +73,7 @@ R.append(r"\textbf{2. Fiscalité foncière} & \textbf{" + f(tf + dm) + "} & \\te
 R.append(r"\quad Taxe foncière communale (sol et bâti) & " + f(tf) + " & " + f(apres["tf"]) + r" & 0,0 & 0,0 \\")
 R.append(r"\quad Taxe nationale sur la valeur du sol & 0,0 & " + f(apres["sol"]) + " & " + f(F32["sol"], 1) + " & " + f(FC["sol"], 1) + r" \\")
 R.append(r"\quad Droits de mutation à titre onéreux & " + f(dm) + " & " + f(apres["dm"]) + " & " + f(F32["dmto"], 1) + " & " + f(FC["dmto"], 1) + r" \\")
-R.append(r"\quad Déductibilité de la taxe sur le sol, calendrier & & & " + f(F32["autres"], 1) + " & " + f(FC["autres"], 1) + r" \\")
+R.append(r"\quad Déductibilité de la taxe sur le sol, report de paiement & & & " + f(F32["autres"], 1) + " & " + f(FC["autres"], 1) + r" \\")
 R.append(r"\textbf{3. Impôt sur les sociétés} & \textbf{" + f(is_) + "} & \\textbf{" + f(apres["is"]) + "} & \\textbf{" + f(s32["is"], 1) + "} & \\textbf{" + f(scr["is"], 1) + r"} \\")
 R.append(r"\textbf{4. Prélèvement forfaitaire unique ramené de 31,4 à 30~\%} & & & \textbf{" + f(s32["pfu"], 1) + "} & \\textbf{" + f(scr["pfu"], 1) + r"} \\")
 R.append(r"\midrule \textbf{Total} & \textbf{" + f(rec_tot) + "} & \\textbf{" + f(apr_tot) + "} & \\textbf{" + f(sum(s32.values()), 1) + "} & \\textbf{" + f(sum(scr.values()), 1) + r"} \\")
@@ -83,7 +84,7 @@ def table(nom, titre, entete, cols, lignes, source, label):
            r"\caption{" + titre + r"}\label{" + label + "}\n"
            r"\begin{tabularx}{\linewidth}{@{}" + cols + "@{}}\n\\toprule\n" + entete + r" \\" "\n\\midrule\n"
            + "\n".join(re.sub(r"(?<!\\)\s?%", r"~\\%", x) for x in lignes) + "\n\\bottomrule\n\\end{tabularx}\n"
-           r"\par\vspace{2pt}{\raggedright\scriptsize\color{gris}" + source + r"\par}" "\n\\end{table}\n")
+           r"\par\vspace{2pt}{\raggedright\scriptsize\color{gris}" + re.sub(r"(?<!\\)\s?%", r"~\\%", source) + r"\par}" "\n\\end{table}\n")
     (T / f"{nom}.tex").write_text(txt, encoding="utf-8")
 
 
@@ -119,17 +120,26 @@ table("tab2", "Composantes du nouvel impôt sur le revenu (Md€ de 2025, 2032 e
       " comportements : l'ordre change la taille de chaque ligne, pas le total. Statut : DED, déduit d'une donnée"
       " observée ; CAL, calé (ici sur la neutralité par rapport au droit de 2032) ; HYP, paramètre choisi.", "tab:t2")
 
-R3 = [("Taxe nationale sur la valeur du sol (taux de " + f(100 * L("foncier3.json")["scenarios"][P["scenario_foncier"]]["taux"]["tn_sol"] / 100, d=2) + " %)", F32["sol"], FC["sol"], "HYP"),
-      ("Déductibilité de la taxe sur le sol, calendrier de recouvrement", F32["autres"], FC["autres"], "DED"),
-      ("Droits de mutation divisés par deux", F32["dmto"], FC["dmto"], "OBS"),
+_TRC = F3J["calendriers"][P["foncier"]["calendrier_central"]]
+_ded = lambda an: _TRC[an]["deductibilite_is_ir"]  # noqa: E731
+_rep = lambda an: _TRC[an]["report_paiement"] + _TRC[an]["calendrier_ventes"]  # noqa: E731
+assert abs(_ded("2032") + _rep("2032") - F32["autres"]) < 0.01 and abs(_ded(CR) + _rep(CR) - FC["autres"]) < 0.01
+_SC = F3J["scenarios"][P["scenario_foncier"]]
+R3 = [("Taxe nationale sur la valeur du sol (taux de " + f(_SC["taux"]["tn_sol"], d=1) + " %)", F32["sol"], FC["sol"], "HYP"),
+      ("Suppression des droits de mutation immobiliers", F32["dmto"], FC["dmto"], "OBS"),
+      ("Déductibilité de la taxe (bénéfices des entreprises, revenus fonciers)", _ded("2032"), _ded(CR), "DED"),
+      ("Report de paiement des propriétaires modestes", _rep("2032"), _rep(CR), "HYP"),
       ("Taxe communale sur la valeur de marché, en deux parts", 0.0, 0.0, "HYP")]
 R3 = [f"{a} & {f(x, True)} & {f(y, True)} & {s} \\\\" for a, x, y, s in R3] + [
     r"\midrule \textbf{Solde public} & \textbf{" + f(sum(F32.values()), True) + "} & \\textbf{" + f(sum(FC.values()), True) + r"} & \\"]
 table("tab3", "Composantes de la réforme foncière (Md€ de 2025)",
       r"\textbf{Composante} & \textbf{2032} & \textbf{À terme} & \textbf{Statut}", "Xrrc", R3,
       "Source : valeurs foncières des ventes (DVF), comptes de patrimoine de l'Insee ; droits de mutation au taux"
-      " permanent, 16,1 Md€ en 2025 (OFGL, DGFiP) ; calculs des auteurs. Assiette du sol : 6\\,156 Md€ après la baisse"
-      " de valeur que provoque la taxe (construite, non observée). La taxe communale garde sa recette de 2025.", "tab:t3")
+      " permanent, 16,1 Md€ en 2025 (OFGL, DGFiP) ; calculs des auteurs. Calendrier rapide (trois paliers, 2028-2030)."
+      " Recette : 0,5 % de la valeur du sol après la baisse que provoque la taxe, " + f"{_SC['taux']['sol_apres']:,.0f}".replace(",", "\\,")
+      + " Md€ au lieu de " + f"{F3J['assiette']['sol']:,.0f}".replace(",", "\\,") + " (construite, non observée). Le coût du"
+      " report de paiement s'éteint à mesure que les sommes reportées sont remboursées, à la vente ou à la succession"
+      " (0,3 Md€ en 2050). La taxe communale garde sa recette de 2025.", "tab:t3")
 
 c32 = IS4["2032"]["is_cir_suppression_statique"] / (1 + G) ** 7
 R4 = [("Fin du taux réduit de 15 % des petites entreprises", IS32["taux_reduit"], ISC["taux_reduit"], "DED"),

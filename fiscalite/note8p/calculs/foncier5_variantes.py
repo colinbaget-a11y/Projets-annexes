@@ -36,6 +36,9 @@ SOL, BATI, REC_COMM, NLOG, CHAMP = fc.SOL_TOT, fc.BATI_TOT, fc.REC_COMM, fc.NLOG
 PHI, I_REP, H_REP, ELIG, RECOURS, DED_IS, DED_BAIL = (fc.PHI, fc.I_REP, fc.H_REP, fc.ELIG, fc.RECOURS,
                                                        fc.DED_IS, fc.DED_BAIL)
 ANS = list(range(2027, 2041))
+# Montants en Md€ de 2025 (divisés par 1,03 par an) : une créance qui porte un intérêt nominal de 3 % reste constante
+# dans cette unité ; le facteur d'intérêt du report est donc (1 + intérêt nominal) / (1 + croissance nominale) = 1.
+FAC_REP = (1 + I_REP) / (1 + json.loads((N8 / "parametres.json").read_text(encoding="utf-8"))["croissance_nominale"])
 DEBUT, N = json.loads((N8 / "parametres.json").read_text(encoding="utf-8")).get("annee_depart_reformes", 2028), 3
 
 # hausses (Md€) des propriétaires occupants et des bailleurs en fonction de E, architecture B (foncier3.json)
@@ -60,8 +63,8 @@ def trajectoire(E, x, deduc):
         d_pts = 100 * (tx[a - 1] - tx[a])
         cal = -PHI * d_suiv * D_FR * tx[a] / T + PHI * d_pts * D_FR * tx[a] / T
         nouveau = ELIG * RECOURS * po * f
-        remb = H_REP * stock * (1 + I_REP)
-        stock = stock * (1 + I_REP) + nouveau - remb
+        remb = H_REP * stock * FAC_REP
+        stock = stock * FAC_REP + nouveau - remb
         rep = -(nouveau - remb)
         ded = -pas.get(a - 1, 0.0) * (DED_IS * E * PARTS["B"]["entr_is"] + DED_BAIL * bail) if deduc else 0.0
         out[a] = dict(taxe_sol=tf, dmto=dm, calendrier_ventes=cal, report_paiement=rep, deductibilite=ded,

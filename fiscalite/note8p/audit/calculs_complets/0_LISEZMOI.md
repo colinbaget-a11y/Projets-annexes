@@ -1,5 +1,7 @@
 # Dossier de calcul complet : « Taxer mieux plutôt que davantage » (Robert de Sorbon), partie fiscale
 
+> **Avertissement (16 décembre 2026).** Ce fichier décrit le chiffrage du commit `a1bd33b`, c'est-à-dire l'ancien scénario foncier : taxe nationale calibrée sur 15 Md€ et droits de mutation divisés par deux. Le scénario central est désormais une taxe de 0,5 % de la valeur du sol (28,5 Md€ après capitalisation) avec suppression intégrale des droits, chiffrée selon trois calendriers. Les calculs à jour sont dans `note8p/calculs/foncier6_calendriers.py` (`sorties/foncier6.json`), `foncier3_calculs.py` et `bouclage4.py`. Le résumé, les conventions et la façon de transposer les effets de ce fichier sont dans `note8p/POUR_CORENTIN.md`. Les parties IR-CSG, IS et PFU restent valables, sauf le solde d'ensemble (+4,7 en 2032 et +8,9 à terme au lieu de +0,2 et +4,8).
+
 Destinataire : un relecteur (humain ou IA) qui doit pouvoir refaire chaque chiffre de la note. La lisibilité est
 sacrifiée à l'exhaustivité. Le code fait foi ; chaque formule renvoie à `fichier:ligne` (chemins relatifs à
 `fiscalite/note8p/` sauf mention contraire). Les annexes LaTeX (`annexes/annexe_*.tex`) et `audit/audit_chiffrages.tex`

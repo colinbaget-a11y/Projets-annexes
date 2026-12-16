@@ -47,11 +47,18 @@ TAU0, REC_COMM = fc.TAU0, fc.REC_COMM
 B_I, COMM, TC_COM, PO, LOC = fc.B_I, fc.COMM, fc.TC_COM, fc.PO, fc.LOC
 PARIS, PARIS_A = fc.PARIS, fc.PARIS_A
 HLM_SOL, HLM_BATI = fc.HLM_SOL, fc.HLM_BATI
-ANS = list(range(2027, 2041))
+ANS = list(range(2027, 2051))   # jusqu'en 2050 : fin de la transition du calendrier C (2047)
 ENVS = [9.0, 10.0, 12.0, 15.0, 18.0]
 ARCHIS = ["A", "B"]
 R = 0.03
-DEBUT = json.loads((N8 / "parametres.json").read_text(encoding="utf-8")).get("annee_depart_reformes", 2029)
+_PAR = json.loads((N8 / "parametres.json").read_text(encoding="utf-8"))
+DEBUT = _PAR.get("annee_depart_reformes", 2029)
+# Scénario central du 16/12/2026 : taxe nationale de 0,5 % du sol, suppression des droits, trois calendriers.
+# Recette après capitalisation : T = S·r·t/(r+t) (même formule que taux() : E = t·(S − E/r)).
+TAUX_SOL, X_DMTO = _PAR["foncier"]["taux_sol_national"], _PAR["foncier"]["part_dmto_supprimee"]
+CALENDRIERS = _PAR["foncier"]["calendriers"]
+E_CENT = round(TAUX_SOL * R * SOL_TOT / (R + TAUX_SOL), 2)
+NOM_CENT = f"B_E{E_CENT:g}"
 
 # Parts de la recette nationale par catégorie de biens, selon l'architecture (biens privés, Insee fin 2025)
 BW = {s: SOL[s] + BATI[s] / K for s in PRIV}
@@ -77,6 +84,9 @@ PART_DMTO_LOG = D_LOG_FR / D_FR
 # Hypothèses de trajectoire (reprises de foncier_calculs.py)
 PHI, I_REP, H_REP, ELIG, RECOURS = fc.PHI, fc.I_REP, fc.H_REP, fc.ELIG, fc.RECOURS
 DED_IS, DED_BAIL = fc.DED_IS, fc.DED_BAIL
+# Montants en Md€ de 2025 (divisés par 1,03 par an) : une créance qui porte un intérêt nominal de 3 % reste constante
+# dans cette unité ; le facteur d'intérêt du report est donc (1 + intérêt nominal) / (1 + croissance nominale) = 1.
+FAC_REP = (1 + I_REP) / (1 + json.loads((N8 / "parametres.json").read_text(encoding="utf-8"))["croissance_nominale"])
 
 
 def qpond(x, q):
@@ -93,9 +103,9 @@ def ratio_decile(num, den):
     return ((W * num).groupby(L.dec_prix).sum() / (W * den).groupby(L.dec_prix).sum()).values
 
 
-def taux(E, archi, r=R, kappa=0.0):
-    """Taux national (sol ; bâti) une fois la valeur du sol ajustée ; ΔS = −(E − κ·ΔDMTO)/r."""
-    s1 = SOL_TOT - (E - kappa * DEMI) / r
+def taux(E, archi, r=R, kappa=0.0, x=0.5):
+    """Taux national (sol ; bâti) une fois la valeur du sol ajustée ; ΔS = −(E − κ·ΔDMTO)/r, ΔDMTO = x·D_FR."""
+    s1 = SOL_TOT - (E - kappa * x * D_FR) / r
     base = s1 + (BATI_TOT / K if archi == "A" else 0.0)
     tn = E / base
     tc = REC_COMM / (s1 + BATI_TOT / K)                  # taux communal moyen sur le sol (bâti : /4)
@@ -147,36 +157,39 @@ def logements(E, archi):
     return r_, dtf
 
 
-def capitalisation(E, archi):
+def capitalisation(E, archi, x=0.5):
     """Ordres de grandeur : baisse de valeur des biens (= du sol, le bâti restant à son coût), r × κ."""
     out = {}
     pm = PARTS[archi]["men_log"]
     for r in (0.03, 0.04):
         for kap in (0.0, 0.5, 1.0):
-            tot = (E - kap * DEMI) / r
-            men = (E * pm - kap * DEMI * PART_DMTO_LOG) / r
+            tot = (E - kap * x * D_FR) / r
+            men = (E * pm - kap * x * D_FR * PART_DMTO_LOG) / r
             out[f"r{int(100*r)}_k{int(100*kap)}"] = dict(
                 tous=tot, pct_sol_prive=100 * tot / SOL_TOT, pct_immobilier_prive=100 * tot / (SOL_TOT + BATI_TOT),
                 menages_logements=men, pct_logements_menages=100 * men / VAL_INSEE_MEN)
     return out
 
 
-def trajectoire(E, archi, lg, debut=DEBUT, n=3):
-    """Table annuelle (caisse). Taxe émise et recouvrée à l'automne de l'année ; droits à la vente ; déductibilité N+1."""
+def trajectoire(E, archi, lg, debut=DEBUT, n=3, x=0.5):
+    """Table annuelle (caisse). Taxe émise et recouvrée à l'automne de l'année ; droits à la vente ; déductibilité N+1.
+    n paliers égaux (taux de la taxe et baisse des droits) ; x = part des droits supprimée. Recette de l'année = E × part
+    atteinte (règle de trois sur la recette finale, assiette déjà ajustée au taux final : borne basse, l'écart avec une
+    capitalisation anticipée année par année est de 4 % au plus, voir foncier6_calendriers.py)."""
     pas = {a: min(max(a - debut + 1, 0), n) / n for a in ANS}
-    tx = {a: T * (1 - 0.5 * pas[a]) for a in ANS}
+    tx = {a: T * (1 - x * pas[a]) for a in ANS}
     tx[ANS[0] - 1] = T
     out, ind, stock = {}, {}, 0.0
     for a in ANS:
         f = pas[a]
         tf = E * f
-        dm = -DEMI * f
+        dm = -x * D_FR * f
         d_suiv = 100 * (tx[a] - tx[a + 1]) if a + 1 in tx else 0.0
         d_pts = 100 * (tx[a - 1] - tx[a])
         cal = -PHI * d_suiv * D_FR * tx[a] / T + PHI * d_pts * D_FR * tx[a] / T
         nouveau = ELIG * RECOURS * lg["hausse_po_fr"] * f
-        remb = H_REP * stock * (1 + I_REP)
-        stock = stock * (1 + I_REP) + nouveau - remb
+        remb = H_REP * stock * FAC_REP
+        stock = stock * FAC_REP + nouveau - remb
         rep = -(nouveau - remb)
         fp = pas.get(a - 1, 0.0)
         ded = -fp * (DED_IS * E * PARTS[archi]["entr_is"] + DED_BAIL * max(lg["hausse_bailleurs_fr"], 0))
@@ -187,11 +200,11 @@ def trajectoire(E, archi, lg, debut=DEBUT, n=3):
     return out, ind
 
 
-def scenario(E, archi, debut=DEBUT, n=3):
+def scenario(E, archi, debut=DEBUT, n=3, x=0.5):
     lg, dtf = logements(E, archi)
-    tr, ind = trajectoire(E, archi, lg, debut, n)
-    return dict(E=E, archi=archi, taux=taux(E, archi), taux_r4=taux(E, archi, r=0.04),
-                taux_k100=taux(E, archi, kappa=1.0), logements=lg, capitalisation=capitalisation(E, archi),
+    tr, ind = trajectoire(E, archi, lg, debut, n, x)
+    return dict(E=E, archi=archi, x_dmto=x, taux=taux(E, archi, x=x), taux_r4=taux(E, archi, r=0.04, x=x),
+                taux_k100=taux(E, archi, kappa=1.0, x=x), logements=lg, capitalisation=capitalisation(E, archi, x),
                 annuel=tr, indicateurs=ind), dtf
 
 
@@ -235,10 +248,12 @@ for a in ARCHIS:
       f" part qui porte sur le bâti {100*pa['bati']:.1f} %")
 
 SC, DTF = {}, {}
-for a in ARCHIS:
-    for E in ENVS + [round(DEMI, 2)]:
-        nom = f"{a}_E{E:g}" if E in ENVS else f"{a}_substitution"
-        SC[nom], DTF[nom] = scenario(E, a)
+LISTE = [(f"{a}_E{E:g}" if E in ENVS else f"{a}_substitution", E, a, 3, 0.5)
+         for a in ARCHIS for E in ENVS + [round(DEMI, 2)]]
+LISTE.append((NOM_CENT, E_CENT, "B", CALENDRIERS[_PAR["foncier"]["calendrier_central"]], X_DMTO))   # scénario central
+for nom, E, a, n_, x_ in LISTE:
+    if True:
+        SC[nom], DTF[nom] = scenario(E, a, n=n_, x=x_)
         s, lg, tx = SC[nom], SC[nom]["logements"], SC[nom]["taux"]
         tr = s["annuel"]
         p(f"[{nom}] taux national {tx['tn_sol']:.3f} % du sol, {tx['tn_bati']:.3f} % du bâti (statique"
@@ -258,6 +273,15 @@ for a in ARCHIS:
           f" {lg['perte_valeur_pct']['plus5']:.0f} %")
         p("   net : " + " ; ".join(f"{an} {tr[an]['net']:+.2f}" for an in (2028, 2029, 2030, 2031, 2032, 2035, 2040))
           + f" ; cumul {sum(v['net'] for v in tr.values()):+.1f}")
+
+# Scénario central : trois calendriers de déploiement (A rapide, B sur 10 ans, C sur 20 ans)
+J["scenario_central"] = dict(nom=NOM_CENT, taux_sol=TAUX_SOL, E=E_CENT, part_dmto_supprimee=X_DMTO,
+                             calendriers=CALENDRIERS, formule="T = S·r·t/(r+t)", S=SOL_TOT, r=R)
+J["calendriers"] = {k: trajectoire(E_CENT, "B", SC[NOM_CENT]["logements"], DEBUT, n_, X_DMTO)[0]
+                    for k, n_ in CALENDRIERS.items()}
+for k, tr in J["calendriers"].items():
+    p(f"[CALENDRIER {k}] net : " + " ; ".join(f"{an} {tr[an]['net']:+.2f}" for an in (2027, 2028, 2030, 2032, 2035, 2037,
+                                                                                    2040, 2045, 2047, 2050)))
 
 # Table demandée : annuel_par_scenario (architecture × enveloppe)
 J["annuel_par_scenario"] = {k: v["annuel"] for k, v in SC.items()}
@@ -291,24 +315,26 @@ p()
 EREC, AREC = 12.0, "B"
 CAS = {}
 PROJ = {r["cle"]: r for r in fc.CAS}
-for a in ARCHIS:
-    for E in ENVS:
+for a, E, x_ in [(a, E, 0.5) for a in ARCHIS for E in ENVS] + [("B", E_CENT, X_DMTO)]:
+    if True:
         tf1, nat = taxe_logements(E, a)
         lst = []
         for r in fc.CAS:
             i = fc.idx(r["commune"], "a" if r["cle"] != "sgdb" else "m")
             k_ = r["prix"] / L.v[i]
             d = float((tf1[i] - L.tf0[i]) * k_)
+            eco = x_ * r["dmto_permanent"]                     # économie de droits : x × droits au taux permanent
             lst.append(dict(cle=r["cle"], prix=r["prix"], dmto_permanent=r["dmto_permanent"], dmto_2026=r["dmto_2026"],
-                            dmto_apres=r["dmto_apres"], economie=r["economie"], tf_actuelle=r["tf_actuelle"],
-                            dtf=d, dtf_nat=float(nat[i] * k_), annees_equivalentes=r["economie"] / d if d > 0 else None,
-                            net_7ans=r["economie"] - d * (1 - (1 + R) ** -7) / R, perte_valeur=-d / R))
+                            dmto_apres=r["dmto_permanent"] - eco, economie=eco, tf_actuelle=r["tf_actuelle"],
+                            dtf=d, dtf_nat=float(nat[i] * k_), annees_equivalentes=eco / d if d > 0 else None,
+                            net_7ans=eco - d * (1 - (1 + R) ** -7) / R, perte_valeur=-d / R))
         i_o = fc.idx("45234", "m")
         k_o = fc.mob["vend"] / L.v[i_o]
         mob = dict(fc.mob, dtf_orleans_quittee=float((tf1[i_o] - L.tf0[i_o]) * k_o),
-                   dtf_sgdb=lst[3]["dtf"])
+                   dtf_sgdb=lst[3]["dtf"], droits_apres=fc.mob["droits_permanent"] * (1 - x_),
+                   economie=fc.mob["droits_permanent"] * x_)
         CAS[f"{a}_E{E:g}"] = dict(projets=lst, mobilite=mob)
-for k in (f"{AREC}_E{EREC:g}", "A_E12", "B_E15", "A_E15", "B_E10"):
+for k in (NOM_CENT, f"{AREC}_E{EREC:g}", "B_E15", "B_E10"):
     p(f"[CAS {k}] " + " ; ".join(f"{x['cle']} {x['prix']:.0f} € : droits −{x['economie']:.0f}, taxe {x['dtf']:+.0f}"
                                  f"/an ({x['annees_equivalentes'] or 0:.0f} ans)" for x in CAS[k]["projets"]))
 J["cas"] = CAS
@@ -316,8 +342,8 @@ J["mobilite_base"] = fc.mob
 
 # ---------------------------------------------------------------------------------------------------- g6 : construire
 g6 = {"sol": 200_000, "bati": 600_000, "aujourdhui": dict(t_sol=100 * TAU0, t_bati=100 * TAU0)}
-for a in ARCHIS:
-    for E in ENVS:
+for a, E in [(a, E) for a in ARCHIS for E in ENVS] + [("B", E_CENT)]:
+    if True:
         tx = SC[f"{a}_E{E:g}"]["taux"]
         g6[f"{a}_E{E:g}"] = dict(t_sol=tx["tc_sol"] + tx["tn_sol"], t_bati=tx["tc_bati"] + tx["tn_bati"])
 for k, v in g6.items():
@@ -327,7 +353,7 @@ for k, v in g6.items():
         v["bati"] = v["nu"] + v["construire"]
 p("[G6] terrain 200 000 €, immeuble 600 000 € : " + " ; ".join(
     f"{k} nu {v['nu']:.0f} €, construire +{v['construire']:.0f} €" for k, v in g6.items()
-    if isinstance(v, dict) and k in ("aujourdhui", "A_E12", "B_E12", "A_E15", "B_E15")))
+    if isinstance(v, dict) and k in ("aujourdhui", "B_E15", NOM_CENT)))
 J["g6"] = g6
 
 # ---------------------------------------------------------------------------------------------------- g10 : sol / PIB
@@ -343,7 +369,7 @@ p(f"[G10] sol sous les bâtiments / PIB : 1998 {s[1998]:.0f} % ; 2007 {s[2007]:.
 # [E] PMC du patrimoine immobilier : 0,7 centime par euro (Arrondel, Lamarche et Savignac, 2015, coupe 2010 ; 1,4 bas
 # du patrimoine à 0,8 haut) ; 5 à 7 centimes aux États-Unis (Mian, Rao et Sufi, 2013). Produit = ordre de grandeur.
 CONSO = {}
-for k in (f"{AREC}_E{EREC:g}", "B_E15", "B_E18", "B_E9", "A_E12"):
+for k in (NOM_CENT, f"{AREC}_E{EREC:g}", "B_E15", "B_E18", "B_E9", "A_E12"):
     cp = SC[k]["capitalisation"]
     CONSO[k] = {kap: dict(perte_menages=cp[f"r3_k{kap}"]["menages_logements"],
                           conso_07=0.007 * cp[f"r3_k{kap}"]["menages_logements"],
