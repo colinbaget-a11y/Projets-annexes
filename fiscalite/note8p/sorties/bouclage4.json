@@ -19,10 +19,10 @@
    "is_net_prudent": 0.9856075671233528,
    "is_revalorisation_deficits": -0.0,
    "ir_financement_externe": 0.0,
-   "pfu_30": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.0,
    "variante_cir_tiers_restant": 0.0,
-   "solde": 0.5166075671233529
+   "solde": -0.6833924328766471
   },
   "2029": {
    "foncier_taxe_sol": 5.0,

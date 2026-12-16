@@ -40,7 +40,7 @@ CRDS fin 2033) ne sont ni comptées ni utilisées. La fusion de l'IR et de la CS
 constante chaque année (les niches supprimées financent la baisse du barème au rythme de leur extinction) ; la ligne
 « baisse supplémentaire » est le financement externe qu'elle reçoit, minimum vieillesse corrigé compris, et net du coût de la revalorisation des déficits reportables de l'impôt sur les sociétés, qu'il finance. Taxe
 nationale sur le sol par tiers en 2029-2031, droits de mutation baissés au même rythme. Déduction immédiate de 50~\% dès
-2030 (25~\% en 2029), logiciels acquis inclus dès 2031 ; le passage à 75 ou 100~\% n'est pas chiffré ici. Prélèvement forfaitaire unique ramené à 30~\% à partir de 2029. Montants en euros de 2026 : séries d'IS déflatées de 3~\% par an, niveaux 2025 (foncier, impôt sur le revenu) majorés de 3~\%. Les
+2030 (25~\% en 2029), logiciels acquis inclus dès 2031 ; le passage à 75 ou 100~\% n'est pas chiffré ici. Prélèvement forfaitaire unique ramené à 30~\% à partir de 2028. Montants en euros de 2026 : séries d'IS déflatées de 3~\% par an, niveaux 2025 (foncier, impôt sur le revenu) majorés de 3~\%. Les
 excédents des premières années, qui viennent de l'IS encaissé avant la montée en charge de la déduction, sont gardés
 comme marge ; le solde est d'au moins 0,58~Md€ chaque année à partir de 2028 (programme
 \texttt{calculs/bouclage4.py}).
