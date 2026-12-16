@@ -1,0 +1,142 @@
+{
+ "cible": 237.6647820839856,
+ "franchise": 4700.0,
+ "points": [
+  0.0,
+  19176.48,
+  28764.72,
+  38352.96,
+  67117.68,
+  163424.6713947556
+ ],
+ "variantes": {
+  "franchise_oui__forfait_oui__qf_non": {
+   "franchise": true,
+   "forfait": true,
+   "quotient_familial": false,
+   "recette_bareme_central": 237.6647820839856,
+   "cout_statique": 0.0,
+   "deplacement_points": 2.8421709430404007e-13,
+   "taux": [
+    1.42,
+    15.42,
+    22.42,
+    28.69,
+    36.31,
+    48.0
+   ]
+  },
+  "franchise_oui__forfait_oui__qf_oui": {
+   "franchise": true,
+   "forfait": true,
+   "quotient_familial": true,
+   "recette_bareme_central": 224.75789862027267,
+   "cout_statique": 12.906883463712944,
+   "deplacement_points": 0.9838743200131718,
+   "taux": [
+    2.4,
+    16.4,
+    23.4,
+    29.67,
+    36.8,
+    48.0
+   ]
+  },
+  "franchise_oui__forfait_non__qf_non": {
+   "franchise": true,
+   "forfait": false,
+   "quotient_familial": false,
+   "recette_bareme_central": 241.31348825662772,
+   "cout_statique": -3.6487061726421075,
+   "deplacement_points": -0.27498152198035086,
+   "taux": [
+    1.15,
+    15.15,
+    22.15,
+    28.41,
+    36.17,
+    48.0
+   ]
+  },
+  "franchise_oui__forfait_non__qf_oui": {
+   "franchise": true,
+   "forfait": false,
+   "quotient_familial": true,
+   "recette_bareme_central": 228.1146557635295,
+   "cout_statique": 9.550126320456116,
+   "deplacement_points": 0.7195686701518867,
+   "taux": [
+    2.14,
+    16.14,
+    23.14,
+    29.4,
+    36.67,
+    48.0
+   ]
+  },
+  "franchise_non__forfait_oui__qf_non": {
+   "franchise": false,
+   "forfait": true,
+   "quotient_familial": false,
+   "recette_bareme_central": 254.21393232736034,
+   "cout_statique": -16.549150243374726,
+   "deplacement_points": -1.19726992716636,
+   "taux": [
+    0.22,
+    14.22,
+    21.22,
+    27.49,
+    35.71,
+    48.0
+   ]
+  },
+  "franchise_non__forfait_oui__qf_oui": {
+   "franchise": false,
+   "forfait": true,
+   "quotient_familial": true,
+   "recette_bareme_central": 235.96241665116273,
+   "cout_statique": 1.7023654328228872,
+   "deplacement_points": 0.12311047869701498,
+   "taux": [
+    1.54,
+    15.54,
+    22.54,
+    28.81,
+    36.37,
+    48.0
+   ]
+  },
+  "franchise_non__forfait_non__qf_non": {
+   "franchise": false,
+   "forfait": false,
+   "quotient_familial": false,
+   "recette_bareme_central": 258.10535061631805,
+   "cout_statique": -20.440568532332435,
+   "deplacement_points": -1.4623033815789197,
+   "taux": [
+    -0.04,
+    13.96,
+    20.96,
+    27.22,
+    35.57,
+    48.0
+   ]
+  },
+  "franchise_non__forfait_non__qf_oui": {
+   "franchise": false,
+   "forfait": false,
+   "quotient_familial": true,
+   "recette_bareme_central": 239.49540147182992,
+   "cout_statique": -1.8306193878443082,
+   "deplacement_points": -0.1309082296896236,
+   "taux": [
+    1.29,
+    15.29,
+    22.29,
+    28.55,
+    36.24,
+    48.0
+   ]
+  }
+ }
+}

@@ -277,7 +277,7 @@ def sched(*paliers):
 
 BASE = sched((2029, 0.25), (2030, 0.5))
 P75 = sched((2029, 0.25), (2030, 0.5), (2032, 1.0))   # v6 : 100 % dès 2032
-_TF = json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8")).get("deduction_taux_final", 1.0)
+_TF = float(__import__("os").environ["DEDUCTION_TAUX_FINAL"]) if "DEDUCTION_TAUX_FINAL" in __import__("os").environ else json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8")).get("deduction_taux_final", 1.0)
 # parametres.json, deduction_taux_final : 0,5 = la déduction reste à 50 % (texte de la note) ; 1,0 = 100 % dès 2032 (v6)
 P100 = sched((2029, 0.25), (2030, 0.5), (2032, 1.0)) if _TF >= 1.0 else sched((2029, 0.25), (2030, 0.5))
 LOGB = sched((2031, 0.5))                           # logiciels acquis : 50 % dès l'exercice 2031
