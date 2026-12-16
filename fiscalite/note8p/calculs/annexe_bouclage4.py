@@ -27,6 +27,7 @@ for lab, k in L:
             t.append(lab2 + " & " + " & ".join(f(sum(IS[a].get(x, 0) for x in ks) / dfl(a)) for a in ans) + " \\\\")
 t.append("Revalorisation des déficits reportables & " + " & ".join(f(A[a]["is_revalorisation_deficits"]) for a in ans) + " \\\\")
 t.append("Baisse supplémentaire de l'impôt sur le travail & " + " & ".join(f(A[a]["ir_financement_externe"]) for a in ans) + " \\\\")
+t.append("Prélèvement forfaitaire unique ramené à 30~\\% & " + " & ".join(f(A[a]["pfu_30"]) for a in ans) + " \\\\")
 t.append("\\textbf{Solde} & " + " & ".join("\\textbf{" + f(A[a]["solde"]) + "}" for a in ans) + " \\\\")
 t.append("\\emph{Réserve : plus-values (prudent)} & " + " & ".join(f(A[a]["reserve_plus_values"]) for a in ans) + " \\\\")
 t += ["\\bottomrule\\end{tabular}", "\\end{table}"]

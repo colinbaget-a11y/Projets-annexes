@@ -7,9 +7,10 @@
    "is_net_prudent": 0.0,
    "is_revalorisation_deficits": -0.0,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.0,
    "variante_cir_tiers_restant": 0.0,
-   "solde": 0.0
+   "solde": -1.2
   },
   "2028": {
    "foncier_taxe_sol": 0.0,
@@ -18,9 +19,10 @@
    "is_net_prudent": 0.9856075671233528,
    "is_revalorisation_deficits": -0.0,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.0,
    "variante_cir_tiers_restant": 0.0,
-   "solde": 0.5166075671233529
+   "solde": -0.6833924328766471
   },
   "2029": {
    "foncier_taxe_sol": 5.0,
@@ -29,9 +31,10 @@
    "is_net_prudent": 2.297866138514783,
    "is_revalorisation_deficits": -0.06732000000000005,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.0,
    "variante_cir_tiers_restant": 0.0,
-   "solde": 4.342546138514782
+   "solde": 3.142546138514783
   },
   "2030": {
    "foncier_taxe_sol": 10.0,
@@ -40,9 +43,10 @@
    "is_net_prudent": -1.0017219092467595,
    "is_revalorisation_deficits": -0.2738119823999998,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.195,
    "variante_cir_tiers_restant": 0.0,
-   "solde": 2.541466108353241
+   "solde": 1.3414661083532409
   },
   "2031": {
    "foncier_taxe_sol": 15.0,
@@ -51,9 +55,10 @@
    "is_net_prudent": -3.6000956290276074,
    "is_revalorisation_deficits": -0.6265027405913761,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.44,
    "variante_cir_tiers_restant": 0.0,
-   "solde": 1.543401630381016
+   "solde": 0.3434016303810161
   },
   "2032": {
    "foncier_taxe_sol": 15.0,
@@ -62,9 +67,10 @@
    "is_net_prudent": -4.583706652019744,
    "is_revalorisation_deficits": -1.13273443045291,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.488,
    "variante_cir_tiers_restant": 2.08,
-   "solde": -0.561441082472653
+   "solde": -1.761441082472653
   },
   "2033": {
    "foncier_taxe_sol": 15.0,
@@ -73,9 +79,10 @@
    "is_net_prudent": -11.709944206480706,
    "is_revalorisation_deficits": -1.13273443045291,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.536,
    "variante_cir_tiers_restant": 2.08,
-   "solde": -7.650678636933616
+   "solde": -8.850678636933615
   },
   "2034": {
    "foncier_taxe_sol": 15.0,
@@ -84,9 +91,10 @@
    "is_net_prudent": -7.504927969725915,
    "is_revalorisation_deficits": -1.13273443045291,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.583,
    "variante_cir_tiers_restant": 2.08,
-   "solde": -3.409662400178825
+   "solde": -4.609662400178825
   },
   "2035": {
    "foncier_taxe_sol": 15.0,
@@ -95,9 +103,10 @@
    "is_net_prudent": -4.227307224025847,
    "is_revalorisation_deficits": -1.13273443045291,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.629,
    "variante_cir_tiers_restant": 2.08,
-   "solde": -0.09704165447875734
+   "solde": -1.2970416544787573
   },
   "2036": {
    "foncier_taxe_sol": 15.0,
@@ -106,9 +115,10 @@
    "is_net_prudent": -2.09867852993147,
    "is_revalorisation_deficits": -1.13273443045291,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.674,
    "variante_cir_tiers_restant": 2.08,
-   "solde": 2.0645870396156196
+   "solde": 0.8645870396156197
   },
   "2037": {
    "foncier_taxe_sol": 15.0,
@@ -117,9 +127,10 @@
    "is_net_prudent": -0.8364089370790931,
    "is_revalorisation_deficits": -1.13273443045291,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.719,
    "variante_cir_tiers_restant": 2.08,
-   "solde": 3.3588566324679965
+   "solde": 2.1588566324679963
   },
   "2038": {
    "foncier_taxe_sol": 15.0,
@@ -128,9 +139,10 @@
    "is_net_prudent": 0.03270316123401984,
    "is_revalorisation_deficits": -1.13273443045291,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.762,
    "variante_cir_tiers_restant": 2.08,
-   "solde": 4.25896873078111
+   "solde": 3.05896873078111
   },
   "2039": {
    "foncier_taxe_sol": 15.0,
@@ -139,9 +151,10 @@
    "is_net_prudent": 0.7707450604635235,
    "is_revalorisation_deficits": -1.13273443045291,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.804,
    "variante_cir_tiers_restant": 2.08,
-   "solde": 5.027010630010613
+   "solde": 3.827010630010613
   },
   "2040": {
    "foncier_taxe_sol": 15.0,
@@ -150,9 +163,10 @@
    "is_net_prudent": 0.9920737059769792,
    "is_revalorisation_deficits": -1.13273443045291,
    "ir_financement_externe": 0.0,
+   "pfu_30": -1.2,
    "reserve_plus_values": 0.846,
    "variante_cir_tiers_restant": 2.08,
-   "solde": 5.2763392755240694
+   "solde": 4.076339275524069
   }
  },
  "notes": "Bouclage v4 (scénario central unique) : solde ≥ 0,5 Md€ chaque année de 2027 à 2040, sans dette.\n\nEntrées (années de caisse) : is4.json (`is_recette_nette_bloc_is_prudent` : taux réduit prudent, niches hors CIR\nprudentes, suppression du CIR prudente, déduction immédiate et réinvestissement), foncier3.json (B_E10 : taxe nationale\nsur le sol, DMTO, report, déductibilité, calendrier), ircsg4.json (`annuel_final` : fusion à recette constante et\nfinancement externe reçu), pfu4.json/pfu3.json (fin de l'effacement, prudent : réserve). Séries IS déflatées de 3 %/an\n(euros de 2027 environ). Marge de sécurité : 0,5 Md€ par an. Sorties : sorties/bouclage4.json et .txt.\n"

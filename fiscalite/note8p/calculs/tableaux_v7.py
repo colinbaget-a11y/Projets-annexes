@@ -52,8 +52,8 @@ tf, dm = I["taxe_fonciere"], I["dmto_collectivites"]
 is_ = I["is_avant_credits"] + I["is_credits_imputes"] + I["is_credits_restitues"]
 dm_perm = -2 * FC["dmto"]                       # droits au taux permanent (hors majoration temporaire de 2025-2028)
 apres = {"ir": ir + csg + crds, "tf": tf, "sol": FC["sol"], "dm": dm_perm / 2, "is": is_ + sum(ISC.values()) - ISC["pertes"] + ISC["pertes"]}
-s32 = {"ir": 0.0, "fon": sum(F32.values()), "is": sum(IS32.values())}
-scr = {"ir": 0.0, "fon": sum(FC.values()), "is": sum(ISC.values())}
+s32 = {"ir": 0.0, "fon": sum(F32.values()), "is": sum(IS32.values()), "pfu": B["2032"]["pfu_30"]}
+scr = {"ir": 0.0, "fon": sum(FC.values()), "is": sum(ISC.values()), "pfu": B[CR]["pfu_30"]}
 assert abs(sum(s32.values()) - B["2032"]["solde"]) < 0.01 and abs(sum(scr.values()) - B[CR]["solde"]) < 0.01
 rec_tot = ir + csg + crds + tf + dm + is_
 apr_tot = apres["ir"] + apres["tf"] + apres["sol"] + apres["dm"] + apres["is"]
@@ -69,7 +69,7 @@ R.append(r"\quad Taxe nationale sur la valeur du sol & 0,0 & " + f(apres["sol"])
 R.append(r"\quad Droits de mutation à titre onéreux & " + f(dm) + " & " + f(apres["dm"]) + " & " + f(F32["dmto"], 1) + " & " + f(FC["dmto"], 1) + r" \\")
 R.append(r"\quad Déductibilité de la taxe sur le sol, calendrier & & & " + f(F32["autres"], 1) + " & " + f(FC["autres"], 1) + r" \\")
 R.append(r"\textbf{3. Impôt sur les sociétés} & \textbf{" + f(is_) + "} & \\textbf{" + f(apres["is"]) + "} & \\textbf{" + f(s32["is"], 1) + "} & \\textbf{" + f(scr["is"], 1) + r"} \\")
-R.append(r"\textbf{4. Prélèvement forfaitaire unique (inchangé)} & & & \textbf{0,0} & \textbf{0,0} \\")
+R.append(r"\textbf{4. Prélèvement forfaitaire unique ramené de 31,4 à 30~\%} & & & \textbf{" + f(s32["pfu"], 1) + "} & \\textbf{" + f(scr["pfu"], 1) + r"} \\")
 R.append(r"\midrule \textbf{Total} & \textbf{" + f(rec_tot) + "} & \\textbf{" + f(apr_tot) + "} & \\textbf{" + f(sum(s32.values()), 1) + "} & \\textbf{" + f(sum(scr.values()), 1) + r"} \\")
 
 
@@ -89,7 +89,9 @@ table("tab1", "Recettes des impôts concernés et solde public (Md€ de 2025)",
       " à terme : régime de croisière, une fois achevée la transition vers la déduction immédiate des investissements"
       f" (recettes de {CR} rapportées à l'économie de 2025). Les droits de mutation de 2025 comprennent la hausse"
       " temporaire autorisée jusqu'en 2028 ; le solde est calculé par rapport au taux permanent (16,1 Md€). L'effet sur"
-      " les prélèvements obligatoires est égal au solde public.", "tab:t1")
+      " les prélèvements obligatoires est égal au solde public. Prélèvement forfaitaire unique : annulation de la hausse de"
+      " 1,4 point de CSG sur les revenus du capital de 2026 (rendement constaté de 1,2 à 1,3 Md€, Sénat) ; ses recettes ne"
+      " sont pas isolées dans les comptes nationaux.", "tab:t1")
 
 # Tableau 2 : impôt sur le revenu (décomposition séquentielle, identique en 2032 et à terme)
 it = {i["libelle"]: i["Md"] for i in BI["blocs"][0]["items"]}
@@ -144,11 +146,13 @@ table("tab4", "Composantes de la réforme de l'impôt sur les sociétés (Md€ 
 R5 = []
 for k, taux in (("30", "47,5"), ("25", "44")):
     o = PO[k]
-    R5.append(f"Prélèvement forfaitaire unique à {k}~\\% & {f(-o['statique'], True)} & {f(-o['central'], True)} & {f(-o['bas'], True)} à {f(-o['haut'], True)} & {taux}~\\% \\\\")
-table("tab5", "Coût d'une baisse du prélèvement forfaitaire unique (Md€ de 2025, option non retenue)",
-      r"\textbf{Option} & \textbf{Statique} & \textbf{Après réaction} & \textbf{Fourchette} & \textbf{Taux cumulé}", "Xrrrr", R5,
+    R5.append(f"Prélèvement forfaitaire unique à {k}~\\%{' (retenu)' if k == '30' else ' (variante)'} & {f(-o['statique'], True)} & {f(-o['central'], True)} & {f(-o['bas'], True)} à {f(-o['haut'], True)} & {taux}~\\% \\\\")
+table("tab5", "Coût d'une baisse du prélèvement forfaitaire unique par rapport au taux de 2026, 31,4~\\% (Md€ de 2025)",
+      r"\textbf{Option} & \textbf{Statique} & \textbf{Retenu} & \textbf{Fourchette} & \textbf{Taux cumulé}", "Xrrrr", R5,
       "Source : DGFiP (dividendes, intérêts et plus-values déclarés au titre de 2024, 80 Md€) ; élasticité du revenu"
       " déclaré de 0,22 à 0,96 (Lefebvre, Lehmann et Sicsic) ; Sénat pour le rendement constaté de la hausse de 2026."
+      " À 30~\\% : statique, 1,4 point de CSG sur 82 Md€ ; retenu, le rendement constaté de la hausse de 2026 (1,2 à 1,3 Md€),"
+      " sans réaction favorable des contribuables."
       " Taux cumulé : impôt sur les sociétés à 25~\\% puis prélèvement sur le dividende, à comparer aux 48~\\% du haut du"
       " nouvel impôt sur le revenu.", "tab:t5")
 

@@ -94,6 +94,9 @@ def blocs(an):
                                                          + c["is_reinvest_deduction_75_puis_100"]) / dd),
             ("Revalorisation des déficits reportables", -K25 * px),
         ]),
+        ("Prélèvement forfaitaire unique", [
+            ("Retour de 31,4 % à 30 % (hausse de CSG de 2026 annulée)", -K25 * L("pfu_options.json")["30"]["central"]),
+        ]),
     ]
 
 
@@ -123,9 +126,10 @@ lignes.append(("solde", "Solde de l'ensemble", solde, y))
 PO = L("pfu_options.json")
 y -= 1.4
 OPTS = []
-for k, lib in (("30", "Option : prélèvement forfaitaire unique à 30 %"), ("25", "Option : prélèvement forfaitaire unique à 25 %")):
-    OPTS.append((lib, -PO[k]["central"], y))
-    V32[lib] = -PO[k]["central"]
+for k, lib in (("25", "Option : prélèvement forfaitaire unique à 25 %"),):
+    v = -(PO[k]["central"] - PO["30"]["central"])          # coût au-delà du retour à 30 %, déjà compté
+    OPTS.append((lib, v, y))
+    V32[lib] = v
     y -= 1
 
 
@@ -182,7 +186,7 @@ sauver(fig, "figure_bilan",
        " total). Taxe foncière communale assise sur la valeur de marché, en deux parts (sol et bâti), à recette communale inchangée : le total ne change pas, mais la charge se redistribue entre logements. Taxe nationale sur le sol : 15 Md€ bruts, montant affiché net de sa déductibilité des bénéfices."
        " Impôt sur les sociétés : rendements prudents, après réaction des entreprises. En 2032, la déduction immédiate"
        " coûte cher parce que l'État rembourse aussi la transition ("+TRANS33+") ; une fois celle-ci passée,"
-       " vers 2040, la marge de l'ensemble atteint environ "+M40+" Md€. Niches : coûts des Voies et moyens du PLF 2026, hors dispositifs qui s'éteignent avant 2032 en droit actuel (Girardin). Quotients conjugal et familial : la Cour des comptes les chiffrait à 11,1 et 16,5 Md€ en 2021. Fin de la CSG déductible : 16 Md€ si la mesure était prise isolément. Hachures : options non retenues, non comptées dans le solde (coût après réaction des"
+       " vers 2040, la marge de l'ensemble atteint environ "+M40+" Md€. Niches : coûts des Voies et moyens du PLF 2026, hors dispositifs qui s'éteignent avant 2032 en droit actuel (Girardin). Quotients conjugal et familial : la Cour des comptes les chiffrait à 11,1 et 16,5 Md€ en 2021. Fin de la CSG déductible : 16 Md€ si la mesure était prise isolément. Prélèvement forfaitaire unique ramené à 30 % : annulation de la hausse de 1,4 point de CSG sur les revenus du capital de 2026, dont le rendement constaté est de 1,2 à 1,3 Md€ (Sénat). Hachures : option non retenue, non comptée dans le solde (coût supplémentaire après réaction des"
        " contribuables ; entre parenthèses, le solde qui en résulterait). Comptés dans la partie III du rapport et retirés ici :"
        " recentrage du crédit d'impôt recherche, mécénat, zonages et crédit famille (mesure 2), fin de l'effacement des plus-values à la transmission (mesure 3).")
 out = dict(blocs=[dict(titre=t, items=[dict(libelle=l, Md=v) for l, v in it], sous_total=sum(v for _, v in it))

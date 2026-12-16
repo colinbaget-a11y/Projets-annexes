@@ -72,7 +72,7 @@
      "Md": -0.8013488053607174
     }
    ],
-   "sous_total": -0.0002889574055300326
+   "sous_total": -0.00028895740553186444
   },
   {
    "titre": "Fiscalité foncière",
@@ -116,10 +116,20 @@
      "Md": -1.13273443045291
     }
    ],
-   "sous_total": -5.715627990961313
+   "sous_total": -5.715627990961312
+  },
+  {
+   "titre": "Prélèvement forfaitaire unique",
+   "items": [
+    {
+     "libelle": "Retour de 31,4 % à 30 % (hausse de CSG de 2026 annulée)",
+     "Md": -1.2
+    }
+   ],
+   "sous_total": -1.2
   }
  ],
- "solde": -0.5609169483668417,
+ "solde": -1.7609169483668428,
  "annee": 2032,
  "unite": "Md€ de 2025"
 }

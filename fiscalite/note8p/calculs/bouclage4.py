@@ -13,6 +13,7 @@ S = Path(__file__).resolve().parent.parent / "sorties"
 L = lambda n: json.loads((S / n).read_text(encoding="utf-8"))
 IS, FO, IR = L("is4.json")["annuel_caisse"], L("foncier3.json")["annuel_par_scenario"][json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8"))["scenario_foncier"]], L("ircsg4.json")
 PF = L("pfu3.json")["annuel"]
+PFU30 = L("pfu_options.json")["30"]["central"]   # PFU ramené de 31,4 à 30 % dès 2027 (plan du 14/12/2026), Md€ de 2025
 _IX = L("pal.json")["pertes"]["national"]["indexation_cout_regime_Md"]
 PERTES = {int(a): v for a, v in _IX["montee_en_charge_indicative"].items()}
 PERTES_REGIME = _IX["central"]
@@ -37,6 +38,7 @@ for y in Y:
              "is_net_prudent": is_net,
              "is_revalorisation_deficits": -K25 * PERTES.get(int(y), PERTES_REGIME if int(y) >= 2032 else 0.0),
              "ir_financement_externe": K25 * (r["ircsg_total"] - (_P.get("ajustement_droit_2032", 0.0) if int(y) >= 2029 else 0.0)),   # neutre par rapport au droit de 2032
+             "pfu_30": -K25 * PFU30,
              "reserve_plus_values": K25 * PF[y]["fin_effacement_prudent"],
              "variante_cir_tiers_restant": (2.6 * 0.8 if int(y) >= 2032 else 0.0)}   # tiers restant après le recentrage de la partie III (7,8 → 2,6 Md€), décote de 20 %
     ligne["solde"] = sum(v for k, v in ligne.items() if k not in ("reserve_plus_values", "variante_cir_tiers_restant"))
