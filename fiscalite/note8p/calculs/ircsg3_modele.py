@@ -47,6 +47,19 @@ MOY = sum(k * p for k, p in PK.items())
 TYPES0, CURT0 = list(M.TYPES), dict(M.CURT)
 ENF_PI = M.CASES_T * MOY
 F_C = (M.ENFANTS - ENF_PI) / (MOY * (M.W_A * M.S).sum())        # part des couples d'actifs avec enfants
+# Variante de contrôle (IRCSG_FAM=concubins, décembre 2026 ; défaut : inchangé). Le calcul ci-dessus donne tous les
+# enfants hors case T aux couples imposés ensemble : 87 % des couples d'actifs ont alors des enfants. Or 57 % des foyers
+# mariés ou pacsés n'ont personne à charge (DGFiP Analyses n° 8, janvier 2025, revenus 2022). Ici, la part des couples avec
+# enfants est calée sur ce chiffre ; les enfants restants vont à des déclarants seuls sans case T (concubins), en même
+# proportion à tous les niveaux de revenu [H], avec le quotient familial d'un célibataire.
+import os as _os
+FAM_CONCUBINS = _os.environ.get("IRCSG_FAM") == "concubins"
+SH_CONC = 0.0
+if FAM_CONCUBINS:
+    _couples = float((M.W_A * M.S).sum() + (M.W_R * M.S).sum())
+    F_C = min(F_C, 0.43 * _couples / float((M.W_A * M.S).sum()))
+    _enf_conc = M.ENFANTS - ENF_PI - F_C * MOY * float((M.W_A * M.S).sum())
+    SH_CONC = (_enf_conc / MOY) / float([t for t in M.TYPES if t[0] == "seul"][0][3].sum())   # part des actifs seuls
 
 
 def _u(parts, k, isole):
@@ -58,6 +71,16 @@ def _u(parts, k, isole):
 def _types_familles():
     T, C = [], {}
     for nom, g, fam, w, parts, kids in TYPES0:
+        if nom == "seul" and SH_CONC > 0:
+            T.append((nom, g, fam, w * (1 - SH_CONC), parts, 0))
+            C[nom] = CURT0[nom]
+            us = {k: _u(parts, k, False) for k in PK}
+            u0 = _u(parts, 0, False)
+            for k in PK:
+                n_ = f"concubin_{k}e"
+                T.append((n_, g, "parents_isoles", w * SH_CONC * PK[k], parts, k))
+                C[n_] = np.clip(CURT0[nom] + us[k] - u0, 0, None)
+            continue
         if g == "R" or kids == 0 and not nom.startswith("couple0"):
             T.append((nom, g, fam, w, parts, kids))
             C[nom] = CURT0[nom]

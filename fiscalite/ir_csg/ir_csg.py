@@ -189,6 +189,31 @@ def distribution(npts=60, split=None, parts=None, forme="puissance", indep=None)
         reste -= haut[i]
     x["capital"] = {"prorata": prorata, "haut": haut, "mixte": 0.5 * (prorata + haut)}[mode]
     x["ind"] = x.autres - x.capital          # revenus au barème hors salaires et pensions
+    # Variante de contrôle (IRCSG_IND=cale, décembre 2026 ; défaut : inchangé). Le solde ci-dessus vaut zéro sous 20 000 €
+    # de RFR et il lui manque 22 Md€ : le modèle ne place alors ni indépendant ni loyer en bas de la distribution. Ici,
+    # les bénéfices et loyers sont calés sur le total publié (113,9 Md€, DGFiP Statistiques n° 53, tableau 1). La part des
+    # foyers non imposés (publiée par catégorie, dgfip_revenus_categoriels_2024.csv) est répartie entre tranches comme le
+    # RFR des foyers non imposés de l'IRCOM [H] ; celle des foyers imposés garde la forme du solde. Même traitement pour
+    # les revenus hors barème.
+    if os.environ.get("IRCSG_IND") == "cale":
+        c = pd.read_csv(RACINE / "donnees/dgfip_revenus_categoriels_2024.csv").fillna("")
+        sg = np.where(c.sous_categorie.str.startswith("déficits"), -1.0, 1.0)
+
+        def _ni(prefixe):
+            k = c.categorie.str.startswith(prefixe)
+            return float((sg * c.montant_non_imposes_Md)[k].sum() / (sg * c.montant_Md)[k].sum())
+        nets = {"BÉNÉFICES AGRICOLES": 6.682, "BÉNÉFICES INDUSTRIELS": 26.361, "BENEFICES NON COMMERCIAUX": 52.603,
+                "REVENUS FONCIERS": 28.259}
+        ni_ind = sum(v * _ni(k) for k, v in nets.items())
+        kc = c.categorie.str.startswith(("REVENUS DE CAPITAUX", "PLUS-VALUES"))
+        ni_cap = CAP_PFU_TOT * float(c.montant_non_imposes_Md[kc].sum() / c.montant_Md[kc].sum())
+        w = ((x.rfr_keur - x.rfr_imposes_keur.fillna(x.rfr_keur)) / 1e6).clip(lower=0)   # secret statistique : tout imposé
+        w = w / w.sum()
+        f_ind = x.ind.clip(lower=0) / x.ind.clip(lower=0).sum()
+        f_cap = x.capital / x.capital.sum()
+        x["ind"] = ni_ind * w + (sum(nets.values()) - ni_ind) * f_ind
+        x["capital"] = ni_cap * w + (CAP_PFU_TOT - ni_cap) * f_cap
+        x.attrs["ind_cale"] = dict(non_imposes_ind=ni_ind, non_imposes_capital=ni_cap)
     x["moy"] = x.rfr * 1e9 / x.foyers
     # taux de CSG des pensions par tranche : nombre moyen de parts calé sur la recette CCSS
     if parts is None:
