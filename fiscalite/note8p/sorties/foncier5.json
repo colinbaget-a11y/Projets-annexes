@@ -1,13 +1,13 @@
 {
  "conventions": "Md€ de 2025, années de caisse ; départ 2028, trois paliers (2028, 2029, 2030) ; architecture B ; capitalisation κ = 0, r = 3 % ; + = recette publique en plus",
  "dmto_modele": 16.14956244300306,
- "ecart_interpolation": 0.00463945462491111,
+ "ecart_interpolation": 0.004639454624910666,
  "variantes": {
   "50": {
    "cout_dmto": 8.07478122150153,
    "E": 8.200194463872517,
    "taux_sol": 0.12847866108948422,
-   "moyenne_logement": 158.2885792635003,
+   "moyenne_logement": 158.28857926350025,
    "E_avec_deductibilite": 8.963696609208235,
    "taux_avec_deductibilite": 0.1410032720951512,
    "annuel": {
@@ -129,7 +129,7 @@
    "cout_dmto": 9.689737465801835,
    "E": 9.838303516409397,
    "taux_sol": 0.15547426507801682,
-   "moyenne_logement": 189.90904335701774,
+   "moyenne_logement": 189.9090433570177,
    "E_avec_deductibilite": 10.754326407614734,
    "taux_avec_deductibilite": 0.17077416814619836,
    "annuel": {
@@ -251,7 +251,7 @@
    "cout_dmto": 11.304693710102141,
    "E": 11.476412568946277,
    "taux_sol": 0.18293981368419757,
-   "moyenne_logement": 221.52950745053516,
+   "moyenne_logement": 221.5295074505351,
    "E_avec_deductibilite": 12.544956206021233,
    "taux_avec_deductibilite": 0.20111481029432698,
    "annuel": {
@@ -373,7 +373,7 @@
    "cout_dmto": 12.919649954402448,
    "E": 13.114521621483156,
    "taux_sol": 0.2108876859848527,
-   "moyenne_logement": 253.1499715440526,
+   "moyenne_logement": 253.14997154405253,
    "E_avec_deductibilite": 14.335586004427732,
    "taux_avec_deductibilite": 0.23204171198805013,
    "annuel": {
@@ -495,7 +495,7 @@
    "cout_dmto": 14.534606198702754,
    "E": 14.752630674020036,
    "taux_sol": 0.23933069968722645,
-   "moyenne_logement": 284.77043563757,
+   "moyenne_logement": 284.77043563756996,
    "E_avec_deductibilite": 16.12621580283423,
    "taux_avec_deductibilite": 0.26357203106645155,
    "annuel": {
@@ -617,7 +617,7 @@
    "cout_dmto": 16.14956244300306,
    "E": 16.390739726556916,
    "taux_sol": 0.2682821307302185,
-   "moyenne_logement": 316.3908997310874,
+   "moyenne_logement": 316.39089973108736,
    "E_avec_deductibilite": 17.91684560124073,
    "taux_avec_deductibilite": 0.29572360150073834,
    "annuel": {

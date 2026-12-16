@@ -5,6 +5,7 @@
  "note": "Paramètres du scénario central (v6) lus par ircsg3_modele, ircsg4_modele, bouclage4, figure_bilan_v5",
  "architecture_fonciere": "C : taxe communale inchangée + taxe nationale sur le seul sol (montants nationaux du scénario B_E15)",
  "annee_reference": 2025,
+ "annee_depart_reformes": 2028,
  "croissance_nominale": 0.03,
  "note_reference": "Montants en Md€ de 2025 (convention de la partie III du rapport) : niveaux 2025 tels quels ; séries d'IS en euros courants divisées par 1,03^(année − 2025), soit des montants rapportés à l'économie de 2025. Recettes 2025 : Insee, comptes nationaux 2025, tableau 3.217.",
  "ajustement_droit_2032": 1.045,

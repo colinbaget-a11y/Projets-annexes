@@ -51,6 +51,7 @@ ANS = list(range(2027, 2041))
 ENVS = [9.0, 10.0, 12.0, 15.0, 18.0]
 ARCHIS = ["A", "B"]
 R = 0.03
+DEBUT = json.loads((N8 / "parametres.json").read_text(encoding="utf-8")).get("annee_depart_reformes", 2029)
 
 # Parts de la recette nationale par catégorie de biens, selon l'architecture (biens privés, Insee fin 2025)
 BW = {s: SOL[s] + BATI[s] / K for s in PRIV}
@@ -160,7 +161,7 @@ def capitalisation(E, archi):
     return out
 
 
-def trajectoire(E, archi, lg, debut=2029, n=3):
+def trajectoire(E, archi, lg, debut=DEBUT, n=3):
     """Table annuelle (caisse). Taxe émise et recouvrée à l'automne de l'année ; droits à la vente ; déductibilité N+1."""
     pas = {a: min(max(a - debut + 1, 0), n) / n for a in ANS}
     tx = {a: T * (1 - 0.5 * pas[a]) for a in ANS}
@@ -186,7 +187,7 @@ def trajectoire(E, archi, lg, debut=2029, n=3):
     return out, ind
 
 
-def scenario(E, archi, debut=2029, n=3):
+def scenario(E, archi, debut=DEBUT, n=3):
     lg, dtf = logements(E, archi)
     tr, ind = trajectoire(E, archi, lg, debut, n)
     return dict(E=E, archi=archi, taux=taux(E, archi), taux_r4=taux(E, archi, r=0.04),
@@ -199,7 +200,7 @@ if __name__ == "__main__" and len(sys.argv) > 1:
     ap = argparse.ArgumentParser()
     ap.add_argument("--E", type=float, default=12.0)
     ap.add_argument("--archi", default="B", choices=ARCHIS)
-    ap.add_argument("--debut", type=int, default=2029)
+    ap.add_argument("--debut", type=int, default=DEBUT)
     ap.add_argument("--paliers", type=int, default=3)
     a = ap.parse_args()
     s, _ = scenario(a.E, a.archi, a.debut, a.paliers)
@@ -264,8 +265,8 @@ J["indicateurs_annuels"] = {k: v["indicateurs"] for k, v in SC.items()}
 J["scenarios"] = {k: {kk: vv for kk, vv in v.items() if kk not in ("annuel", "indicateurs")} for k, v in SC.items()}
 J["hypotheses_trajectoire"] = dict(phi=PHI, interet_report=I_REP, remboursement=H_REP, eligibles=ELIG,
                                    recours=RECOURS, deduction_is=DED_IS, deduction_bailleurs=DED_BAIL,
-                                   premier_avis=2029, paliers=3, r=R,
-                                   clause="chaque palier de baisse des droits (1/1/2029, 2030, 2031) ne s'applique que si"
+                                   premier_avis=DEBUT, paliers=3, r=R,
+                                   clause=f"chaque palier de baisse des droits (1/1/{DEBUT}, {DEBUT+1}, {DEBUT+2}) ne s'applique que si"
                                           " le palier de taxe correspondant est mis en recouvrement la même année")
 J["par_point"] = dict(md_par_point_dmto=D_FR / (100 * T),
                       net_permanent_par_md_enveloppe={a: (SC[f"{a}_E18"]["annuel"][2040]["net"]

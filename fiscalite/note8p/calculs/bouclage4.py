@@ -27,16 +27,17 @@ _NP = json.loads((S / "is3.json").read_text(encoding="utf-8"))["niches_paquet"]
 _F = _DB["facteurs_prudents"]
 PART_NICHES = (sum(_F[k] * _NP[k]["montant_2026"] for k in _DB["niches_is_conservees"])
                / sum(_F[k] * _NP[k]["montant_2026"] for k in _F))       # part des niches d'IS qui restent à cette partie
+IS5 = json.loads((Path(__file__).resolve().parent.parent / "sorties" / "is5.json").read_text(encoding="utf-8"))["100" if json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8")).get("deduction_taux_final", 1.0) >= 1.0 else "50"]["composantes"]
 res = {}
 for y in Y:
     i, f, r = IS[y], FO[y], IR["annuel_final"][y]
     # doublons avec la partie III retirés : CIR (recentré en partie III) et niches mécénat, zonages, crédit famille
-    is_net = (i.get("is_recette_nette_bloc_is_prudent", 0) - i.get("is_cir_suppression_realisable_prudent", 0)
-              - (1 - PART_NICHES) * i.get("is_niches_rendement_prudent_realisable", 0)) / D(y)
+    # calendrier 2028 (is5.json : séries de is4 décalées, Md€ de 2025, doublons déjà retirés)
+    is_net = sum(IS5[k][y] for k in ("taux_reduit", "culture", "deduction")) * K25
     ligne = {"foncier_taxe_sol": K25 * f["taxe_fonciere_nouvelle"], "foncier_dmto": K25 * f["dmto"],
              "foncier_autres": K25 * (f["net"] - f["taxe_fonciere_nouvelle"] - f["dmto"]),
              "is_net_prudent": is_net,
-             "is_revalorisation_deficits": -K25 * PERTES.get(int(y), PERTES_REGIME if int(y) >= 2032 else 0.0),
+             "is_revalorisation_deficits": K25 * IS5["deficits"][y],
              "ir_financement_externe": K25 * (r["ircsg_total"] - (_P.get("ajustement_droit_2032", 0.0) if int(y) >= 2029 else 0.0)),   # neutre par rapport au droit de 2032
              "pfu_30": -K25 * PFU30 if int(y) >= _P.get("pfu_30_annee_depart", 2027) else 0.0,
              "reserve_plus_values": K25 * PF[y]["fin_effacement_prudent"],

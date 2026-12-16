@@ -87,36 +87,36 @@
     },
     {
      "libelle": "Taxe nationale sur la valeur du sol",
-     "Md": 13.23
+     "Md": 13.267
     },
     {
      "libelle": "Droits de mutation divisés par deux",
      "Md": -8.075
     }
    ],
-   "sous_total": 5.155000000000001
+   "sous_total": 5.192
   },
   {
    "titre": "Impôt sur les sociétés",
    "items": [
     {
      "libelle": "Fin du taux réduit",
-     "Md": 1.970933823496289
+     "Md": 1.971
     },
     {
      "libelle": "Fin des crédits d'impôt culture",
-     "Md": 0.43713343052546355
+     "Md": 0.437
     },
     {
      "libelle": "Déduction immédiate des investissements",
-     "Md": -6.990960814530155
+     "Md": -5.024
     },
     {
      "libelle": "Revalorisation des déficits reportables",
-     "Md": -1.13273443045291
+     "Md": -1.133
     }
    ],
-   "sous_total": -5.715627990961312
+   "sous_total": -3.749
   },
   {
    "titre": "Prélèvement forfaitaire unique",
@@ -129,7 +129,7 @@
    "sous_total": -1.2
   }
  ],
- "solde": -1.7780404415339695,
+ "solde": 0.22558754942734172,
  "annee": 2032,
  "unite": "Md€ de 2025"
 }

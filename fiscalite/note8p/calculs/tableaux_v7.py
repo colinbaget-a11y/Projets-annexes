@@ -3,6 +3,7 @@ Tableau 1 : recettes 2025 (Insee 3.217), après réforme (régime de croisière)
 Tableaux 2 à 5 : composantes de chaque mesure, avec leur statut (OBS, DED, CAL, HYP). Md€ de 2025.
 """
 import json
+import re
 from pathlib import Path
 
 D = Path(__file__).resolve().parent.parent
@@ -14,6 +15,7 @@ I = L("insee_t3217_2025.json")
 B = L("bouclage4.json")["annuel"]
 BI = L("bilan_v5.json")
 IS4 = L("is4.json")["annuel_caisse"]
+IS5 = L("is5.json")["100" if P.get("deduction_taux_final", 1.0) >= 1.0 else "50"]["composantes"]
 NP, FP = L("is3.json")["niches_paquet"], P["doublons_partie3"]["facteurs_prudents"]
 PART = sum(FP[k] * NP[k]["montant_2026"] for k in P["doublons_partie3"]["niches_is_conservees"]) / sum(FP[k] * NP[k]["montant_2026"] for k in FP)
 PO = L("pfu_options.json")
@@ -34,12 +36,9 @@ def f(v, signe=False, d=1):
 
 
 def is_lignes(an):
-    c, dd = IS4[an], (1 + G) ** (int(an) - 2025)
-    pertes = B[an]["is_revalorisation_deficits"]
-    return {"taux_reduit": c["is_fin_taux_reduit_prudent"] / dd,
-            "culture": PART * c["is_niches_rendement_prudent_realisable"] / dd,
-            "deduction": (c["is_deduction_50_depart_2029"] + c["is_reinvest_logiciels_acquis"] + c["is_reinvest_deduction_75_puis_100"]) / dd,
-            "pertes": pertes}
+    c = IS5                                   # calendrier 2028 (is5.json, Md€ de 2025)
+    return {"taux_reduit": c["taux_reduit"][an], "culture": c["culture"][an], "deduction": c["deduction"][an],
+            "pertes": B[an]["is_revalorisation_deficits"]}
 
 
 IS32, ISC = is_lignes("2032"), is_lignes(CR)
@@ -83,7 +82,7 @@ def table(nom, titre, entete, cols, lignes, source, label):
     txt = (r"\begin{table}[!htbp]\small\setlength{\tabcolsep}{4pt}" "\n"
            r"\caption{" + titre + r"}\label{" + label + "}\n"
            r"\begin{tabularx}{\linewidth}{@{}" + cols + "@{}}\n\\toprule\n" + entete + r" \\" "\n\\midrule\n"
-           + "\n".join(lignes) + "\n\\bottomrule\n\\end{tabularx}\n"
+           + "\n".join(re.sub(r"(?<!\\)\s?%", r"~\\%", x) for x in lignes) + "\n\\bottomrule\n\\end{tabularx}\n"
            r"\par\vspace{2pt}{\raggedright\scriptsize\color{gris}" + source + r"\par}" "\n\\end{table}\n")
     (T / f"{nom}.tex").write_text(txt, encoding="utf-8")
 
@@ -135,7 +134,7 @@ table("tab3", "Composantes de la réforme foncière (Md€ de 2025)",
 c32 = IS4["2032"]["is_cir_suppression_statique"] / (1 + G) ** 7
 R4 = [("Fin du taux réduit de 15 % des petites entreprises", IS32["taux_reduit"], ISC["taux_reduit"], "DED"),
       ("Fin des crédits d'impôt culture (cinéma, jeux vidéo, spectacle)", IS32["culture"], ISC["culture"], "DED"),
-      ("Déduction immédiate des investissements (25 % en 2029, 50 % dès 2030, logiciels en 2031)", IS32["deduction"], ISC["deduction"], "DED"),
+      ("Déduction immédiate des investissements (exercices : 25 % en 2028, 50 % dès 2029, logiciels en 2030)", IS32["deduction"], ISC["deduction"], "DED"),
       ("Revalorisation des déficits reportables au taux de l'État", IS32["pertes"], ISC["pertes"], "HYP")]
 R4 = [f"{a} & {f(x, True)} & {f(y, True)} & {s} \\\\" for a, x, y, s in R4] + [
     r"\midrule \textbf{Solde public} & \textbf{" + f(sum(IS32.values()), True) + "} & \\textbf{" + f(sum(ISC.values()), True) + r"} & \\",

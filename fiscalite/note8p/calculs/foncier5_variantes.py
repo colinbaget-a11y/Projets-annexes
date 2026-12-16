@@ -36,7 +36,7 @@ SOL, BATI, REC_COMM, NLOG, CHAMP = fc.SOL_TOT, fc.BATI_TOT, fc.REC_COMM, fc.NLOG
 PHI, I_REP, H_REP, ELIG, RECOURS, DED_IS, DED_BAIL = (fc.PHI, fc.I_REP, fc.H_REP, fc.ELIG, fc.RECOURS,
                                                        fc.DED_IS, fc.DED_BAIL)
 ANS = list(range(2027, 2041))
-DEBUT, N = 2028, 3
+DEBUT, N = json.loads((N8 / "parametres.json").read_text(encoding="utf-8")).get("annee_depart_reformes", 2028), 3
 
 # hausses (Md€) des propriétaires occupants et des bailleurs en fonction de E, architecture B (foncier3.json)
 _sc = [v for k, v in F3["scenarios"].items() if k.startswith("B_")]

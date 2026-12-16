@@ -55,6 +55,8 @@ _F = _DB["facteurs_prudents"]
 PART_NICHES = (sum(_F[k] * _NP[k]["montant_2026"] for k in _DB["niches_is_conservees"])
                / sum(_F[k] * _NP[k]["montant_2026"] for k in _F))   # CIR, mécénat, zonages, crédit famille : partie III
 
+IS5 = json.loads((Path(__file__).resolve().parent.parent / "sorties" / "is5.json").read_text(encoding="utf-8"))["100" if json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8")).get("deduction_taux_final", 1.0) >= 1.0 else "50"]["composantes"]
+
 
 def blocs(an):
     """Lignes du bilan pour une année de caisse (euros de 2027 environ). L'impôt sur le revenu est en régime installé
@@ -88,11 +90,10 @@ def blocs(an):
             ("Droits de mutation divisés par deux", K25 * f["dmto"]),
         ]),
         ("Impôt sur les sociétés", [
-            ("Fin du taux réduit", c["is_fin_taux_reduit_prudent"] / dd),
-            ("Fin des crédits d'impôt culture", PART_NICHES * c["is_niches_rendement_prudent_realisable"] / dd),
-            ("Déduction immédiate des investissements", (c["is_deduction_50_depart_2029"] + c["is_reinvest_logiciels_acquis"]
-                                                         + c["is_reinvest_deduction_75_puis_100"]) / dd),
-            ("Revalorisation des déficits reportables", -K25 * px),
+            ("Fin du taux réduit", K25 * IS5["taux_reduit"][str(an)]),          # calendrier 2028 (is5.json)
+            ("Fin des crédits d'impôt culture", K25 * IS5["culture"][str(an)]),
+            ("Déduction immédiate des investissements", K25 * IS5["deduction"][str(an)]),
+            ("Revalorisation des déficits reportables", K25 * IS5["deficits"][str(an)]),
         ]),
         ("Prélèvement forfaitaire unique", [
             ("Retour de 31,4 % à 30 % (hausse de CSG de 2026 annulée)", -K25 * L("pfu_options.json")["30"]["central"]),
