@@ -88,12 +88,12 @@ problèmes dépassent le demi-milliard ou changent la lecture d'un résultat :
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{3.6cm}Y@{}}
 \toprule
 \textbf{Problème} & \textbf{Enjeu} & \textbf{Solution la plus simple} \\ \midrule
-1. Le chiffrage passe la déduction immédiate à 100~\% alors que le texte dit 50~\% (§~3.4) & Trou cumulé de 12~Md€ en 2035 & Chiffrer 50~\% \\
+1. Le chiffrage passe la déduction immédiate à 100~\% alors que le texte dit 50~\% (§~3.4) & Trou cumulé de 12~Md€ en 2035 & Chiffrer 50~\%, logiciels compris \\
 2. Le tableau de synthèse annonce 260~Md€ fusionnés (§~1.2) & 35~Md€ restent hors du nouvel impôt & Scinder la ligne \\
 3. 40~Md€ de loyers sont dans la base (§~1.3) & Contredit « pas de revenus du capital » & Les garder, écrire « tout ce qui est au barème » \\
 4. Neutralité de l'impôt sur le revenu connue à quelques milliards près (§~1.6) & $\pm$5~Md€ (ordre de grandeur) & Le dire ; recalage par la DGFiP \\
 5. Valeur du sol volatile (§~2.6) & $-$11~\% de 2022 à 2025 ; $\pm$1,5~Md€ pour 10~\% & Fixer la recette, pas le taux \\
-6. Sociétés et HLM paient la taxe sur le sol (§~2.6) & 4,3 et 1,4~Md€ sur 15 & Le dire ; trancher pour les HLM \\
+6. Sociétés et HLM paient la taxe sur le sol (§~2.6) & 4,5~Md€ sur 15, dont 1,4 pour les HLM & Le dire ; trancher pour les HLM \\
 7. La CRDS s'éteint fin 2033 en droit actuel (§~1.6) & 7,6~Md€ par an après 2033 & Écrire que la réforme la pérennise \\
 8. Fin du crédit emploi à domicile comptée sans réaction (§~1.6) & 7~Md€ comptés en entier & Décote de 20~\% \\
 \bottomrule
@@ -130,7 +130,7 @@ Contribution exceptionnelle sur les hauts revenus & $-$1,39 & maintenue (0,55 po
 Contribution différentielle sur les hauts revenus & $-$0,62 & maintenue \\
 Autres & $-$0,10 & \\
 Écart entre l'impôt encaissé dans l'année et l'impôt dû au titre de l'année & $-$1,67 & calendrier \\
-CSG sur les revenus du capital (patrimoine 7,44 ; placements 10,15) & $-$17,59 & non fusionnée \\
+CSG sur les revenus du capital (patrimoine 7,44 ; placements 10,15) & $-$17,59 & non fusionnée, \emph{sauf celle des loyers} (voir ci-dessous) \\
 Écart Insee / Commission des comptes & $-$0,06 & \\
 CSG sur des revenus absents des déclarations (épargne salariale notamment) & $-$4,24 & non modélisable, laissée en l'état \\
 CRDS hors périmètre (capital, jeux, ventes de métaux précieux…) & $-$1,72 & non fusionnée \\ \midrule
@@ -141,8 +141,9 @@ CRDS hors périmètre (capital, jeux, ventes de métaux précieux…) & $-$1,72 
 \end{tabularx}\end{center}
 
 La recette que le nouvel impôt doit tenir est de \textbf{225,9} : les 224,3, plus 0,55 de contribution sur les hauts
-revenus assise sur des revenus du barème (absorbée par le nouveau taux supérieur), plus 1,03 lié aux pensions
-d'invalidité \st{C}.
+revenus assise sur des revenus du barème (absorbée par le nouveau taux supérieur), plus 1,03 d'avantages conservés (demi-parts liées à l'invalidité 0,72 ; réduction pour dépendance 0,31) \st{C}.
+
+\textbf{Une ligne mal étiquetée} (relevée par une relecture externe). La CSG des loyers est classée par la Sécurité sociale avec le capital, donc retirée dans les 17,59. Or le modèle fusionne les loyers et compte leur CSG dans les 134,7. Les deux lignes « capital » et « hors déclarations » sont donc mal réparties : la CSG du capital réellement maintenue est d'environ 14, et les revenus hors déclarations d'environ 8, si la CSG des loyers nus et meublés vaut 3,5 \st{C, approximation : 9,2~\% de 25,9 de revenus fonciers et de 11,7 de bénéfices non professionnels en 2025}. Le total de 224,3 ne change pas, et le barème non plus, car il est réglé sur la différence entre deux simulations du même modèle, pas sur ce tableau.
 
 \pb{Le tableau de synthèse de la note additionne 260,2~Md€ et les présente comme « fusionnés ». Or 35,8~Md€ ne sont
 pas touchés : 23,6 de CSG et de CRDS (capital et revenus hors déclarations) et 12,2 d'impôt sur le revenu (hors
@@ -361,8 +362,7 @@ françaises. (b) Taux d'actualisation de 3~\%. (c) Les acheteurs croient la taxe
 Si l'on ne compte aucune baisse de valeur, 16,2. Le résultat dépend donc peu du taux d'actualisation. Il dépend
 davantage du niveau de l'assiette : 10~\% de valeur en plus ou en moins, c'est 1,5~Md€.
 
-\textbf{Qui paie} \st{C, parts de l'assiette}. Terrains bâtis des ménages 62,1~\% (9,3~Md€) ; terrains bâtis des
-sociétés 28,6~\% (4,3) ; terrains non bâtis 8,5~\% (1,3) ; associations 0,8~\%. Les bailleurs sociaux détiennent environ
+\textbf{Qui paie} \st{C, parts de l'assiette}. Ménages 68,9~\% (10,3~Md€, dont 9,3 sur les terrains bâtis et 1,0 sur les autres terrains) ; sociétés 30,3~\% (4,5, dont 0,25 sur les autres terrains, bailleurs sociaux compris) ; associations 0,8~\%. Les bailleurs sociaux détiennent environ
 603~Md€ de sol (majorant) et paieraient environ 1,4~Md€. Par logement de particulier, un modèle communal distinct
 (30,5~millions de logements, prix des ventes de 2023-2024) donne une hausse moyenne de 290~€ par an et médiane de
 200~€ \st{M}.
@@ -406,8 +406,8 @@ reste inexpliqué.}
 tableau.}
 
 \pb{\textbf{La note ne dit pas que les sociétés et les HLM paient.} Elle parle de 300~€ par logement. Or les ménages
-ne paient que 62~\% de la taxe. Les sociétés en paient 4,3~Md€ : c'est un impôt nouveau sur les entreprises, dans un
-rapport qui propose ailleurs de supprimer 49~Md€ d'impôts de production. Les bailleurs sociaux en paient environ 1,4.}
+ne paient que 69~\% de la taxe. Les sociétés en paient 4,5~Md€ : c'est un impôt nouveau sur les entreprises, dans un
+rapport qui propose ailleurs de supprimer 49~Md€ d'impôts de production. Les bailleurs sociaux en paient environ 1,4, compris dans les 4,5.}
 \sol{Pour les sociétés, le dire et l'assumer. Pour les HLM, trancher : les exonérer ramène la recette à 13,6~Md€, ou
 porte le taux de 0,24 à 0,27~\%.}
 
@@ -496,15 +496,14 @@ synthèse ne montre rien, puisque l'impôt de 2032 est encaissé en 2033 : le ch
 Solde des quatre réformes (Md€) & 2032 & 2033 & 2034 & 2035 & 2036 & 2040 \\ \midrule
 Chiffrage actuel (100~\%) & $-$1,8 & $-$8,9 & $-$4,6 & $-$1,3 & +0,9 & +4,1 \\
 \quad cumulé depuis 2028 & +2,4 & $-$6,5 & $-$11,1 & $-$12,4 & $-$11,5 & +1,6 \\
-Déduction à 50~\% seulement & $-$1,8 & $-$2,1 & +0,6 & +2,8 & +4,0 & +4,7 \\
-\quad cumulé depuis 2028 & +2,4 & +0,3 & +0,9 & +3,7 & +7,6 & +26,1 \\ \bottomrule
+Déduction à 50~\%, équipements et logiciels & $-$1,8 & +0,3 & +2,1 & +3,3 & +4,1 & +4,8 \\
+\quad cumulé depuis 2028 & +2,4 & +2,6 & +4,7 & +8,0 & +12,1 & +31,1 \\ \bottomrule
 \end{tabular}\end{center}
 
 La règle que l'auteur s'était fixée est l'équilibre budgétaire chaque année, sans dette de transition. Le chiffrage
 actuel s'en écarte de 12~Md€ cumulés.}
 \sol{Chiffrer ce que le texte dit : 50~\%, logiciels compris. Le passage à 100~\% devient une étape ultérieure, non
-financée ici. La ligne « 50~\% seulement » est obtenue en retirant la troisième série du tableau ; le modèle n'a pas été
-relancé.}
+financée ici. La ligne à 50~\% retire le passage à 100~\% des équipements \emph{et} celui des logiciels (en 2033 : 6,8 et 2,4). Une première version de cet audit oubliait les logiciels et affichait $-$2,1 en 2033 ; l'erreur a été relevée par une relecture externe. Le solde reste négatif en 2032 ($-$1,8).}
 
 \pb{\textbf{Deux paramètres ne sont pas mesurés.} La part de l'investissement faite par des sociétés bénéficiaires
 (75~\%) et le volume de déficits imputés chaque année (32~Md€). Le coût de la déduction est proportionnel au premier ;
@@ -581,13 +580,13 @@ Impôt sur le revenu & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \midrule
 Si l'on retient les solutions proposées :
 
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
- & Solde 2033 (pire année) & Solde 2040 \\ \midrule
+ & Solde 2033 & Solde 2040 \\ \midrule
 Chiffrage actuel & $-$8,9 & +4,1 \\
-Déduction immédiate à 50~\% & $-$2,1 & +4,7 \\
-\quad puis pertes sur les autres impôts immobiliers ($-$0,5) & $-$2,6 & +4,2 \\
-\quad puis décote sur l'emploi à domicile (compensée par le barème) & $-$2,6 & +4,2 \\ \bottomrule
+Déduction immédiate à 50~\% & +0,3 & +4,8 \\
+\quad puis pertes sur les autres impôts immobiliers ($-$0,5) & $-$0,2 & +4,3 \\
+\quad puis décote sur l'emploi à domicile (compensée par le barème) & $-$0,2 & +4,3 \\ \bottomrule
 \end{tabularx}\end{center}
-{\footnotesize\color{gris}L'exonération éventuelle des HLM ($-$1,4~Md€, ou taux relevé) n'est pas comptée. Après 2033, la
+{\footnotesize\color{gris}Avec la déduction à 50~\%, la pire année devient 2032 ($-$1,8, puis $-$2,3 avec les pertes immobilières). L'exonération éventuelle des HLM ($-$1,4~Md€, ou taux relevé) n'est pas comptée. Après 2033, la
 pérennisation de la CRDS ajoute 7,6~Md€ par rapport au droit actuel ; elle n'est pas dans ce tableau.\par}
 
 \textbf{Ce qui n'est compté nulle part} (choix de prudence ou limite du travail) : hausse de l'investissement et de
