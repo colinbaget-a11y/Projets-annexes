@@ -1,0 +1,135 @@
+{
+ "blocs": [
+  {
+   "titre": "Nouvel impôt sur le revenu",
+   "items": [
+    {
+     "libelle": "Niches : crédit pour l'emploi à domicile",
+     "Md": 7.029
+    },
+    {
+     "libelle": "Niches : intéressement et participation exonérés",
+     "Md": 2.457
+    },
+    {
+     "libelle": "Niches : heures supplémentaires exonérées",
+     "Md": 2.212
+    },
+    {
+     "libelle": "Niches : réduction pour dons",
+     "Md": 2.204
+    },
+    {
+     "libelle": "Niches : crédit pour la garde des jeunes enfants",
+     "Md": 1.799
+    },
+    {
+     "libelle": "Niches : demi-parts dérogatoires",
+     "Md": 1.274
+    },
+    {
+     "libelle": "Niches : autres (scolarité, outre-mer, indemnités…)",
+     "Md": 2.2403999999999993
+    },
+    {
+     "libelle": "Retraités : fin de l'abattement de 10 % sur les pensions",
+     "Md": 5.9502920494771345
+    },
+    {
+     "libelle": "Retraités : CSG alignée sur celle des actifs",
+     "Md": 9.261044629058835
+    },
+    {
+     "libelle": "Retraités : fin de l'abattement des personnes âgées",
+     "Md": 0.419
+    },
+    {
+     "libelle": "Salariés : forfait de 500 € au lieu de l'abattement de 10 %",
+     "Md": 22.722279321739457
+    },
+    {
+     "libelle": "Fin de la CSG déductible",
+     "Md": 23.442309548027755
+    },
+    {
+     "libelle": "Impôt individuel : fin du quotient conjugal",
+     "Md": 12.097544308687734
+    },
+    {
+     "libelle": "Fin du quotient familial",
+     "Md": 16.359893939581077
+    },
+    {
+     "libelle": "Franchise de 4 700 € par enfant",
+     "Md": -15.051402089171624
+    },
+    {
+     "libelle": "Baisse des taux (nouveau barème)",
+     "Md": -93.61530185944518
+    },
+    {
+     "libelle": "Minimum vieillesse ; contribution sur les hauts revenus",
+     "Md": -0.8013488053607174
+    }
+   ],
+   "sous_total": -0.00028895740553186444
+  },
+  {
+   "titre": "Fiscalité foncière",
+   "items": [
+    {
+     "libelle": "Taxe communale sur le bâti : valeur de marché, même recette",
+     "Md": 0.0
+    },
+    {
+     "libelle": "Taxe communale sur le sol : valeur de marché, même recette",
+     "Md": 0.0
+    },
+    {
+     "libelle": "Taxe nationale sur la valeur du sol",
+     "Md": 13.23
+    },
+    {
+     "libelle": "Droits de mutation divisés par deux",
+     "Md": -8.075
+    }
+   ],
+   "sous_total": 5.155000000000001
+  },
+  {
+   "titre": "Impôt sur les sociétés",
+   "items": [
+    {
+     "libelle": "Fin du taux réduit",
+     "Md": 1.970933823496289
+    },
+    {
+     "libelle": "Fin des crédits d'impôt culture",
+     "Md": 0.43713343052546355
+    },
+    {
+     "libelle": "Déduction immédiate des investissements",
+     "Md": -6.990960814530155
+    },
+    {
+     "libelle": "Revalorisation des déficits reportables",
+     "Md": -1.13273443045291
+    }
+   ],
+   "sous_total": -5.715627990961312
+  },
+  {
+   "titre": "Prélèvement forfaitaire unique",
+   "items": [
+    {
+     "libelle": "Retour de 31,4 % à 30 % (hausse de CSG de 2026 annulée)",
+     "Md": -1.2
+    }
+   ],
+   "sous_total": -1.2
+  }
+ ],
+ "solde": -1.7609169483668428,
+ "annee": 2032,
+ "unite": "Md€ de 2025"
+}

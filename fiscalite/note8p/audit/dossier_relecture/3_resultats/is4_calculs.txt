@@ -1,0 +1,60 @@
+0. CONTRÔLE : TMEI ded50 fp 9.9 (is3 9.9) ; dette -37.0 (is3 -37.0)
+
+1. DETTE : coût du capital (p), TMEI et écart fonds propres / emprunt, selon la fraction b déduite tout de suite
+[b=0.0] p fp 6.10 % ; p dette 4.04 % ; écart 2.06 pt ; TMEI fp 18.0 ; dette -23.8 ; 1/3 dette 7.6
+[b=0.5] p fp 5.55 % ; p dette 3.65 % ; écart 1.90 pt ; TMEI fp 9.9 ; dette -37.0 ; 1/3 dette -1.7
+[b=1.0] p fp 5.00 % ; p dette 3.26 % ; écart 1.74 pt ; TMEI fp 0.0 ; dette -53.4 ; 1/3 dette -13.1
+[LECTURE] rendement avant impôt minimal d'une machine financée par emprunt : 4.04 % aujourd'hui, 3.65 % avec b = 0,5, 3.26 % avec b = 1, pour un rendement exigé de 5 %
+[INTUITION] 100 empruntés : la déduction rend 12.5 tout de suite (b = 0,5), 25 (b = 1) ; les intérêts restent déduits sur 100, soit 1.78 d'impôt en moins par an
+[CORRECTIONS] rabot général des intérêts nets nécessaire pour revenir au TMEI-dette actuel (-24 %) : 21 % ; pour un TMEI mixte nul : 14 % ; pour le TMEI mixte actuel (7,6 %) : 78 %
+[CORRECTIONS] intérêts réels seulement (i − π) : TMEI dette -19.5 %, mixte 1.8 % ; société au-delà du plafond 212 bis : intérêt marginal non déductible, TMEI dette = fonds propres = 9.9 %
+[212 bis] seuil de 3 M€ de charges nettes = environ 75 M€ de dette à 4 % (ou 50 M€ à 6 %)
+[212 bis] seuil de 1 M€ de charges nettes = environ 25 M€ de dette à 4 % (ou 17 M€ à 6 %)
+
+2. PERTES : valeur actualisée (5 %) de la déduction de 50 % pour 100 d'achat, selon le délai avant retour aux bénéfices
+   0 an(s) : 1.60 ; 1 an(s) : 1.07 ; 3 an(s) : 0.41 ; 5 an(s) : 0.09 ; 8 an(s) : 0.00 ; avec déficits indexés au taux d'actualisation : 1.60 quel que soit le délai
+   lecture : à 100 d'achat, l'avantage perd un tiers après un an de pertes, les trois quarts après trois ans, et disparaît au-delà de la durée du plan
+
+3. SUPPRESSION DU CIR (dépenses engagées à compter du 1er janvier 2028)
+[CIR] profil d'un millésime : N+1 67 % ; N+2 5 % ; N+3 3 % ; N+4 25 %
+[CIR] caisse (Md€) : 2029 stat 7.66 / méca 5.28 / prudent 4.22 ; 2030 stat 7.89 / méca 5.80 / prudent 4.64 ; 2031 stat 8.13 / méca 6.22 / prudent 4.98 ; 2032 stat 8.37 / méca 8.37 / prudent 6.70 ; 2033 stat 8.62 / méca 8.62 / prudent 6.90 ; 2035 stat 9.15 / méca 9.15 / prudent 7.32 ; 2040 stat 10.60 / méca 10.60 / prudent 8.48
+[R&D] CIR des PME ≈ 2.29 Md€ ; multiplicateur 0,9-1,5 (CNEPI, cité par le Sénat) : R&D des PME −2.1 à −3.4 Md€/an ; stock −11 à −19 Md€ ; PIB potentiel −0.07 à −0.12 % au rendement privé, −0.15 à −0.25 % si le rendement social est double
+[VARIANTE] garder un crédit réservé aux PME : recette statique 5.1 Md€ (2027) au lieu de 7.4
+
+4. NICHES HORS CIR (exercices 2028+, caisse 2029+) : statique et prudent réalisable
+[NICHES] caisse : 2029 1.77 / prudent 1.47 ; 2030 2.30 / prudent 1.88 ; 2032 2.63 / prudent 2.15 ; 2035 3.18 / prudent 2.59 ; 2040 3.81 / prudent 3.10
+[NICHES] noyau hors CIR : 2.60 Md€ de 2026 statiques (l'ancien « CIR recentré », 0,97, est absorbé par la suppression)
+
+4b. RÉINVESTISSEMENT : options générales (coûts bruts par exercice ; caisse = exercice + 1)
+[CONTRÔLE] équipements, départ 2029 : 3.92 ; 7.16 ; 5.71 ; 4.54 (is3 : 3,92 ; 7,16 ; 5,71 ; 4,54)
+[a_logiciels_acquis_50_des_2031] 2031 2.89 ; 2032 1.82 ; 2033 0.72 ; 2034 0.16 ; 2035 0.17 ; 2036 0.17 ; 2037 0.18 ; 2038 0.18 ; 2039 0.19 ; 2040 0.19
+[b_equipements_75_des_2033] 2032 8.56 ; 2033 6.82 ; 2034 5.45 ; 2035 4.32 ; 2036 3.33 ; 2037 2.32 ; 2038 1.27 ; 2039 0.96 ; 2040 0.99
+[b_equipements_75_2033_100_des_2036] 2032 8.56 ; 2033 6.82 ; 2034 5.45 ; 2035 4.32 ; 2036 3.33 ; 2037 2.32 ; 2038 1.27 ; 2039 0.96 ; 2040 0.99
+[a_logiciels_acquis_50_2031_75_2033_100_2036] 2031 2.89 ; 2032 4.80 ; 2033 2.60 ; 2034 0.90 ; 2035 0.34 ; 2036 0.35 ; 2037 0.36 ; 2038 0.37 ; 2039 0.38 ; 2040 0.39
+[PERMANENT, € 2027] equip_50 0.67 ; equip_75 1.01 ; equip_100 1.35 ; log_50 0.13 ; log_100 0.27
+[ACTUALISÉ, une année d'achats, 5 %] equip_50 1.07 ; equip_100 2.14 ; log_50 0.21 ; log_100 0.43
+[LOGICIELS] investissement acquis 2027 : 32.9 Md€ (40 % de 77,5 Md€ de 2025 [H]) ; 1re année (2031) : 2.89
+[EFFET ded50_equip] coût d'usage -2.07 % ; ΔK 8.4 Md€ ; PIB +0.053 % (+0.027 à +0.085)
+[EFFET ded75_equip] coût d'usage -3.12 % ; ΔK 12.7 Md€ ; PIB +0.080 % (+0.040 à +0.129)
+[EFFET ded100_equip] coût d'usage -4.18 % ; ΔK 17.0 Md€ ; PIB +0.108 % (+0.054 à +0.172)
+[EFFET log50] coût d'usage -1.14 % ; ΔK 0.7 Md€ ; PIB +0.009 % (+0.005 à +0.015)
+[EFFET log100] coût d'usage -2.29 % ; ΔK 1.5 Md€ ; PIB +0.019 % (+0.009 à +0.030)
+[CARRY-BACK] 3 exercices, créance remboursable tout de suite : trésorerie 1re année 1.25-2.50 Md€ ; permanent 0.25-0.74 Md€ [H] ; ne touche pas les jeunes entreprises sans bénéfices passés
+[PAQUET] coût en plus (exercices) : 2031 2.89 ; 2032 13.36 ; 2033 9.42 ; 2034 6.35 ; 2035 4.65 ; 2036 3.68 ; 2037 2.67 ; 2038 1.64 ; 2039 1.34 ; 2040 1.38 ; permanent 0.94 Md€ (2027) ; PIB en plus +0.073 %
+
+5. TABLE EN CAISSE (Md€ courants ; déduction départ 2029 ; + = recette)
+2027 : TR +0.00 ; déd. +0.00 ; niches prud. +0.00 (stat. +0.00) ; CIR prud. +0.00 (stat. +0.00) ; solde prudent +0.00 ; réinvesti +0.00 ; NET +0.00
+2028 : TR +1.08 ; déd. -0.00 ; niches prud. +0.00 (stat. +0.00) ; CIR prud. +0.00 (stat. +0.00) ; solde prudent +1.08 ; réinvesti -0.00 ; NET +1.08
+2029 : TR +2.22 ; déd. -0.00 ; niches prud. +1.47 (stat. +1.77) ; CIR prud. +4.22 (stat. +7.66) ; solde prudent +7.91 ; réinvesti -0.00 ; NET +7.91
+2030 : TR +2.29 ; déd. -3.92 ; niches prud. +1.88 (stat. +2.30) ; CIR prud. +4.64 (stat. +7.89) ; solde prudent +4.89 ; réinvesti -0.00 ; NET +4.89
+2031 : TR +2.35 ; déd. -7.16 ; niches prud. +2.01 (stat. +2.46) ; CIR prud. +4.98 (stat. +8.13) ; solde prudent +2.18 ; réinvesti -0.00 ; NET +2.18
+2032 : TR +2.42 ; déd. -5.71 ; niches prud. +2.15 (stat. +2.63) ; CIR prud. +6.70 (stat. +8.37) ; solde prudent +5.56 ; réinvesti -2.89 ; NET +2.67
+2033 : TR +2.50 ; déd. -4.54 ; niches prud. +2.29 (stat. +2.81) ; CIR prud. +6.90 (stat. +8.62) ; solde prudent +7.14 ; réinvesti -13.36 ; NET -6.22
+2034 : TR +2.57 ; déd. -3.56 ; niches prud. +2.44 (stat. +2.99) ; CIR prud. +7.10 (stat. +8.88) ; solde prudent +8.55 ; réinvesti -9.42 ; NET -0.86
+2035 : TR +2.65 ; déd. -2.63 ; niches prud. +2.59 (stat. +3.18) ; CIR prud. +7.32 (stat. +9.15) ; solde prudent +9.93 ; réinvesti -6.35 ; NET +3.58
+2036 : TR +2.73 ; déd. -1.67 ; niches prud. +2.76 (stat. +3.39) ; CIR prud. +7.54 (stat. +9.42) ; solde prudent +11.35 ; réinvesti -4.65 ; NET +6.70
+2037 : TR +2.81 ; déd. -1.04 ; niches prud. +2.84 (stat. +3.49) ; CIR prud. +7.76 (stat. +9.70) ; solde prudent +12.38 ; réinvesti -3.68 ; NET +8.70
+2038 : TR +2.89 ; déd. -0.91 ; niches prud. +2.93 (stat. +3.59) ; CIR prud. +8.00 (stat. +9.99) ; solde prudent +12.91 ; réinvesti -2.67 ; NET +10.24
+2039 : TR +2.98 ; déd. -0.93 ; niches prud. +3.01 (stat. +3.70) ; CIR prud. +8.23 (stat. +10.29) ; solde prudent +13.29 ; réinvesti -1.64 ; NET +11.66
+2040 : TR +3.07 ; déd. -0.96 ; niches prud. +3.10 (stat. +3.81) ; CIR prud. +8.48 (stat. +10.60) ; solde prudent +13.69 ; réinvesti -1.34 ; NET +12.35
+[RÉGIME PERMANENT, € 2027] taux réduit 2.15 + niches prudentes 2.18 + CIR prudent 5.92 − déduction 0.67 = 9.58 Md€/an ; réinvesti 0.94 ; net 8.64
