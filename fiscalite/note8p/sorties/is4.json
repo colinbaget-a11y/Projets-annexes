@@ -97,13 +97,13 @@
    "2030": 7.8891301136,
    "2031": 8.125804017008,
    "2032": 8.369578137518241,
-   "2033": 8.620665481643787,
+   "2033": 8.620665481643789,
    "2034": 8.879285446093101,
    "2035": 9.145664009475896,
    "2036": 9.420033929760173,
-   "2037": 9.70263494765298,
+   "2037": 9.702634947652978,
    "2038": 9.993713996082569,
-   "2039": 10.293525415965044,
+   "2039": 10.293525415965046,
    "2040": 10.602331178443997
   },
   "caisse_mecanique": {
@@ -113,13 +113,13 @@
    "2030": 5.8013237136,
    "2031": 6.220304017008001,
    "2032": 8.369578137518241,
-   "2033": 8.620665481643787,
+   "2033": 8.620665481643789,
    "2034": 8.879285446093101,
    "2035": 9.145664009475896,
    "2036": 9.420033929760173,
-   "2037": 9.70263494765298,
+   "2037": 9.702634947652978,
    "2038": 9.993713996082569,
-   "2039": 10.293525415965044,
+   "2039": 10.293525415965046,
    "2040": 10.602331178443997
   },
   "caisse_prudent": {
@@ -129,11 +129,11 @@
    "2030": 4.6410589708800005,
    "2031": 4.976243213606401,
    "2032": 6.695662510014593,
-   "2033": 6.89653238531503,
+   "2033": 6.896532385315031,
    "2034": 7.103428356874481,
    "2035": 7.3165312075807165,
    "2036": 7.5360271438081385,
-   "2037": 7.762107958122384,
+   "2037": 7.762107958122383,
    "2038": 7.9949711968660555,
    "2039": 8.234820332772037,
    "2040": 8.481864942755198
@@ -145,13 +145,13 @@
    "2030": 5.221191342240001,
    "2031": 5.598273615307201,
    "2032": 7.532620323766417,
-   "2033": 7.7585989334794085,
+   "2033": 7.75859893347941,
    "2034": 7.991356901483791,
    "2035": 8.231097608528307,
    "2036": 8.478030536784155,
-   "2037": 8.732371452887682,
+   "2037": 8.73237145288768,
    "2038": 8.994342596474313,
-   "2039": 9.26417287436854,
+   "2039": 9.264172874368542,
    "2040": 9.542098060599598
   },
   "effet_RD": {
@@ -220,15 +220,15 @@
     "2029": 0.0,
     "2030": 0.0,
     "2031": 0.0,
-    "2032": 8.561075110105934,
-    "2033": 6.819705488864184,
-    "2034": 5.446008365670573,
-    "2035": 4.316041691174812,
-    "2036": 3.330410942715105,
-    "2037": 2.315211271801612,
-    "2038": 1.2695556107607118,
-    "2039": 0.9617402544327884,
-    "2040": 0.9905924620657736
+    "2032": 0.0,
+    "2033": 0.0,
+    "2034": 0.0,
+    "2035": 0.0,
+    "2036": 0.0,
+    "2037": 0.0,
+    "2038": 0.0,
+    "2039": 0.0,
+    "2040": 0.0
    },
    "a_logiciels_acquis_50_2031_75_2033_100_2036": {
     "2027": 0.0,
@@ -236,29 +236,29 @@
     "2029": 0.0,
     "2030": 0.0,
     "2031": 2.8918454056561727,
-    "2032": 4.800463373389246,
-    "2033": 2.5962988051981117,
-    "2034": 0.9043783810924779,
-    "2035": 0.33578957896008177,
-    "2036": 0.345863266328883,
-    "2037": 0.35623916431875013,
-    "2038": 0.36692633924831153,
-    "2039": 0.3779341294257623,
-    "2040": 0.3892721533085348
+    "2032": 1.8218626055633893,
+    "2033": 0.7197803214678222,
+    "2034": 0.16300464998062214,
+    "2035": 0.16789478948004133,
+    "2036": 0.17293163316444193,
+    "2037": 0.1781195821593755,
+    "2038": 0.1834631696241562,
+    "2039": 0.1889670647128816,
+    "2040": 0.19463607665426785
    }
   },
   "permanents_2027": {
    "equip_50": 0.6745452644308291,
    "equip_75": 1.0118178966462434,
    "equip_100": 1.3490905288616581,
-   "log_50": 0.13253769720873784,
-   "log_100": 0.2650753944174757
+   "log_50": 0.1325376972087382,
+   "log_100": 0.2650753944174764
   },
   "actualises_millesime": {
    "equip_50": 1.0697774956306685,
    "equip_100": 2.139554991261337,
-   "log_50": 0.21446073166369792,
-   "log_100": 0.42892146332739584
+   "log_50": 0.21446073166369756,
+   "log_100": 0.4289214633273951
   },
   "effets": {
    "ded50_equip": {
@@ -323,18 +323,18 @@
    },
    "log100": {
     "bas": {
-     "dK": 0.7401552849557901,
-     "dY_pct": 0.009403510808532271
+     "dK": 0.7401552849557826,
+     "dY_pct": 0.009403510808532176
     },
     "central": {
-     "dK": 1.4803105699115802,
-     "dY_pct": 0.018807021617064542
+     "dK": 1.4803105699115653,
+     "dY_pct": 0.01880702161706435
     },
     "haut": {
-     "dK": 2.368496911858528,
-     "dY_pct": 0.030091234587303266
+     "dK": 2.3684969118585046,
+     "dY_pct": 0.030091234587302968
     },
-    "dln_usage": -0.02292093785669543
+    "dln_usage": -0.0229209378566952
    }
   },
   "carry_back": {
@@ -362,21 +362,21 @@
     "2029": 0.0,
     "2030": 0.0,
     "2031": 2.8918454056561727,
-    "2032": 13.361538483495181,
-    "2033": 9.416004294062295,
-    "2034": 6.350386746763051,
-    "2035": 4.651831270134894,
-    "2036": 3.676274209043988,
-    "2037": 2.671450436120362,
-    "2038": 1.6364819500090233,
-    "2039": 1.3396743838585508,
-    "2040": 1.3798646153743084
+    "2032": 1.8218626055633893,
+    "2033": 0.7197803214678222,
+    "2034": 0.16300464998062214,
+    "2035": 0.16789478948004133,
+    "2036": 0.17293163316444193,
+    "2037": 0.1781195821593755,
+    "2038": 0.1834631696241562,
+    "2039": 0.1889670647128816,
+    "2040": 0.19463607665426785
    },
-   "permanent_2027": 0.9396206588483047,
+   "permanent_2027": 0.9396206588483055,
    "effet_PIB_pct": {
-    "bas": 0.03661732646635617,
-    "central": 0.07323465293271234,
-    "haut": 0.11717544469233972
+    "bas": 0.03661732646635607,
+    "central": 0.07323465293271214,
+    "haut": 0.11717544469233941
    }
   },
   "hyp": {
@@ -505,10 +505,10 @@
    "is_cir_suppression_realisable_mecanique": 8.621,
    "is_cir_suppression_realisable_prudent": 6.897,
    "memo_boite_a_brevets_statique_non_comptee": 1.502,
-   "is_reinvest_logiciels_acquis": -4.8,
-   "is_reinvest_deduction_75_puis_100": -8.561,
+   "is_reinvest_logiciels_acquis": -1.822,
+   "is_reinvest_deduction_75_puis_100": -0.0,
    "is_solde_bloc_prudent_avant_reinvestissement": 7.14,
-   "is_recette_nette_bloc_is_prudent": -6.222,
+   "is_recette_nette_bloc_is_prudent": 5.318,
    "is_solde_bloc_statique": 10.574
   },
   "2034": {
@@ -522,10 +522,10 @@
    "is_cir_suppression_realisable_mecanique": 8.879,
    "is_cir_suppression_realisable_prudent": 7.103,
    "memo_boite_a_brevets_statique_non_comptee": 1.547,
-   "is_reinvest_logiciels_acquis": -2.596,
-   "is_reinvest_deduction_75_puis_100": -6.82,
+   "is_reinvest_logiciels_acquis": -0.72,
+   "is_reinvest_deduction_75_puis_100": -0.0,
    "is_solde_bloc_prudent_avant_reinvestissement": 8.554,
-   "is_recette_nette_bloc_is_prudent": -0.862,
+   "is_recette_nette_bloc_is_prudent": 7.834,
    "is_solde_bloc_statique": 12.112
   },
   "2035": {
@@ -539,10 +539,10 @@
    "is_cir_suppression_realisable_mecanique": 9.146,
    "is_cir_suppression_realisable_prudent": 7.317,
    "memo_boite_a_brevets_statique_non_comptee": 1.594,
-   "is_reinvest_logiciels_acquis": -0.904,
-   "is_reinvest_deduction_75_puis_100": -5.446,
+   "is_reinvest_logiciels_acquis": -0.163,
+   "is_reinvest_deduction_75_puis_100": -0.0,
    "is_solde_bloc_prudent_avant_reinvestissement": 9.931,
-   "is_recette_nette_bloc_is_prudent": 3.58,
+   "is_recette_nette_bloc_is_prudent": 9.768,
    "is_solde_bloc_statique": 13.615
   },
   "2036": {
@@ -556,10 +556,10 @@
    "is_cir_suppression_realisable_mecanique": 9.42,
    "is_cir_suppression_realisable_prudent": 7.536,
    "memo_boite_a_brevets_statique_non_comptee": 1.641,
-   "is_reinvest_logiciels_acquis": -0.336,
-   "is_reinvest_deduction_75_puis_100": -4.316,
+   "is_reinvest_logiciels_acquis": -0.168,
+   "is_reinvest_deduction_75_puis_100": -0.0,
    "is_solde_bloc_prudent_avant_reinvestissement": 11.35,
-   "is_recette_nette_bloc_is_prudent": 6.698,
+   "is_recette_nette_bloc_is_prudent": 11.182,
    "is_solde_bloc_statique": 15.167
   },
   "2037": {
@@ -573,10 +573,10 @@
    "is_cir_suppression_realisable_mecanique": 9.703,
    "is_cir_suppression_realisable_prudent": 7.762,
    "memo_boite_a_brevets_statique_non_comptee": 1.691,
-   "is_reinvest_logiciels_acquis": -0.346,
-   "is_reinvest_deduction_75_puis_100": -3.33,
+   "is_reinvest_logiciels_acquis": -0.173,
+   "is_reinvest_deduction_75_puis_100": -0.0,
    "is_solde_bloc_prudent_avant_reinvestissement": 12.375,
-   "is_recette_nette_bloc_is_prudent": 8.698,
+   "is_recette_nette_bloc_is_prudent": 12.202,
    "is_solde_bloc_statique": 16.306
   },
   "2038": {
@@ -590,10 +590,10 @@
    "is_cir_suppression_realisable_mecanique": 9.994,
    "is_cir_suppression_realisable_prudent": 7.995,
    "memo_boite_a_brevets_statique_non_comptee": 1.741,
-   "is_reinvest_logiciels_acquis": -0.356,
-   "is_reinvest_deduction_75_puis_100": -2.315,
+   "is_reinvest_logiciels_acquis": -0.178,
+   "is_reinvest_deduction_75_puis_100": -0.0,
    "is_solde_bloc_prudent_avant_reinvestissement": 12.908,
-   "is_recette_nette_bloc_is_prudent": 10.236,
+   "is_recette_nette_bloc_is_prudent": 12.73,
    "is_solde_bloc_statique": 16.958
   },
   "2039": {
@@ -607,10 +607,10 @@
    "is_cir_suppression_realisable_mecanique": 10.294,
    "is_cir_suppression_realisable_prudent": 8.235,
    "memo_boite_a_brevets_statique_non_comptee": 1.794,
-   "is_reinvest_logiciels_acquis": -0.367,
-   "is_reinvest_deduction_75_puis_100": -1.27,
+   "is_reinvest_logiciels_acquis": -0.183,
+   "is_reinvest_deduction_75_puis_100": -0.0,
    "is_solde_bloc_prudent_avant_reinvestissement": 13.295,
-   "is_recette_nette_bloc_is_prudent": 11.659,
+   "is_recette_nette_bloc_is_prudent": 13.112,
    "is_solde_bloc_statique": 17.467
   },
   "2040": {
@@ -624,10 +624,10 @@
    "is_cir_suppression_realisable_mecanique": 10.602,
    "is_cir_suppression_realisable_prudent": 8.482,
    "memo_boite_a_brevets_statique_non_comptee": 1.847,
-   "is_reinvest_logiciels_acquis": -0.378,
-   "is_reinvest_deduction_75_puis_100": -0.962,
+   "is_reinvest_logiciels_acquis": -0.189,
+   "is_reinvest_deduction_75_puis_100": -0.0,
    "is_solde_bloc_prudent_avant_reinvestissement": 13.694,
-   "is_recette_nette_bloc_is_prudent": 12.354,
+   "is_recette_nette_bloc_is_prudent": 13.505,
    "is_solde_bloc_statique": 17.99
   }
  },
@@ -653,7 +653,7 @@
   "cir_prudent": 5.920000000000001,
   "deduction": -0.674545264430829,
   "total": 9.575963290594785,
-  "reinvesti": -0.9396206588483047,
+  "reinvesti": -0.9396206588483055,
   "net_apres_reinvestissement": 8.63634263174648
  }
 }

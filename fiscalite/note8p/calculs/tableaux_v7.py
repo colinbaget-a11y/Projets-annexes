@@ -60,9 +60,15 @@ apr_tot = apres["ir"] + apres["tf"] + apres["sol"] + apres["dm"] + apres["is"]
 
 R = []
 R.append(r"\textbf{1. Nouvel impôt sur le revenu} & \textbf{" + f(ir + csg + crds) + "} & \\textbf{" + f(apres["ir"]) + "} & \\textbf{" + f(s32["ir"], 1) + "} & \\textbf{" + f(scr["ir"], 1) + r"} \\")
-R.append(r"\quad Impôt sur le revenu, net des crédits d'impôt & " + f(ir) + r" & fusionnés & & \\")
+# Scission (audit du 16/12/2026) : seule la part assise sur les revenus imposés au barème est remplacée par le nouvel
+# impôt ; le reste (revenus financiers, revenus absents des déclarations, contributions sur les hauts revenus) est maintenu.
+_RP = L("ircsg6_rapprochement.json")
+fus = _RP["ir"]["modele_2025"] + _RP["csg"]["modele_2025"]["csg"] + _RP["csg"]["modele_2025"]["crds"]
+R.append(r"\quad Impôt sur le revenu, net des crédits d'impôt & " + f(ir) + r" & & & \\")
 R.append(r"\quad CSG & " + f(csg) + r" & & & \\")
 R.append(r"\quad CRDS & " + f(crds) + r" & & & \\")
+R.append(r"\quad dont remplacés par le nouvel impôt (revenus imposés au barème) & " + f(fus) + " & " + f(fus) + r" & & \\")
+R.append(r"\quad dont maintenus (revenus financiers, revenus hors déclarations) & " + f(ir + csg + crds - fus) + " & " + f(ir + csg + crds - fus) + r" & & \\")
 R.append(r"\textbf{2. Fiscalité foncière} & \textbf{" + f(tf + dm) + "} & \\textbf{" + f(apres["tf"] + apres["sol"] + apres["dm"]) + "} & \\textbf{" + f(s32["fon"], 1) + "} & \\textbf{" + f(scr["fon"], 1) + r"} \\")
 R.append(r"\quad Taxe foncière communale (sol et bâti) & " + f(tf) + " & " + f(apres["tf"]) + r" & 0,0 & 0,0 \\")
 R.append(r"\quad Taxe nationale sur la valeur du sol & 0,0 & " + f(apres["sol"]) + " & " + f(F32["sol"], 1) + " & " + f(FC["sol"], 1) + r" \\")
@@ -129,7 +135,7 @@ table("tab3", "Composantes de la réforme foncière (Md€ de 2025)",
 c32 = IS4["2032"]["is_cir_suppression_statique"] / (1 + G) ** 7
 R4 = [("Fin du taux réduit de 15 % des petites entreprises", IS32["taux_reduit"], ISC["taux_reduit"], "DED"),
       ("Fin des crédits d'impôt culture (cinéma, jeux vidéo, spectacle)", IS32["culture"], ISC["culture"], "DED"),
-      ("Déduction immédiate des investissements (25 % en 2029, 50 % en 2030, 100 % en 2032)", IS32["deduction"], ISC["deduction"], "DED"),
+      ("Déduction immédiate des investissements (25 % en 2029, 50 % dès 2030, logiciels en 2031)", IS32["deduction"], ISC["deduction"], "DED"),
       ("Revalorisation des déficits reportables au taux de l'État", IS32["pertes"], ISC["pertes"], "HYP")]
 R4 = [f"{a} & {f(x, True)} & {f(y, True)} & {s} \\\\" for a, x, y, s in R4] + [
     r"\midrule \textbf{Solde public} & \textbf{" + f(sum(IS32.values()), True) + "} & \\textbf{" + f(sum(ISC.values()), True) + r"} & \\",
