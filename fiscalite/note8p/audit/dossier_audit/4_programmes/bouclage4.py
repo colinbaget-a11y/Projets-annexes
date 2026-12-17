@@ -1,0 +1,85 @@
+"""Bouclage v4 : solde public de l'ensemble des mesures, années de caisse, Md€ de 2025.
+
+Entrées : foncier3.json (scénario central `parametres.json:scenario_foncier`, taxe nationale de 0,5 % sur le sol et
+suppression des droits de mutation ; `calendriers` A, B, C), is5.json (taux réduit, crédits culture, déduction
+immédiate, revalorisation des déficits ; doublons de la partie III retirés), ircsg4.json (`annuel_final` : fusion à
+recette constante), pfu_options.json (PFU ramené à 30 %), pfu3.json (fin de l'effacement des plus-values : réserve non
+comptée). Après 2040, l'impôt sur les sociétés, l'impôt sur le revenu et le PFU sont en régime permanent : on prolonge
+leurs valeurs de 2040 (montants constants en euros de 2025) ; le foncier suit sa propre trajectoire jusqu'en 2050.
+Sorties : sorties/bouclage4.json (« annuel » : scénario central 2027-2040 ; « calendriers » : A, B, C, 2027-2050, avec
+solde cumulé, déficit annuel maximal et besoin de financement cumulé maximal) et bouclage4.txt.
+"""
+import json
+from pathlib import Path
+
+S = Path(__file__).resolve().parent.parent / "sorties"
+L = lambda n: json.loads((S / n).read_text(encoding="utf-8"))
+F3 = L("foncier3.json")
+FO, IR = F3["annuel_par_scenario"][json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8"))["scenario_foncier"]], L("ircsg4.json")
+PF = L("pfu3.json")["annuel"]
+PFU30 = L("pfu_options.json")["30"]["central"]   # PFU ramené de 31,4 à 30 % (année de départ : parametres.json), Md€ de 2025
+_IX = L("pal.json")["pertes"]["national"]["indexation_cout_regime_Md"]
+PERTES = {int(a): v for a, v in _IX["montee_en_charge_indicative"].items()}
+PERTES_REGIME = _IX["central"]
+Y = [str(a) for a in range(2027, 2041)]
+_P = json.loads((S.parent / "parametres.json").read_text(encoding="utf-8"))
+G, AREF = _P["croissance_nominale"], _P["annee_reference"]
+D = lambda y: (1 + G) ** (int(y) - AREF)
+K25 = (1 + G) ** (AREF - 2025)          # niveaux 2025 (foncier, impôt sur le revenu, pertes) portés en euros de l'année de référence
+_DB = _P["doublons_partie3"]
+_NP = json.loads((S / "is3.json").read_text(encoding="utf-8"))["niches_paquet"]
+_F = _DB["facteurs_prudents"]
+PART_NICHES = (sum(_F[k] * _NP[k]["montant_2026"] for k in _DB["niches_is_conservees"])
+               / sum(_F[k] * _NP[k]["montant_2026"] for k in _F))       # part des niches d'IS qui restent à cette partie
+IS5 = json.loads((Path(__file__).resolve().parent.parent / "sorties" / "is5.json").read_text(encoding="utf-8"))["100" if json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8")).get("deduction_taux_final", 1.0) >= 1.0 else "50"]["composantes"]
+Y50 = [str(a) for a in range(2027, 2051)]
+cap = lambda y: y if int(y) <= 2040 else "2040"          # régime permanent de l'IS, de l'IR et du PFU après 2040
+
+
+def ligne_annee(y, f):
+    """Une année de caisse ; f = trajectoire foncière de l'année (foncier3.json)."""
+    yc = cap(y)
+    r = IR["annuel_final"][yc]
+    is_net = sum(IS5[k][yc] for k in ("taux_reduit", "culture", "deduction")) * K25
+    ligne = {"foncier_taxe_sol": K25 * f["taxe_fonciere_nouvelle"], "foncier_dmto": K25 * f["dmto"],
+             "foncier_autres": K25 * (f["net"] - f["taxe_fonciere_nouvelle"] - f["dmto"]),
+             "is_net_prudent": is_net,
+             "is_revalorisation_deficits": K25 * IS5["deficits"][yc],
+             "ir_financement_externe": K25 * (r["ircsg_total"] - (_P.get("ajustement_droit_2032", 0.0) if int(yc) >= 2029 else 0.0)),   # neutre par rapport au droit de 2032
+             "pfu_30": -K25 * PFU30 if int(y) >= _P.get("pfu_30_annee_depart", 2027) else 0.0,
+             "reserve_plus_values": K25 * PF[yc]["fin_effacement_prudent"],
+             "variante_cir_tiers_restant": (2.6 * 0.8 if int(y) >= 2032 else 0.0)}   # tiers restant après le recentrage de la partie III (7,8 → 2,6 Md€), décote de 20 %
+    ligne["solde"] = sum(v for k, v in ligne.items() if k not in ("reserve_plus_values", "variante_cir_tiers_restant"))
+    return ligne
+
+
+res = {y: ligne_annee(y, FO[y]) for y in Y}
+CAL = {}
+for k, tr in F3["calendriers"].items():
+    an = {y: ligne_annee(y, tr[y]) for y in Y50}
+    cum, c, besoin = {}, 0.0, 0.0
+    for y in Y50:
+        c += an[y]["solde"]
+        cum[y] = c
+        besoin = min(besoin, c)
+    fon = {y: an[y]["foncier_taxe_sol"] + an[y]["foncier_dmto"] + an[y]["foncier_autres"] for y in Y50}
+    CAL[k] = dict(annuel=an, cumul=cum, foncier_net=fon,
+                  deficit_annuel_max=min(0.0, min(an[y]["solde"] for y in Y50)),
+                  annee_deficit_max=min(Y50, key=lambda y: an[y]["solde"]),
+                  besoin_financement_cumule_max=besoin,
+                  annee_besoin_max=min(Y50, key=lambda y: cum[y]),
+                  annees_deficit=[y for y in Y50 if an[y]["solde"] < -0.005],
+                  cumul_2028_2050=sum(an[y]["solde"] for y in Y50 if int(y) >= 2028))
+(S / "bouclage4.json").write_text(json.dumps({"annuel": res, "calendriers": CAL, "notes": __doc__}, ensure_ascii=False,
+                                             indent=1), encoding="utf-8")
+txt = "\n".join(f"{y} " + " ".join(f"{k}={v:+.2f}" for k, v in res[y].items()) for y in Y)
+for k, v in CAL.items():
+    txt += (f"\n\n[CALENDRIER {k}] solde : " + " ; ".join(f"{y} {v['annuel'][y]['solde']:+.2f}" for y in Y50)
+            + f"\n  foncier net : " + " ; ".join(f"{y} {v['foncier_net'][y]:+.2f}" for y in Y50)
+            + f"\n  cumul : " + " ; ".join(f"{y} {v['cumul'][y]:+.1f}" for y in Y50)
+            + f"\n  déficit annuel maximal {v['deficit_annuel_max']:+.2f} ({v['annee_deficit_max']}) ; besoin de"
+              f" financement cumulé maximal {v['besoin_financement_cumule_max']:+.2f} ({v['annee_besoin_max']}) ;"
+              f" années en déficit {', '.join(v['annees_deficit']) or 'aucune'}")
+(S / "bouclage4.txt").write_text(txt + "\n", encoding="utf-8")
+print(txt)
+print("solde min", round(min(res[y]["solde"] for y in Y), 2))

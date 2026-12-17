@@ -1,0 +1,46 @@
+{
+ "franchise_enfant": 4700.0,
+ "scenario_foncier": "B_E28.53",
+ "financement_externe_ir": -1.045,
+ "note": "Paramètres du scénario central (v6) lus par ircsg3_modele, ircsg4_modele, bouclage4, figure_bilan_v5",
+ "architecture_fonciere": "B : taxe communale à double taux (sol = 4 × bâti, recette inchangée) + taxe nationale de 0,5 % sur le seul sol",
+ "annee_reference": 2025,
+ "annee_depart_reformes": 2028,
+ "croissance_nominale": 0.03,
+ "note_reference": "Montants en Md€ de 2025 (convention de la partie III du rapport) : niveaux 2025 tels quels ; séries d'IS en euros courants divisées par 1,03^(année − 2025), soit des montants rapportés à l'économie de 2025. Recettes 2025 : Insee, comptes nationaux 2025, tableau 3.217.",
+ "ajustement_droit_2032": 1.045,
+ "note_ajustement": "Le barème récupère 1,045 Md€ (niveau 2025) : Girardin (0,894), éteint avant 2032 en droit actuel, ne rapporte rien à la réforme ; abattement des personnes âgées surestimé par le modèle (0,57 contre 0,419 dans les Voies et moyens, n° 100201). Vérification du 17/11/2026, sorties/verification_bilan_ir.md.",
+ "doublons_partie3": {
+  "note": "Lignes déjà comptées dans la partie III (mesure 2, New Deal pour les entreprises) : retirées du solde de cette partie (prompt de chiffrage, règle 3.4).",
+  "cir": "recentrage du CIR (coût divisé par trois, +5,2 Md€) : la suppression complète n'est plus comptée ici ; variante = suppression du tiers restant",
+  "niches_is_retirees": [
+   "mecenat_reduction_vers_deduction",
+   "zonages_fermes_aux_entrants",
+   "credit_famille"
+  ],
+  "niches_is_conservees": [
+   "credits_culture"
+  ],
+  "facteurs_prudents": {
+   "mecenat_reduction_vers_deduction": 0.85,
+   "credits_culture": 0.75,
+   "zonages_fermes_aux_entrants": 0.8,
+   "credit_famille": 0.9
+  }
+ },
+ "deduction_taux_final": 0.5,
+ "note_deduction": "0.5 : le chiffrage suit le texte de la note (déduction immédiate de 50 % « dans un premier temps », équipements dès 2029-2030, logiciels acquis dès 2031) ; 1.0 : ancien chiffrage, 100 % dès l'exercice 2032. Décision du 16/12/2026.",
+ "pfu_30_annee_depart": 2028,
+ "note_pfu": "Convention de l'auteur (16/12/2026) : les réformes sont supposées commencer en 2028 et le résultat qui compte est le solde à terme. Le retour du prélèvement forfaitaire unique à 30 % démarre donc en 2028.",
+ "foncier": {
+  "taux_sol_national": 0.005,
+  "part_dmto_supprimee": 1.0,
+  "calendriers": {
+   "A": 3,
+   "B": 10,
+   "C": 20
+  },
+  "calendrier_central": "A",
+  "note": "Décision du 16/12/2026 : taxe nationale de 0,5 % de la valeur vénale du sol (hors constructions), suppression intégrale des DMTO immobiliers, fiscalité communale, déductibilité et report de paiement inchangés. Recette après capitalisation T = S·r·t/(r+t) (S = 6 655,9 Md€, r = 3 %). Calendriers : A = trois paliers égaux 2028-2030 (convention de chiffrage) ; B = +0,05 point et −1/10 des droits par an (2028-2037) ; C = +0,025 point et −1/20 par an (2028-2047)."
+ }
+}

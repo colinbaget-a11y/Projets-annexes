@@ -1,6 +1,6 @@
 # Dossier de calcul complet : « Taxer mieux plutôt que davantage » (Robert de Sorbon), partie fiscale
 
-> **Avertissement (16 décembre 2026).** Ce fichier décrit le chiffrage du commit `a1bd33b`, c'est-à-dire l'ancien scénario foncier : taxe nationale calibrée sur 15 Md€ et droits de mutation divisés par deux. Le scénario central est désormais une taxe de 0,5 % de la valeur du sol (28,5 Md€ après capitalisation) avec suppression intégrale des droits, chiffrée selon trois calendriers. Les calculs à jour sont dans `note8p/calculs/foncier6_calendriers.py` (`sorties/foncier6.json`), `foncier3_calculs.py` et `bouclage4.py`. Le résumé, les conventions et la façon de transposer les effets de ce fichier sont dans `note8p/POUR_CORENTIN.md`. Les parties IR-CSG, IS et PFU restent valables, sauf le solde d'ensemble (+4,7 en 2032 et +8,9 à terme au lieu de +0,2 et +4,8).
+> **À lire d'abord (17 décembre 2026).** Le scénario foncier a changé le 16/12 : taxe de 0,5 % de la valeur du sol (28,5 Md€ après capitalisation), suppression intégrale des droits de mutation, trois calendriers (A rapide 2028-2030, B sur 10 ans, C sur 20 ans) et bouclage prolongé jusqu'en 2050. **`6_scenario_16_decembre.md` décrit ce scénario et prime sur `2_foncier.md` et `4_pfu_bouclage.md`**, qui décrivent l'ancien (taxe calibrée sur 15 Md€, droits divisés par deux ; commit `a1bd33b`). `1_ir_csg.md` et `3_is.md` restent valables. Solde d'ensemble publié : +4,7 en 2032, +8,9 à terme (calendrier A). Conventions et chiffres sans source : `note8p/POUR_CORENTIN.md` et `5_chiffres_sans_source.md`.
 
 Destinataire : un relecteur (humain ou IA) qui doit pouvoir refaire chaque chiffre de la note. La lisibilité est
 sacrifiée à l'exhaustivité. Le code fait foi ; chaque formule renvoie à `fichier:ligne` (chemins relatifs à
@@ -15,17 +15,19 @@ sont en partie périmées (calendrier 2029, anciens chiffrages) : en cas de dive
   de Corentin Deredec du 6/11 et de la note du 18/11). Colonnes publiées : 2032 et « à terme » = 2040.
 - Statuts : OBS observé ; DED déduit par calcul ; CAL calé sur un total ; HYP hypothèse des auteurs.
 - Scénario central : IR fusion à recette constante, franchise 4 700 €/enfant, forfait 500 €, pas de quotient familial ;
-  foncier B_E15 (taxe nationale sur le sol 15 Md€, DMTO −50 %, avec déductibilité) ; IS avec déduction immédiate 50 % ;
+  foncier B_E28.53 (taxe nationale de 0,5 % sur le sol, 28,5 Md€, DMTO supprimés, avec déductibilité ; avant le 16/12 : B_E15) ; IS avec déduction immédiate 50 % ;
   PFU 30 %.
 
 ## Fichiers
 | fichier | contenu |
 |---|---|
 | `1_ir_csg.md` | fusion IR-CSG-CRDS : base IRCOM, foyers, cible 237,665, calage du barème, cascade, variantes ircsg8 |
-| `2_foncier.md` | DMTO, assiette sol/bâti, taux national, trajectoire B_E15, variantes −50 à −100 %, taxe communale |
+| `6_scenario_16_decembre.md` | **scénario du 16/12** : taxe de 0,5 % sur le sol, droits supprimés, sensibilité, capitalisation progressive, dévalorisation, calendriers A/B/C et bouclage 2027-2050, déduction à 100 % cohérente, PFU 25 %, cas-types |
+| `2_foncier.md` | (ancien scénario) DMTO, assiette sol/bâti, taux national, trajectoire B_E15, variantes −50 à −100 %, taxe communale |
 | `3_is.md` | taux réduit, crédits culture, déduction immédiate 50/100 %, déficits, passage is3 → is4 → is5 |
-| `4_pfu_bouclage.md` | PFU 30 %, formule et table annuelle complète du bouclage 2027-2040, ordre d'exécution (généré par `generer_4_pfu_bouclage.py`) |
-| `CALCULS_COMPLETS.md` | concaténation des cinq fichiers, à donner d'un bloc |
+| `4_pfu_bouclage.md` | (ancien scénario) PFU 30 %, formule et table annuelle complète du bouclage 2027-2040, ordre d'exécution (généré par `generer_4_pfu_bouclage.py`) |
+| `5_chiffres_sans_source.md` | chiffres dont l'origine est inconnue ou non revérifiée (effets calculés sur l'ancien scénario) |
+| `CALCULS_COMPLETS.md` | concaténation de 0, 6, 1, 2, 3, 4 et 5, à donner d'un bloc |
 
 ## Problèmes relevés en rédigeant ce dossier
 Corrigés dans la note le 16/12/2026 (vérifiés) :

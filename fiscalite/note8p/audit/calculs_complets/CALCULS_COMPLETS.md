@@ -1,6 +1,6 @@
 # Dossier de calcul complet : « Taxer mieux plutôt que davantage » (Robert de Sorbon), partie fiscale
 
-> **Avertissement (16 décembre 2026).** Ce fichier décrit le chiffrage du commit `a1bd33b`, c'est-à-dire l'ancien scénario foncier : taxe nationale calibrée sur 15 Md€ et droits de mutation divisés par deux. Le scénario central est désormais une taxe de 0,5 % de la valeur du sol (28,5 Md€ après capitalisation) avec suppression intégrale des droits, chiffrée selon trois calendriers. Les calculs à jour sont dans `note8p/calculs/foncier6_calendriers.py` (`sorties/foncier6.json`), `foncier3_calculs.py` et `bouclage4.py`. Le résumé, les conventions et la façon de transposer les effets de ce fichier sont dans `note8p/POUR_CORENTIN.md`. Les parties IR-CSG, IS et PFU restent valables, sauf le solde d'ensemble (+4,7 en 2032 et +8,9 à terme au lieu de +0,2 et +4,8).
+> **À lire d'abord (17 décembre 2026).** Le scénario foncier a changé le 16/12 : taxe de 0,5 % de la valeur du sol (28,5 Md€ après capitalisation), suppression intégrale des droits de mutation, trois calendriers (A rapide 2028-2030, B sur 10 ans, C sur 20 ans) et bouclage prolongé jusqu'en 2050. **`6_scenario_16_decembre.md` décrit ce scénario et prime sur `2_foncier.md` et `4_pfu_bouclage.md`**, qui décrivent l'ancien (taxe calibrée sur 15 Md€, droits divisés par deux ; commit `a1bd33b`). `1_ir_csg.md` et `3_is.md` restent valables. Solde d'ensemble publié : +4,7 en 2032, +8,9 à terme (calendrier A). Conventions et chiffres sans source : `note8p/POUR_CORENTIN.md` et `5_chiffres_sans_source.md`.
 
 Destinataire : un relecteur (humain ou IA) qui doit pouvoir refaire chaque chiffre de la note. La lisibilité est
 sacrifiée à l'exhaustivité. Le code fait foi ; chaque formule renvoie à `fichier:ligne` (chemins relatifs à
@@ -15,17 +15,19 @@ sont en partie périmées (calendrier 2029, anciens chiffrages) : en cas de dive
   de Corentin Deredec du 6/11 et de la note du 18/11). Colonnes publiées : 2032 et « à terme » = 2040.
 - Statuts : OBS observé ; DED déduit par calcul ; CAL calé sur un total ; HYP hypothèse des auteurs.
 - Scénario central : IR fusion à recette constante, franchise 4 700 €/enfant, forfait 500 €, pas de quotient familial ;
-  foncier B_E15 (taxe nationale sur le sol 15 Md€, DMTO −50 %, avec déductibilité) ; IS avec déduction immédiate 50 % ;
+  foncier B_E28.53 (taxe nationale de 0,5 % sur le sol, 28,5 Md€, DMTO supprimés, avec déductibilité ; avant le 16/12 : B_E15) ; IS avec déduction immédiate 50 % ;
   PFU 30 %.
 
 ## Fichiers
 | fichier | contenu |
 |---|---|
 | `1_ir_csg.md` | fusion IR-CSG-CRDS : base IRCOM, foyers, cible 237,665, calage du barème, cascade, variantes ircsg8 |
-| `2_foncier.md` | DMTO, assiette sol/bâti, taux national, trajectoire B_E15, variantes −50 à −100 %, taxe communale |
+| `6_scenario_16_decembre.md` | **scénario du 16/12** : taxe de 0,5 % sur le sol, droits supprimés, sensibilité, capitalisation progressive, dévalorisation, calendriers A/B/C et bouclage 2027-2050, déduction à 100 % cohérente, PFU 25 %, cas-types |
+| `2_foncier.md` | (ancien scénario) DMTO, assiette sol/bâti, taux national, trajectoire B_E15, variantes −50 à −100 %, taxe communale |
 | `3_is.md` | taux réduit, crédits culture, déduction immédiate 50/100 %, déficits, passage is3 → is4 → is5 |
-| `4_pfu_bouclage.md` | PFU 30 %, formule et table annuelle complète du bouclage 2027-2040, ordre d'exécution (généré par `generer_4_pfu_bouclage.py`) |
-| `CALCULS_COMPLETS.md` | concaténation des cinq fichiers, à donner d'un bloc |
+| `4_pfu_bouclage.md` | (ancien scénario) PFU 30 %, formule et table annuelle complète du bouclage 2027-2040, ordre d'exécution (généré par `generer_4_pfu_bouclage.py`) |
+| `5_chiffres_sans_source.md` | chiffres dont l'origine est inconnue ou non revérifiée (effets calculés sur l'ancien scénario) |
+| `CALCULS_COMPLETS.md` | concaténation de 0, 6, 1, 2, 3, 4 et 5, à donner d'un bloc |
 
 ## Problèmes relevés en rédigeant ce dossier
 Corrigés dans la note le 16/12/2026 (vérifiés) :
@@ -48,6 +50,361 @@ Relevés par les relectures section par section, non corrigés (détail et chiff
     de parent isolé, concubins compris (2,85 des 12,9 Md€).
 11. IR : libellé de cascade « forfait de 10 % (frais réels gardés) » décrit en fait le remplacement par le forfait de 500 €.
 12. Commentaires et docstrings périmés (B_E10, euros de 2027, départ 2029) dans bouclage4, foncier4, is4, annexes.
+
+
+---
+
+# 6. Scénario du 16 décembre 2026 : ce qui remplace les fichiers 2 et 4
+
+Ce fichier documente tout ce qui a changé le 16/12/2026 (commits `0cf19fd` et `a0c797e`).
+
+- **Il prime sur `2_foncier.md` et `4_pfu_bouclage.md`**, qui décrivent l'ancien scénario foncier : taxe calibrée sur
+  15 Md€, droits de mutation divisés par deux.
+- `1_ir_csg.md` et `3_is.md` restent valables.
+- Les chemins sont relatifs à `fiscalite/note8p/`.
+- Le code fait foi. Les chiffres ci-dessous sont lus dans les sorties JSON, pas retapés.
+
+## 6.1 Les arbitrages
+
+| Élément | Valeur | Où |
+|---|---|---|
+| Taxe nationale sur le sol | 0,5 % de la valeur vénale du sol, hors constructions | `parametres.json` → `foncier.taux_sol_national` |
+| Droits de mutation immobiliers | supprimés en totalité | `foncier.part_dmto_supprimee` = 1 |
+| Calendrier central (convention de chiffrage) | A : trois paliers égaux, 2028, 2029, 2030 | `foncier.calendrier_central` ; `foncier.calendriers` = {A: 3, B: 10, C: 20} |
+| Taxe communale | deux taux, sol taxé 4 fois plus que le bâti (K = 4), recette de chaque commune inchangée | inchangé |
+| Déductibilité, report de paiement | inchangés (paramètres de `foncier_calculs.py`) | inchangé |
+| PFU | 30 % en central ; 25 % en variante seulement | `calculs/pfu_options.py` |
+| Déduction immédiate | 50 % en central ; 100 % en variante, plus une « version cohérente » | `calculs/is5_variantes.py`, `calculs/is6_version_coherente.py` |
+| Recettes supplémentaires | aucune réaffectation : c'est une marge de sécurité | — |
+| Référence | droit actuel inchangé, CRDS maintenue au-delà de 2033 | convention |
+
+## 6.2 Taxe sur le sol : la formule
+
+Notations : S est la valeur du sol avant réforme, r le taux de rendement (taux de capitalisation), t le taux de la taxe.
+
+1. Le sol rapporte un loyer foncier R = r·S. La taxe ne change pas ce loyer.
+2. Après la réforme, l'acheteur paie la valeur actualisée du loyer net de taxe. Comme la taxe est proportionnelle à la
+   valeur, S' = R/(r+t) = S·r/(r+t).
+3. La recette est T = t·S' = S·r·t/(r+t).
+
+Code : `calculs/foncier3_calculs.py:58-61`.
+
+- `E_CENT = round(TAUX_SOL*R*SOL_TOT/(R+TAUX_SOL), 2)` ; le scénario s'appelle `B_E28.53`.
+- La fonction `taux()` (`:106`) cherche le taux qui donne une recette fixée, par la formule tn = E/(S − E/r). C'est la
+  même identité, puisque S − T/r = S·r/(r+t) = S'.
+- Contrôle : `scenarios["B_E28.53"]["taux"]["tn_sol"]` = 0,50010 %. L'écart avec 0,5 % vient de l'arrondi de E à 28,53.
+
+| Grandeur | Valeur |
+|---|---|
+| S : sol des secteurs privés S11, S12, S14, S15, bâti et non bâti (Insee, comptes de patrimoine fin 2025, `foncier/donnees/terrains_secteurs_2025.csv`, N2111 + N2119) | 6 655,874 Md€ |
+| r | 3 % |
+| T | 28,525 Md€ (arrondi à 28,53) ; sans capitalisation, t·S = 33,28 |
+| S' | 5 705 Md€, soit −14,29 % (= t/(r+t)) |
+| Taux communaux moyens après la bascule | 0,617 % sur le sol, 0,154 % sur le bâti |
+| Taux statique équivalent (recette / valeur actuelle) | 0,429 % |
+
+Qui paie la taxe nationale (`parts_recette_nationale["B"]`) :
+
+| Logements des ménages | Terrains nus | Sociétés | dont sociétés à l'IS (hors HLM) |
+|---|---|---|---|
+| 62,1 % | 8,5 % | 30,3 % | 21,2 % |
+
+## 6.3 Trajectoire annuelle du foncier
+
+Code : `calculs/foncier3_calculs.py:174-200`, fonction `trajectoire(E, archi, lg, debut=2028, n, x)`.
+
+Notations : n = 3, 10 ou 20 selon le calendrier ; f_a = min(max(a − 2027, 0), n)/n est la part de la réforme atteinte
+l'année a.
+
+| Composante | Formule |
+|---|---|
+| Taxe sur le sol | E·f_a |
+| Droits de mutation | −x·D·f_a, avec D = 16,1496 Md€ (taux permanent de 5,807 %, ventes de 2025) |
+| Calendrier des ventes | (baisse de cette année − baisse de l'an prochain, en points de taux) × PHI × D × τ_a/T, où τ_a est le taux des droits de l'année et T leur taux d'avant réforme. PHI = 3 % des ventes décalées de décembre à janvier par point de baisse annoncée |
+| Report de paiement | stock_a = stock_{a−1}·FAC_REP + nouveaux reports − remboursements. Nouveaux reports = ELIG × RECOURS × hausse des propriétaires occupants × f_a = 0,25 × 0,5 × 8,836 × f_a. Remboursements = stock/15. FAC_REP = 1,03/1,03 = 1 en € de 2025 |
+| Déductibilité | −f_{a−1}·(0,20·E·0,212 + 0,25 × hausse des bailleurs), avec hausse des bailleurs = 4,745 Md€. Le décalage d'un an vient de ce que l'impôt de l'exercice N est encaissé en N+1 |
+
+La recette d'une année applique une règle de trois : taux de l'année × assiette déjà réduite au niveau qu'elle atteint
+avec le taux final. Le § 6.5 montre que c'est une borne basse.
+
+Net du calendrier A :
+
+- **2032 : +9,09** = 28,53 − 16,15 − 0,90 (report) − 2,40 (déductibilité) ;
+- **2040 : +9,47** ;
+- **régime permanent : +9,98** = 28,53 − 16,15 − 2,40.
+
+En régime permanent, le report ne coûte rien : les remboursements égalent les nouveaux reports. En 2040, il coûte encore
+0,52 Md€, et 0,26 Md€ en 2050.
+
+## 6.4 Vérification et sensibilité (`calculs/foncier6_calendriers.py`, sections 1 et 2)
+
+Deux formules de sensibilité :
+
+- **Droits capitalisés dans les prix**, κ étant la part capitalisée. Le loyer net de l'acheteur augmente de κ·D par an,
+  et la recette devient T = t·(r·S + κ·D)/(r + t).
+- **Déductibilité capitalisée.** Une fois la déduction déduite, la taxe ne pèse plus que (1 − p)·t sur la valeur, avec
+  p = 2,396/28,53 = 8,4 %. La recette devient T = t·r·S/(r + (1 − p)·t).
+
+| Hypothèse | Recette brute | Écart |
+|---|---|---|
+| Central | 28,5 | — |
+| κ = 0,5 | 29,7 | +1,2 |
+| κ = 1 | 30,8 | +2,3 |
+| Déductibilité capitalisée | 28,9 | +0,3 |
+| r = 2,5 % | 27,7 | −0,8 |
+| r = 4 % | 29,6 | +1,1 |
+| S −10 % | 25,7 | −2,9 |
+| S +10 % | 31,4 | +2,9 |
+
+La taxe communale à deux taux ne change pas la valeur totale du sol. On suppose en effet que le bâti vaut son coût de
+remplacement, de sorte que toute taxe sur l'immobilier pèse déjà sur le sol (convention résiduelle). Elle redistribue
+seulement entre biens.
+
+## 6.5 Capitalisation progressive (section 3)
+
+On suppose que le marché connaît le barème futur (anticipation parfaite). La valeur de l'année a vérifie
+S_a·(1 + r + t_a) = R + S_{a+1} : le propriétaire touche le loyer, paie la taxe de l'année et revend au prix de l'année
+suivante. La récurrence est calculée à rebours depuis 2120, en partant de S_2120 = R/(r+t)
+(`foncier6_calendriers.py:94-118`).
+
+| Calendrier | Baisse du sol à l'annonce (2027) | Baisse finale | Part capitalisée tout de suite | Écart max. entre recette anticipée et règle de trois |
+|---|---|---|---|---|
+| A | −13,5 % | −14,3 % | 94 % | 0,05 Md€ (0,5 %) |
+| B | −12,2 % | −14,3 % | 85 % | 0,11 Md€ (2,0 %) |
+| C | −10,7 % | −14,3 % | 75 % | 0,19 Md€ (3,9 %) |
+
+Un marché myope, dont la valeur ne reflète que la taxe de l'année (t_a·R/(r + t_a)), donnerait jusqu'à environ 1 Md€ de
+recette en plus vers 2037 avec le calendrier C. La règle de trois est donc une borne basse dans les deux cas.
+
+## 6.6 Dévalorisation d'un logement (section 4)
+
+On note λ la part du terrain dans la valeur du logement. La baisse de valeur est ΔV/V = −λ·t/(r+t) = −14,3 % × λ.
+
+Si la suppression des droits se capitalise entièrement, il faut ajouter +δ/(r+t) = +4,2 %. Ici δ est le rapport entre
+les droits payés chaque année sur les logements et la valeur des logements des ménages : 13,1/8 993 = 0,146 % par an.
+
+| Part du terrain λ | Valeur de λ | Baisse du logement |
+|---|---|---|
+| P10 | 0,117 | 1,7 % |
+| Médiane | 0,357 | 5,1 % |
+| P90 | 0,718 | 10,3 % |
+| Moyenne pondérée par la valeur | 0,46 | 6,6 % (2,4 % si les droits se capitalisent) |
+
+En agrégé, le sol privé perd 951 Md€ et les logements des ménages 591 Md€ (−6,6 %).
+
+L'annexe C, cas (c), actualise les droits à r et non à r + t. Elle trouve donc −1,7 % au lieu de −2,4 %, et le dit dans
+la note de son tableau. La note retient r + t, parce que la hausse de valeur qui vient de la suppression des droits est
+elle-même taxée.
+
+## 6.7 Les trois calendriers et le bouclage d'ensemble
+
+Code : `calculs/foncier3_calculs.py:280` (`J["calendriers"]`) et `calculs/bouclage4.py:39-71`.
+
+- Solde d'une année = foncier (taxe, droits, autres) + IS (taux réduit, crédits culture, déduction) + revalorisation des
+  déficits + IR (neutre, donc 0) + PFU (−1,2).
+- Les colonnes `reserve_plus_values` et `variante_cir_tiers_restant` sont imprimées dans `bouclage4.txt`, mais **exclues
+  du solde** (`bouclage4.py:52`).
+- Après 2040, l'IS, l'IR et le PFU restent à leur valeur de 2040 (`cap(y)`). Le foncier suit sa trajectoire jusqu'en
+  2050.
+
+Les trois calendriers :
+
+| Calendrier | Taxe | Droits de mutation | Période |
+|---|---|---|---|
+| A | trois paliers égaux | trois paliers égaux | 2028, 2029, 2030 |
+| B | +0,05 point par an | −1/10 par an | 2028-2037 |
+| C | +0,025 point par an | −1/20 par an | 2028-2047 |
+
+Le coût de 2027 vient des achats reportés à 2028 pour profiter de la première baisse des droits.
+
+#### Calendrier A, rapide (paliers 2028, 2029, 2030)
+
+| Année | Taxe sol | Droits | Calendrier ventes | Report | Déductibilité | Foncier net | IS net | Revalo. déficits | PFU | **Solde** | Cumul |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2027 | 0 | 0 | −0,94 | 0 | 0 | −0,94 | 0 | 0 | 0 | **−0,94** | −0,9 |
+| 2028 | +9,51 | −5,38 | 0 | −0,37 | 0 | +3,76 | 0 | 0 | −1,20 | **+2,56** | +1,6 |
+| 2029 | +19,02 | −10,77 | 0 | −0,71 | −0,80 | +6,74 | −2,14 | 0 | −1,20 | **+3,40** | +5,0 |
+| 2030 | +28,53 | −16,15 | 0 | −1,03 | −1,60 | +9,75 | −3,52 | −0,07 | −1,20 | **+4,96** | +10,0 |
+| 2031 | +28,53 | −16,15 | 0 | −0,96 | −2,40 | +9,02 | −4,52 | −0,27 | −1,20 | **+3,03** | +13,0 |
+| 2032 | +28,53 | −16,15 | 0 | −0,90 | −2,40 | +9,09 | −2,55 | −0,63 | −1,20 | **+4,70** | +17,7 |
+| 2033 | +28,53 | −16,15 | 0 | −0,84 | −2,40 | +9,14 | −0,81 | −1,13 | −1,20 | **+6,00** | +23,7 |
+| 2034 | +28,53 | −16,15 | 0 | −0,78 | −2,40 | +9,20 | +0,39 | −1,13 | −1,20 | **+7,26** | +31,0 |
+| 2035 | +28,53 | −16,15 | 0 | −0,73 | −2,40 | +9,25 | +1,14 | −1,13 | −1,20 | **+8,06** | +39,0 |
+| 2036 | +28,53 | −16,15 | 0 | −0,68 | −2,40 | +9,30 | +1,62 | −1,13 | −1,20 | **+8,59** | +47,6 |
+| 2037 | +28,53 | −16,15 | 0 | −0,64 | −2,40 | +9,35 | +1,73 | −1,13 | −1,20 | **+8,75** | +56,4 |
+| 2038 | +28,53 | −16,15 | 0 | −0,59 | −2,40 | +9,39 | +1,73 | −1,13 | −1,20 | **+8,79** | +65,2 |
+| 2039 | +28,53 | −16,15 | 0 | −0,56 | −2,40 | +9,43 | +1,73 | −1,13 | −1,20 | **+8,83** | +74,0 |
+| 2040 | +28,53 | −16,15 | 0 | −0,52 | −2,40 | +9,47 | +1,73 | −1,13 | −1,20 | **+8,86** | +82,9 |
+| 2041 | +28,53 | −16,15 | 0 | −0,48 | −2,40 | +9,50 | +1,73 | −1,13 | −1,20 | **+8,90** | +91,8 |
+| 2042 | +28,53 | −16,15 | 0 | −0,45 | −2,40 | +9,53 | +1,73 | −1,13 | −1,20 | **+8,93** | +100,7 |
+| 2043 | +28,53 | −16,15 | 0 | −0,42 | −2,40 | +9,56 | +1,73 | −1,13 | −1,20 | **+8,96** | +109,6 |
+| 2044 | +28,53 | −16,15 | 0 | −0,39 | −2,40 | +9,59 | +1,73 | −1,13 | −1,20 | **+8,99** | +118,6 |
+| 2045 | +28,53 | −16,15 | 0 | −0,37 | −2,40 | +9,62 | +1,73 | −1,13 | −1,20 | **+9,02** | +127,7 |
+| 2046 | +28,53 | −16,15 | 0 | −0,34 | −2,40 | +9,64 | +1,73 | −1,13 | −1,20 | **+9,04** | +136,7 |
+| 2047 | +28,53 | −16,15 | 0 | −0,32 | −2,40 | +9,66 | +1,73 | −1,13 | −1,20 | **+9,06** | +145,8 |
+| 2048 | +28,53 | −16,15 | 0 | −0,30 | −2,40 | +9,69 | +1,73 | −1,13 | −1,20 | **+9,08** | +154,8 |
+| 2049 | +28,53 | −16,15 | 0 | −0,28 | −2,40 | +9,71 | +1,73 | −1,13 | −1,20 | **+9,10** | +163,9 |
+| 2050 | +28,53 | −16,15 | 0 | −0,26 | −2,40 | +9,72 | +1,73 | −1,13 | −1,20 | **+9,12** | +173,1 |
+
+Déficit annuel maximal −0,94 (2027) ; besoin de financement cumulé maximal −0,94 (2027) ; années en déficit : 2027 ; cumul 2028-2050 +174,0.
+
+#### Calendrier B, progressif (dixièmes 2028-2037)
+
+| Année | Taxe sol | Droits | Calendrier ventes | Report | Déductibilité | Foncier net | IS net | Revalo. déficits | PFU | **Solde** | Cumul |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2027 | 0 | 0 | −0,28 | 0 | 0 | −0,28 | 0 | 0 | 0 | **−0,28** | −0,3 |
+| 2028 | +2,85 | −1,61 | 0 | −0,11 | 0 | +1,13 | 0 | 0 | −1,20 | **−0,07** | −0,4 |
+| 2029 | +5,71 | −3,23 | 0 | −0,21 | −0,24 | +2,02 | −2,14 | 0 | −1,20 | **−1,32** | −1,7 |
+| 2030 | +8,56 | −4,84 | 0 | −0,31 | −0,48 | +2,92 | −3,52 | −0,07 | −1,20 | **−1,86** | −3,5 |
+| 2031 | +11,41 | −6,46 | 0 | −0,40 | −0,72 | +3,83 | −4,52 | −0,27 | −1,20 | **−2,16** | −5,7 |
+| 2032 | +14,27 | −8,07 | 0 | −0,48 | −0,96 | +4,75 | −2,55 | −0,63 | −1,20 | **+0,37** | −5,3 |
+| 2033 | +17,12 | −9,69 | 0 | −0,56 | −1,20 | +5,67 | −0,81 | −1,13 | −1,20 | **+2,53** | −2,8 |
+| 2034 | +19,97 | −11,30 | 0 | −0,64 | −1,44 | +6,59 | +0,39 | −1,13 | −1,20 | **+4,65** | +1,9 |
+| 2035 | +22,82 | −12,92 | 0 | −0,70 | −1,68 | +7,53 | +1,14 | −1,13 | −1,20 | **+6,33** | +8,2 |
+| 2036 | +25,68 | −14,54 | 0 | −0,77 | −1,92 | +8,46 | +1,62 | −1,13 | −1,20 | **+7,75** | +15,9 |
+| 2037 | +28,53 | −16,15 | 0 | −0,83 | −2,16 | +9,40 | +1,73 | −1,13 | −1,20 | **+8,80** | +24,7 |
+| 2038 | +28,53 | −16,15 | 0 | −0,77 | −2,40 | +9,21 | +1,73 | −1,13 | −1,20 | **+8,61** | +33,3 |
+| 2039 | +28,53 | −16,15 | 0 | −0,72 | −2,40 | +9,27 | +1,73 | −1,13 | −1,20 | **+8,66** | +42,0 |
+| 2040 | +28,53 | −16,15 | 0 | −0,67 | −2,40 | +9,31 | +1,73 | −1,13 | −1,20 | **+8,71** | +50,7 |
+| 2041 | +28,53 | −16,15 | 0 | −0,63 | −2,40 | +9,36 | +1,73 | −1,13 | −1,20 | **+8,76** | +59,5 |
+| 2042 | +28,53 | −16,15 | 0 | −0,58 | −2,40 | +9,40 | +1,73 | −1,13 | −1,20 | **+8,80** | +68,3 |
+| 2043 | +28,53 | −16,15 | 0 | −0,55 | −2,40 | +9,44 | +1,73 | −1,13 | −1,20 | **+8,84** | +77,1 |
+| 2044 | +28,53 | −16,15 | 0 | −0,51 | −2,40 | +9,47 | +1,73 | −1,13 | −1,20 | **+8,87** | +86,0 |
+| 2045 | +28,53 | −16,15 | 0 | −0,47 | −2,40 | +9,51 | +1,73 | −1,13 | −1,20 | **+8,91** | +94,9 |
+| 2046 | +28,53 | −16,15 | 0 | −0,44 | −2,40 | +9,54 | +1,73 | −1,13 | −1,20 | **+8,94** | +103,8 |
+| 2047 | +28,53 | −16,15 | 0 | −0,41 | −2,40 | +9,57 | +1,73 | −1,13 | −1,20 | **+8,97** | +112,8 |
+| 2048 | +28,53 | −16,15 | 0 | −0,39 | −2,40 | +9,60 | +1,73 | −1,13 | −1,20 | **+9,00** | +121,8 |
+| 2049 | +28,53 | −16,15 | 0 | −0,36 | −2,40 | +9,62 | +1,73 | −1,13 | −1,20 | **+9,02** | +130,8 |
+| 2050 | +28,53 | −16,15 | 0 | −0,34 | −2,40 | +9,65 | +1,73 | −1,13 | −1,20 | **+9,05** | +139,9 |
+
+Déficit annuel maximal −2,16 (2031) ; besoin de financement cumulé maximal −5,70 (2031) ; années en déficit : 2027, 2028, 2029, 2030, 2031 ; cumul 2028-2050 +140,1.
+
+#### Calendrier C, très progressif (vingtièmes 2028-2047)
+
+| Année | Taxe sol | Droits | Calendrier ventes | Report | Déductibilité | Foncier net | IS net | Revalo. déficits | PFU | **Solde** | Cumul |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2027 | 0 | 0 | −0,14 | 0 | 0 | −0,14 | 0 | 0 | 0 | **−0,14** | −0,1 |
+| 2028 | +1,43 | −0,81 | 0 | −0,06 | 0 | +0,56 | 0 | 0 | −1,20 | **−0,64** | −0,8 |
+| 2029 | +2,85 | −1,61 | 0 | −0,11 | −0,12 | +1,01 | −2,14 | 0 | −1,20 | **−2,33** | −3,1 |
+| 2030 | +4,28 | −2,42 | 0 | −0,15 | −0,24 | +1,46 | −3,52 | −0,07 | −1,20 | **−3,33** | −6,4 |
+| 2031 | +5,71 | −3,23 | 0 | −0,20 | −0,36 | +1,92 | −4,52 | −0,27 | −1,20 | **−4,08** | −10,5 |
+| 2032 | +7,13 | −4,04 | 0 | −0,24 | −0,48 | +2,37 | −2,55 | −0,63 | −1,20 | **−2,01** | −12,5 |
+| 2033 | +8,56 | −4,84 | 0 | −0,28 | −0,60 | +2,83 | −0,81 | −1,13 | −1,20 | **−0,31** | −12,8 |
+| 2034 | +9,99 | −5,65 | 0 | −0,32 | −0,72 | +3,30 | +0,39 | −1,13 | −1,20 | **+1,36** | −11,5 |
+| 2035 | +11,41 | −6,46 | 0 | −0,35 | −0,84 | +3,76 | +1,14 | −1,13 | −1,20 | **+2,57** | −8,9 |
+| 2036 | +12,84 | −7,27 | 0 | −0,38 | −0,96 | +4,23 | +1,62 | −1,13 | −1,20 | **+3,52** | −5,4 |
+| 2037 | +14,27 | −8,07 | 0 | −0,41 | −1,08 | +4,70 | +1,73 | −1,13 | −1,20 | **+4,10** | −1,3 |
+| 2038 | +15,69 | −8,88 | 0 | −0,44 | −1,20 | +5,17 | +1,73 | −1,13 | −1,20 | **+4,57** | +3,3 |
+| 2039 | +17,12 | −9,69 | 0 | −0,47 | −1,32 | +5,64 | +1,73 | −1,13 | −1,20 | **+5,04** | +8,3 |
+| 2040 | +18,55 | −10,50 | 0 | −0,49 | −1,44 | +6,12 | +1,73 | −1,13 | −1,20 | **+5,52** | +13,8 |
+| 2041 | +19,97 | −11,30 | 0 | −0,51 | −1,56 | +6,60 | +1,73 | −1,13 | −1,20 | **+5,99** | +19,8 |
+| 2042 | +21,40 | −12,11 | 0 | −0,53 | −1,68 | +7,07 | +1,73 | −1,13 | −1,20 | **+6,47** | +26,3 |
+| 2043 | +22,82 | −12,92 | 0 | −0,55 | −1,80 | +7,55 | +1,73 | −1,13 | −1,20 | **+6,95** | +33,3 |
+| 2044 | +24,25 | −13,73 | 0 | −0,57 | −1,92 | +8,04 | +1,73 | −1,13 | −1,20 | **+7,43** | +40,7 |
+| 2045 | +25,68 | −14,54 | 0 | −0,59 | −2,04 | +8,52 | +1,73 | −1,13 | −1,20 | **+7,91** | +48,6 |
+| 2046 | +27,10 | −15,34 | 0 | −0,60 | −2,16 | +9,00 | +1,73 | −1,13 | −1,20 | **+8,40** | +57,0 |
+| 2047 | +28,53 | −16,15 | 0 | −0,62 | −2,28 | +9,48 | +1,73 | −1,13 | −1,20 | **+8,88** | +65,9 |
+| 2048 | +28,53 | −16,15 | 0 | −0,58 | −2,40 | +9,41 | +1,73 | −1,13 | −1,20 | **+8,80** | +74,7 |
+| 2049 | +28,53 | −16,15 | 0 | −0,54 | −2,40 | +9,45 | +1,73 | −1,13 | −1,20 | **+8,84** | +83,5 |
+| 2050 | +28,53 | −16,15 | 0 | −0,50 | −2,40 | +9,48 | +1,73 | −1,13 | −1,20 | **+8,88** | +92,4 |
+
+Déficit annuel maximal −4,08 (2031) ; besoin de financement cumulé maximal −12,83 (2033) ; années en déficit : 2027, 2028, 2029, 2030, 2031, 2032, 2033 ; cumul 2028-2050 +92,6.
+
+## 6.8 Déduction immédiate à 100 % : la version cohérente
+
+Taux effectifs marginaux d'imposition, selon la convention de Devereux et Griffith (`sorties/is3.json`,
+`sorties/is6.md`) :
+
+| Configuration | Fonds propres | Un tiers d'emprunt | Tout emprunt |
+|---|---|---|---|
+| Aujourd'hui | 18,0 % | 7,6 % | −23,8 % |
+| Déduction de 50 % | 9,9 % | −1,7 % | −37,0 % |
+| Déduction de 100 % | 0 % | −13,1 % | −53,4 % |
+| Version cohérente (les intérêts de la dette qui finance la part déduite ne sont plus déductibles) | 0 % | 0 % | 0 % |
+
+Ordre de grandeur budgétaire (`calculs/is6_version_coherente.py`). La recette vient des intérêts non déduits : 25 % ×
+75 % × taux d'intérêt × dette qui finance la part déduite.
+
+Hypothèses [H] :
+
+- un tiers des achats est financé par emprunt ;
+- la dette s'amortit au rythme de la dépréciation (14 % par an pour les équipements, 33 % pour les logiciels) et baisse
+  en outre de 3 % par an en € de 2025 ;
+- l'intérêt est de 4 % (3 à 5 %) ;
+- l'impôt de l'exercice N est encaissé en N+1.
+
+Déduction de 100 %, intérêt de 4 % (Md€ de 2025) :
+
+| | 2029 | 2030 | 2031 | 2032 | 2033 | 2035 | 2040 |
+|---|---|---|---|---|---|---|---|
+| Déduction | −3,38 | −5,99 | −6,99 | −14,13 | −9,94 | −4,57 | −1,48 |
+| Intérêts non déduits | +0,05 | +0,15 | +0,27 | +0,50 | +0,69 | +0,95 | +1,28 |
+| Net | −3,33 | −5,84 | −6,72 | −13,63 | −9,25 | −3,61 | −0,19 |
+
+En régime établi, les intérêts non déduits rapportent 1,12, 1,49 ou 1,87 Md€ selon que l'intérêt vaut 3, 4 ou 5 %. Le
+coût durable de la déduction est de 1,48. En 2040, le bloc IS à 100 % passe ainsi de −0,14 à environ +1,1.
+
+La transition, elle, ne change presque pas : la correction ne rapporte que 0,5 Md€ en 2032, alors que la déduction de
+100 % non corrigée coûte 43,7 Md€ cumulés sur 2028-2040.
+
+## 6.9 PFU
+
+Code : `calculs/pfu_options.py` ; sortie : `sorties/pfu_options.json`.
+
+- Assiette : B = 79,6 × 1,03 = 82,0 Md€ (revenus 2024 portés en € de 2025).
+- Taux de 2026 : 31,4 %.
+
+| Taux | Coût statique | Coût après réaction (élasticité 0,77 ; de 0,22 à 0,96) |
+|---|---|---|
+| 30 % (central) | 1,4 % × B = 1,15 | **1,2 retenu**, rendement constaté de la hausse de 2026, sans réaction favorable ; la formule donnerait 0,76 |
+| 25 % (variante) | (31,4 − 25) % × B = 5,25 | 3,77 (de 3,41 à 4,83) |
+
+- Écart entre 25 % et 30 %, à formule identique : 4,1 Md€ en statique, 3,0 après réaction.
+- Formule de la réaction : coût = coût statique − τ·B·e·Δ, où τ est le nouveau taux, e l'élasticité et
+  Δ = (1 − τ)/(1 − 0,314) − 1 la hausse du taux net de prélèvement.
+- Attention : dans le JSON, les étiquettes « bas » et « haut » sont inversées. « bas » vaut 4,83 et correspond à
+  l'élasticité de 0,22, qui donne le coût le plus élevé.
+
+## 6.10 Cas-types et exemple de la figure 7 (scénario B_E28.53)
+
+| Cas-type | Prix | Droits supprimés | Hausse de taxe foncière par an | Baisse de valeur (taxe seule) |
+|---|---|---|---|---|
+| Orléans, appartement de 65 m² | 170 000 € | 9 871 € | +476 € | −15 855 € |
+| Lyon, appartement de 80 m² | 372 000 € | 21 601 € | +1 388 € | −46 266 € |
+| Massy, appartement de 65 m² | 269 000 € | 15 620 € | +960 € | −32 001 € |
+| Sainte-Geneviève-des-Bois, maison de 100 m² | 365 000 € | 21 194 € | +1 089 € | −36 311 € |
+
+Exemple de la figure 7 (`g6` dans `foncier3.json`) : terrain de 200 000 €, immeuble de 600 000 €.
+
+| | Taxe sur le terrain nu | Surcoût si l'on construit |
+|---|---|---|
+| Aujourd'hui | 716 € | +2 149 € |
+| Après réforme | 2 234 € | +925 € |
+
+La part nationale de la taxe pèse 1 000 €/an sur ce terrain.
+
+Hausse de taxe foncière par logement : +551 €/an en moyenne, +380 € en médiane, +1 325 € au 9e décile.
+
+## 6.11 Correction faite dans l'annexe C (`calculs/foncier4_calculs.py:104`)
+
+Hypothèse (b) : le vendeur capte l'économie de droits de son acheteur. Le prix monte alors de Δτ/(1 + τ1), où τ1 est le
+taux des droits après réforme.
+
+L'ancien code divisait par (1 + Δτ). Les deux écritures ne coïncident que lorsque les droits sont divisés par deux, car
+alors τ1 = Δτ. Avec la suppression totale, τ1 = 0, et le gain (b) passe de 194 à 206 Md€.
+
+## 6.12 Points ouverts
+
+Le détail est dans `note8p/POUR_CORENTIN.md` § 4 et dans `5_chiffres_sans_source.md`. Les plus importants :
+
+- la normalisation des droits sur les ventes de 2025 (série « CSL 2025 ») : au niveau de ventes de 2022, le coût de la
+  suppression monterait d'environ 3,9 Md€ ;
+- l'écart de 0,955 Md€ entre l'OFGL et l'Insee sur les droits de 2025 ;
+- les parts DED_IS et DED_BAIL, non sourcées ;
+- la part imposable de l'investissement (75 %) et l'âge des déficits (4 ans).
+
+Les effets chiffrés dans `5_chiffres_sans_source.md` l'ont été sur l'ancien scénario. Avec la suppression totale,
+ceux qui portent sur les droits de mutation doublent, et ceux de la déductibilité sont multipliés par 1,9.
 
 
 ---
@@ -1676,6 +2033,8 @@ assiette3 = assiette nette de cotisations (`bareme_v3.py`) ; k = assiette/rfr ; 
 ---
 
 # 2. Fiscalité foncière — dossier de calcul complet
+
+> **Avertissement (16 décembre 2026).** Ce fichier décrit le chiffrage du commit `a1bd33b`, c'est-à-dire l'ancien scénario foncier : taxe nationale calibrée sur 15 Md€ et droits de mutation divisés par deux. Le scénario central est désormais une taxe de 0,5 % de la valeur du sol (28,5 Md€ après capitalisation) avec suppression intégrale des droits, chiffrée selon trois calendriers. Les calculs à jour sont dans `note8p/calculs/foncier6_calendriers.py` (`sorties/foncier6.json`), `foncier3_calculs.py` et `bouclage4.py`. Le résumé, les conventions et la façon de transposer les effets de ce fichier sont dans `note8p/POUR_CORENTIN.md`. Les parties IR-CSG, IS et PFU restent valables, sauf le solde d'ensemble (+4,7 en 2032 et +8,9 à terme au lieu de +0,2 et +4,8).
 
 Document destiné à une relecture mécanique : chaque chiffre est donné avec sa formule, sa ligne de code et ses entrées,
 pour pouvoir être refait à la main ou dans un tableur. Le code fait foi ; les notes (`foncier3.md`, `foncier4.md`,
@@ -3314,10 +3673,11 @@ Vérification des chiffres de sensibilité ci-dessus : −0.739 × 0.60/0.75 = -
 | `git status --short` après rédaction | aucun fichier suivi modifié (voir fin de session) |
 
 
-
 ---
 
 # 4. PFU à 30 % et bouclage annuel (scénario central)
+
+> **Avertissement (16 décembre 2026).** Ce fichier décrit le chiffrage du commit `a1bd33b`, c'est-à-dire l'ancien scénario foncier : taxe nationale calibrée sur 15 Md€ et droits de mutation divisés par deux. Le scénario central est désormais une taxe de 0,5 % de la valeur du sol (28,5 Md€ après capitalisation) avec suppression intégrale des droits, chiffrée selon trois calendriers. Les calculs à jour sont dans `note8p/calculs/foncier6_calendriers.py` (`sorties/foncier6.json`), `foncier3_calculs.py` et `bouclage4.py`. Le résumé, les conventions et la façon de transposer les effets de ce fichier sont dans `note8p/POUR_CORENTIN.md`. Les parties IR-CSG, IS et PFU restent valables, sauf le solde d'ensemble (+4,7 en 2032 et +8,9 à terme au lieu de +0,2 et +4,8).
 
 Fichier généré par `audit/calculs_complets/generer_4_pfu_bouclage.py` à partir de `sorties/*.json`. Unité : Md€ de 2025 (AREF = 2025, G = 0.03, K25 = (1+G)^(AREF−2025) = 1). Années = années d'encaissement.
 
@@ -3416,6 +3776,168 @@ pdflatex note.tex (×2) ; python3 tex2docx8p.py
 ```
 
 
-
 ---
 
+# Chiffres du chiffrage dont l'origine est inconnue, incertaine ou non revérifiée
+
+> **Avertissement (16 décembre 2026).** Ce fichier décrit le chiffrage du commit `a1bd33b`, c'est-à-dire l'ancien scénario foncier : taxe nationale calibrée sur 15 Md€ et droits de mutation divisés par deux. Le scénario central est désormais une taxe de 0,5 % de la valeur du sol (28,5 Md€ après capitalisation) avec suppression intégrale des droits, chiffrée selon trois calendriers. Les calculs à jour sont dans `note8p/calculs/foncier6_calendriers.py` (`sorties/foncier6.json`), `foncier3_calculs.py` et `bouclage4.py`. Le résumé, les conventions et la façon de transposer les effets de ce fichier sont dans `note8p/POUR_CORENTIN.md`. Les parties IR-CSG, IS et PFU restent valables, sauf le solde d'ensemble (+4,7 en 2032 et +8,9 à terme au lieu de +0,2 et +4,8).
+
+Cette liste recense les nombres du chiffrage (code de `note8p/calculs` et des modules qu'il appelle, puis texte de `note8p/note.tex`) dont on ne connaît pas, ou n'a pas pu vérifier, l'origine. Elle est faite pour Corentin, qui saura peut-être d'où ils viennent.
+Classes : **(S)** source citée dans le code mais non revérifiée ici ; **(I)** origine introuvable ; **(H)** hypothèse d'auteur assumée ; **(E)** écart inexpliqué entre deux sources ou deux calculs.
+Quand l'origine d'un nombre n'a pas été trouvée, la ligne le dit. Les chiffres déjà vérifiés le 17/11 (`sorties/verification_bilan_*.md`) n'y figurent que s'ils posent un autre problème.
+
+Conventions :
+- Les montants sont en Md€ de 2025. « Solde » désigne le solde publié : +0,243 en 2032 et +4,842 à terme (2040). Un effet positif améliore ce solde.
+- Les références renvoient au commit `a1bd33b`. Pendant l'inventaire, une autre session modifiait l'arbre de travail : `foncier3_calculs.py` (report), `is5_variantes.py`, des sorties et `is6_*`, non committés. Certaines valeurs de trajectoire peuvent donc changer après régénération.
+- Les effets sont calculés à la main, par lecture du code et des JSON, sans exécuter aucun script. Quand c'est une simple règle de trois, je l'écris. Sinon, j'indique « non chiffré ».
+
+## Les dix chiffres à faire confirmer en priorité (classés par effet sur les soldes publiés)
+
+1. **Normalisation des droits de mutation : série « CSL 2025 » et choix de 2025 comme année des ventes** — (S/E).
+   - Où : `foncier_calculs.py:87-91`. Droits sur les logements : 13,568 Md€ en 2025, contre 12,12 en moyenne sur 2023-2024.
+   - Mécanisme : la moitié des droits (8,075) est proportionnelle à moyenne(2023-2024) / 2025.
+   - Effet de CYCLE[2025], chaque année dès 2031 : +10 % → solde +0,73 ; −10 % → solde −0,90.
+   - Effet du niveau de ventes retenu : celui de 2023-2024 → +0,86 ; celui de 2022 → **−1,93** (la marge de 2032 devient négative).
+   - À demander : les valeurs de la série T321 du Compte du logement 2025 sont-elles exactes, et 2025 est-elle une année « normale » ?
+2. **Part de l'investissement faite par des sociétés imposables : 75 %** — (H, « non mesurée »).
+   - Où : `is/simulation_is.py:26`, `is4_reforme.py:165,248`.
+   - Effet en 2032 : ±0,50 pour ±10 % ; 60 % → +1,0 ; 90 % → −1,0. La marge de 2032 s'annule à 78,6 %.
+   - Effet à terme : ±0,07.
+3. **Âge moyen des déficits au moment où ils sont imputés : 4 ans** — (H).
+   - Où : `pal_pertes.py:148`. La mesure coûte 1,133 Md€ par an.
+   - Effet : ±10 % → ∓0,12 par an ; 2 ans → +0,59 ; 6 ans → −0,63.
+4. **Fin du taux réduit d'IS : « chiffre officiel de 2019 », 2,2 Md€ pour 13 points** — (I : le document n'est pas nommé).
+   - Où : `is/simulation_is.py:50-54`. Recette d'environ 1,97 par an.
+   - Effet : ±10 % → ±0,20 ; prendre la valeur statique du dossier (2,913) → +0,94.
+5. **Droits de mutation 2025 de référence : 16,703 (OFGL) contre 17,658 (Insee)** — (E, 0,955 inexpliqué).
+   - Où : `foncier_calculs.py:88`, tableau 1.
+   - Effet sur base Insee : coût +0,46, donc solde 2032 de +0,24 à −0,22 et solde à terme de 4,84 à 4,38.
+6. **Taux effectifs de déduction de la taxe sur le sol** — (H).
+   - Valeurs : DED_IS 0,20 (= 25 % × « ~80 % bénéficiaires ») et DED_BAIL 0,25 (= 40 % × « ~60 % au réel »).
+   - Où : `foncier_calculs.py:309`. Coût total 1,260 (0,636 pour l'IS, 0,624 pour les bailleurs).
+   - Effet : ±10 % → ∓0,13 ; DED_BAIL à ±10 points → ±0,25.
+7. **Logiciels acquis : 40 % des 77,5 Md€ de FBCF en logiciels des sociétés non financières** — (H).
+   - Où : `is4_reforme.py:250`.
+   - Effet de ±10 % : 2031 ∓0,24 ; 2032 ∓0,14 ; à terme ∓0,01.
+8. **Déficits imputés par an : 32 Md€** — (E/I).
+   - Où : `pal_pertes.py:145-152`, qui écrit « 25 Md€ en 2007-2010, portés à 32 » sans montrer de calcul. La contre-expertise lit environ 35 dans DGFiP n° 51 (non revérifié).
+   - Effet : 35 → −0,11 par an ; ±10 % → ∓0,11.
+9. **Coût du retour du PFU à 30 % : 1,2 Md€** — (E, sur l'attribution de la source).
+   - Où : `pfu_options.py:10,20`. Le code cite le « Sénat, rapport n° 205 ». Or ce rapport donne 1,5 prévu ; le 1,2 constaté vient d'un rapport du Sénat sur le PLFSS 2027.
+   - Effet : fourchette 1,1-1,3, soit ±0,1.
+10. **Écart inexpliqué de l'IR : 7,517 Md€** — (I).
+    - Où : `ircsg4_modele.py:204`.
+    - Effet sur le solde : nul par construction.
+    - Mais cet écart entre dans la recette à tenir (237,665). S'il est mal mesuré, le barème se trompe au plus de 0,57 point (0,29 point pour la moitié), et tous les cas-types bougent (Julie, effort des retraités, Antoine).
+
+## IR-CSG
+
+L'identité de la recette à tenir ne fait pas intervenir l'impôt observé (OBS), les avantages conservés (KEPT) ni les avantages gardés (GARD), tant que l'écart inexpliqué UNEX est positif (`1_ir_csg.md` §10). Une erreur sur l'IR change donc les taux du barème, pas le solde. Repère de conversion : 1 Md€ ≈ 0,076 point de barème (13,1 Md€ par point).
+
+| Cl. | Chiffre | Où il sert | Ce qu'il détermine ; effet si faux | Origine connue | Ce qui manque | Qui / où chercher |
+|---|---|---|---|---|---|---|
+| I | UNEX = 7,517 Md€ (écart entre l'impôt observé ramené et l'impôt que le modèle reconstruit) | `ircsg4_modele.py:204` ; recette à tenir `:263` | Entièrement à la charge du nouveau barème. Solde 0. Barème : au plus ±0,57 point (moitié : 0,29) | Calculé comme un résidu | Ce qui le compose : revenus hors modèle ? calendrier ? CSG mal classée ? | Corentin ; DGFiP n° 53 ; décomposition par case de la 2042 |
+| E | F_SAL = 1,20 (passage du net imposable à l'assiette CSG, abattement de 1,75 % déjà compris) puis ACT = 0,9825 appliqué en plus | `ir_csg/ir_csg.py:121-129` ; `ircsg3_droit.py:30` | Abattement de 1,75 % compté deux fois ? +2,03 Md€ sur la recette à tenir, soit ≈ +0,15 point. Solde 0 | Commentaire du code : cas-types OpenFisca de 21 à 250 k€ (« 9,2 % × 1,20 ») | Savoir si ACT doit s'appliquer à une assiette déjà abattue (relevé par la contre-expertise) | Auteur de `ircsg3_droit.py` ; OpenFisca |
+| H | Crédit pour revenus de source étrangère : 3,833 × 0,5 = 1,9165 conservés (« moitié supposée sur des revenus du barème [H] ») | `ircsg4_modele.py:173` ; `ircsg4_donnees.py:148` (× 0 dans le tableau des niches) | Entre dans KEPT : aucun effet sur le barème tant que UNEX > 0. Solde 0 | Coût : Évaluation des voies et moyens ; coefficient 0,5 = hypothèse | La part réelle ; la cohérence entre × 0 et × 0,5 | Totaux par case de la 2042 (revenus de source étrangère) |
+| S | 33,0 Md€ de salaires de source étrangère (1xF, 1xG), « sans CSG française » | `ir_csg/ir_csg.py:112-119` | Assiette simulée. Non chiffré (±10 % = ±3,3 Md€ d'assiette) | Totaux 2042, revenus 2024 (data.economie.gouv.fr) | Le traitement sans CSG est contesté par la contre-expertise | DGFiP, totaux nationaux de la 2042 |
+| I | COUPLES = 13,05 M | `ir_csg/bareme_lisse.py:49` | Individualisation et lissage du barème. ±10 % → ≈ ±1,3 Md€, soit ±0,1 point (règle de trois). Solde 0 | **Aucune** : ENFANTS = 18,0 M est détaillé juste au-dessus (0CF + 0DJ + 0CH/2), COUPLES ne l'est pas | La source ; l'année ; mariés et pacsés seulement ou aussi les concubins ? | IRCOM / DGFiP n° 41 (foyers imposés en commun) ; Insee |
+| I | Répartition des familles par nombre d'enfants : 43,5 / 38,6 / 13,1 / 4,8 % (1, 2, 3, 4 enfants et plus ; moyenne 1,79) | `ircsg3_modele.py:45` | Répartition des 18 M d'enfants entre foyers, donc coût de la franchise (16,5) et gagnants/perdants. Non chiffré | **Aucune** dans le code | La source et l'année | Insee (familles selon le nombre d'enfants) ; CNAF |
+| S | 43 % des couples ont des enfants à charge (57 % n'ont personne à charge) ; les enfants restants vont aux concubins « en même proportion à tous les niveaux de revenu [H] » | `ircsg3_modele.py:50-60` | Répartition familiale. Non chiffré | DGFiP Analyses n° 8, janvier 2025, revenus 2022 (cité) | Vérification du 57 % ; répartition par revenu des concubins | DGFiP Analyses n° 8 |
+| E | CSG sur les pensions : 25,4 Md€ (CCSS) ; 25,82 ailleurs dans le dossier (audit IR) | `ir_csg/ir_csg.py:162` | +0,42 sur l'impôt observé ; barème inchangé (identité). Solde 0 | CCSS, année non précisée à cet endroit | Quel chiffre, pour quelle année | Rapport de la CCSS |
+| E | CEHR du barème : 0,5966 dans le code, « 0,55 » dans `audit/audit_chiffrages.tex:133,147,245` | `ircsg_modele.py:36` | Écart de 0,047, soit 0,004 point | CEHR totale 1,39 (DGFiP n° 53 ; pfu/README) ; clé de répartition 1 − capital/RFR [H] | L'origine du 0,55 | Corentin |
+| S | Ajustement du droit 2032 : 1,045 = 0,894 (Girardin) + (0,57 − 0,419) | `parametres.json` ; `figure_bilan_v5.py:45` | Le modèle donne maintenant 0,5874 au lieu de 0,57 : écart 0,017, soit 0,0013 point | Décomposition du 17/11 (`verification_bilan_ir.md`), figée dans le code | Un recalcul automatique | — |
+| S | CSG induite par la fin de l'abattement : 1,33 Md€ | `figure_bilan_v5.py:45` | Répartition dans la figure bilan seulement | `verification_bilan_ir.md` (valeur figée) | Un recalcul | — |
+| H | F_GER = 1,35 (gérants, « hypothèse ») ; F_AUT = 1,15 (autres revenus) | `ir_csg/ir_csg.py:129,144` | CSG reconstituée (impôt observé). Barème inchangé. Non chiffré | Hypothèse | Des cas-types de gérants et d'indépendants | OpenFisca |
+| H | Coefficients de retenue des niches : épargne salariale 2,890 × 0,85 ; impatriés × 0,25 ; autres réductions × 0,55 (0,55 × 0,293) | `ircsg4_donnees.py:143,154,159` | Niches supprimées (SUPP 16,826) : ±10 % de SUPP → ∓0,13 point ; épargne salariale ±10 % → ±0,25 Md€. Solde 0 | Coûts : Évaluation des voies et moyens, tome II (PLF 2026), CPO 2026 (tableau 15), DGFiP n° 41 ; coefficients = hypothèses | Le raisonnement derrière chaque coefficient | Corentin |
+| H | Part des retraités dans le crédit d'impôt pour l'emploi à domicile : 55,17 % (ajustée par moindres carrés positifs sur les fiches CPO) | `ircsg4_donnees.py` (FICHES) | Effort des retraités : ±10 points → 0,70 Md€ (≈ 50 € par foyer retraité). Solde 0 | Ajustement, pas observation | Une part observée | DGFiP (7DB par âge) ; CPO |
+| S | ASPA : taux de recours 50 % (DREES, fin 2016) ; 752 800 allocataires (DREES 2025, fiche 28) ; plafond 12 411,44 € | `ircsg4_modele.py:344-362` | Coût 0,212 dans la recette à tenir : recours ±10 % → ±0,02 Md€ | DREES, cités | Un taux de recours plus récent que 2016 | DREES |
+| H | Élasticités du revenu imposable : centrales (0,15 ; 0,20 ; 0,30 ; 0,40), basses (0,05 ; 0,05 ; 0,15 ; 0,20) | `ir_csg/bareme_v3.py:98` ; `synthese/modele_purs.py:343` | Gain d'efficacité 2,385 (1,015-5,161), hors solde | `synthese/modele_purs.py` cite « cours/elasticites-france.tex » | L'étude qui fonde chaque valeur | Cours, note sur les élasticités |
+| H | Revenus au PFU : 99,84 Md€ (70,50 + 26,72 + 0,95 + 1,67) ; répartition entre tranches « mixte » | `ir_csg/ir_csg.py:141-144,159` | Part de CEHR due sur le barème ; cas-types. Non chiffré | Le code dit : « La répartition entre tranches des revenus au PFU n'est pas publiée » | Une répartition par tranche | DGFiP (données fiscales individuelles) |
+| E | Pont 260,163 → 226,844 : « 33,319 maintenus » comprend 1,669 de calendrier et 0,597 de CEHR ; 1,857 de CSG hors déclarations ; reste inexpliqué 1,86, ou 5,36 si les ≈ 3,5 Md€ de CSG sur les loyers sont fusionnés | `1_ir_csg.md` §15 ; tableau 1 | Affichage du tableau 1 ; effet sur le barème non chiffré | Solde comptable | Le classement de la CSG sur les loyers ; le mot « maintenus » | Corentin ; CCSS |
+| H | Frais réels si le forfait disparaissait : le montant déclaré « aurait presque doublé » ; frais déclarés = 1AK + 1BK (26,54 + 8,64 Md€) | `ircsg3_modele.py:40` ; note l. 143 | Donne les 11,6 Md€ de comparaison. Hors solde | 1AK et 1BK : totaux 2042 ; doublement = hypothèse | Un fondement pour le doublement | DGFiP (frais réels selon la distance) |
+
+## Foncier
+
+| Cl. | Chiffre | Où il sert | Ce qu'il détermine ; effet si faux | Origine connue | Ce qui manque | Qui / où chercher |
+|---|---|---|---|---|---|---|
+| S/E | CYCLE : droits sur les logements de 2021 à 2025 = 16,418 / 16,818 / 13,002 / 11,239 / 13,568 Md€ | `foncier_calculs.py:87` | RAP_PERM = 0,966866 et D_FR = 16,150. CYCLE[2025] ±10 % → moitié des droits à 7,341 / 8,972, soit solde +0,73 / −0,90 chaque année dès 2031. Chaque point de droits (2,8 Md€, note l. 195) bouge de la même façon | Le code dit « CSL 2025 » ; `foncier/notes/inventaire.md:308` renvoie au Compte du logement 2025, série T321 [TEXTE LU] | Les valeurs elles-mêmes ; leur champ (département et commune ? majoration temporaire de 2025 comprise ?) | SDES, Compte du logement ; OFGL |
+| H | Niveau de ventes de référence = 2025 | `foncier_calculs.py:99-102` | Ventes au niveau 2023-2024 → moitié 7,21 (solde +0,86) ; au niveau 2022 → 10,01 (solde −1,93) | Choix | Une justification de 2025 comme niveau permanent | Corentin |
+| E | Droits 2025, tous biens : 16,703 (OFGL, vérifié le 17/11) contre 17,658 (Insee, tableau 1) | `foncier_calculs.py:88` ; `2_foncier.md` §3.5 | Sur base Insee : moitié 8,537 (+0,46), solde 2032 −0,22 et solde à terme 4,38. Autres séries : DGFiP 2025 « DMTO et droits d'enregistrement » 19,180 (part de l'État 11 %) ; comptabilité nationale, droits d'enregistrement 2024 : 14,663 | OFGL ; Insee | 0,955 d'écart inexpliqué (en plus des 0,553 de normalisation) | OFGL ; Insee (compte des APUL) |
+| E | RAP_PERM = 0,966866 dans le code, « × 0,9655 » dans l'audit | `foncier_calculs.py:91` ; `2_foncier.md` | ±0,01 | Calculé | Laquelle des deux valeurs est à jour | — |
+| S | D_AUT_FR = (16,703 − 13,568) × 0,967 = 3,03 Md€ (locaux, terrains), « même correction [S, non vérifié] » | `foncier_calculs.py:92` | La moitié (1,52) entre dans le coût : ±10 % → ∓0,15 | Calculé ; la correction est reprise des logements | La correction de la majoration temporaire vaut-elle pour ces biens ? | OFGL ; DGFiP (droits par nature de bien) |
+| H | Réaction des ventes σ = 0 (non comptée, l. 195) ; grille σ ∈ {3, 6, 8} % par point de droits, sans source | `foncier_calculs.py:104-105` | σ = 6 → coût 6,59, soit +1,49 favorable non compté | Choix prudent assumé | Une source pour la grille | Littérature sur la sensibilité des transactions aux droits de mutation |
+| H | r = 3 % (capitalisation, « 4 % en variante ») | `foncier_calculs.py:43` ; `foncier3_calculs.py:53,96-98` | Recette fixée à 15 : taux 0,254 % (r = 2 %) / 0,239 % (r = 4 %). À taux fixé : 14,46 / 15,29. Change aussi la baisse de valeur (7,5 %) | Hypothèse | — | IPP n° 71 ; Insee (rendement locatif) |
+| H | K = 4 (le sol taxé 4 fois plus que le bâti dans la part communale) | `foncier_calculs.py:42` | Recette communale inchangée : solde 0. Détermine gagnants et perdants (appartement neuf 780 → 310 €) | Choix | — | — |
+| H | Sol des HLM : 603 Md€ (« majorant ») | `foncier_calculs.py:133` (calcul : `synthese/calculs_foncier.py:246-252`) | Part des entreprises à l'IS, donc déductibilité : ±10 % → ±0,027 ; sans retrait des HLM → −0,27 | Estimation du dossier | Une valeur observée | Insee (comptes de patrimoine des organismes HLM) ; ANCOLS |
+| H | DED_IS = 0,20 et DED_BAIL = 0,25 | `foncier_calculs.py:309` | Voir priorité n° 6 : ±0,13 ; DED_BAIL ±10 points → ±0,25 | Le « ~80 % bénéficiaires » et le « ~60 % au réel » ne sont pas sourcés | Part des sociétés bénéficiaires ; part des bailleurs au réel | DGFiP n° 51 (sociétés bénéficiaires) ; totaux 2044 contre 4BE (micro-foncier) |
+| H | Report de paiement : ELIG 0,25 ; RECOURS 0,5 ; H_REP 1/15 | `foncier_calculs.py:306-308` | Coût −0,473 en 2032 et −0,221 en 2040. ELIG × RECOURS ±10 % → ∓0,047 / ∓0,022. H_REP 1/12 → +0,026 / +0,056 ; 1/20 → −0,028 / −0,068 | Hypothèses | Exemples de reports existants (taux de recours) | Corentin |
+| E | Intérêt du report I_REP = 3 % nominal appliqué à des montants en € de 2025 | `foncier_calculs.py:305` | En unités cohérentes : −0,480 en 2032 et −0,276 en 2040, soit un foncier à terme de 5,389. Effet −0,007 / −0,055 | Convention [C] | La correction est en cours dans une autre session (non committée) | — |
+| H | PHI = 0,03 : part des ventes décalée de décembre à janvier par point de baisse annoncée | `foncier_calculs.py:303` | Donne −0,5 en 2027 et le profil 2028-2031 ; effet cumulé ≈ nul. Non chiffré | Le code renvoie à Bérard et Trannoy 2018 (+26 % de ventes le mois qui précède une hausse de 0,7 point) | Le passage d'une hausse ponctuelle à trois baisses annoncées | — |
+| I | TAU0_NU = 0,0008 (taux actuel de taxe foncière sur les terrains nus) | `foncier_calculs.py:148` | Base et recette communales sur les terrains nus. Non chiffré | **Aucune** | La source | DGFiP (taxe foncière sur le non-bâti) ; OFGL |
+| S | Taxe foncière des ménages en 2017 : 19,2 Md€, « Insee IA 91 » | `foncier/simulation.py:45` | Calage de la taxe foncière du modèle. Non chiffré | IA 91 = André et Meslin, Insee Analyses n° 91 (2023, données 2017) | L'endroit où figure le 19,2 dans la publication | Insee Analyses n° 91 |
+| H | Champ du modèle = métropole hors Alsace-Moselle, extrapolé par F_2324 (part du champ dans les droits 2023-2024) | `foncier_calculs.py:41,89-90` | Passage du modèle à la France entière. Non chiffré | Construction | DOM et Alsace-Moselle traités comme la moyenne | — |
+
+## IS
+
+| Cl. | Chiffre | Où il sert | Ce qu'il détermine ; effet si faux | Origine connue | Ce qui manque | Qui / où chercher |
+|---|---|---|---|---|---|---|
+| H | Part imposable de l'investissement : 75 % (« non mesurée ; 25 % implicite pour les déficitaires ») | `is/simulation_is.py:26` ; `is4_reforme.py:165,248` | 2032 ±0,50 ; à terme ±0,07 ; marge 2032 nulle à 78,6 % ; 60 / 90 % → +1,0 / −1,0 | Hypothèse | La part de l'investissement des sociétés bénéficiaires | Insee ESANE-FARE croisé avec les liasses fiscales ; DGFiP |
+| H | Investissement 2025 : 84,0 Md€ (75,5 + 8,5 : autres machines et équipements + TIC des SNF, Insee 8.212 ; vérifié le 17/11) | `is/simulation_is.py:22` | Le coût est proportionnel à I × part imposable : ±10 % → même effet que la ligne précédente | Insee 8.212 | Un périmètre sans bâtiments : c'est un choix | — |
+| H | Logiciels acquis : 40 % de 77,5 Md€ (FBCF logiciels et bases de données des SNF, Insee 8.212) ; amortissement linéaire sur 3 ans au prorata [H] | `is4_reforme.py:250-252` | 2031 ±0,24 ; 2032 ±0,14 ; à terme ±0,01 | 77,5 : Insee ; 40 % : hypothèse | La part des logiciels achetés et non produits en interne | Insee (logiciels produits pour compte propre) |
+| H | Durée d'amortissement de 7 ans et plan mixte | `is/simulation_is.py:28` | Régime établi 0,739 (100 % : 1,478) ; ±0,12 selon le plan | Hypothèse | Une durée observée | Liasses fiscales |
+| H | Croissance nominale de l'investissement : 3 % | `is/simulation_is.py:23` | Régime établi 0,51 (2 %) / 0,95 (4 %) au lieu de 0,74 | Hypothèse commune du dossier | — | — |
+| I | Taux réduit : « chiffre officiel de 2019 », 2,2 Md€ pour 13 points → 1,7 pour 10 points | `is/simulation_is.py:50-54,128` | ±10 % → ±0,20 ; valeur statique (2,913) → +0,94 | Document non nommé | Le document et l'année | Évaluation des voies et moyens (dépense fiscale du taux réduit des PME), à vérifier |
+| H | Réaction aux suppressions : crédits culture 0,75 (prudent) / 0,9 ; mécénat 0,85, zonages 0,80, famille 0,90 (comptés en partie III) | `is4_reforme.py:228-233` (« [H], justification dans is4.md ») | Culture ±10 % → ±0,05. La note écrit « 0,4 à 0,5 milliard » (l. 216) : correspondance exacte non reconstituée ici | Hypothèses | Selon la contre-expertise, trois crédits s'éteignent peut-être déjà en droit actuel (−0,177 à terme ; non revérifié) | Voies et moyens, tome II, PLF 2026 (dates d'extinction) |
+| E/I | Déficits imputés par an C = 32 Md€ (grille 25 / 32 / 40) | `pal_pertes.py:135-152` | 35 → −0,11 par an ; ±10 % → ∓0,11 | 25 Md€ en 2007-2010 (CGE 2010, rapport Carrez n° 3718, `pal_pertes.py:135-136`) ; le « portés à 32 » n'est pas expliqué | Le calcul du 32 ; la valeur de DGFiP n° 51 (≈ 35 selon la contre-expertise) | DGFiP n° 51 ; Corentin |
+| H | Âge des déficits a = 4 ans ; montée en charge linéaire sur 4 ans | `pal_pertes.py:148-149` | ±10 % → ∓0,12 ; 2 ans → +0,59 ; 6 ans → −0,63 | Hypothèse (« 2 à 6 ans [H] ») | L'âge moyen des déficits imputés | DGFiP (ancienneté des déficits reportés) |
+| S | Indexation : OAT à 10 ans, moyenne 2025 (BCE), 3,366 % | `pal_pertes.py:12,33` | Taux ±10 % → ≈ ±0,12 | BCE (cité) | — | — |
+| H | Croissance du bénéfice fiscal : +2 % par an en 2026-2027 (« hypothèse H7 ») | `is/simulation_is.py:38-42` | Bases portées à 2027 (× 1,040) ; ±1 point → ≈ ±0,02 sur le taux réduit | Le PLF 2026 prévoyait +2,5 % ; le tome I du PLF 2027 n'est pas en ligne | Le tome I du PLF 2027 | Voies et moyens, tome I, PLF 2027 |
+| E | Baisse à 22,5 % : 6,3 Md€ (note l. 212) = 6,5 / 1,03 | `is4_figure_g7.py:17` | Texte seulement : 2,5 % × 256,8 = 6,42 en € de 2025 ; `is3_reforme.py:294` donne 7,475 (€ de 2027, base à 15 % comprise) | Calcul | Deux déflations successives ? | — |
+| E | CIR : 7,4 (2027, Sénat, note de présentation « Remboursements et dégrèvements », PLF 2027) ; 7,8 en 2024 et 8,0 en 2026 (note l. 216) ; profil d'encaissement W [H] ; F_PRUD 0,80 | `is4_reforme.py:171-188` | Hors solde (le CIR est compté en partie III). Variante « tiers restant » 2,6 × 0,8 = 2,1 (`bouclage4.py:44`) | Sources citées | Les 5,2 Md€ de la partie III ne sont pas recalculés dans ce dépôt (I) | Partie III du rapport |
+
+## PFU
+
+| Cl. | Chiffre | Où il sert | Ce qu'il détermine ; effet si faux | Origine connue | Ce qui manque | Qui / où chercher |
+|---|---|---|---|---|---|---|
+| E | Coût du retour à 30 % : 1,2 Md€ (fourchette 1,1-1,3) | `pfu_options.py:10,20` | ±0,1 sur tous les soldes | Code : « Sénat, rapport n° 205 ». Vérification du 17/11 : le n° 205 (PLFSS 2026, nouvelle lecture) donne 1,5 prévu ; le 1,2 vient d'un rapport du Sénat sur le PLFSS 2027 (avis n° 139 selon la contre-expertise), le 1,3 d'un compte rendu de la commission des finances | Corriger la référence | Sénat, PLFSS 2027 |
+| S | Assiette de 79,6 Md€ (revenus 2024), × 1,03 | `pfu_options.py:17` | Variantes. Écart avec les 79,3 de la contre-expertise **résolu** : 2DC + 2TR + 2TS + 3VG + 3AN − 3VH = 79,614 (`pfu/calculs_pfu.py:56`) | Totaux 2042 | — | — |
+| E | 82 Md€ × 12,8 % = 10,49 Md€ d'IR forfaitaire, contre 8,43 d'IR hors barème en 2025 (DGFiP n° 53) | `pfu_options.py:17` ; `ir_csg/ir_csg.py:145-146` | Pas d'effet sur le 1,2 (valeur constatée). Variante à 25 % : 2,6 → ≈ 1,8 si l'assiette valait 65,9 (= 8,43 / 12,8 %) ; règle de trois, ordre de grandeur | — | Piste non vérifiée : la case 2DC compte aussi les foyers qui ont opté pour le barème (2OP) | DGFiP (totaux 2042 selon l'option) |
+| S | Élasticité de 0,77 (0,22-0,96 ; « Lefebvre, Lehmann et Sicsic ») | `pfu_options.py:5,24` | Variante à 25 % : 3,8 (3,4-4,8), hors solde | Citée sans année ni tableau | La référence complète | Corentin |
+| S | Hausse de 2026 : 1,5 Md€ prévu (LCP, 05/12/2025, « SECONDAIRE ») ; taux de 31,4 % (LFSS 2026) | `pfu/donnees/pfu_chiffres.csv` ; `pfu_options.py:3-4,17` | Contexte | Source secondaire | La source primaire | Évaluation préalable du PLFSS 2026 |
+
+## Bouclage et transversal
+
+| Cl. | Chiffre | Où il sert | Ce qu'il détermine ; effet si faux | Origine connue | Ce qui manque | Qui / où chercher |
+|---|---|---|---|---|---|---|
+| H | Croissance nominale G = 3 % (bases, investissement, PIB) ; conversion en € de 2025 | Tous les scripts | Non chiffré globalement ; IS en régime établi ±0,2 | Convention | — | — |
+| E | Plusieurs taux : 5 % (entreprises et État, `is/simulation_is.py:27`), 3,25 % (taux d'emprunt de l'État, « hypothèse, 3 à 3,5 % », `:125`), 3,366 % (OAT 2025, `pal_pertes.py`), 3 % (intérêt du report, nominal), 3 % (capitalisation du sol) | IS, foncier | Non chiffré globalement (voir le report, ligne foncier) | Hypothèses | Un taux unique, ou une justification de chacun | — |
+| E | « Près de 0,2 point de PIB » à terme | Note l. 40 et 112 | 4,842 / 2 991 = 0,162 point (PIB 2025 Insee, `is/simulation_is.py:126`) | Calcul | « 0,16 point » serait plus juste | — |
+| H | Départ en 2028 ; « à terme » = 2040 | `tableaux_v7.py:22` | 2032 est l'année la plus fragile (marge +0,24) | Choix | — | — |
+| H | CRDS : on raisonne à **régime inchangé, comme aujourd'hui** (taux, assiette et durée actuels) | Référence 2032 du bloc IR-CSG | Barème seulement, solde 0. La contre-expertise estime l'écart à ≈ 7,68 Md€ si la CRDS sortait de la référence (non revérifié) | Convention retenue à la demande de l'auteur | La date d'extinction de la CADES n'est pas modélisée : c'est voulu | — |
+| H | IR neutre (0) par construction | Bouclage | Toute erreur sur l'IR passe dans les taux, jamais dans le solde | Convention | — | — |
+| E | Tableau 1, ligne foncière : 61,8 → 67,3 | `tab1.tex` ; `2_foncier.md:251` | La ligne mélange 17,658 (Insee) et la référence de 16,150. L'écart affiché (5,44) égale le solde foncier à terme (5,444) par coïncidence (17,658 − 8,1 ≈ 8,075 + 1,481) | — | Une base unique pour le tableau | — |
+| E | Trajectoire annuelle (note l. 102) : −0,5 en 2027, −1,3 en 2031, +0,2 en 2032, +2,0 en 2033, cumul +0,6 fin 2032 | `bouclage4` ; `tableaux_v7` | Sorties en cours de régénération par une autre session (report, crédits culture, déficits décalés) | Calculé | À reconfirmer après régénération | — |
+
+## Texte de la note (`note8p/note.tex`, version `a1bd33b`)
+
+| Cl. | Chiffre | Où il sert | Ce qu'il détermine ; effet si faux | Origine connue | Ce qui manque | Qui / où chercher |
+|---|---|---|---|---|---|---|
+| I | 110 Md€ d'élargissement (l. 28) ; 95 Md€ de baisse des taux et 14 Md€ de franchise (l. 110) | Texte | Aucun effet sur le solde | Non retracés dans un JSON par cet inventaire | Le JSON source | `sorties/ircsg4.json` |
+| E | Franchise : 14 Md€ (l. 110) contre 16,5 Md€ pour sa suppression (l. 167) | Texte | — | Sans doute deux définitions (coût brut, gain à recette constante) | Une phrase d'explication | — |
+| E | « Chaque millier d'euros de franchise coûte de l'ordre de 3 Md€ » (l. 160) | Texte | Coût moyen 16,5 / 4,7 = 3,5 ; l'inventaire a aussi trouvé 2,9 (coût marginal, non relu) | Calcul | Choisir l'un des deux et le dire | — |
+| S | 19 Md€ (l. 29) et 19,2 Md€ (l. 143) de niches | Texte | Somme du tableau des niches avec les coefficients [H] ci-dessus | Voies et moyens PLF 2026, CPO 2026, DGFiP n° 41 | Voir les coefficients | — |
+| S | Taux marginal maximal de 55 % → 48 % (l. 31 et 135) | Texte | — | 55,4 % dans `pfu_chiffres.csv` (« Cours refaire-l-impot.tex », SECONDAIRE) | La décomposition primaire (45 % + CEHR + CSG non déductible) | Cours |
+| E | Julie : 1 608 €, 36 %, « près de 580 € » (l. 135) | Texte | `ircsg4.json` : 1 608,46 ; 35,66 % ; elle garde 1 034,94 aujourd'hui et 1 108,12 demain. 1 608 − 1 035 = 573,5 : le « 580 » n'est pas retrouvé. Les « 10,7 % » et « 3 600 à 5 400 euros » ne sont pas retracés ici | Script | — | — |
+| E | Effort des retraités : 9,7 Md€, soit 690 € par foyer (l. 145) | Texte | Réconciliation de l'inventaire : 9,46 Md€ et 673 € ; écart de 0,24 inexpliqué | Modèle | — | `ircsg4.json` |
+| E | Gain d'efficacité « de l'ordre de 2 milliards » (1,0-5,2) (l. 153) ; « 1 à 5 Md€ » (l. 162) | Texte | JSON : 2,385 (1,015-5,161) ; `sorties/ircsg4.md` affiche encore 3,0 (1,3-6,3), sortie périmée | Modèle | Arrondir à 2,4 | — |
+| S | Bade-Wurtemberg : taux réduit de 30 % ; Karlsruhe +76 / −20 / −40 % ; décision de la Cour fédérale des finances du 20 mai 2026 (l. 184) | Texte | — | « Projections de la ville (2024) », sans document précis | Non revérifié | Ville de Karlsruhe ; BFH |
+| S | CPO 2026, tableau 16 : 55 % paient moins (130 €), 45 % plus (161 €), 2,1 Md€ (l. 184) | Texte | Cohérence interne : 0,55 × 130 ≈ 0,45 × 161 ≈ 72 € | CPO, cité | Non revérifié ici | Rapport CPO 2026 |
+| S | La valeur du sol bâti a « plus que quadruplé » rapportée au PIB (l. 184, figure g10) | Texte | — | Comptes de patrimoine (figure) | Non revérifié ici | Insee 8.200 |
+| E | IPP n° 71, tableau 2.6 : 0,09 % → 93-96 % à 3 % ; « 62 à 64 % à 2 % » (l. 189) | Texte | Avec le même rapport taxe/valeur (0,31-0,32 %) que celui qui donne 93-96 % à 3 %, on obtient **65-67 %** à 2 % | Calcul d'auteur, sans script ni note de lecture | Le rapport taxe/valeur retenu | Rapport IPP n° 71 |
+| E | Spector : assiette « d'environ 6 000 milliards » → 3 300 → 80 milliards (l. 189) | Texte | Avec l'assiette du modèle (6 656 Md€) : 90,76 au lieu de 80 (contre-expertise) | *L'Express*, 8/11/2026 (non revérifié) | Dire qu'il s'agit d'un arrondi | — |
+| S | 2,8 Md€ par point de droits de mutation (l. 195) | Texte | = D_FR / 5,807 ; ±10 % de CYCLE[2025] → ∓0,25 | Calcul | Dépend de la priorité n° 1 | — |
+| E | 6,3 Md€ pour 22,5 % (l. 212) | Texte | Voir la ligne IS : 6,42 sans la seconde déflation | — | — | — |
+| S | France Stratégie, rapport 2023 (l. 263) | Texte | Affirmation sur l'investissement | Rapport cité sans page | Non revérifié | Rapport du comité d'évaluation des réformes de la fiscalité du capital |
+| E | Appartement neuf de 290 000 € : recette communale 780 → 310 € (l. 292) | Texte | `pal_maires.py` calcule en B_E10 (taux sur le bâti 0,1423 %), alors que le scénario central est B_E15, qui donne 316 € ; « sol 25 % » [H] | Script | Recalculer en B_E15 | — |
+| H | Dotation de 5 000 € par logement supplémentaire ; grille 150 000 / 280 000 / 300 000 logements (l. 293) | `pal_maires.py:81-85` | 0,75 à 1,5 Md€ par an | Grille hypothétique ; 279 700 logements commencés en 2025 (SDES, cité) | Le net des démolitions et les zones éligibles ne sont pas modélisés | SDES |
+| E | Antoine : 47 100 € ; Béatrice : 58 400 € (l. 300) | `sorties/pal.json` | Calculés sur un barème antérieur (premier taux 0,014459) : 47 061 / 58 421. Avec le barème actuel (0,014717, `pal_bareme.py:16`), la contre-expertise trouve 46 999 / 58 364 (non recalculé ici), soit des arrondis 47 000 / 58 400 | Script | Régénérer `pal.json` | — |
