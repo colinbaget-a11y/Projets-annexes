@@ -34,7 +34,8 @@ L'équation de neutralité est la suivante :
     kappa N(b) = R0 + C + A + Rk + d (G + D) - (1 - d) E
 
 Le barème a un taux marginal linéaire entre 0, 20, 40, 60 et 160 k€. Le taux à 0 est fixé à 2 %. Les taux à 20, 40
-et 60 k€ sont fixés pour que le taux moyen d'un salarié seul baisse d'au moins 2 points entre 1 et 3 Smic. Le taux
+et 60 k€ sont fixés pour que le taux moyen d'un salarié seul baisse d'au moins 3 points entre 1 et 3 Smic (à 2 points, le barème neutre devient un taux plat de 38,1 %
+au-dessus de 60 k€ qui laisse 9,3 Md€ de trop). Le taux
 du haut est le résultat de la neutralité.
 
 ## Arbitrages appliqués (décisions de l'auteur, 17-19/12/2026)
@@ -51,8 +52,12 @@ du haut est le résultat de la neutralité.
   - crédit emploi à domicile ;
   - demi-parts vivant seul, anciens combattants et veufs.
 - Dons : réduction ramenée de 66 à 50 %.
-- Enfants : une part par enfant jusqu'au 3e, une demi-part ensuite. Le gain est plafonné à 1 807 € par demi-part. La
-  demi-part de parent isolé est gardée. Les parts vont au parent qui gagne le plus.
+- Enfants (remplace le quotient à une part par enfant) : quotients conjugal et familial
+  supprimés, demi-part des parents isolés comprise. Chaque enfant ouvre un abattement de 3 030 € sur le revenu du
+  parent qui gagne le plus (le reste passe sur l'autre), calé pour coûter au barème final autant que le quotient
+  familial actuel dans le modèle (11,2 Md€). Calé sur la CPO (15,0 Md€ hors demi-parts sans enfant), il vaudrait
+  4 100 € et le taux du haut 53,3 %. L'Insee (André et Sireyjol, document de travail G2019/10, annexe A.5) n'a pas
+  simulé d'abattement mais un crédit d'impôt de 1 021 € par personne à charge, quotient conjugal gardé, droit 2017.
 - Gardés :
   - frais de garde ;
   - dépendance ;
@@ -64,6 +69,13 @@ du haut est le résultat de la neutralité.
 - Non tranchés, gardés dans le chiffrage : outre-mer, assistants maternels, scolarité, retraite en capital, syndicats,
   réservistes et pompiers.
 - Bloc capital, à part : livrets hors LEP et assurance-vie, par cinquièmes de 2028 à 2032 ; LEP et PEA gardés.
+
+## Résultat central
+
+Taux marginal 2,0 / 13,8 / 32,9 / 33,9 / 47,9 % à 0 / 20 / 40 / 60 / 160 k€. Aucun salarié seul sans enfant ne perd.
+Perdent : les parents isolés dès 2 Smic (−1 520 € à 3 Smic avec un enfant), les familles aisées, les retraités
+modestes. Taux du haut : 45,3 à 50,7 % selon la distribution, 45,6 à 50,1 % selon la décote ; 58,0 % avec le quotient
+familial actuel, 71,2 % avec une part par enfant jusqu'au 3e.
 
 ## Limites connues
 

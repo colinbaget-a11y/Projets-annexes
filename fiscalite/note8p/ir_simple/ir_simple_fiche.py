@@ -52,12 +52,19 @@ V = {
     "QC": fr(c["mesures"]["quotient_conjugal"]), "QFenf": fr(c["mesures"]["quotient_familial_enfants"]),
     "AbPens": fr(c["mesures"]["abattement_pensions"]), "Forfait": fr(c["mesures"]["forfait_500"]),
     "CSGretAl": fr(c["mesures"]["csg_retraites_92"]), "HS": fr(c["mesures"]["heures_sup"]),
-    "QCbas": fr(R["quotient conjugal 10,6"]["tmax"] * 100), "QChaut": fr(R["quotient conjugal 13,5"]["tmax"] * 100), "QFcout": fr(c["qf_reforme_cout"]),
-    "Perdants": euros(c["perdants_des_z"]), "PerdantsFin": euros(c["perdants_jusqu_a"]), "PerdantsSmic": fr(c["perdants_des_z"] / d["smic_z"]),
+    "QCbas": fr(R["quotient conjugal 10,6"]["tmax"] * 100), "QChaut": fr(R["quotient conjugal 13,5"]["tmax"] * 100), "FamCout": fr(c["fam_cout"]), "Abat": euros(c["montant_enfant"]),
+    "AbatCPO": euros(R["abattement calé sur la CPO"]["montant_enfant"]),
+    "CoutCPO": fr(R["abattement calé sur la CPO"]["fam_cout"]),
+    "TmaxCPO": pct(R["abattement calé sur la CPO"]["tmax"]),
+    "Credit": euros(R["crédit d'impôt par enfant (Insee 2019)"]["montant_enfant"]),
+    "TmaxQFun": pct(R["1 part par enfant jusqu'au 3e"]["tmax"]),
+    "TmaxQFact": pct(R["quotient familial actuel"]["tmax"]),
+    "CoutQFun": fr(R["1 part par enfant jusqu'au 3e"]["fam_cout"]),
+    "CoutQFact": fr(R["quotient familial actuel"]["fam_cout"]),
+
     "GainMin": fr(100 * c["gain_min_pts"], 1),
-    "TmaxQFold": pct(R["quotient familial actuel (½ part)"]["tmax"]),
-    "TmaxGunMarge": fr(R["gain 1 point"]["marge"]), "TmaxGun": pct(R["gain 1 point"]["tmax"]),
-    "TmaxGtrois": pct(R["gain 3 points"]["tmax"]),
+    "MargeGdeux": fr(R["gain 2 points"]["marge"]), "TmaxGdeux": pct(R["gain 2 points"]["tmax"]),
+    "TmaxGdeuxcinq": pct(R["gain 2,5 points"]["tmax"]), "TmaxGtroiscinq": pct(R["gain 3,5 points"]["tmax"]),
     "TmaxDcinq": pct(R["décote 5 %"]["tmax"]), "TmaxDvingtcinq": pct(R["décote 25 %"]["tmax"]),
     "TmaxRzero": pct(R["taux au premier euro 0 %"]["tmax"]),
     "TMIsim": fr(c["tmi_foyers"][2]), "TMIhautsim": fr(sum(c["tmi_foyers"][3:]), 2),
@@ -65,7 +72,10 @@ V = {
     "BaseOld": fr(c["base_old"], 0), "BaseNew": fr(c["base_new"], 0), "PensBrut": fr(c["pens_brut"], 0),
     "SmicZ": euros(d["smic_z"]),
 }
+V["AbatBas"] = euros(c["montant_enfant"] * c["taux"][0])
+V["AbatHaut"] = euros(c["montant_enfant"] * c["taux"][-1])
 pot = (c["mesures"]["quotient_conjugal"] + c["mesures"]["forfait_500"] + c["mesures"]["abattement_pensions"]
+       + c["mesures"]["quotient_familial_enfants"]
        + c["mesures"]["heures_sup"]
        + c["mesures"]["csg_retraites_92"] + b["E_ext"] + b["G_R"] + b["DP_supp"])
 V["PotBrut"] = fr(pot)
@@ -99,8 +109,8 @@ for i in range(half):
 
 # cas types
 ct = pd.read_csv(S / "cas_types.csv")
-garde = ["1 Smic, seul", "1 Smic, parent isolé, 1 enfant", "2 Smic, seul", "couple 2 + 1 Smic, 0 enf.",
-         "couple 2 + 1 Smic, 2 enf.", "3 Smic, seul", "couple 3 + 1.5 Smic, 0 enf.", "couple 3 + 1.5 Smic, 2 enf.",
+garde = ["1 Smic, seul", "1 Smic, parent isolé, 1 enfant", "2 Smic, seul", "3 Smic, seul",
+         "3 Smic, parent isolé, 1 enfant", "couple 2 + 1 Smic, 0 enf.", "couple 2 + 1 Smic, 2 enf.", "couple 3 + 1.5 Smic, 0 enf.", "couple 3 + 1.5 Smic, 3 enf.",
          "retraité seul, pension brute 15 000 €", "retraité seul, pension brute 30 000 €",
          "retraité seul, pension brute 45 000 €"]
 ct = ct.set_index("cas").loc[garde].reset_index()
@@ -118,13 +128,17 @@ noms = {"central": "Central", "capital au prorata": "Capital au PFU au prorata",
         "Couples : pente 3 (rejetée)", "indépendants calés (113,9)": "Indépendants calés sur 113,9",
         "CSG du modèle (227,4)": "CSG du modèle (R₀ = 227,4)", "recalage additif": "Recalage additif",
         "familles : moins de 3e enfant": "Moins de familles nombreuses",
-        "quotient familial actuel (½ part)": "Quotient familial actuel (½ part)", "décote 5 %": "Décote 5 %",
-        "décote 25 %": "Décote 25 %", "gain 1 point": "Gain 1 point", "gain 3 points": "Gain 3 points",
+        "abattement calé sur la CPO": "Abattement calé sur la CPO (15,0)",
+        "crédit d'impôt par enfant (Insee 2019)": "Crédit d'impôt par enfant, même coût",
+        "1 part par enfant jusqu'au 3e": "1 part par enfant jusqu'au 3e",
+        "quotient familial actuel": "Quotient familial actuel", "décote 5 %": "Décote 5 %",
+        "décote 25 %": "Décote 25 %", "gain 2 points": "Gain 2 points (taux plat, marge)",
+        "gain 2,5 points": "Gain 2,5 points", "gain 3,5 points": "Gain 3,5 points",
         "taux au premier euro 0 %": "Taux au premier euro 0 %"}
 lignes = []
 for k, lab in noms.items():
     r = R[k]
     lignes.append(f"{lab.replace('%', chr(92) + '%').replace('₀', '$_0$')} & {pct(r['tmax'])} & "
-                  f"{fr(sum(r['tmi_foyers'][3:]), 2)} & {fr(r['qf_reforme_cout'])} \\\\")
+                  f"{fr(sum(r['tmi_foyers'][3:]), 2)} & {euros(r['montant_enfant']) if r['montant_enfant'] else '--'} & {fr(r['fam_cout'])} \\\\")
 (F / "tab_robu.tex").write_text("\n".join(lignes) + "\n")
 print(f"{len(V)} valeurs ; tableaux écrits dans {F}")

@@ -43,15 +43,17 @@ constante. Revenus de 2025, barème en euros de 2025, entrée en vigueur en 2028
 choix} ; \C{vert, notre calcul}.\par}
 {\color{gris}\hrule height 0.3pt}\vspace{3pt}
 \colorbox{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
-\textbf{Résultat.} À recette égale, le taux marginal monte en ligne droite de \Hy{\vRzr}~\% au premier euro à
+\textbf{Résultat.} Les quotients conjugal et familial disparaissent ; chaque enfant ouvre un abattement de
+\C{\vAbat}~€ sur le revenu du parent qui gagne le plus, calé pour coûter autant que le quotient familial d'aujourd'hui
+(\C{\vFamCout}\Md). À recette égale, le taux marginal monte en ligne droite de \Hy{\vRzr}~\% au premier euro à
 \C{\vRvingt}~\% à 20\,000~€, \C{\vRquarante}~\% à 40\,000~€, \C{\vRsoixante}~\% à 60\,000~€ et
-\C{\textbf{\vTmax}~\%} à partir de 160\,000~€ ; un salarié seul gagne au moins 2 points de taux moyen entre 1 et 3
-Smic. Le taux du haut va de \C{\vTmaxMin} à \C{\vTmaxMax}~\% selon la distribution synthétique, de \C{\vTmaxDcinq}
-à \C{\vTmaxDvingtcinq}~\% selon la décote. Le choix d'une part entière par enfant jusqu'au troisième coûte
-\C{\vQFcout}\Md{} : avec le quotient familial actuel, un taux plat de \C{\vTmaxQFold}~\% au-dessus de
-60\,000~€ suffirait. Perdent : les salariés seuls entre \C{\vPerdants}~€ (\C{\vPerdantsSmic} Smic) et
-\C{\vPerdantsFin}~€ de revenu (au-delà, la CEHR fondue dans le taux du haut les fait gagner) et les retraités
-modestes, qui perdent le taux réduit de CSG et l'abattement de 10~\% (tableau~4).}}\vspace{2pt}
+\C{\textbf{\vTmax}~\%} à partir de 160\,000~€ ; un salarié seul gagne au moins \Hy{3 points} de taux moyen entre 1
+et 3 Smic, et aucun salarié seul sans enfant ne perd. Le taux du haut va de \C{\vTmaxMin} à \C{\vTmaxMax}~\% selon la
+distribution synthétique, de \C{\vTmaxDcinq} à \C{\vTmaxDvingtcinq}~\% selon la décote ; il dépend surtout du gain
+choisi : à 2 points, un taux plat de \C{\vTmaxGdeux}~\% au-dessus de 60\,000~€ laisse \C{\vMargeGdeux}\Md{} de
+trop ; à 3,5 points, il faut \C{\vTmaxGtroiscinq}~\%. Perdent : les parents isolés à partir de 2 Smic, qui perdent
+leur demi-part, les familles aisées et les retraités modestes, qui perdent le taux réduit de CSG et l'abattement de
+10~\% (tableau~4).}}\vspace{2pt}
 
 \begin{multicols}{2}
 \sect{1. La recette à remplacer}
@@ -95,10 +97,11 @@ détachés 0,5 ; étudiants 0,3 ; ruptures 0,3 ; transport, pourboires, chèques
 Crédit emploi à domicile & \D{\vRsupp} & e \\
 Dons : réduction ramenée de 66 à 50~\% (mêmes dons, \Hy{H}) & \C{\vDonsGain} & e \\
 Demi-parts : vivant seul 0,7 ; anciens combattants 0,5 ; veufs 0,1 & \D{\vDPsupp} & e \\
-\multicolumn{3}{@{}l}{\itshape Ajouté par choix}\\
-1 part par enfant jusqu'au 3\textsuperscript{e}, ½ ensuite (coût au barème final) & \C{−\vQFcout} & s \\
+\multicolumn{3}{@{}l}{\itshape Remplacé}\\
+Quotient familial (enfants, demi-part des parents isolés) & \C{\vQFenf} & s \\
+\quad par un abattement de \C{\vAbat}~€ par enfant, de même coût & \C{−\vFamCout} & s \\
 \multicolumn{3}{@{}l}{\itshape Gardé}\\
-Garde 1,8 ; dépendance 0,3 ; invalidité 1,2 ; AT-MP 0,6 ; parents isolés 0,9 ; prestations sociales et
+Garde 1,8 ; dépendance 0,3 ; invalidité 1,2 ; AT-MP 0,6 ; prestations sociales et
 familiales 2,0 ; épargne retraite, pension alimentaire (non simulées) & \D{} & g \\
 Immobilier en extinction (Pinel 1,5, Girardin 0,7, Scellier 0,2\dots) : gain non compté & \D{2,7} & g \\
 \Hy{Non tranché, gardé} : outre-mer 0,5 ; assistants maternels 0,5 ; scolarité 0,5 ; retraite en capital 0,4 ;
@@ -138,9 +141,9 @@ légèrement la CSG. On suppose l'erreur proportionnelle (\Hy{H}) ; un recalage 
 grandeur (tableau~5).
 
 \textbf{Avant restitution}, aux taux d'aujourd'hui, l'élargissement rapporte \C{\vPotBrut}\Md{} : \C{\vQC} (couples)
-+ \C{\vForfait} (frais) + \C{\vAbPens} (pensions) + \C{\vHS} (heures sup.) + \C{\vCSGretAl} (CSG des retraités) +
++ \C{\vQFenf} (enfants) + \C{\vForfait} (frais) + \C{\vAbPens} (pensions) + \C{\vHS} (heures sup.) + \C{\vCSGretAl} (CSG des retraités) +
 \D{\vPotExt} hors modèle (\C{\vPotExtDec} après décote). Ces gains, mesurés un par un, ne s'additionnent pas
-exactement. Le nouveau quotient familial en reprend \C{\vQFcout} ; le reste est rendu par le barème.
+exactement. L'abattement par enfant en rend \C{\vFamCout} ; le reste est rendu par le barème.
 
 \sect{4. La base : 25 tranches de l'IRCOM (figure 1)}
 Dans chaque tranche : salaires, pensions, et « autres revenus » = RFR $-$ 0,9 × (salaires + pensions). Les
@@ -170,14 +173,19 @@ contre \D{17,1} (CPO, avec les demi-parts). Les écarts au niveau passent dans $
 
 \sect{5. Le barème}
 Un taux marginal qui monte en ligne droite entre des seuils ronds, constant au-delà du dernier ; l'impôt est l'aire
-sous la courbe. Pour une personne de revenu $y = z - 500$ :
+sous la courbe. Pour un foyer dont les deux adultes ont les revenus $y_1 \ge y_2$ ($y = z - 500$ pour un
+salarié ; pensions au brut, bénéfices avant CSG) et $n$ enfants :
 \begin{gather*}
 m(y) = m_i + (m_{i+1}-m_i)\,\frac{y-y_i}{y_{i+1}-y_i}\quad (y_i \le y \le y_{i+1}),\\
-T = \max\Big(p\int_0^{y/p}\! m,\ \int_0^{y}\! m \;-\; 1\,807\,h\Big)
+T = \int_0^{\,y_1 - a n} m \;+\; \int_0^{\,y_2 - \max(a n - y_1,\,0)} m
 \end{gather*}
-avec $y_i$ = 0, 20, 40, 60, 160~k€ ; $p = 1 + h/2$ parts, $h$ = 2 demi-parts par enfant jusqu'au 3\textsuperscript{e},
-1 ensuite, plus 1 pour un parent isolé (plafond \D{4\,262}~€ pour celle-ci et la part du 1\textsuperscript{er} enfant) ;
-les enfants sont comptés chez le parent qui gagne le plus. Pensions au brut, bénéfices avant CSG.
+avec $y_i$ = 0, 20, 40, 60, 160~k€ et $a$ = \C{\vAbat}~€, résolu pour que l'abattement coûte, au barème final,
+autant que le quotient familial d'aujourd'hui (enfants et case T) dans le modèle : $\kappa \times \C{\vQFenf} =
+\C{\vFamCout}$\Md. Calé sur la CPO (17,1 moins 2,1 de demi-parts sans enfant ou d'invalidité), il vaudrait
+\C{\vAbatCPO}~€ et le taux du haut \C{\vTmaxCPO}~\%. L'abattement vaut $a$ fois le taux marginal, de
+\C{\vAbatBas} à \C{\vAbatHaut}~€ par enfant. L'Insee (André et Sireyjol, 2019) a simulé non un abattement mais un
+crédit d'impôt de \D{1\,021}~€ par personne à charge, quotient conjugal gardé (droit 2017) ; ici, un crédit de même
+coût vaudrait \C{\vCredit}~€.
 
 \begin{center}\small
 \begin{tabular}{@{}lccccc@{}}\toprule
@@ -187,7 +195,10 @@ $m(y)$ (\%) & \Hy{\vRzr} & \C{\vRvingt} & \C{\vRquarante} & \C{\vRsoixante} & \C
 \end{center}
 \vspace{-3pt}
 Le taux au premier euro est \Hy{choisi} ; les trois suivants sont résolus pour que le taux moyen d'un salarié seul
-baisse d'au moins \Hy{2 points} entre 1 et 3 Smic (\C{\vGainMin} au minimum) ; le dernier assure la neutralité.
+baisse d'au moins \Hy{3 points} entre 1 et 3 Smic (\C{\vGainMin} au minimum) ; le dernier assure la neutralité.
+Avec le quotient familial actuel, il faudrait \C{\vTmaxQFact}~\% en haut ; avec une part par enfant jusqu'au
+3\textsuperscript{e}, \C{\vTmaxQFun}~\% : appliqués à des revenus individuels, ces quotients coûtent \C{\vCoutQFact}
+et \C{\vCoutQFun}\Md.
 \end{multicols}
 \vspace{-6pt}
 \begin{center}
@@ -211,17 +222,16 @@ Cas & $z$ & avant & après & gain \\\midrule
 \csname @@input\endcsname tab_cas.tex 
 \bottomrule\end{tabular}}\end{minipage}\par\vspace{3pt}
 
-\noindent\begin{minipage}{\linewidth}{\scriptsize Tableau 5. Robustesse : taux du haut (\%), foyers à 41--45~\% (M ; observé \D{\vTMIhautobs}), coût
-du nouveau quotient familial (Md€).\\[1pt]
+\noindent\begin{minipage}{\linewidth}{\scriptsize Tableau 5. Robustesse : taux du haut (\%), foyers à 41--45~\% (M ; observé \D{\vTMIhautobs}),
+montant par enfant (€) et coût des enfants au barème final (Md€).\\[1pt]
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}\toprule
-Variante & $m_{\max}$ & 41--45 & QF \\\midrule
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Variante & $m_{\max}$ & 41--45 & €/enf. & coût \\\midrule
 \csname @@input\endcsname tab_robu.tex 
 \bottomrule\end{tabular}}\end{minipage}\par\vspace{3pt}
 
-\textbf{Non vérifiés} : CRDS, part de la CEHR, surcroît des frais réels, répartition des enfants. Le modèle trouve
-\C{\vHS}\Md{} pour les heures supplémentaires, contre \D{2,2} dans les Voies et moyens (« ordre de grandeur »). La
-pente de 3, qui ne met que \C{\vTMIhautPenteTrois}~M de foyers à 41--45~\%, est rejetée. Avec un gain fixé à 1 point, même un taux plat de \C{\vTmaxGun}~\% au-dessus de 60\,000~€
-laisse \C{\vTmaxGunMarge}\Md{} de trop ; à 3 points, il faut \C{\vTmaxGtrois}~\% en haut.
+\textbf{Non vérifiés} : CRDS, part de la CEHR, surcroît des frais réels, répartition des enfants ; heures
+supplémentaires : \C{\vHS}\Md{} dans le modèle, \D{2,2} dans les Voies et moyens. La pente de 3
+(\C{\vTMIhautPenteTrois}~M de foyers à 41--45~\%) est rejetée.
 \end{multicols}
 \end{document}

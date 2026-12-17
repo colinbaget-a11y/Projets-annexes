@@ -69,7 +69,8 @@ CSG_MODELE = 137.07        # CSG du même périmètre dans le modèle de la note
 CRDS = 7.68                # CRDS des revenus d'activité et de remplacement (modèle de la note ; non vérifié)
 CEHR_BAR = 0.60            # CEHR payée sur les revenus du barème (modèle de la note, sur 1,39 au total)
 CPO_QC = dict(bas=10.6, central=12.5, haut=13.5)            # coût du quotient conjugal, CPO 2024 (revenus 2023)
-CPO_QF = 17.1              # coût du quotient familial, CPO 2024
+CPO_QF = 17.1              # coût du quotient familial, CPO 2024 (toutes les parts au-delà de 1 ou 2)
+DP_HORS_ENFANTS = 0.738 + 0.495 + 0.123 + 0.596 + 0.191      # demi-parts sans enfant à charge ou d'invalidité (VM)
 DSS_CSG_RET = 11.3         # alignement de la CSG des retraités sur 9,2 %, DSS cité par Sénat n° 901 (2025)
 # --- nouveau droit [H] (choix de l'auteur)
 FORFAIT = 500.0            # forfait de frais professionnels par salarié
@@ -164,7 +165,7 @@ X0 = pd.read_csv(RACINE / "donnees/ircom_national_revenus2024.csv")
 X0["a"], X0["b"] = zip(*X0.tranche.map(bornes))
 
 CENTRAL = dict(capital="mixte", types="purs", disp=0.30, qc="central", pente=1.0, ind_cale=False, csg="ccss",
-               decote=0.15, gain=0.02, r0=R0_FIXE, kids=DIST_ENF)
+               decote=0.15, gain=0.03, r0=R0_FIXE, famille="abattement", kids=DIST_ENF)
 
 
 def base(p):
@@ -366,9 +367,11 @@ def revenu_new(sal, pen, ind):
     return Z_W * W + A - np.minimum(FORFAIT * ((W + A) > 0), Z_W * W + A), W + A
 
 
-def droit_nouveau(f, sp, old, r, enfants=True, qf="nouveau"):
-    """Nouvel impôt (€ par foyer). Les pensions au brut (P de l'ancien droit, hors CSG) ; quotient enfants imputé
-    au conjoint au revenu le plus élevé."""
+def droit_nouveau(f, sp, old, r, enfants=True, fam="abattement", montant=0.0):
+    """Nouvel impôt (€ par foyer), individuel. Pensions au brut (P de l'ancien droit, hors CSG). Enfants selon `fam` :
+    "abattement" : `montant` € par enfant déduits du revenu du conjoint qui gagne le plus (le reste sur l'autre) ;
+    "credit" : `montant` € par enfant, remboursable ; "quotient1" : 1 part par enfant jusqu'au 3e, ½ ensuite, plus ½
+    part de parent isolé, au conjoint qui gagne le plus ; "quotient_actuel" : parts d'aujourd'hui (½, ½, puis 1)."""
     pen_tot = old["P"]
     psh = np.where(sp["pen1"] + sp["pen2"] > 0, sp["pen1"] / np.maximum(sp["pen1"] + sp["pen2"], 1e-9), 0)
     y = []
@@ -379,9 +382,21 @@ def droit_nouveau(f, sp, old, r, enfants=True, qf="nouveau"):
     y1, y2 = y
     k = f.k.values * enfants
     T = f["T"].values * enfants
-    hp = hp_new(k) if qf == "nouveau" else hp_old(k)
-    hi, lo = np.maximum(y1, y2), np.minimum(y1, y2)
-    return quotient_new(hi, r, hp, T) + impot_new(lo, r) * (f.couple.values > 0), y1 + y2
+    cp = f.couple.values > 0
+    return impot_famille(np.maximum(y1, y2), np.minimum(y1, y2), k, T, cp, r, fam, montant), y1 + y2
+
+
+def impot_famille(hi, lo, k, T, cp, r, fam, montant):
+    """Impôt d'un foyer : hi, lo = revenus du conjoint qui gagne le plus et de l'autre (lo ignoré si cp est faux)."""
+    hi, lo, k, T, cp = (np.atleast_1d(np.asarray(v, float)) for v in (hi, lo, k, T, cp))
+    if fam == "abattement":
+        ab = montant * k
+        reste = np.maximum(ab - hi, 0)
+        return impot_new(np.maximum(hi - ab, 0), r) + impot_new(np.maximum(lo - reste, 0), r) * cp
+    if fam == "credit":
+        return impot_new(hi, r) + impot_new(lo, r) * cp - montant * k
+    hp = hp_new(k) if fam == "quotient1" else hp_old(k)
+    return quotient_new(hi, r, hp, T) + impot_new(lo, r) * cp
 
 
 # ============================================================== 6. cas types (salarié seul)
@@ -474,28 +489,48 @@ def simule(p, cache={}):
     cible = R0 + CEHR_BAR + DP_KEPT + RICI_KEPT_NEW + d * (G_R + DP_SUPP) - (1 - d) * E_EXT
     bas = calibre_bas(p["gain"], p["r0"])
 
-    def recette(tmax, qf="nouveau"):
+    fam = p.get("famille", "abattement")
+
+    def recette(tmax, montant, enfants=True, fam_=None):
         r = np.r_[bas, tmax]
-        n, y = droit_nouveau(f, sp, old, r, qf=p.get("qf", qf) if qf == "nouveau" else qf)
+        n, y = droit_nouveau(f, sp, old, r, enfants=enfants, fam=fam_ or fam, montant=montant)
         if p.get("recalage") == "additif":      # l'écart modèle / observé est un montant fixe, pas une proportion
             return tot(n) - (s0 - obs_equiv), n, y
         return kappa * tot(n), n, y
-    lo, hi = 0.0, 1.5
-    for _ in range(60):
-        tm = (lo + hi) / 2
-        lo, hi = (tm, hi) if recette(tm)[0] < cible else (lo, tm)
-    tmax = (lo + hi) / 2
+
+    def neutre(montant):
+        lo, hi = 0.0, 1.5
+        for _ in range(50):
+            tm = (lo + hi) / 2
+            lo, hi = (tm, hi) if recette(tm, montant)[0] < cible else (lo, tm)
+        return (lo + hi) / 2
+
+    def cout_enfants(tmax, montant):
+        return recette(tmax, montant, enfants=False)[0] - recette(tmax, montant)[0]
+    # coût du quotient familial d'aujourd'hui (enfants et case T), au droit actuel, recalé [C]
+    qf_actuel = kappa * mes["quotient_familial_enfants"]
+    cible_fam = {"modele": qf_actuel, "cpo": CPO_QF - DP_HORS_ENFANTS}[p.get("cible_fam", "modele")]
+    montant = 0.0
+    if fam in ("abattement", "credit"):
+        lo_m, hi_m = 0.0, 30000.0 if fam == "abattement" else 5000.0
+        for _ in range(30):                   # même coût que le quotient familial d'aujourd'hui, à barème final
+            montant = (lo_m + hi_m) / 2
+            tm = neutre(montant)
+            lo_m, hi_m = (montant, hi_m) if cout_enfants(max(tm, bas[-1]), montant) < cible_fam else (lo_m, montant)
+        montant = (lo_m + hi_m) / 2
+    tmax = neutre(montant)
     marge = 0.0
     if tmax < bas[-1]:                       # la neutralité casserait la progressivité : taux plat au-dessus de 60 000 €
         tmax = bas[-1]
-        marge = recette(tmax)[0] - cible
+        marge = recette(tmax, montant)[0] - cible
     r = np.r_[bas, tmax]
-    N, n, y = recette(tmax)
-    # coût de la réforme du quotient familial, à barème final : nouveau quotient contre ancien (1/2 part)
-    qf_cout = recette(tmax, qf="ancien")[0] - N
+    N, n, y = recette(tmax, montant)
+    fam_cout = cout_enfants(tmax, montant)
+    qf1_cout = recette(tmax, 0, fam_="quotient_actuel")[0] - recette(tmax, 0, fam_="quotient1")[0]
     res = dict(p={k: v for k, v in p.items() if k != "kids"}, theta=theta, kappa=kappa, S0=S0, s0=s0, R0=R0,
                obs_equiv=obs_equiv, cible=cible, taux=r.tolist(), tmax=tmax, N_obs=N, mesures=mes, marge=marge,
-               qf_reforme_cout=qf_cout, r50=f.attrs["r50"], phi_c=f.attrs["phi_c"], phi_s=f.attrs["phi_s"],
+               fam=fam, montant_enfant=montant, fam_cout=fam_cout, qf_actuel=qf_actuel, cible_fam=cible_fam,
+               qf1_vs_actuel=qf1_cout, r50=f.attrs["r50"], phi_c=f.attrs["phi_c"], phi_s=f.attrs["phi_s"],
                couples=f.attrs["couples"], enfants=f.attrs["enfants"],
                base_old=tot(old["R"]), base_new=tot(y), pens_brut=tot(old["P"]),
                csg_pens=tot(old["t"] * old["P"]))
@@ -531,8 +566,11 @@ VARIANTES = {
     "recalage additif": dict(recalage="additif"),
     "familles : moins de 3e enfant": dict(kids={1: 0.50, 2: 0.40, 3: 0.08, 4: 0.02}),
 }
-SENSI = {"quotient familial actuel (½ part)": dict(qf="ancien"), "décote 5 %": dict(decote=0.05), "décote 25 %": dict(decote=0.25),
-         "gain 1 point": dict(gain=0.01), "gain 3 points": dict(gain=0.03), "taux au premier euro 0 %": dict(r0=0.0)}
+SENSI = {"abattement calé sur la CPO": dict(cible_fam="cpo"),
+         "crédit d'impôt par enfant (Insee 2019)": dict(famille="credit"),
+         "1 part par enfant jusqu'au 3e": dict(famille="quotient1"),
+         "quotient familial actuel": dict(famille="quotient_actuel"), "décote 5 %": dict(decote=0.05), "décote 25 %": dict(decote=0.25),
+         "gain 2 points": dict(gain=0.02), "gain 2,5 points": dict(gain=0.025), "gain 3,5 points": dict(gain=0.035), "taux au premier euro 0 %": dict(r0=0.0)}
 
 
 def grille(r, pas=10000, haut=200000):
@@ -549,7 +587,7 @@ def grille(r, pas=10000, haut=200000):
     return pd.DataFrame(lignes)
 
 
-def cas_types(r):
+def cas_types(r, fam="abattement", montant=0.0):
     """Cas types sur une même définition du revenu (z = revenu après cotisations, pension brute)."""
     out = []
     for s in (1, 2, 3):
@@ -558,7 +596,7 @@ def cas_types(r):
         y = z - FORFAIT
         for lab, kids, T in (("seul", 0, 0), ("parent isolé, 1 enfant", 1, 1), ("parent isolé, 2 enfants", 2, 1)):
             o = cas_old(W, kids, T)[0]
-            n = quotient_new(np.atleast_1d(y), r, hp_new(np.atleast_1d(kids)), np.atleast_1d(T))[0]
+            n = impot_famille(y, 0, kids, T, 0, r, fam, montant)[0]
             out.append(dict(cas=f"{s} Smic, {lab}", z=z, avant=o, apres=n, gain=o - n))
         # couple : deux salaires (s Smic et s/2 Smic), 0 et 2 enfants
         for kids in (0, 2, 3):
@@ -568,7 +606,7 @@ def cas_types(r):
             o = ir_old(np.atleast_1d(R), 2, hp_old(np.atleast_1d(kids)), np.zeros(1), np.ones(1, bool))[0]
             o += 0.097 * AB_CSG * (W1 + W2)
             y1, y2 = Z_W * W1 - FORFAIT, Z_W * W2 - FORFAIT
-            n = quotient_new(np.atleast_1d(y1), r, hp_new(np.atleast_1d(kids)), np.zeros(1))[0] + impot_new(y2, r)
+            n = impot_famille(y1, y2, kids, 0, 1, r, fam, montant)[0]
             out.append(dict(cas=f"couple {s} + {s / 2:g} Smic, {kids} enf.", z=Z_W * (W1 + W2), avant=o, apres=n,
                             gain=o - n))
     # retraités seuls : pension brute P (CSG au taux du RFR)
@@ -594,11 +632,11 @@ def main():
         p = {**CENTRAL, **v}
         res[nom] = simule(p)
         print(f"{nom:32s} theta {res[nom]['theta']:.3f} kappa {res[nom]['kappa']:.3f} tmax {100 * res[nom]['tmax']:.1f} %"
-              f"  taux {[round(100 * t, 1) for t in res[nom]['taux']]} gain min {100 * res[nom]['gain_min_pts']:.2f}"
+              f" enfant {res[nom]['montant_enfant']:.0f} € coût {res[nom]['fam_cout']:.1f} taux {[round(100 * t, 1) for t in res[nom]['taux']]} gain min {100 * res[nom]['gain_min_pts']:.2f}"
               f" perdants dès {res[nom]['perdants_des_z']}")
     c = res["central"]
     g = grille(np.array(c["taux"]))
-    ct = cas_types(np.array(c["taux"]))
+    ct = cas_types(np.array(c["taux"]), c["fam"], c["montant_enfant"])
     g.to_csv(SORTIES / "grille_10000.csv", index=False)
     ct.to_csv(SORTIES / "cas_types.csv", index=False)
     TAB_NICHES.to_csv(SORTIES / "niches.csv", index=False)
@@ -618,7 +656,8 @@ def main():
     )
     (SORTIES / "ir_simple.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
     print(json.dumps(out["budget"], indent=1, ensure_ascii=False, default=float))
-    print("mesures", {k: round(v, 2) for k, v in c["mesures"].items()}, "QF réforme", round(c["qf_reforme_cout"], 2))
+    print("mesures", {k: round(v, 2) for k, v in c["mesures"].items()}, "montant/enfant", round(c["montant_enfant"]),
+          "coût enfants", round(c["fam_cout"], 2), "QF actuel", round(c["qf_actuel"], 2))
     print("S0", c["S0"], "obs_equiv", c["obs_equiv"], "R0", c["R0"], "cible", c["cible"])
     print("couples", c["couples"], "enfants", c["enfants"], "phi", c["phi_c"], c["phi_s"])
     print(g.round(3).to_string())
