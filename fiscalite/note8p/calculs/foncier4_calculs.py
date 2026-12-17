@@ -1,6 +1,8 @@
-"""Bloc « fiscalité immobilière », version 4 (note8p/CONSIGNES_V4.md, section Foncier). Scénario central fixé :
-architecture B (part communale à double taux + taxe nationale sur le seul sol), enveloppe nationale de 10 Md€, droits de
-mutation divisés par deux par tiers en 2029-2031 (clé B_E10 de foncier3.json, qui reste la source des autres chiffres).
+"""Bloc « fiscalité immobilière », version 4 (note8p/CONSIGNES_V4.md, section Foncier). Scénario central lu dans
+foncier3.json (clé scenario_central, décision du 16/12/2026) : architecture B (part communale à double taux + taxe
+nationale de 0,5 % sur le seul sol, recette E = S·r·t/(r+t)), droits de mutation immobiliers supprimés à hauteur de
+part_dmto_supprimee (1 = en totalité), en trois paliers égaux 2028-2030 (calendrier A). foncier3.json reste la source
+des autres chiffres.
 
 Ce script ne refait que ce qui change :
   1. capitalisation de la baisse des droits selon la fréquence de revente de chaque bien (rotation observée par commune
@@ -32,10 +34,15 @@ with contextlib.redirect_stdout(io.StringIO()):
     import foncier_calculs as fc  # noqa: E402
 
 J3 = json.loads((OUT / "foncier3.json").read_text(encoding="utf-8"))
-REC, E = "B_E15", 15.0
+SC = J3["scenario_central"]
+REC, E = SC["nom"], SC["E"]                         # B_E28.53 : taxe de 0,5 % du sol, 28,53 Md€
+X = SC["part_dmto_supprimee"]                       # part des droits supprimée [C] (1 = suppression totale)
+assert abs(J3["scenarios"][REC]["x_dmto"] - X) < 1e-9 and abs(J3["scenarios"][REC]["E"] - E) < 1e-9
 L, W, T, PART_CHAMP = fc.L, fc.W, fc.T, fc.PART_CHAMP
-DT = T / 2                                          # baisse du taux des droits : 2,90 points
-lignes, J = [], {"scenario": REC}
+DT = T * X                                          # baisse du taux des droits (5,81 points si suppression totale)
+T1 = T - DT                                         # taux des droits après réforme (0 si suppression totale)
+lignes, J = [], {"scenario": REC, "E": E, "part_dmto_supprimee": X, "delta_tau_pts": 100 * DT,
+                 "taux_droits_apres_pts": 100 * T1}
 
 
 def p(s=""):
@@ -49,7 +56,7 @@ def qpond(x, q, w=W):
     return float(o[cw >= q].iloc[0])
 
 
-# ---------------------------------------------------------------------------------------------- taxe B_E10 par logement
+# ---------------------------------------------------------------------------------------------- taxe du scénario central par logement
 VS = L.v * L.lam
 nat = E * 1e9 * J3["parts_recette_nationale"]["B"]["men_log"] * PART_CHAMP / float((W * VS).sum()) * VS
 dtf = fc.COMM + nat - L.tf0                         # hausse annuelle de taxe foncière en régime permanent [S]
@@ -59,7 +66,7 @@ assert abs(chk - J3["scenarios"][REC]["logements"]["moyenne"]) < 0.5, chk
 # ---------------------------------------------------------------------------------------------- 1. rotation des biens
 # d0 = droits annuels moyens par logement du parc de la commune et du type (ventes DVF 2025 / parc) = T × v × ρ
 rho = (L.d0 / (T * L.v)).fillna(0.0)                # rotation : part de la valeur vendue chaque année
-eco = L.d0 / 2                                      # économie annuelle de droits « par logement du parc »
+eco = L.d0 * X                                      # économie annuelle de droits « par logement du parc »
 V_mod = float((W * L.v).sum())
 rho_agr = float((W * L.d0).sum() / (T * V_mod))
 rot = dict(agregee=rho_agr, intervalle_moyen=1 / rho_agr,
@@ -82,7 +89,8 @@ J["rotation"] = rot
 #   (a) prix rigides (la France de 2014 : Bachelet et Poulhès, 2017) : l'acheteur garde l'économie, le prix ne bouge pas
 #       → gain du propriétaire en place 0 (il ne gagne qu'en rachetant ailleurs) ;
 #   (b) le vendeur capte l'économie de son seul acheteur (prix + Δτ/(1+τ1), acheteurs qui n'anticipent pas la revente)
-#       → gain = Δτ/(1+τ1) · P · ρ/(ρ + r) = économie annuelle / (ρ + r) à un facteur près ;
+#       → gain = Δτ/(1+τ1) · P · ρ/(ρ + r) = économie annuelle / (1 + τ1) / (ρ + r), τ1 = taux après réforme (T1 ;
+#       l'ancienne écriture 1 + DT ne valait que pour la division par deux, où τ1 = Δτ = T/2) ;
 #   (c) capitalisation de toutes les ventes futures (anticipations complètes ; ordre de grandeur cohérent avec Dolls et
 #       al., 2025, Allemagne : −3 % de prix par point, davantage là où les biens tournent vite)
 #       → gain = Δτ · P · ρ / r = économie annuelle / r.
@@ -93,7 +101,7 @@ VAL_MEN = float(fc.ter.loc["S14", "N2111"] + fc.ter.loc["S14", "N111"])    # log
 F_DR = float(fc.D0 / 1e9 / fc.D_LOG_FR)                                     # part du champ dans les droits sur logements
 for r in (0.03, 0.04):
     perte = dtf / r
-    g = {"a": 0 * eco, "b": eco / (1 + DT) / (rho + r) * np.where(rho > 0, 1, 0), "c": eco / r}
+    g = {"a": 0 * eco, "b": eco / (1 + T1) / (rho + r) * np.where(rho > 0, 1, 0), "c": eco / r}
     # Md€ France entière : taxe extrapolée au prorata des logements (PART_CHAMP), droits au prorata des droits (F_DR) ;
     # % de la valeur des logements des ménages (Insee) ; dixièmes de prix : % de la valeur du modèle (prix DVF).
     md = lambda s, f: float((W * s).sum() / 1e9 / f)  # noqa: E731
@@ -127,7 +135,12 @@ p("[H UNIFORME] gain (c) si tout le parc était revendu tous les H ans, en % de 
 J["gain_c_si_H_uniforme_pct"] = fausse
 
 # Ensemble des biens (logements + autres, toutes catégories de propriétaires) : flux de droits en moins / r
-dmto = J3["dmto_demi"]
+dmto = J3["dmto_total"] * X                         # coût de la suppression (16,15 Md€ si X = 1)
+J["dmto_suppression"] = dict(cout=dmto, cout_ventes_2023_2024=fc.D_FR_2324 * X,
+                             cout_ventes_2022=fc.D_FR * fc.CYCLE[2022] / fc.CYCLE[2025] * X)
+p(f"[DMTO] droits supprimés (part {X:.2f}) : {dmto:.2f} Md€ aux ventes de 2025 ;"
+  f" {J['dmto_suppression']['cout_ventes_2023_2024']:.2f} au niveau moyen de 2023-2024 ;"
+  f" {J['dmto_suppression']['cout_ventes_2022']:.2f} au niveau de 2022")
 J["ensemble_biens"] = {f"r{int(100*r)}": dict(perte_tf=E / r, gain_c=dmto / r, net_c=(E - dmto) / r) for r in (.03, .04)}
 p(f"[ENSEMBLE] tous biens privés : taxe −{E/0.03:.0f} Md€ ; droits (c) +{dmto/0.03:.0f} ; net (c) −{(E-dmto)/0.03:.0f}"
   " Md€ (r = 3 %) ; (c) est l'ancien cas κ = 100 %, qui est donc la borne haute, pas une hypothèse arbitraire")

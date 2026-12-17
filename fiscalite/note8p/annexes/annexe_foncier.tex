@@ -1,6 +1,7 @@
 % Annexe du bloc « fiscalité immobilière » (version 4, note8p/CONSIGNES_V4.md). Générée par
 % note8p/calculs/foncier4_annexe.py à partir de note8p/sorties/foncier3.json (foncier3_calculs.py), foncier4.json
-% (foncier4_calculs.py) et foncier.json. Compte rendu : note8p/sorties/foncier4.md. Scénario central B_E15.
+% (foncier4_calculs.py), foncier.json, foncier5.json et foncier6.json. Scénario central B_E28.53 (taxe nationale de
+% 0,5 % sur le seul sol, droits de mutation supprimés à 100 %, calendrier A).
 % Md€ de 2025, années de caisse.
 
 \subsection{Données, champ et droits de mutation}
@@ -14,29 +15,37 @@ ménages, ISBLSM), hors terres agricoles et biens publics : sol 6\,656~Md€, do
 565 de terrains non bâtis ; bâti 6\,560~Md€. Droits au taux permanent de
 5,807~\% (4,50~\% département, art.~1594~D CGI ; 1,20~\% commune, art.~1584 ; frais d'assiette de 2,37~\% de la part
 départementale, art.~1647~V) ; la majoration à 5~\% (loi n°~2025-127, art.~116) cesse le 31/3/2028. France entière,
-ventes de 2025 : 16,1~Md€, dont 13,1 sur les logements ; la division par deux
-coûte \textbf{8,07~Md€} (7,2 aux ventes de 2023-2024, 10,0 à celles de 2022) [S]. Aucune reprise durable
-des ventes n'est comptée.
+ventes de 2025 : 16,1~Md€, dont 13,1 sur les logements ; leur suppression coûte
+\textbf{16,15~Md€} par an (14,4 aux ventes de 2023-2024,
+20,0 à celles de 2022) [S]. Aucune reprise durable des ventes n'est comptée.
 
-\subsection{Le scénario central : double taux communal et 15~Md€ sur le seul sol}
+\subsection{Le scénario central : double taux communal et taxe nationale de 0,5~\% sur le seul sol}
 
 Chaque bien $i$ a un sol $S_i$ (bâti ou non) et un bâti $B_i$. Part communale [C] : base $S_i + B_i/4$, taux $t_c$ voté
 par la commune et fixé à la bascule pour garder sa recette ($t_c = \sum_{i\in c}\mathrm{TF}_i^0/\sum_{i\in c}(S_i+B_i/4)$).
-Part nationale [C] : $t_n = E/\sum_i S_i$ sur le seul sol, avec $E$ = 15~Md€ de recette nationale nouvelle. Le rapport
-effectif entre le taux du sol et celui du bâti vaut $4\,(1 + t_n/t_c)$ : 4,7 (1\textsuperscript{er} décile
-des logements), 5,5 (médiane), 7,5 (9\textsuperscript{e}
-décile), 11,8 à Paris. Taux national après capitalisation de la taxe : \textbf{0,244~\%}
-du sol (0,225~\% sur les valeurs actuelles ; 0,239~\% si $r$ = 4~\%).
-Taux communal moyen : 0,58~\% du sol et 0,15~\% du bâti. La recette nationale est payée
-à 62,1~\% par les logements des ménages, 8,5~\% par les terrains non bâtis et
-30,3~\% par les sociétés ; rien ne porte sur le bâti, dont l'impôt (logements du champ) passe de
-14,3 à 7,3~Md€.
+Part nationale [C] : taxe de $t$ = \textbf{0,5~\%} de la valeur du seul sol, hors
+constructions. Elle se capitalise dans le prix du sol (section suivante) : la valeur du sol privé passe de $S$ à
+$S\,r/(r+t)$ et la taxe rapporte
+\[ E \;=\; t\,\frac{S\,r}{r+t} \;=\; \frac{S\,r\,t}{r+t}, \]
+ce qui revient à $E = t\,(S - E/r)$. Avec $S$ = 6\,656~Md€ et $r$ = 3~\%, $E$ =
+\textbf{28,53~Md€} (33,3 sans capitalisation) et le sol baisse de
+14,3~\%, à 5\,705~Md€ [S]. À taux inchangé, la recette serait de
+27,7~Md€ si $r$ = 2,5~\% et de 29,6~Md€
+si $r$ = 4~\% ; elle atteindrait 29,7 à
+30,8~Md€ si la suppression des droits se reportait à 50 ou 100~\% sur
+les prix, ce que le chiffrage ne retient pas [H]. Le rapport effectif entre le taux du sol et celui du bâti vaut
+$4\,(1 + t/t_c)$ : 5,4 (1\textsuperscript{er} décile des logements),
+6,9 (médiane), 10,7 (9\textsuperscript{e} décile),
+18,8 à Paris. Taux communal moyen : 0,617~\% du sol et
+0,154~\% du bâti. La recette nationale est payée à 62,1~\% par les logements des
+ménages, 8,5~\% par les terrains non bâtis et 30,3~\% par les sociétés ; rien ne
+porte sur le bâti, dont l'impôt (logements du champ) passe de 14,3 à 7,3~Md€.
 
-Par logement [S] : hausse moyenne +290~€ par an, médiane +201~€,
-9\textsuperscript{e} décile +718~€ ; 38~\% des logements paient plus de
-300~€ de plus, 14~\% plus de 600~€ ; la taxe baisse pour 8~\%. Maisons
-+226~€, appartements +376~€ ; Paris +185~\%
-(appartement médian +1\,011~€).
+Par logement [S] : hausse moyenne +551~€ par an, médiane +380~€,
+9\textsuperscript{e} décile +1\,325~€ ; 58~\% des logements paient plus de
+300~€ de plus, 34~\% plus de 600~€ ; la taxe baisse pour 5~\%. Maisons
++446~€, appartements +692~€ ; Paris +352~\%
+(appartement médian +1\,914~€).
 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{Scénario central par dixième de logements classés selon le prix au m² de leur commune}\label{tab:fon4_dec}
@@ -47,20 +56,20 @@ Par logement [S] : hausse moyenne +290~€ par an, médiane +201~€,
 \cmidrule(lr){4-5}\cmidrule(l){6-8}
 Dixième & (k€/m²) & (€/an) & avant & après & taxe seule & net (b) & net (c) \\
 \midrule
-1 & 1,0 & +28 & 0,54 & 0,57 & $-$1,1 & +0,3 & +2,1 \\
-2 & 1,4 & +56 & 0,49 & 0,54 & $-$1,6 & $-$0,2 & +1,4 \\
-3 & 1,7 & +80 & 0,49 & 0,55 & $-$1,9 & $-$0,6 & +1,2 \\
-4 & 2,0 & +146 & 0,46 & 0,55 & $-$3,0 & $-$1,6 & 0 \\
-5 & 2,4 & +201 & 0,43 & 0,54 & $-$3,5 & $-$2,1 & $-$0,6 \\
-6 & 2,7 & +250 & 0,41 & 0,53 & $-$3,9 & $-$2,6 & $-$1,0 \\
-7 & 3,2 & +330 & 0,39 & 0,53 & $-$4,7 & $-$3,3 & $-$1,7 \\
-8 & 3,7 & +418 & 0,36 & 0,51 & $-$5,0 & $-$3,7 & $-$2,2 \\
-9 & 4,7 & +513 & 0,31 & 0,46 & $-$5,2 & $-$3,8 & $-$2,2 \\
-10 & 6,3 & +871 & 0,18 & 0,37 & $-$6,3 & $-$4,8 & $-$2,9 \\
+1 & 1,0 & +63 & 0,54 & 0,61 & $-$2,5 & +0,3 & +3,9 \\
+2 & 1,4 & +116 & 0,49 & 0,59 & $-$3,3 & $-$0,5 & +2,7 \\
+3 & 1,7 & +163 & 0,49 & 0,60 & $-$3,9 & $-$1,1 & +2,3 \\
+4 & 2,0 & +271 & 0,46 & 0,63 & $-$5,5 & $-$2,7 & +0,4 \\
+5 & 2,4 & +372 & 0,43 & 0,63 & $-$6,4 & $-$3,7 & $-$0,7 \\
+6 & 2,7 & +470 & 0,41 & 0,64 & $-$7,4 & $-$4,6 & $-$1,5 \\
+7 & 3,2 & +611 & 0,39 & 0,65 & $-$8,6 & $-$5,8 & $-$2,7 \\
+8 & 3,7 & +787 & 0,36 & 0,64 & $-$9,5 & $-$6,7 & $-$3,9 \\
+9 & 4,7 & +977 & 0,31 & 0,60 & $-$9,9 & $-$7,0 & $-$3,9 \\
+10 & 6,3 & +1\,676 & 0,18 & 0,54 & $-$12,1 & $-$9,0 & $-$5,3 \\
 \bottomrule
 \end{tabular}
 \par\vspace{2pt}{\raggedright\scriptsize Prix : médiane du dixième. Taxe / valeur avant capitalisation (figure g4).
-Valeur : effet de la seule taxe, puis effet net de la baisse des droits selon les hypothèses (b) et (c) de la
+Valeur : effet de la seule taxe, puis effet net de la suppression des droits selon les hypothèses (b) et (c) de la
 section suivante, en \% de la valeur du modèle (prix DVF).\par}
 \end{table}
 
@@ -72,16 +81,17 @@ mesurée au Danemark par Høj, Jørgensen et Schou, 2018) [E]. Une hausse perman
 $\Delta T/r$ ; le bâti restant à son coût de remplacement, la baisse porte sur le sol. Hypothèses [H] : $r$ constant,
 taxe jugée permanente, aucune réaction de l'offre ni des loyers. Le propriétaire en place à l'annonce supporte toute la
 perte ; l'acheteur suivant paie moins cher un bien plus taxé et n'y perd rien. Au total, la valeur des biens privés
-baisse de 500~Md€ (375 si $r$ = 4~\%),
-dont 311~Md€ pour les logements des ménages (3,5~\% de leur valeur).
+baisse de 951~Md€ (713 si $r$ = 4~\%),
+dont 591~Md€ pour les logements des ménages (6,6~\% de leur valeur).
 
 \textbf{Droits de mutation.} Ils ne se capitalisent pas comme une taxe annuelle. Ils sont payés à la vente, à des
 dates irrégulières, et l'économie d'un bien dépend de sa fréquence de revente. Si un bien est vendu au hasard au taux
-$\rho$ par an (part de sa valeur vendue chaque année), la valeur actuelle de la baisse $\Delta\tau$ = 2,90 points vaut
-$\Delta\tau\,P\,\rho/r$ quand les prix intègrent toutes les ventes futures ; c'est l'économie annuelle moyenne $\Delta\tau
-P\rho$ divisée par $r$. Les droits se capitalisent donc « euro pour euro » \emph{en moyenne}, mais bien par bien en
-proportion de la rotation, non de la valeur. Le propriétaire gagne si son bien change de main plus souvent que tous les
-$H^* = \Delta\tau\,P/\Delta T$ ans (point mort indépendant de $r$) et perd sinon.
+$\rho$ par an (part de sa valeur vendue chaque année), la valeur actuelle de la baisse de taux $\Delta\tau$, ici
+5,81 points puisque les droits sont supprimés, vaut $\Delta\tau\,P\,\rho/r$ quand les prix
+intègrent toutes les ventes futures ; c'est l'économie annuelle moyenne $\Delta\tau P\rho$ divisée par $r$. Les droits
+se capitalisent donc « euro pour euro » \emph{en moyenne}, mais bien par bien en proportion de la rotation, non de la
+valeur. Le propriétaire gagne si son bien change de main plus souvent que tous les $H^* = \Delta\tau\,P/\Delta T$ ans
+(point mort indépendant de $r$) et perd sinon.
 
 \textbf{Rotation observée} [S, DVF 2025] : la valeur des ventes de logements représente 3,1~\% de
 la valeur du parc chaque année, soit un changement de main tous les 32 ans en moyenne
@@ -90,17 +100,18 @@ la valeur du parc chaque année, soit un changement de main tous les 32 ans en m
 des biens revendus est bien plus courte : 13,7 ans pour les appartements et 15,8 ans pour les maisons en Île-de-France en
 2024 (Notaires du Grand Paris) [E, pas de série nationale trouvée]. L'écart tient aux logements gardés jusqu'au décès et
 transmis sans vente, qui ne paient pas de droits de mutation à titre onéreux. Appliquer une durée de 10 à 15 ans à tout
-le parc surestimerait le gain d'un facteur 3 à 4 (de 6,5 à
-9,7~\% de la valeur au lieu de 2,4~\%).
+le parc surestimerait le gain d'un facteur 3 à 4 (de 12,9 à
+19,4~\% de la valeur au lieu de 4,9~\%).
 
 \textbf{Trois hypothèses d'incidence} [H, encadrées par la littérature]. (a) Prix rigides : lors de la hausse de 2014,
 le prix hors droits n'a pas bougé et l'acheteur a tout supporté (Bachelet et Poulhès, 2017, CGDD) [E] ; symétriquement,
 l'acheteur garderait l'économie et le propriétaire en place n'en tirerait rien, sauf comme acheteur de son logement
-suivant. (b) Le vendeur capte l'économie de son seul acheteur (prix plus élevé de $\Delta\tau/(1+\tau_1)$, sans
-anticipation des reventes suivantes) : gain $\approx \Delta\tau\,P\,\rho/(\rho + r)$. (c) Les prix intègrent toutes les
-ventes futures : gain $\Delta\tau\,P\,\rho/r$. Dolls, Fuest, Krolage et Neumeier (2025, \emph{JUE}) trouvent en
-Allemagne une baisse des prix demandés de 3~\% par point de droits, davantage pour les appartements qui tournent plus
-vite, ce qui est de l'ordre de (c) [E]. Nous retenons (b) comme ordre de grandeur central, (a) et (c) comme bornes.
+suivant. (b) Le vendeur capte l'économie de son seul acheteur (prix plus élevé de $\Delta\tau/(1+\tau_1)$, $\tau_1$ étant
+le taux après réforme, ici 0, sans anticipation des reventes suivantes) : gain
+$\approx \Delta\tau\,P\,\rho/(\rho + r)$. (c) Les prix intègrent toutes les ventes futures : gain $\Delta\tau\,P\,\rho/r$.
+Dolls, Fuest, Krolage et Neumeier (2025, \emph{JUE}) trouvent en Allemagne une baisse des prix demandés de 3~\% par
+point de droits, davantage pour les appartements qui tournent plus vite, ce qui est de l'ordre de (c) [E]. Nous retenons
+(b) comme ordre de grandeur central, (a) et (c) comme bornes.
 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{Variation de la valeur des logements des ménages, scénario central (Md€)}\label{tab:fon4_cap}
@@ -111,28 +122,34 @@ vite, ce qui est de l'ordre de (c) [E]. Nous retenons (b) comme ordre de grandeu
 \cmidrule(lr){3-4}
  & ($r$ = 3~\%) & Md€ & \% & $r$ = 4~\% & gagnants (\%) \\
 \midrule
-Taxe sur le sol seule & -- & $-$311 & $-$3,5 & $-$233 & -- \\
-(a) Prix rigides : l'acheteur garde l'économie & 0 & $-$311 & $-$3,5 & $-$233 & 8 \\
-(b) Le vendeur capte l'économie de son acheteur & +100 & $-$211 & $-$2,4 & $-$147 & 19 \\
-(c) Les prix intègrent toutes les ventes futures & +219 & $-$92 & $-$1,0 & $-$69 & 40 \\
+Taxe sur le sol seule & -- & $-$591 & $-$6,6 & $-$443 & -- \\
+(a) Prix rigides : l'acheteur garde l'économie & 0 & $-$591 & $-$6,6 & $-$443 & 5 \\
+(b) Le vendeur capte l'économie de son acheteur & +206 & $-$385 & $-$4,3 & $-$266 & 18 \\
+(c) Les prix intègrent toutes les ventes futures & +437 & $-$154 & $-$1,7 & $-$115 & 42 \\
 \bottomrule
 \end{tabular}
 \par\vspace{2pt}{\raggedright\scriptsize Valeur des logements des ménages : 8\,948~Md€
 (Insee, fin 2025). Calcul logement par logement avec la rotation de sa commune et de son type ; Md€ France entière.
 Logements gagnants : dont la valeur nette monte. Pour l'ensemble des biens privés, (c) donne
-$-$231~Md€ (taxe $-$500, droits
-+269).\par}
+$-$413~Md€ (taxe $-$951, droits
++538). Les droits sont actualisés ici au taux $r$ ; la note les actualise à
+$r + t$, parce que la hausse de valeur due à leur disparition est elle-même soumise à la taxe de
+0,5~\% : (c) y donne $-$2,4~\%
+au lieu de $-$1,7~\%.\par}
 \end{table}
 
-Lecture. La baisse des droits compense en moyenne une bonne part de la taxe, mais pas pour les mêmes propriétaires :
-les communes bon marché, où la taxe monte peu et où l'on revend souvent, gagnent ; les dixièmes chers perdent 2 à
-2,6~\% dans le cas (b). Le point mort médian du parc est de 28 ans (quartiles
-16 et 54) : un propriétaire qui ne vend presque jamais là où le sol
-est cher porte l'essentiel de la perte. Effet sur la consommation, ordre de grandeur : avec une propension marginale de
-0,7 à 1,4 centime par euro de patrimoine immobilier (Arrondel, Lamarche et Savignac, 2015, Enquête Patrimoine 2010,
-coupe transversale) [E], la perte nette (b) réduirait la consommation de 1,5 à 3,0~Md€
-par an, 2,2 à 4,3 dans le cas (a), avant recyclage de la recette ; l'effet de
-richesse immobilière agrégé est faible en France (Chauvin et Muellbauer, 2018).
+Lecture. La suppression des droits compense en moyenne 35~\% de la perte due à la taxe dans le cas (b) et
+74~\% dans le cas (c), mais pas pour les mêmes propriétaires : là où le sol est bon marché, la taxe monte peu et
+l'on revend souvent. Le premier dixième gagne en
+moyenne dans le cas (b), les quatre premiers dans le cas (c) ; les trois dixièmes les plus chers perdent 6,7 à
+9,0~\% de leur valeur dans le cas (b), 3,9 à 5,3~\% dans le cas (c). Le point
+mort médian du parc est de 30 ans (quartiles 18 et
+53) : un propriétaire qui ne vend presque jamais là où le sol est cher porte l'essentiel de la
+perte. Effet sur la consommation, ordre de grandeur : avec une propension marginale de 0,7 à 1,4 centime par euro de
+patrimoine immobilier (Arrondel, Lamarche et Savignac, 2015, Enquête Patrimoine 2010, coupe transversale) [E], la perte
+nette (b) réduirait la consommation de 2,7 à 5,4~Md€ par an, 4,1
+à 8,3 dans le cas (a), avant recyclage de la recette ; l'effet de richesse immobilière agrégé est
+faible en France (Chauvin et Muellbauer, 2018).
 
 \subsection{Valeur du sol : rentes ou taux ?}
 
@@ -154,32 +171,42 @@ relocation) ; l'argument pour taxer le sol tient à son offre fixe, pas à l'amp
 
 \subsection{Trajectoire du scénario central}
 
-Calendrier [C] : loi en 2027, premier avis à l'automne 2029 ; part nationale par tiers en 2029, 2030 et 2031 ; taux des
-droits baissé au 1\textsuperscript{er} janvier des mêmes années (5,81 → 4,84 → 3,87 → 2,90~\%) ; chaque palier de
-baisse est suspendu tant que le palier de taxe correspondant n'est pas mis en recouvrement. Achats différés [H, calé sur
-Bérard et Trannoy, 2018] : 3~\% des ventes annuelles décalées de décembre à janvier par point de baisse annoncée. Report
-de paiement [C, provision H] : 25~\% des hausses des propriétaires occupants dues par des ménages éligibles, recours de
-moitié, intérêt de 3~\%, remboursement de 1/15 du stock par an. Déductibilité [droit en vigueur, taux effectifs H] :
-20~\% de la part des sociétés à l'IS hors HLM et 25~\% de la hausse des bailleurs, l'année suivante.
+Calendrier A [C, convention de chiffrage] : loi en 2027, premier avis à l'automne 2028 ; taxe nationale en
+trois paliers égaux (2028, 2029 et 2030) ; taux des droits baissé au
+1\textsuperscript{er} janvier des mêmes années (5,81 → 3,87 → 1,94 → 0~\%) ; chaque palier de baisse est suspendu tant que le
+palier de taxe correspondant n'est pas mis en recouvrement. La recette d'une année est la part atteinte de $E$, calculée
+sur la valeur du sol déjà réduite par le taux final : c'est une borne basse, à 0,05~Md€ au plus
+d'une capitalisation anticipée année par année (foncier6.json). Achats différés [H, calé sur Bérard et Trannoy, 2018] :
+3~\% des ventes annuelles décalées de décembre à janvier par point de baisse annoncée. Report de
+paiement [C, provision H] : 25~\% des hausses des propriétaires occupants dues par des ménages
+éligibles, taux de recours de 50~\%, intérêt de 3~\%, remboursement
+de 1/15 du stock par an. Déductibilité [droit en vigueur, taux effectifs H] :
+20~\% de la part des sociétés à l'IS hors HLM et 25~\% de la
+hausse des bailleurs, l'année suivante. Les calendriers B (dix paliers, 2028-2037) et C (vingt paliers, 2028-2047) dégagent
++4,7 et +2,4~Md€ en 2032, puis
++9,6 et +9,5~Md€ en 2050, contre
++9,7 pour le calendrier A (clé \texttt{calendriers} de foncier3.json).
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{Table annuelle, scénario central (Md€ de 2025, années de caisse ; + = recette)}\label{tab:fon4_traj}
+\caption{Table annuelle, scénario central, calendrier A (Md€ de 2025, années de caisse ; + = recette)}\label{tab:fon4_traj}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
  & 2027 & 2028 & 2029 & 2030 & 2031 & 2032 & 2033 & 2035 & 2040 \\
 \midrule
-Taxe sur le sol & 0 & 0 & +5,0 & +10,0 & +15,0 & +15,0 & +15,0 & +15,0 & +15,0 \\
-Droits de mutation & 0 & 0 & $-$2,7 & $-$5,4 & $-$8,1 & $-$8,1 & $-$8,1 & $-$8,1 & $-$8,1 \\
-Achats différés & 0 & $-$0,5 & 0 & 0 & +0,2 & 0 & 0 & 0 & 0 \\
-Report de paiement & 0 & 0 & $-$0,2 & $-$0,4 & $-$0,6 & $-$0,5 & $-$0,5 & $-$0,4 & $-$0,2 \\
-Déductibilité & 0 & 0 & 0 & $-$0,4 & $-$0,8 & $-$1,3 & $-$1,3 & $-$1,3 & $-$1,3 \\
-\textbf{Net} & 0 & $-$0,5 & +2,1 & +3,8 & +5,8 & +5,2 & +5,2 & +5,3 & +5,4 \\
-Taux des droits (\%) & 5,81 & 5,81 & 4,84 & 3,87 & 2,90 & 2,90 & 2,90 & 2,90 & 2,90 \\
+Taxe sur le sol & 0 & +9,5 & +19,0 & +28,5 & +28,5 & +28,5 & +28,5 & +28,5 & +28,5 \\
+Droits de mutation & 0 & $-$5,4 & $-$10,8 & $-$16,1 & $-$16,1 & $-$16,1 & $-$16,1 & $-$16,1 & $-$16,1 \\
+Achats différés & $-$0,9 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+Report de paiement & 0 & $-$0,4 & $-$0,7 & $-$1,0 & $-$1,0 & $-$0,9 & $-$0,8 & $-$0,7 & $-$0,5 \\
+Déductibilité & 0 & 0 & $-$0,8 & $-$1,6 & $-$2,4 & $-$2,4 & $-$2,4 & $-$2,4 & $-$2,4 \\
+\textbf{Net} & $-$0,9 & +3,8 & +6,7 & +9,8 & +9,0 & +9,1 & +9,1 & +9,3 & +9,5 \\
+Taux des droits (\%) & 5,81 & 3,87 & 1,94 & 0 & 0 & 0 & 0 & 0 & 0 \\
 \bottomrule
 \end{tabular}
-\par\vspace{2pt}{\raggedright\scriptsize Toutes les années : \texttt{annuel\_par\_scenario["B\_E15"]} de
-foncier3.json. Chaque milliard de recette nationale en plus rapporte 0,90~Md€ net (déductibilité).\par}
+\par\vspace{2pt}{\raggedright\scriptsize Toutes les années de 2027 à 2050 :
+\texttt{annuel\_par\_scenario["B\_E28.53"]} de foncier3.json (identique à \texttt{calendriers["A"]}). Chaque
+milliard de recette nationale en plus rapporte 0,90~Md€ net
+(déductibilité).\par}
 \end{table}
 
 \subsection{Cas-types et construction}
@@ -187,53 +214,63 @@ foncier3.json. Chaque milliard de recette nationale en plus rapporte 0,90~Md€ 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{Achats types, scénario central (prix = médiane DVF 2023-2024 au m² × surface)}\label{tab:fon4_cas}
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lrrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
- & Prix & Droits & Économie & Taxe & Hausse & Point & Intervalle & Perte de \\
- & (€) & 5,81~\% & (€) & actuelle & (€/an) & mort (ans) & commune (ans) & valeur (€) \\
+ & Prix & Droits & Taxe & Hausse & Point & Intervalle & Perte de \\
+ & (€) & supprimés (€) & actuelle & (€/an) & mort (ans) & commune (ans) & valeur (€) \\
 \midrule
-Orléans, app. 65 m² & 170\,000 & 9\,871 & 4\,936 & 1\,102 & +285 & 17 & 29 & $-$9\,512 \\
-Lyon, app. 80 m² & 372\,000 & 21\,601 & 10\,800 & 1\,242 & +739 & 15 & 37 & $-$24\,637 \\
-Massy, app. 65 m² & 269\,000 & 15\,620 & 7\,810 & 925 & +518 & 15 & 39 & $-$17\,250 \\
-Ste-Geneviève, maison 100 m² & 365\,000 & 21\,194 & 10\,597 & 1\,357 & +579 & 18 & 26 & $-$19\,305 \\
+Orléans, app. 65 m² & 170\,000 & 9\,871 & 1\,102 & +476 & 21 & 29 & $-$15\,855 \\
+Lyon, app. 80 m² & 372\,000 & 21\,601 & 1\,242 & +1\,388 & 16 & 37 & $-$46\,266 \\
+Massy, app. 65 m² & 269\,000 & 15\,620 & 925 & +960 & 16 & 39 & $-$32\,001 \\
+Ste-Geneviève, maison 100 m² & 365\,000 & 21\,194 & 1\,357 & +1\,089 & 19 & 26 & $-$36\,311 \\
 \bottomrule
 \end{tabular}
-\par\vspace{2pt}{\raggedright\scriptsize Point mort : économie de droits / hausse annuelle ; un bien revendu plus
-souvent y gagne dans le cas (c). Intervalle commune : inverse de la rotation des logements du même type dans la commune.
-Perte de valeur : hausse de taxe capitalisée à 3~\%, avant prise en compte des droits.\par}
+\par\vspace{2pt}{\raggedright\scriptsize Droits supprimés : droits au taux permanent de 5,81~\%. Point mort : droits supprimés / hausse annuelle ; un bien revendu plus souvent y gagne dans le cas (c).
+Intervalle commune : inverse de la rotation des logements du même type dans la commune. Perte de valeur : hausse de taxe
+capitalisée à 3~\%, avant prise en compte des droits.\par}
 \end{table}
 
 Famille mutée d'Orléans (maison de 270\,000~€) à Sainte-Geneviève-des-Bois (achat de 365\,000~€) : droits de
-23\,063~€ en 2026 (6,32~\%), 21\,194~€ au taux permanent, 10\,597~€ après
-réforme ; taxe foncière de la nouvelle maison +579~€/an. Construction (g6) : sur un terrain de
-200\,000~€, un immeuble de 600\,000~€ ajoute 2\,149~€ d'impôt par an aujourd'hui,
-872~€ dans le scénario central et 1\,160~€ si la part nationale portait aussi
-sur le bâti/4 ; garder le terrain nu coûte 716~€, puis 1\,650~€.
+23\,063~€ en 2026 (6,32~\%), 21\,194~€ au taux
+permanent, aucun après réforme ; taxe foncière de la nouvelle maison +1\,089~€/an. Construction (g6) :
+sur un terrain de 200\,000~€, la taxe nationale coûte 1\,000~€ par an, que le terrain
+soit nu ou porte un immeuble de 600\,000~€ ; avec la part communale à deux taux, l'immeuble ajoute
+925~€ d'impôt par an, contre 2\,149~€ aujourd'hui, et garder le
+terrain nu coûte 2\,234~€, contre 716~€.
 
-\subsection{Variantes d'enveloppe et d'architecture}
+\subsection{Variantes de recette et d'architecture}
 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{Variantes (taux après capitalisation, $r$ = 3~\%)}\label{tab:fon4_var}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrrrrrrrr@{}}
 \toprule
- & Taux & \multicolumn{3}{c}{Hausse par logement (€/an)} & $>$600 € & Paris & Construire & Valeur & \multicolumn{3}{c}{Net (Md€)} \\
+ & Taux & \multicolumn{3}{c}{Hausse (€/an)} & $>$600 € & Paris & Construire & Valeur & \multicolumn{3}{c}{Net (Md€)} \\
 \cmidrule(lr){3-5}\cmidrule(l){10-12}
-Architecture, $E$ & sol (\%) & moy. & méd. & P90 & (\%) & app. & (€/an) & logts (\%) & 2029 & 2031 & 2040 \\
+Architecture, $E$ & sol (\%) & moy. & méd. & P90 & (\%) & app. & (€/an) & logts (\%) & 2029 & 2032 & 2040 \\
 \midrule
-B, 9 & 0,142 & +174 & +122 & +467 & 6 & +611 & 850 & 2,1 & +0,2 & +0,3 & 0 \\
-B, 10 & 0,158 & +193 & +135 & +508 & 7 & +677 & 854 & 2,3 & +0,5 & +1,2 & +0,9 \\
-B, 12 & 0,192 & +232 & +162 & +592 & 10 & +811 & 861 & 2,8 & +1,1 & +3,0 & +2,7 \\
-\textbf{B, 15 (central)} & 0,244 & +290 & +201 & +718 & 14 & +1\,011 & 872 & 3,5 & +2,1 & +5,8 & +5,4 \\
-B, 18 & 0,297 & +347 & +241 & +846 & 20 & +1\,211 & 883 & 4,2 & +3,1 & +8,5 & +8,1 \\
-A, 15 (base unique) & 0,192 & +301 & +237 & +655 & 12 & +850 & 1\,160 & 3,6 & +2,1 & +5,8 & +5,5 \\
+\textbf{B, 28,53 (central)} & 0,500 & +551 & +380 & +1\,325 & 34 & +1\,914 & 925 & 6,6 & +6,7 & +9,1 & +9,5 \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Variantes de recette : moitié des droits supprimée}} \\
+B, 9 & 0,142 & +174 & +122 & +467 & 6 & +611 & 850 & 2,1 & +0,1 & $-$0,1 & 0 \\
+B, 10 & 0,158 & +193 & +135 & +508 & 7 & +677 & 854 & 2,3 & +0,7 & +0,8 & +0,9 \\
+B, 12 & 0,192 & +232 & +162 & +592 & 10 & +811 & 861 & 2,8 & +2,0 & +2,5 & +2,7 \\
+B, 15 & 0,244 & +290 & +201 & +718 & 14 & +1\,011 & 872 & 3,5 & +3,8 & +5,2 & +5,4 \\
+B, 18 & 0,297 & +347 & +241 & +846 & 20 & +1\,211 & 883 & 4,2 & +5,7 & +7,8 & +8,1 \\
+A, 15 (base unique) & 0,192 & +301 & +237 & +655 & 12 & +850 & 1\,160 & 3,6 & +3,8 & +5,2 & +5,4 \\
 \bottomrule
 \end{tabular}
-\par\vspace{2pt}{\raggedright\scriptsize Valeur logts : baisse de la valeur des logements des ménages due à la seule
-taxe. Construire : impôt dû à cause de l'immeuble de g6. A : part nationale sur la même base sol + bâti/4 (taux du bâti
-= taux du sol / 4). Seule substitution aux droits (8,1~Md€) : net $-$0,8~Md€ par an. Tables annuelles de
-toutes les variantes : \texttt{annuel\_par\_scenario} de foncier3.json ; toute enveloppe :
-\texttt{foncier3\_calculs.py --E <Md€> --archi B}.\par}
+\par\vspace{2pt}{\raggedright\scriptsize Scénario central : taux fixé à 0,5~\% et droits
+supprimés (16,15~Md€). Variantes : recette nationale $E$ fixée, la moitié des droits seulement
+supprimée (8,07~Md€), même calendrier ; leur net ne se compare pas à celui du scénario central.
+Hausse : par logement. Valeur logts : baisse de la valeur des logements des ménages due à la seule taxe. Construire : impôt dû à cause de
+l'immeuble de g6. A : part nationale sur la même base sol + bâti/4 (taux du bâti = taux du sol / 4). Variante de seule
+substitution à la moitié des droits (taxe de 8,07~Md€) : net $-$0,8~Md€
+en 2040. La taxe qui financerait à terme la seule suppression de tous les droits vaudrait 0,27~\% du
+sol sans déductibilité (16,5~Md€) et 0,30~\% avec
+(18,0~Md€) (foncier5.json). Tables annuelles de toutes les variantes :
+\texttt{annuel\_par\_scenario} de foncier3.json ; toute recette, moitié des droits :
+\texttt{foncier3\_calculs.py -{}-E <Md€> -{}-archi B}.\par}
 \end{table}
 
 \subsection{IFI : une substitution possible à terme}
@@ -251,7 +288,7 @@ c'est un choix distinct, non compté dans le financement [C].
 
 Non chiffrés, faute de mécanisme établi en France ou de calibrage : la reprise durable du nombre de ventes, la perte
 sèche évitée sur les ventes, la mobilité des propriétaires, le triangle de Harberger sur le bâti. Limites : valeurs du
-sol des sociétés sans géographie ; contenu mal connu des terrains non bâtis (sans eux, taux +7~\%) ; même taux de la
-valeur dans une commune (les perdants réels seront plus dispersés) ; rotation mesurée sur une seule année de ventes
-(2025, basse) ; report et déductibilité paramétrés ; calendrier d'évaluation ambitieux (le Bade-Wurtemberg a mis plus
-de quatre ans).
+sol des sociétés sans géographie ; contenu mal connu des terrains non bâtis, qui portent 8,5~\% de la
+recette nationale (2,4~Md€ à taux inchangé) ; même taux de la valeur dans une commune (les
+perdants réels seront plus dispersés) ; rotation mesurée sur une seule année de ventes (2025, basse) ; report et
+déductibilité paramétrés ; calendrier d'évaluation ambitieux (le Bade-Wurtemberg a mis plus de quatre ans).
