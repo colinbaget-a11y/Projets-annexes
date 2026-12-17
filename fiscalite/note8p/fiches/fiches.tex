@@ -1,0 +1,57 @@
+\documentclass[10.5pt,a4paper]{article}
+% Fiches d'une page par réforme : les calculs expliqués simplement, présentés comme un article (18/12/2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{newpxtext,newpxmath}
+\usepackage[a4paper,left=1.9cm,right=1.9cm,top=1.5cm,bottom=1.4cm,headsep=10pt,footskip=18pt]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\definecolor{encre}{HTML}{1A1A1A}
+\definecolor{bleu}{HTML}{1F3A68}
+\definecolor{gris}{HTML}{555555}
+\definecolor{fond}{HTML}{F3F5F9}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.2em}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+
+\newcounter{fiche}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\scshape\color{gris}Fondation Robert de Sorbon\ \textperiodcentered\ Taxer mieux plutôt que davantage}
+\fancyhead[R]{\footnotesize\scshape\color{gris}Fiche \thefiche/5}
+\fancyfoot[C]{\footnotesize\color{gris}\thepage}
+
+% En-tête de fiche : titre et résumé, à la manière d'un article
+\newcommand{\fiche}[2]{\clearpage\stepcounter{fiche}\setcounter{equation}{0}\setcounter{etape}{0}%
+  {\centering{\LARGE\bfseries\color{bleu}#1\par}\vspace{6pt}
+  \begin{minipage}{0.88\linewidth}\small\textsc{Résumé.}\ \itshape #2\end{minipage}\par}\vspace{6pt}%
+  {\color{gris}\hrule height 0.3pt}\vspace{2pt}}
+\renewcommand{\theequation}{\thefiche.\arabic{equation}}
+\newcounter{etape}
+\newcommand{\etape}[1]{\stepcounter{etape}\par\vspace{1pt}\noindent{\bfseries\color{bleu}\arabic{etape}.\ #1}\par\vspace{1pt}}
+% Légende d'une équation : symbole, sens, valeur
+\newenvironment{ou}{\par\vspace{-2pt}\noindent{\small\itshape où}\par\vspace{-1pt}\noindent\small\renewcommand{\arraystretch}{1.08}%
+  \tabularx{\linewidth}{@{\hspace{1.2em}}>{$}l<{$}@{\ \ }>{\raggedright\arraybackslash}X@{\ \ }>{\raggedleft\arraybackslash}p{3.2cm}@{}}}
+  {\endtabularx\par\vspace{1pt}}
+\newcommand{\appli}[1]{\par\noindent\colorbox{fond}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textsc{Application.}\ #1}}\par\vspace{2pt}}
+\newcommand{\fragile}[1]{\par\vspace{3pt}\noindent{\bfseries\color{bleu}Ce qui peut faire bouger le chiffre}\par
+  \begin{itemize}\small #1\end{itemize}}
+\newcommand{\sources}[1]{\par\vfill{\color{gris}\hrule height 0.3pt}\vspace{2pt}{\raggedright\scriptsize\color{gris}#1\par}}
+\newcommand{\Md}{\ifmmode\text{\,Md€}\else\,Md€\fi}
+
+\begin{document}
+\input{fiche_ir}
+\input{fiche_foncier}
+\input{fiche_is}
+\input{fiche_pfu}
+\input{fiche_total}
+\end{document}

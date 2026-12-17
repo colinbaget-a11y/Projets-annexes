@@ -1,0 +1,66 @@
+\fiche{Un seul impôt sur les revenus}{L'impôt sur le revenu, la CSG et la CRDS sont fusionnés en un impôt individuel,
+prélevé à la source, sans niches ni quotients. Le barème est calculé pour rapporter autant qu'aujourd'hui : la réforme
+ne change pas la recette, elle change qui paie et ce qu'on garde d'un euro gagné en plus.}
+
+\etape{Ce qu'il faut rapporter}
+\begin{equation}
+R^{\star} = R_{\text{obs}} + C + A + L + F - H .
+\end{equation}
+\begin{ou}
+R_{\text{obs}} & ce que rapportent aujourd'hui l'IR (82,1), la CSG (137,1) et la CRDS (7,7) sur les salaires, pensions, chômage, revenus des indépendants et loyers & 226,8\Md \\
+C & contribution exceptionnelle sur les hauts revenus, intégrée au barème & 0,6\Md \\
+A & avantages gardés ou qu'on ne peut pas supprimer d'un coup (invalidité, engagements en cours) & 4,7\Md \\
+L & recette perdue si 10~\% de l'emploi à domicile cesse d'être déclaré (hypothèse) & 0,7\Md \\
+F & petite marge et réforme du minimum vieillesse & 1,2\Md \\
+H & niches que le modèle ne voit pas mais dont la suppression rapportera & 3,3\Md \\
+\end{ou}
+\appli{$R^{\star} = 226{,}8 + 0{,}6 + 4{,}7 + 0{,}7 + 1{,}2 - 3{,}3 = \mathbf{230{,}8}$\Md. Les dividendes, intérêts et
+plus-values restent au prélèvement forfaitaire (fiche 4).}
+
+\etape{Élargir l'assiette, puis rendre tout en baissant les taux}
+À taux inchangés, la suppression des niches et des quotients rapporterait 105\Md{} de plus ; ils sont entièrement rendus
+en baissant les taux.
+\begin{center}\small\begin{tabular}{@{}lr@{\hspace{2.5em}}lr@{}}\toprule
+Fin des niches (réductions, crédits\dots) & +19,2 & Fin du quotient conjugal & +13,4 \\
+Avantages non recensés (hypothèse, point 4) & +10,1 & Fin du quotient familial & +15,0 \\
+Pensions imposées comme les salaires & +15,2 & Franchise de 4\,700~€ par enfant & $-$13,9 \\
+Forfait de 500~€ au lieu de l'abattement de 10~\% & +23,5 & Fuite, minimum vieillesse, divers & $-$1,5 \\
+Fin de la CSG déductible & +24,2 & \textbf{Baisse des taux} & $\mathbf{-105}$ \\
+\bottomrule\end{tabular}\end{center}
+
+\etape{Le barème : un taux qui monte en ligne droite}
+Plus de tranches à sauts : le taux sur l'euro supplémentaire monte régulièrement entre six points, et l'impôt est la
+somme de ces taux sur chaque euro (l'aire sous la courbe) :
+\begin{equation}
+m(y) = m_i + (m_{i+1}-m_i)\,\frac{y-y_i}{y_{i+1}-y_i}\ \ \text{pour } y_i \le y \le y_{i+1},
+\qquad T(z) = \int_0^{\,z - f - 4\,700\,n} m(y)\,dy .
+\end{equation}
+\begin{ou}
+z & revenu annuel de la personne après cotisations sociales & \\
+f,\ n & forfait pour frais professionnels ; nombre d'enfants à charge & 500~€ \\
+y_i,\ m_i & points du barème et taux en ces points (tableau ci-dessous) & \\
+\end{ou}
+\begin{center}\small\begin{tabular}{@{}lcccccc@{}}\toprule
+$y_i$ (€ par an) & 0 & 19\,176 & 28\,765 & 38\,353 & 67\,118 & 163\,425 et plus \\
+$m_i$ & 0,66~\% & 14,66~\% & 21,66~\% & 27,93~\% & 35,55~\% & 48~\% \\
+\bottomrule\end{tabular}\end{center}
+\appli{Salarié au Smic sans enfant : assiette $19\,176 - 500 = 18\,676$~€ ; taux en ce point
+$0{,}66 + 14\times18\,676/19\,176 = 14{,}30$~\% ; le taux monte en ligne droite, donc
+$T = 18\,676\times(0{,}66+14{,}30)/2~\% = \mathbf{1\,397}$~€, soit 7,3~\% du revenu, contre 2\,061~€ (10,7~\%) aujourd'hui.}
+
+\etape{Comment on trouve les taux, et le point fragile}
+La forme du barème est choisie ; seul son niveau est calculé. On applique le barème aux 41~millions de foyers
+déclarants, découpés en individus, et on décale ensemble les taux du bas d'une même quantité $\delta$ jusqu'à ce que
+\begin{equation}
+\textstyle\sum_j w_j\,T_j(m + \delta) = R^{\star},
+\end{equation}
+où $w_j$ est le nombre de foyers que représente le cas $j$. Un point sur les taux du bas vaut environ 13\Md.
+Le point fragile : appliqué aux revenus déclarés, le droit actuel donne 10\Md{} de plus que l'impôt perçu, même
+toutes niches connues retirées. Nous supposons que ce sont des avantages réels que la réforme supprime ; si c'est une
+erreur du modèle, les taux du bas sont trop bas d'environ \textbf{0,8~point}. Le contre-calcul de ChatGPT (autres foyers, mêmes masses)
+donne 1,7~\%, et 1,0 à 1,5~\% recalé sur des définitions comparables : premier taux le plus probable vers \textbf{1,3~\%}.
+Seules les données individuelles de la DGFiP permettraient de trancher, comme pour la CSG remplacée, reconstruite
+à partir des revenus déclarés.
+
+\sources{Sources : DGFiP, IRCOM 2024 et \emph{Statistiques} n\textsuperscript{o}~53 ; Insee ; Commission des comptes de
+la sécurité sociale ; Voies et moyens, PLF 2026 et 2027. Montants en Md€ de 2025. Le barème est neutre par construction.}

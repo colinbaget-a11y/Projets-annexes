@@ -60,7 +60,7 @@ La même suite de contrôles vaut pour chaque impôt. Aucun n'exige de modèle c
 3. **Appliquer la réforme à cette même assiette (chiffrage statique).** On ajoute ensuite seulement les effets sur
    l'assiette qui sont arithmétiques. La capitalisation de la taxe sur le sol en est un : le loyer foncier rS ne change
    pas, il est actualisé à r + t au lieu de r. On n'ajoute une réaction de comportement que si elle est observée : le
-   rendement du PFU, 1,2 Md€, est celui constaté après la hausse de 2026.
+   rendement du PFU, 1,2 Md€, est celui prévu pour la hausse de 2026 (CCSS, octobre 2026 ; prévision, pas constat).
 4. **Lister les interactions entre impôts.** La même assiette sert-elle à deux impôts ? Une mesure en réduit-elle une
    autre ? Exemples dans la note :
    - la taxe sur le sol est déductible de l'IS et des revenus fonciers (−2,4) ;
@@ -85,7 +85,7 @@ Où cela en est pour chaque impôt :
 | DMTO | « CSL 2025 », ramené au taux permanent : 16,15, porté à la moyenne de cycle 2016-2025 : 18,8 | taux × valeur des ventes × (moyenne en % du PIB / 2025) | OFGL 16,70, Insee 17,66 | choix de la période (16,7 sur 2000-2025 corrigé des taux) |
 | Taxe foncière communale | DGFiP n° 46 : 43,1 Md€ hors taxes annexes ; 44,2 au tableau 1 (Insee) | taux sol = 4 × taux bâti | recette inchangée | K = 4 est un choix ; TAU0_NU = 0,08 % sans source |
 | IS | investissement des SNF 84 Md€ (Insee 8.212) ; bénéfice fiscal 256,8 Md€ | taux × (amortissement accéléré − plan) × part imposable | 1 point de taux ≈ 2,6 Md€ | part de l'investissement faite par des sociétés imposables (75 %, non mesurée) ; âge des déficits (4 ans) |
-| PFU | 79,6 Md€ de revenus (totaux 2042) | 1,2 constaté ; 25 % : taux × assiette, puis élasticité 0,77 | 82 × 12,8 % = 10,5 contre 8,4 d'IR hors barème (DGFiP n° 53) | l'assiette est peut-être surestimée (la case 2DC compte peut-être aussi les foyers à l'option barème) |
+| PFU | 79,6 Md€ de revenus (totaux 2042) | 1,2 prévu (CCSS) ; 25 % : taux × assiette, puis élasticité 0,77 | 82 × 12,8 % = 10,5 contre 8,4 d'IR hors barème (DGFiP n° 53) | l'assiette est peut-être surestimée (la case 2DC compte peut-être aussi les foyers à l'option barème) |
 
 ## 2. Conventions : à dire explicitement
 
@@ -162,8 +162,8 @@ Les plus importants, pour lesquels je n'ai **pas** trouvé la source :
    - *Vérifié cette fois* : DGFiP, Statistiques n° 51 (septembre 2026) donne « près de 35 Md€ » imputés en 2025 (et en
      2024).
    - Décision du 17/12 : 35 retenu dans la chaîne ; la mesure coûte 1,24.
-9. **PFU à 30 %, 1,2 Md€.** Le code cite le « Sénat, rapport n° 205 ». Or ce rapport donne 1,5 prévu ; le 1,2 constaté
-   vient d'un rapport du Sénat sur le PLFSS 2027. Référence à corriger.
+9. **PFU à 30 %, 1,2 Md€.** Le code cite le « Sénat, rapport n° 205 ». Or ce rapport donne 1,5 attendu au vote ; le 1,2
+   est la prévision révisée pour 2026 (CCSS, octobre 2026, colonne « 2026 (p) » ; Sénat, PLFSS 2027). Ce n'est pas un constat.
 10. **Écart inexpliqué de l'IR : 7,517 Md€.** C'est un résidu calculé : il pèse sur le barème (au plus 0,57 point), pas
     sur le solde.
 11. **COUPLES = 13,05 M** (lissage du barème) : aucune source, alors que le nombre d'enfants (18,0 M) est détaillé juste à

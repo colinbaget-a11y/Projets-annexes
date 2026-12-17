@@ -1,0 +1,56 @@
+\fiche{Ramener le prélèvement forfaitaire unique à 30~\%}{La hausse de 2026 a porté la « flat tax » sur les dividendes,
+intérêts et plus-values de 30 à 31,4~\%. On revient à 30~\%, pour qu'un bénéfice distribué soit taxé à peu près comme un
+salaire au sommet du nouvel impôt sur le revenu (48~\%). Coût : 1,2\Md{} par an.}
+
+\etape{Ce que paie un bénéfice distribué}
+La société paie l'impôt sur les sociétés, puis l'actionnaire paie le PFU sur ce qu'il reçoit :
+\begin{equation}
+\theta = \tau + (1-\tau)\,t .
+\end{equation}
+\begin{ou}
+\theta & taux total prélevé sur un euro de bénéfice distribué & \\
+\tau & taux de l'impôt sur les sociétés & 25~\% \\
+t & taux du PFU : part impôt sur le revenu + prélèvements sociaux & 31,4~\% aujourd'hui \\
+\end{ou}
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule
+ & Aujourd'hui & Réforme & Variante \\ \midrule
+PFU $t$ (impôt sur le revenu + prélèvements sociaux) & 12,8 + 18,6 = 31,4~\% & 12,8 + 17,2 = 30~\% & 6,4 + 18,6 = 25~\% \\
+Taux total $\theta$ sur 100~€ de bénéfice & 48,6~€ & \textbf{47,5~€} & 43,8~€ \\
+\bottomrule\end{tabular}\end{center}
+
+\etape{Le coût, à revenus inchangés}
+\begin{equation}
+C = (t_0 - t_1)\,B .
+\end{equation}
+\begin{ou}
+t_0,\ t_1 & taux du PFU avant et après la réforme & 31,4~\% ; 30~\% \\
+B & revenus soumis au PFU (hors assurance-vie) : dividendes 50,1, intérêts 10,4, plus-values 18,8 en 2024, +3~\% & 82,0\Md \\
+\end{ou}
+\appli{$C = 0{,}014\times82{,}0 = 1{,}15$\Md. On retient \textbf{1,2}\Md, ce que la hausse de 2026 devait rapporter
+selon la Commission des comptes de la sécurité sociale : c'est une prévision, pas une recette constatée. Aucune hausse
+des revenus déclarés n'est comptée en retour.}
+
+\etape{La variante à 25~\% : il faut tenir compte de la réaction}
+Un impôt plus bas pousse à déclarer et à distribuer davantage. L'élasticité mesure de combien (en \%) les revenus
+déclarés augmentent quand ce qui reste à l'actionnaire augmente de 1~\% :
+\begin{equation}
+\Delta B = \varepsilon\,B\left(\frac{1-t_1}{1-t_0}-1\right), \qquad C = (t_0 - t_1)\,B \;-\; t_1\,\Delta B .
+\end{equation}
+\begin{ou}
+\varepsilon & élasticité des revenus du capital déclarés (Lefebvre, Lehmann et Sicsic, 2023) & 0,77 \\
+(1-t_1)/(1-t_0) & ce qui reste sur 100~€ : de 68,6~€ à 75~€ & +9,3~\% \\
+\Delta B & revenus déclarés en plus & 5,9\Md \\
+\end{ou}
+\appli{$\Delta B = 0{,}77\times82{,}0\times0{,}093 = 5{,}9$ ; $C = 0{,}064\times82{,}0 - 0{,}25\times5{,}9 = 5{,}2 - 1{,}5 =
+\mathbf{3{,}8}$\Md. Le passage de 30 à 25~\% coûte donc environ 2,6\Md{} de plus que la réforme centrale.}
+
+\fragile{
+\item \textbf{L'assiette $B$.} Les dividendes ont baissé en 2025 : sur les revenus de 2025, $C = 0{,}9$\Md. Le 1,2 est
+un plafond.
+\item \textbf{L'élasticité $\varepsilon$.} Avec 0,22 ou 0,96 (extrêmes de l'étude), la variante coûte 4,8 ou 3,4\Md. Elle
+a été estimée sur les réformes de 2008 à 2017 ; les évaluations du PFU de 2018 trouvent surtout une hausse des
+dividendes versés aux dirigeants.}
+
+\sources{Sources : DGFiP, totaux des déclarations 2042 et \emph{Statistiques} n\textsuperscript{o}~53 ; LFSS pour 2026 ;
+Commission des comptes de la sécurité sociale, octobre 2026 ; Lefebvre, Lehmann et Sicsic, « Estimating the Laffer Tax
+Rate on Capital Income », TEPP WP 2023-5. Montants en Md€ de 2025.}

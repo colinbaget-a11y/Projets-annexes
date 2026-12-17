@@ -1,4 +1,4 @@
-# Dossier d'audit des chiffrages (17/12/2026)
+# Dossier d'audit des chiffrages (18/12/2026)
 
 Ce dossier accompagne la note « Taxer mieux plutôt que davantage ». Elle propose quatre réformes fiscales françaises,
 chiffrées par l'auteur :
@@ -26,6 +26,8 @@ Ce dossier remplace celui du 16/12. Depuis, le scénario foncier a changé :
 
 ## Par où commencer
 
+Pour la réponse à Sorbon-v4, lire d'abord `7_audit_sorbon_v4/1_AUDIT_V4.md`, puis `1_documents/fiches.pdf`.
+
 1. Lire `1_documents/note.pdf`, la note telle qu'elle est aujourd'hui (18 pages).
 2. Lire `2_dossier_de_calcul/6_scenario_16_decembre.md`. C'est le dossier de calcul du nouveau scénario : formule de la
    taxe sur le sol, sensibilité, capitalisation progressive, dévalorisation des logements, tables annuelles 2027-2050 des
@@ -41,6 +43,8 @@ Ce dossier remplace celui du 16/12. Depuis, le scénario foncier a changé :
 | Dossier | Fichiers | Ce qu'on y trouve |
 |---|---|---|
 | 1_documents | `note.pdf`, `annexe_technique.pdf` | La note et son annexe technique (20 p. ; annexe C foncière à jour) |
+| 1_documents | `fiches.pdf` | Une page par réforme : équations, sens de chaque terme, application chiffrée (scénario foncier de Sorbon-v4) |
+| 1_documents | `document_travail.pdf` | Document de travail : décisions, variantes, points ouverts |
 | 1_documents | `POUR_CORENTIN.md` | Méthode, conventions, effets non chiffrés, chiffres sans source |
 | 1_documents | `CADRE.md` | Règles que les auteurs se sont fixées : prudence, neutralité annuelle |
 | 2_dossier_de_calcul | `6_scenario_16_decembre.md` | **Le nouveau scénario, en premier** |
@@ -56,6 +60,7 @@ Ce dossier remplace celui du 16/12. Depuis, le scénario foncier a changé :
 | 4_programmes | `*.py` | Programmes qui produisent les chiffres |
 | 5_donnees | `terrains_secteurs_2025.csv` | Valeur du sol par secteur (Insee, comptes de patrimoine, fin 2025) |
 | 6_recherches | `recherche_australie.md`, `recherche_bade_wurtemberg.md` | Recherches documentaires, avec le niveau de fiabilité de chaque fait |
+| 7_audit_sorbon_v4 | `1_AUDIT_V4.md`, `2_rapport_ir.md`, `3_rapport_sources.md`, `4_verif_deduction.py` | Audit de Sorbon-v4 : verdict, contre-calcul IR, vérification des sources, reconstruction indépendante de la déduction |
 
 ## Décisions des auteurs
 
@@ -70,7 +75,7 @@ comme des fautes de chiffrage.
 | Référence | droit actuel inchangé ; la CRDS est comptée comme maintenue après 2033 |
 | Recettes supplémentaires | aucune réaffectation : elles servent de marge de sécurité |
 | Mécanismes | aucun mécanisme compensatoire, aucune franchise ni exonération en plus de celles décrites |
-| Effets de comportement | non chiffrés, sauf s'ils sont observés. Le PFU à 30 % coûte 1,2 Md€, rendement constaté de la hausse de 2026 |
+| Effets de comportement | non chiffrés, sauf s'ils sont observés. Le PFU à 30 % coûte 1,2 Md€, rendement prévu de la hausse de 2026 (CCSS, octobre 2026) |
 
 ## Pièges connus (à ne pas signaler comme des découvertes)
 

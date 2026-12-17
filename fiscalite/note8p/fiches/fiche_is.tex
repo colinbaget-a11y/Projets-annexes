@@ -1,0 +1,69 @@
+\fiche{Déduire tout de suite la moitié des investissements}{L'impôt sur les sociétés reste à 25~\%. Le taux réduit de
+15~\% et les crédits d'impôt culture disparaissent ; en échange, les sociétés déduisent tout de suite la moitié de leurs
+achats de machines et de logiciels, et leurs pertes reportées sont revalorisées. Le bloc coûte au plus 4\Md{} (2031)
+et rapporte 1,3\Md{} à terme.}
+
+\etape{La déduction immédiate, pour une machine}
+Aujourd'hui une machine est déduite du bénéfice par morceaux, sur sept ans environ. Avec la réforme, une part $b$ est
+déduite tout de suite et le reste suit l'ancien plan. L'impôt économisé la première année est :
+\begin{equation}
+\Delta_0 = \tau\,\bigl[\,b + (1-b)\,d_0 - d_0\,\bigr]\,I = \tau\,b\,(1-d_0)\,I .
+\end{equation}
+\begin{ou}
+I & prix de la machine & 100~€ \\
+\tau & taux de l'impôt sur les sociétés & 25~\% \\
+b & part déduite tout de suite & 50~\% \\
+d_0 & part de la machine que le plan actuel déduit la première année & 11,6~\% \\
+\end{ou}
+\appli{$\Delta_0 = 0{,}25\times0{,}50\times(1-0{,}116)\times100 = \mathbf{11}$~€. Les morceaux suivants sont deux fois plus
+petits : l'État ne fait pas de cadeau, il \emph{avance} la déduction.}
+
+\etape{Pour toute l'économie}
+On additionne, chaque année, le coût des achats de l'année et les morceaux d'amortissement qui ne sont plus déduits
+sur les achats passés :
+\begin{equation}
+C_t = \tau\,s\,\Bigl[\,b_t\,I_t\,(1-d_0) \;-\; \sum_{k\ge 1} b_{t-k}\,I_{t-k}\,d_k\Bigr] .
+\end{equation}
+\begin{ou}
+I_t & achats de l'année : 84\Md{} d'équipements et 31\Md{} de logiciels achetés (40~\% de 77,5) en 2025, +3~\% par an & 115\Md \\
+s & part de ces achats faite par des sociétés qui paient l'impôt (une société en perte ne gagne rien tout de suite) & 75~\% \\
+b_t & part déduite tout de suite : 25~\% en 2028, puis 50~\% ; logiciels à partir de 2030 & 25 puis 50~\% \\
+d_k & part déduite l'année $k$ dans le plan actuel & $\textstyle\sum_k d_k = 1$ \\
+\end{ou}
+\appli{Premier exercice (2028, équipements au quart) : $0{,}25\times0{,}75\times0{,}25\times84\times0{,}884\approx\mathbf{3{,}4}$\Md,
+payés en 2029. Le coût culmine à \textbf{7,0}\Md{} en 2031, puis redescend : 5,0 en 2032, 0,7 à terme (l'avance grossit
+avec l'investissement).}
+
+\etape{Ce qui finance la déduction}
+\begin{equation}
+R_{15} = \frac{C_{15}}{\text{IS}_{2024}}\times \text{IS}_{2025}, \qquad
+C_{\text{pertes}} = \tau\,P\,\bigl[(1+i)^{a}-1\bigr] .
+\end{equation}
+\begin{ou}
+C_{15} & coût actuel du taux réduit de 15~\%, selon le rapporteur général du budget (AN, oct. 2024) & 2,8\Md \\
+\text{IS}_{2024},\ \text{IS}_{2025} & recettes d'IS nettes des crédits d'impôt & 57,2 et 59,3\Md \\
+P & pertes antérieures déduites chaque année des bénéfices & 35\Md \\
+i,\ a & taux d'emprunt de l'État ; années d'attente moyennes avant déduction & 3,4~\% ; 4~ans \\
+\end{ou}
+\appli{$R_{15} = 2{,}8/57{,}2\times59{,}3 = 2{,}9$, soit \textbf{+2,8}\Md{} une fois encaissé ; fin des crédits culture
+\textbf{+0,5} ; revalorisation des pertes $C_{\text{pertes}} = 0{,}25\times35\times(1{,}034^{4}-1) = \mathbf{1{,}2}$\Md.}
+
+\etape{Le résultat (Md€ par an ; l'impôt d'un exercice est payé l'année suivante)}
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & 2029 & 2030 & 2031 & 2032 & 2035 & À terme \\ \midrule
+Fin du taux réduit et des crédits culture & +1,7 & +3,3 & +3,3 & +3,3 & +3,3 & +3,3 \\
+Déduction immédiate de la moitié & $-$3,4 & $-$6,0 & $-$7,0 & $-$5,0 & $-$1,3 & $-$0,7 \\
+Pertes revalorisées & 0,0 & $-$0,1 & $-$0,3 & $-$0,7 & $-$1,2 & $-$1,2 \\ \midrule
+\textbf{Total} & $\mathbf{-1{,}7}$ & $\mathbf{-2{,}7}$ & $\mathbf{-4{,}0}$ & $\mathbf{-2{,}4}$ & $\mathbf{+0{,}8}$ & $\mathbf{+1{,}3}$ \\
+\bottomrule\end{tabular}\end{center}
+
+\fragile{
+\item \textbf{La part imposable $s$} n'est mesurée nulle part : environ 50~\% aux États-Unis en 2002-2003, 83~\% des
+utilisateurs français du suramortissement sont bénéficiaires (part en nombre). À $s=100$~\%, le coût de 2031 passe à
+9,3\Md.
+\item \textbf{$C_{15}$} est un chiffre donné oralement, sans année ni source précise.
+\item \textbf{$P$ et $a$} : de 25 à 40\Md{} et de 2 à 6~ans, la revalorisation coûte de 0,4 à 2,2\Md.}
+
+\sources{Sources : Insee, comptes nationaux (tableaux 8.212 et 3.217) ; Assemblée nationale, commission des finances,
+CR n\textsuperscript{o}~21 du 18/10/2024 ; DGFiP, \emph{Statistiques} n\textsuperscript{o}~51 ; Cohen et Cummins
+(2006) ; DGE, \emph{Théma} n\textsuperscript{o}~40. Le crédit d'impôt recherche est traité ailleurs. Md€ de 2025.}
