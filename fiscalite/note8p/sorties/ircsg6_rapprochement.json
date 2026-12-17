@@ -169,9 +169,9 @@
    "cible_v3": 228.46759941263042,
    "gardes_non_supprimables": 3.7063499999999996,
    "ecart_inexplique": 10.138357808696739,
-   "ecart_retenu": 0.0,
-   "ecart_retire": 10.138357808696739,
-   "part_ecart_retiree": 1.0,
+   "ecart_retenu": 10.138357808696739,
+   "ecart_retire": 0.0,
+   "part_ecart_retiree": 0.0,
    "fuite_emploi_domicile": {
     "taux": 0.1,
     "cout_vm_2025_Md": 7.029,
@@ -179,11 +179,11 @@
     "statut": "[H] hypothèse des auteurs, sans source (décision du 17/12/2026)"
    },
    "salaires_etrangers_imposables_bareme_Md": 13.3,
-   "recettes_hors_modele": 3.28325,
+   "recettes_hors_modele": 4.698250000000001,
    "ir_non_attribue_prudence": 0.0,
-   "financement": -1.2165822427128286,
-   "cible_finale": 230.81018165534323,
-   "cible_sans_financement": 229.5935994126304
+   "financement": -1.2478117589768298,
+   "cible_finale": 239.564768980304,
+   "cible_sans_financement": 238.31695722132716
   },
   "bareme_v7": [
    0.014459301248872408,
@@ -194,11 +194,11 @@
    0.48
   ],
   "bareme_v8": [
-   0.006616598438936877,
-   0.14661659843893687,
-   0.21661659843893688,
-   0.2792583130160936,
-   0.3554804838436294,
+   0.012921675747195993,
+   0.152921675747196,
+   0.222921675747196,
+   0.28556339032435274,
+   0.36177375147899304,
    0.48
   ]
  }

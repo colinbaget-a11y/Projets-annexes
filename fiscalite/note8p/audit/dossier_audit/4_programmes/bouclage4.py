@@ -4,7 +4,8 @@ Entrées : foncier3.json (scénario central `parametres.json:scenario_foncier`, 
 suppression des droits de mutation ; `calendriers` A, B, C), is5.json (taux réduit, crédits culture, déduction
 immédiate, revalorisation des déficits ; doublons de la partie III retirés), ircsg4.json (`annuel_final` : fusion à
 recette constante), pfu_options.json (PFU ramené à 30 %), pfu3.json (fin de l'effacement des plus-values : réserve non
-comptée). Après 2040, l'impôt sur les sociétés, l'impôt sur le revenu et le PFU sont en régime permanent : on prolonge
+comptée), parametres.json:niches_1812 (niches supprimées en plus le 18/12/2026 : cotisations des heures
+supplémentaires, tiers restant du CIR, niches outre-mer de l'IS, assurance-vie, livrets réglementés). Après 2040, l'impôt sur les sociétés, l'impôt sur le revenu et le PFU sont en régime permanent : on prolonge
 leurs valeurs de 2040 (montants constants en euros de 2025) ; le foncier suit sa propre trajectoire jusqu'en 2050.
 Sorties : sorties/bouclage4.json (« annuel » : scénario central 2027-2040 ; « calendriers » : A, B, C, 2027-2050, avec
 solde cumulé, déficit annuel maximal et besoin de financement cumulé maximal) et bouclage4.txt.
@@ -26,6 +27,8 @@ _P = json.loads((S.parent / "parametres.json").read_text(encoding="utf-8"))
 G, AREF = _P["croissance_nominale"], _P["annee_reference"]
 D = lambda y: (1 + G) ** (int(y) - AREF)
 K25 = (1 + G) ** (AREF - 2025)          # niveaux 2025 (foncier, impôt sur le revenu, pertes) portés en euros de l'année de référence
+_N18 = _P["niches_1812"]
+_A18 = _N18["annee_depart"]
 _DB = _P["doublons_partie3"]
 _NP = json.loads((S / "is3.json").read_text(encoding="utf-8"))["niches_paquet"]
 _F = _DB["facteurs_prudents"]
@@ -48,8 +51,15 @@ def ligne_annee(y, f):
              "ir_financement_externe": K25 * (r["ircsg_total"] - (_P.get("ajustement_droit_2032", 0.0) if int(yc) >= 2029 else 0.0)),   # neutre par rapport au droit de 2032
              "pfu_30": -K25 * PFU30 if int(y) >= _P.get("pfu_30_annee_depart", 2027) else 0.0,
              "reserve_plus_values": K25 * PF[yc]["fin_effacement_prudent"],
-             "variante_cir_tiers_restant": (2.6 * 0.8 if int(y) >= 2032 else 0.0)}   # tiers restant après le recentrage de la partie III (7,8 → 2,6 Md€), décote de 20 %
-    ligne["solde"] = sum(v for k, v in ligne.items() if k not in ("reserve_plus_values", "variante_cir_tiers_restant"))
+             # niches supprimées en plus le 18/12/2026 (parametres.json:niches_1812), Md€ de 2025
+             "heures_sup_cotisations": (K25 * _N18["heures_sup_cotisations_salariales_Md"]
+                                        * (1 - _N18["taux_marginal_nouvel_impot_heures_sup"]) if int(y) >= _A18 else 0.0),
+             "cir_tiers_restant": (_N18["cir_tiers_restant_Md"] * _N18["cir_tiers_restant_decote"]
+                                   if int(y) >= _N18["cir_tiers_restant_annee"] else 0.0),   # 7,8 → 2,6 Md€ après la partie III, décote de 20 %
+             "is_outre_mer": K25 * _N18["outre_mer_is_Md"] * (0.5 if int(y) == _A18 else (1.0 if int(y) > _A18 else 0.0)),
+             "assurance_vie": K25 * _N18["assurance_vie_Md"] if int(y) >= _A18 else 0.0,
+             "livrets_epargne_logement": K25 * _N18["livrets_epargne_logement_Md"] if int(y) >= _A18 else 0.0}
+    ligne["solde"] = sum(v for k, v in ligne.items() if k not in ("reserve_plus_values",))
     return ligne
 
 

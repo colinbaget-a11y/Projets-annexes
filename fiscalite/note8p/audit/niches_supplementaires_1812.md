@@ -1,5 +1,8 @@
 # Niches supplémentaires à supprimer (choix des auteurs du 18/12/2026) : coûts relevés
 
+**Intégré dans la chaîne le 18/12/2026** (`parametres.json:niches_1812`, `bouclage4.py`, `ircsg4_donnees.py`), avec le
+recalage du barème (écart inexpliqué réintégré) : premier taux 1,29 %, solde +9,1 Md€ en 2032 et +13,3 Md€ en 2040.
+
 Sources :
 
 - Voies et moyens, tome II, PLF 2027 : réalisé 2025, prévisions 2026 et 2027 ; norme de référence : barème de l'IR.

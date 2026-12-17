@@ -1,4 +1,4 @@
-% Annexe « Pour aller plus loin » (note8p, 17/11/2026 ; barème, revenus irréguliers et déficits mis à jour le 17/12/2026). Chiffres : note8p/sorties/pal.json (note8p/calculs/pal_calculs.py,
+% Annexe « Pour aller plus loin » (note8p, 17/11/2026 ; barème, revenus irréguliers et déficits mis à jour le 17/12/2026 ; barème du 18/12/2026). Chiffres : note8p/sorties/pal.json (note8p/calculs/pal_calculs.py,
 % qui appelle pal_maires.py, pal_pertes.py, pal_revenus.py, pal_bareme.py) ; figure : note8p/calculs/pal_figure.py.
 % Hors scénario budgétaire central. Statuts : [E] empirique publié, [S] simulation, [H] hypothèse, [C] choix.
 \subsection{Intéresser les maires à construire}\label{ann:pal-maires}
@@ -100,8 +100,8 @@ du bénéfice sur la moyenne est taxé au taux marginal de la moyenne ; pas de f
 bénéfices littéraires, artistiques, scientifiques et sportifs (art.~100~bis ; BOI-BNC-SECT-20-10-20), étendue aux
 salaires par l'art.~84~A : non chiffrée (n°~110307).
 
-\paragraph{Mécanismes simulés [S].} Barème : taux marginal affine entre les points (0~€ ; 0,66~\%), (19\,176 ; 14,66),
-(28\,765 ; 21,66), (38\,353 ; 27,93), (67\,118 ; 35,55), (163\,425 ; 48), constant au-delà ; $T(y)=\int_0^y t(u)\,du$
+\paragraph{Mécanismes simulés [S].} Barème : taux marginal affine entre les points (0~€ ; 1,29~\%), (19\,176 ; 15,29),
+(28\,765 ; 22,29), (38\,353 ; 28,56), (67\,118 ; 36,18), (163\,425 ; 48), constant au-delà ; $T(y)=\int_0^y t(u)\,du$
 (sorties/ircsg4.json, relu à chaque calcul). Annuel : $T(y_t)$. Option pour 5 ans (quotient pluriannuel) : dans la
 $k$-ième année, paiement $k\,T(\bar y_k) - (k-1)\,T(\bar y_{k-1})$, $\bar y_k$ moyenne des $k$ premiers revenus ;
 total $5\,T(\bar y)$. Lissage glissant sur 3 ans : paiement $3\,T(m_t) - \mathrm{imp}_{t-1} - \mathrm{imp}_{t-2}$,
@@ -109,13 +109,13 @@ $m_t$ moyenne des trois derniers revenus (deux années antérieures au revenu de
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Impôt (€) & An 1 & An 2 & An 3 & An 4 & An 5 & Total & Écart / A \\\midrule
-A, 50\,000~€ par an & 9\,020 & 9\,020 & 9\,020 & 9\,020 & 9\,020 & 45\,101 & -- \\
-B (10, 20, 30, 70, 120~k€), annuel & 431 & 1\,592 & 3\,483 & 15\,747 & 35\,323 & 56\,577 & +11\,476 \\
-B, lissage glissant sur 3 ans & 431 & 1\,349 & 2\,997 & 13\,808 & 34\,049 & 52\,635 & +7\,534 \\
-B, option pour 5 ans & 431 & 1\,410 & 2\,936 & 11\,484 & 28\,840 & 45\,101 & 0 \\
-B inversé, option pour 5 ans & 35\,323 & 14\,939 & 592 & $-1\,839$ & $-3\,915$ & 45\,101 & 0 \\\bottomrule
+A, 50\,000~€ par an & 9\,335 & 9\,335 & 9\,335 & 9\,335 & 9\,335 & 46\,677 & -- \\
+B (10, 20, 30, 70, 120~k€), annuel & 494 & 1\,719 & 3\,672 & 16\,188 & 35\,988 & 58\,061 & +11\,384 \\
+B, lissage glissant sur 3 ans & 494 & 1\,475 & 3\,186 & 14\,250 & 34\,801 & 54\,206 & +7\,529 \\
+B, option pour 5 ans & 494 & 1\,536 & 3\,125 & 11\,925 & 29\,596 & 46\,677 & 0 \\
+B inversé, option pour 5 ans & 35\,988 & 15\,421 & 829 & $-1\,709$ & $-3\,851$ & 46\,677 & 0 \\\bottomrule
 \end{tabular}\end{center}
-Pour mémoire, des périodes fixes de trois ans (années 1-3 puis 4-5) laissent un écart de 9\,939~€ : le résultat dépend
+Pour mémoire, des périodes fixes de trois ans (années 1-3 puis 4-5) laissent un écart de 9\,887~€ : le résultat dépend
 du calage, d'où le choix d'une période de cinq ans ou d'un mécanisme glissant.
 
 \paragraph{Architecture [C].} Option irrévocable pour cinq ans, renouvelable, sur les revenus professionnels (salaires,

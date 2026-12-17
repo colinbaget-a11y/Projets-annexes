@@ -154,7 +154,7 @@ NICHES = [
     ("200302", "Crédit d'impôt recherche (CIR)", 7800, 8068, 8041, "17 593 entreprises", "externalité", "recentrer"),
     ("200310", "Crédit d'impôt innovation (CII)", 330, 338, 230, "11 387", "externalité faible", "laisser s'éteindre fin 2027 (droit en vigueur)"),
     ("200311", "Crédit d'impôt recherche collaborative", 13, 13, 14, "308", "externalité", "garder"),
-    ("210326", "Boîte à brevets (taux de 10 %)", 1199, 1258, None, "1 065", "convenance (localisation des revenus)", "supprimer"),
+    ("210326", "Boîte à brevets (taux de 10 %)", 1199, 1258, None, "1 065", "convenance (localisation des revenus)", "garder (hors solde ; non retenue le 18/12/2026)"),
     ("210309", "Réduction d'impôt mécénat des entreprises (60 %)", 1635, 1730, 1730, "157 399", "convenance", "remplacer par une déduction"),
     ("320129", "Crédit d'impôt audiovisuel", 224, 223, 263, "396", "convenance sectorielle", "supprimer"),
     ("320121", "Crédit d'impôt cinéma", 152, 164, 156, "169", "convenance sectorielle", "supprimer"),

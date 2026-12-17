@@ -201,10 +201,11 @@ lig9 = [x.replace("−", "$-$") for x in lig9]
     " & \\textbf{maximal} & \\textbf{maximal} & \\textbf{positif en} & \\textbf{2032} & \\textbf{2040}"
     " & \\textbf{2028-2050} \\\\\n\\midrule\n" + "\n".join(lig9)
     + "\n\\bottomrule\n\\end{tabularx}\n\\par\\vspace{2pt}{\\raggedright\\scriptsize\\color{gris}Source : calculs des"
-    " auteurs. Solde de l'ensemble des quatre mesures, années d'encaissement, cumul depuis 2027 (le calendrier A coûte"
-    " 0,9~Md€ en 2027, les acheteurs reportant leurs achats à la baisse des droits de 2028). Le déficit de transition"
-    " vient de l'impôt sur les sociétés (déduction immédiate) et du prélèvement forfaitaire unique, que la réforme"
-    " foncière finance d'autant moins vite qu'elle est étalée.\\par}\n\\end{table}\n", encoding="utf-8")
+    " auteurs. Solde de l'ensemble des quatre mesures, niches supprimées le 18/12 comprises, années d'encaissement,"
+    " cumul depuis 2027. Le seul déficit, en 2027, vient des acheteurs qui reportent leurs achats à la baisse des droits"
+    " de 2028 ; il est d'autant plus faible que la baisse est étalée. Ensuite, le coût de transition de l'impôt sur les"
+    " sociétés (déduction immédiate) est couvert chaque année, d'autant moins largement que la réforme foncière est"
+    " étalée.\\par}\n\\end{table}\n", encoding="utf-8")
 
 L += ["## 5. Trois calendriers (Md€ de 2025)", ""]
 for k in CAL:

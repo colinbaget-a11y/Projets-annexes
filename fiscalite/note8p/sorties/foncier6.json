@@ -302,8 +302,8 @@
     "deductibilite_report": -0.368,
     "calendrier_ventes": -0.0,
     "foncier_net": 2.867,
-    "solde_ensemble": 1.667,
-    "cumul": 0.5740000000000001
+    "solde_ensemble": 5.5833,
+    "cumul": 4.4903
    },
    "2029": {
     "taxe": 19.02,
@@ -311,8 +311,8 @@
     "deductibilite_report": -1.5110000000000001,
     "calendrier_ventes": 0.0,
     "foncier_net": 4.96,
-    "solde_ensemble": 2.041000000000001,
-    "cumul": 2.615000000000001
+    "solde_ensemble": 6.2818000000000005,
+    "cumul": 10.772100000000002
    },
    "2030": {
     "taxe": 28.53,
@@ -320,8 +320,8 @@
     "deductibilite_report": -2.63,
     "calendrier_ventes": 0.0,
     "foncier_net": 7.076,
-    "solde_ensemble": 3.1280000000000006,
-    "cumul": 5.743000000000002
+    "solde_ensemble": 7.3688,
+    "cumul": 18.140900000000002
    },
    "2031": {
     "taxe": 28.53,
@@ -329,8 +329,8 @@
     "deductibilite_report": -3.36,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.346,
-    "solde_ensemble": 1.1750000000000005,
-    "cumul": 6.918000000000003
+    "solde_ensemble": 5.415800000000001,
+    "cumul": 23.556700000000003
    },
    "2032": {
     "taxe": 28.53,
@@ -338,8 +338,8 @@
     "deductibilite_report": -3.295,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.411,
-    "solde_ensemble": 2.8210000000000015,
-    "cumul": 9.739000000000004
+    "solde_ensemble": 9.141800000000002,
+    "cumul": 32.6985
    },
    "2033": {
     "taxe": 28.53,
@@ -347,8 +347,8 @@
     "deductibilite_report": -3.235,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.471,
-    "solde_ensemble": 4.072,
-    "cumul": 13.811000000000003
+    "solde_ensemble": 10.3928,
+    "cumul": 43.091300000000004
    },
    "2034": {
     "taxe": 28.53,
@@ -356,8 +356,8 @@
     "deductibilite_report": -3.1799999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.527,
-    "solde_ensemble": 5.329000000000001,
-    "cumul": 19.140000000000004
+    "solde_ensemble": 11.6498,
+    "cumul": 54.7411
    },
    "2035": {
     "taxe": 28.53,
@@ -365,8 +365,8 @@
     "deductibilite_report": -3.127,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.579,
-    "solde_ensemble": 6.130000000000001,
-    "cumul": 25.270000000000003
+    "solde_ensemble": 12.450800000000001,
+    "cumul": 67.1919
    },
    "2036": {
     "taxe": 28.53,
@@ -374,8 +374,8 @@
     "deductibilite_report": -3.0789999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.628,
-    "solde_ensemble": 6.6579999999999995,
-    "cumul": 31.928000000000004
+    "solde_ensemble": 12.9788,
+    "cumul": 80.17070000000001
    },
    "2037": {
     "taxe": 28.53,
@@ -383,8 +383,8 @@
     "deductibilite_report": -3.033,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.673,
-    "solde_ensemble": 6.814000000000002,
-    "cumul": 38.742000000000004
+    "solde_ensemble": 13.134800000000002,
+    "cumul": 93.30550000000001
    },
    "2038": {
     "taxe": 28.53,
@@ -392,8 +392,8 @@
     "deductibilite_report": -2.9909999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.715,
-    "solde_ensemble": 6.856999999999999,
-    "cumul": 45.599000000000004
+    "solde_ensemble": 13.1778,
+    "cumul": 106.48330000000001
    },
    "2039": {
     "taxe": 28.53,
@@ -401,8 +401,8 @@
     "deductibilite_report": -2.951,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.755,
-    "solde_ensemble": 6.895999999999999,
-    "cumul": 52.495000000000005
+    "solde_ensemble": 13.2168,
+    "cumul": 119.70010000000002
    },
    "2040": {
     "taxe": 28.53,
@@ -410,8 +410,8 @@
     "deductibilite_report": -2.9139999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.792,
-    "solde_ensemble": 6.933000000000002,
-    "cumul": 59.428000000000004
+    "solde_ensemble": 13.253800000000002,
+    "cumul": 132.95390000000003
    },
    "2041": {
     "taxe": 28.53,
@@ -419,8 +419,8 @@
     "deductibilite_report": -2.879,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.827,
-    "solde_ensemble": 6.967999999999998,
-    "cumul": 66.396
+    "solde_ensemble": 13.288799999999998,
+    "cumul": 146.24270000000004
    },
    "2042": {
     "taxe": 28.53,
@@ -428,8 +428,8 @@
     "deductibilite_report": -2.847,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.859,
-    "solde_ensemble": 7.000000000000002,
-    "cumul": 73.396
+    "solde_ensemble": 13.320800000000002,
+    "cumul": 159.56350000000003
    },
    "2043": {
     "taxe": 28.53,
@@ -437,8 +437,8 @@
     "deductibilite_report": -2.8169999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.889,
-    "solde_ensemble": 7.029999999999999,
-    "cumul": 80.426
+    "solde_ensemble": 13.3508,
+    "cumul": 172.91430000000003
    },
    "2044": {
     "taxe": 28.53,
@@ -446,8 +446,8 @@
     "deductibilite_report": -2.7889999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.917,
-    "solde_ensemble": 7.058000000000002,
-    "cumul": 87.48400000000001
+    "solde_ensemble": 13.378800000000002,
+    "cumul": 186.29310000000004
    },
    "2045": {
     "taxe": 28.53,
@@ -455,8 +455,8 @@
     "deductibilite_report": -2.763,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.943,
-    "solde_ensemble": 7.083999999999998,
-    "cumul": 94.56800000000001
+    "solde_ensemble": 13.404799999999998,
+    "cumul": 199.69790000000003
    },
    "2046": {
     "taxe": 28.53,
@@ -464,8 +464,8 @@
     "deductibilite_report": -2.738,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.968,
-    "solde_ensemble": 7.109,
-    "cumul": 101.677
+    "solde_ensemble": 13.4298,
+    "cumul": 213.12770000000003
    },
    "2047": {
     "taxe": 28.53,
@@ -473,8 +473,8 @@
     "deductibilite_report": -2.7159999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.991,
-    "solde_ensemble": 7.132,
-    "cumul": 108.80900000000001
+    "solde_ensemble": 13.4528,
+    "cumul": 226.58050000000003
    },
    "2048": {
     "taxe": 28.53,
@@ -482,8 +482,8 @@
     "deductibilite_report": -2.694,
     "calendrier_ventes": 0.0,
     "foncier_net": 7.012,
-    "solde_ensemble": 7.1530000000000005,
-    "cumul": 115.96200000000002
+    "solde_ensemble": 13.4738,
+    "cumul": 240.05430000000004
    },
    "2049": {
     "taxe": 28.53,
@@ -491,8 +491,8 @@
     "deductibilite_report": -2.674,
     "calendrier_ventes": 0.0,
     "foncier_net": 7.032,
-    "solde_ensemble": 7.173,
-    "cumul": 123.13500000000002
+    "solde_ensemble": 13.4938,
+    "cumul": 253.54810000000003
    },
    "2050": {
     "taxe": 28.53,
@@ -500,8 +500,8 @@
     "deductibilite_report": -2.6559999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 7.05,
-    "solde_ensemble": 7.191000000000001,
-    "cumul": 130.32600000000002
+    "solde_ensemble": 13.511800000000001,
+    "cumul": 267.0599
    }
   },
   "B": {
@@ -520,8 +520,8 @@
     "deductibilite_report": -0.11,
     "calendrier_ventes": 0.0,
     "foncier_net": 0.86,
-    "solde_ensemble": -0.3400000000000001,
-    "cumul": -0.6680000000000001
+    "solde_ensemble": 3.5763,
+    "cumul": 3.2483
    },
    "2029": {
     "taxe": 5.706,
@@ -529,8 +529,8 @@
     "deductibilite_report": -0.45399999999999996,
     "calendrier_ventes": -0.0,
     "foncier_net": 1.488,
-    "solde_ensemble": -1.4309999999999996,
-    "cumul": -2.0989999999999998
+    "solde_ensemble": 2.8098000000000005,
+    "cumul": 6.0581000000000005
    },
    "2030": {
     "taxe": 8.559,
@@ -538,8 +538,8 @@
     "deductibilite_report": -0.7889999999999999,
     "calendrier_ventes": 0.0,
     "foncier_net": 2.123,
-    "solde_ensemble": -1.8249999999999997,
-    "cumul": -3.9239999999999995
+    "solde_ensemble": 2.4158000000000004,
+    "cumul": 8.4739
    },
    "2031": {
     "taxe": 11.412,
@@ -547,8 +547,8 @@
     "deductibilite_report": -1.119,
     "calendrier_ventes": 0.0,
     "foncier_net": 2.764,
-    "solde_ensemble": -2.4070000000000005,
-    "cumul": -6.3309999999999995
+    "solde_ensemble": 1.8337999999999997,
+    "cumul": 10.3077
    },
    "2032": {
     "taxe": 14.265,
@@ -556,8 +556,8 @@
     "deductibilite_report": -1.4409999999999998,
     "calendrier_ventes": 0.0,
     "foncier_net": 3.411,
-    "solde_ensemble": -0.1790000000000005,
-    "cumul": -6.51
+    "solde_ensemble": 6.1418,
+    "cumul": 16.4495
    },
    "2033": {
     "taxe": 17.118,
@@ -565,8 +565,8 @@
     "deductibilite_report": -1.76,
     "calendrier_ventes": -0.0,
     "foncier_net": 4.064,
-    "solde_ensemble": 1.665,
-    "cumul": -4.845
+    "solde_ensemble": 7.9858,
+    "cumul": 24.4353
    },
    "2034": {
     "taxe": 19.971,
@@ -574,8 +574,8 @@
     "deductibilite_report": -2.072,
     "calendrier_ventes": -0.0,
     "foncier_net": 4.722,
-    "solde_ensemble": 3.5240000000000014,
-    "cumul": -1.3209999999999984
+    "solde_ensemble": 9.844800000000001,
+    "cumul": 34.280100000000004
    },
    "2035": {
     "taxe": 22.824,
@@ -583,8 +583,8 @@
     "deductibilite_report": -2.38,
     "calendrier_ventes": 0.0,
     "foncier_net": 5.385,
-    "solde_ensemble": 4.936000000000002,
-    "cumul": 3.6150000000000033
+    "solde_ensemble": 11.256800000000002,
+    "cumul": 45.5369
    },
    "2036": {
     "taxe": 25.677,
@@ -592,8 +592,8 @@
     "deductibilite_report": -2.683,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.052,
-    "solde_ensemble": 6.081999999999999,
-    "cumul": 9.697000000000003
+    "solde_ensemble": 12.4028,
+    "cumul": 57.9397
    },
    "2037": {
     "taxe": 28.53,
@@ -601,8 +601,8 @@
     "deductibilite_report": -2.982,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.724,
-    "solde_ensemble": 6.865,
-    "cumul": 16.562000000000005
+    "solde_ensemble": 13.1858,
+    "cumul": 71.1255
    },
    "2038": {
     "taxe": 28.53,
@@ -610,8 +610,8 @@
     "deductibilite_report": -3.167,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.539,
-    "solde_ensemble": 6.681000000000001,
-    "cumul": 23.243000000000006
+    "solde_ensemble": 13.001800000000001,
+    "cumul": 84.1273
    },
    "2039": {
     "taxe": 28.53,
@@ -619,8 +619,8 @@
     "deductibilite_report": -3.1149999999999998,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.591,
-    "solde_ensemble": 6.732000000000001,
-    "cumul": 29.97500000000001
+    "solde_ensemble": 13.052800000000001,
+    "cumul": 97.18010000000001
    },
    "2040": {
     "taxe": 28.53,
@@ -628,8 +628,8 @@
     "deductibilite_report": -3.067,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.639,
-    "solde_ensemble": 6.779999999999999,
-    "cumul": 36.75500000000001
+    "solde_ensemble": 13.1008,
+    "cumul": 110.2809
    },
    "2041": {
     "taxe": 28.53,
@@ -637,8 +637,8 @@
     "deductibilite_report": -3.0229999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.683,
-    "solde_ensemble": 6.824,
-    "cumul": 43.57900000000001
+    "solde_ensemble": 13.1448,
+    "cumul": 123.4257
    },
    "2042": {
     "taxe": 28.53,
@@ -646,8 +646,8 @@
     "deductibilite_report": -2.981,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.725,
-    "solde_ensemble": 6.866000000000001,
-    "cumul": 50.44500000000001
+    "solde_ensemble": 13.186800000000002,
+    "cumul": 136.6125
    },
    "2043": {
     "taxe": 28.53,
@@ -655,8 +655,8 @@
     "deductibilite_report": -2.942,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.764,
-    "solde_ensemble": 6.904999999999999,
-    "cumul": 57.35000000000001
+    "solde_ensemble": 13.2258,
+    "cumul": 149.8383
    },
    "2044": {
     "taxe": 28.53,
@@ -664,8 +664,8 @@
     "deductibilite_report": -2.905,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.801,
-    "solde_ensemble": 6.942000000000002,
-    "cumul": 64.29200000000002
+    "solde_ensemble": 13.262800000000002,
+    "cumul": 163.1011
    },
    "2045": {
     "taxe": 28.53,
@@ -673,8 +673,8 @@
     "deductibilite_report": -2.871,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.835,
-    "solde_ensemble": 6.976000000000001,
-    "cumul": 71.26800000000001
+    "solde_ensemble": 13.296800000000001,
+    "cumul": 176.3979
    },
    "2046": {
     "taxe": 28.53,
@@ -682,8 +682,8 @@
     "deductibilite_report": -2.84,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.866,
-    "solde_ensemble": 7.007,
-    "cumul": 78.27500000000002
+    "solde_ensemble": 13.3278,
+    "cumul": 189.7257
    },
    "2047": {
     "taxe": 28.53,
@@ -691,8 +691,8 @@
     "deductibilite_report": -2.81,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.896,
-    "solde_ensemble": 7.037000000000001,
-    "cumul": 85.31200000000003
+    "solde_ensemble": 13.357800000000001,
+    "cumul": 203.0835
    },
    "2048": {
     "taxe": 28.53,
@@ -700,8 +700,8 @@
     "deductibilite_report": -2.783,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.923,
-    "solde_ensemble": 7.064000000000002,
-    "cumul": 92.37600000000003
+    "solde_ensemble": 13.384800000000002,
+    "cumul": 216.4683
    },
    "2049": {
     "taxe": 28.53,
@@ -709,8 +709,8 @@
     "deductibilite_report": -2.7569999999999997,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.949,
-    "solde_ensemble": 7.089999999999998,
-    "cumul": 99.46600000000004
+    "solde_ensemble": 13.410799999999998,
+    "cumul": 229.8791
    },
    "2050": {
     "taxe": 28.53,
@@ -718,8 +718,8 @@
     "deductibilite_report": -2.733,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.973,
-    "solde_ensemble": 7.113999999999999,
-    "cumul": 106.58000000000004
+    "solde_ensemble": 13.4348,
+    "cumul": 243.3139
    }
   },
   "C": {
@@ -738,8 +738,8 @@
     "deductibilite_report": -0.055,
     "calendrier_ventes": 0.0,
     "foncier_net": 0.43,
-    "solde_ensemble": -0.77,
-    "cumul": -0.934
+    "solde_ensemble": 3.1463,
+    "cumul": 2.9823
    },
    "2029": {
     "taxe": 2.853,
@@ -747,8 +747,8 @@
     "deductibilite_report": -0.22699999999999998,
     "calendrier_ventes": -0.0,
     "foncier_net": 0.744,
-    "solde_ensemble": -2.175,
-    "cumul": -3.109
+    "solde_ensemble": 2.0658000000000003,
+    "cumul": 5.0481
    },
    "2030": {
     "taxe": 4.279,
@@ -756,8 +756,8 @@
     "deductibilite_report": -0.395,
     "calendrier_ventes": 0.0,
     "foncier_net": 1.061,
-    "solde_ensemble": -2.887,
-    "cumul": -5.996
+    "solde_ensemble": 1.3538000000000001,
+    "cumul": 6.4018999999999995
    },
    "2031": {
     "taxe": 5.706,
@@ -765,8 +765,8 @@
     "deductibilite_report": -0.5589999999999999,
     "calendrier_ventes": -0.0,
     "foncier_net": 1.382,
-    "solde_ensemble": -3.789,
-    "cumul": -9.785
+    "solde_ensemble": 0.45180000000000003,
+    "cumul": 6.8537
    },
    "2032": {
     "taxe": 7.133,
@@ -774,8 +774,8 @@
     "deductibilite_report": -0.721,
     "calendrier_ventes": 0.0,
     "foncier_net": 1.706,
-    "solde_ensemble": -1.8839999999999997,
-    "cumul": -11.669
+    "solde_ensemble": 4.436800000000001,
+    "cumul": 11.290500000000002
    },
    "2033": {
     "taxe": 8.559,
@@ -783,8 +783,8 @@
     "deductibilite_report": -0.88,
     "calendrier_ventes": 0.0,
     "foncier_net": 2.032,
-    "solde_ensemble": -0.3670000000000001,
-    "cumul": -12.036000000000001
+    "solde_ensemble": 5.9538,
+    "cumul": 17.244300000000003
    },
    "2034": {
     "taxe": 9.986,
@@ -792,8 +792,8 @@
     "deductibilite_report": -1.036,
     "calendrier_ventes": -0.0,
     "foncier_net": 2.361,
-    "solde_ensemble": 1.1630000000000007,
-    "cumul": -10.873000000000001
+    "solde_ensemble": 7.4838000000000005,
+    "cumul": 24.728100000000005
    },
    "2035": {
     "taxe": 11.412,
@@ -801,8 +801,8 @@
     "deductibilite_report": -1.19,
     "calendrier_ventes": 0.0,
     "foncier_net": 2.692,
-    "solde_ensemble": 2.243,
-    "cumul": -8.63
+    "solde_ensemble": 8.5638,
+    "cumul": 33.291900000000005
    },
    "2036": {
     "taxe": 12.839,
@@ -810,8 +810,8 @@
     "deductibilite_report": -1.341,
     "calendrier_ventes": -0.0,
     "foncier_net": 3.026,
-    "solde_ensemble": 3.0559999999999996,
-    "cumul": -5.574000000000002
+    "solde_ensemble": 9.3768,
+    "cumul": 42.6687
    },
    "2037": {
     "taxe": 14.265,
@@ -819,8 +819,8 @@
     "deductibilite_report": -1.491,
     "calendrier_ventes": 0.0,
     "foncier_net": 3.362,
-    "solde_ensemble": 3.503,
-    "cumul": -2.0710000000000015
+    "solde_ensemble": 9.8238,
+    "cumul": 52.4925
    },
    "2038": {
     "taxe": 15.692,
@@ -828,8 +828,8 @@
     "deductibilite_report": -1.639,
     "calendrier_ventes": 0.0,
     "foncier_net": 3.7,
-    "solde_ensemble": 3.841999999999999,
-    "cumul": 1.7709999999999977
+    "solde_ensemble": 10.162799999999999,
+    "cumul": 62.6553
    },
    "2039": {
     "taxe": 17.118,
@@ -837,8 +837,8 @@
     "deductibilite_report": -1.784,
     "calendrier_ventes": -0.0,
     "foncier_net": 4.039,
-    "solde_ensemble": 4.18,
-    "cumul": 5.950999999999997
+    "solde_ensemble": 10.5008,
+    "cumul": 73.1561
    },
    "2040": {
     "taxe": 18.545,
@@ -846,8 +846,8 @@
     "deductibilite_report": -1.928,
     "calendrier_ventes": 0.0,
     "foncier_net": 4.381,
-    "solde_ensemble": 4.522,
-    "cumul": 10.472999999999997
+    "solde_ensemble": 10.8428,
+    "cumul": 83.99889999999999
    },
    "2041": {
     "taxe": 19.971,
@@ -855,8 +855,8 @@
     "deductibilite_report": -2.07,
     "calendrier_ventes": -0.0,
     "foncier_net": 4.724,
-    "solde_ensemble": 4.865,
-    "cumul": 15.337999999999997
+    "solde_ensemble": 11.1858,
+    "cumul": 95.18469999999999
    },
    "2042": {
     "taxe": 21.398,
@@ -864,8 +864,8 @@
     "deductibilite_report": -2.2110000000000003,
     "calendrier_ventes": 0.0,
     "foncier_net": 5.068,
-    "solde_ensemble": 5.209000000000001,
-    "cumul": 20.546999999999997
+    "solde_ensemble": 11.529800000000002,
+    "cumul": 106.71449999999999
    },
    "2043": {
     "taxe": 22.824,
@@ -873,8 +873,8 @@
     "deductibilite_report": -2.351,
     "calendrier_ventes": 0.0,
     "foncier_net": 5.414,
-    "solde_ensemble": 5.554999999999998,
-    "cumul": 26.101999999999997
+    "solde_ensemble": 11.875799999999998,
+    "cumul": 118.59029999999998
    },
    "2044": {
     "taxe": 24.25,
@@ -882,8 +882,8 @@
     "deductibilite_report": -2.489,
     "calendrier_ventes": -0.0,
     "foncier_net": 5.761,
-    "solde_ensemble": 5.901999999999999,
-    "cumul": 32.004
+    "solde_ensemble": 12.2228,
+    "cumul": 130.8131
    },
    "2045": {
     "taxe": 25.677,
@@ -891,8 +891,8 @@
     "deductibilite_report": -2.625,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.11,
-    "solde_ensemble": 6.2509999999999994,
-    "cumul": 38.254999999999995
+    "solde_ensemble": 12.5718,
+    "cumul": 143.3849
    },
    "2046": {
     "taxe": 27.104,
@@ -900,8 +900,8 @@
     "deductibilite_report": -2.761,
     "calendrier_ventes": -0.0,
     "foncier_net": 6.459,
-    "solde_ensemble": 6.6,
-    "cumul": 44.855
+    "solde_ensemble": 12.9208,
+    "cumul": 156.3057
    },
    "2047": {
     "taxe": 28.53,
@@ -909,8 +909,8 @@
     "deductibilite_report": -2.896,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.81,
-    "solde_ensemble": 6.950999999999999,
-    "cumul": 51.806
+    "solde_ensemble": 13.271799999999999,
+    "cumul": 169.5775
    },
    "2048": {
     "taxe": 28.53,
@@ -918,8 +918,8 @@
     "deductibilite_report": -2.9749999999999996,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.731,
-    "solde_ensemble": 6.872000000000002,
-    "cumul": 58.678
+    "solde_ensemble": 13.192800000000002,
+    "cumul": 182.7703
    },
    "2049": {
     "taxe": 28.53,
@@ -927,8 +927,8 @@
     "deductibilite_report": -2.936,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.77,
-    "solde_ensemble": 6.911,
-    "cumul": 65.589
+    "solde_ensemble": 13.2318,
+    "cumul": 196.00209999999998
    },
    "2050": {
     "taxe": 28.53,
@@ -936,8 +936,8 @@
     "deductibilite_report": -2.9,
     "calendrier_ventes": 0.0,
     "foncier_net": 6.806,
-    "solde_ensemble": 6.947000000000001,
-    "cumul": 72.536
+    "solde_ensemble": 13.267800000000001,
+    "cumul": 209.26989999999998
    }
   }
  },
@@ -951,49 +951,38 @@
     "2027"
    ],
    "retour_cumul_positif": "2028",
-   "solde_2032": 2.8210000000000015,
-   "solde_2040": 6.933000000000002,
-   "solde_2050": 7.191000000000001,
-   "cumul_2028_2050": 131.419
+   "solde_2032": 9.141800000000002,
+   "solde_2040": 13.253800000000002,
+   "solde_2050": 13.511800000000001,
+   "cumul_2028_2050": 268.1529
   },
   "B": {
-   "deficit_annuel_max": -2.4070000000000005,
-   "annee_deficit_max": "2031",
-   "besoin_max": -6.51,
-   "annee_besoin_max": "2032",
+   "deficit_annuel_max": -0.328,
+   "annee_deficit_max": "2027",
+   "besoin_max": -0.328,
+   "annee_besoin_max": "2027",
    "annees_deficit": [
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "2032"
+    "2027"
    ],
-   "retour_cumul_positif": "2035",
-   "solde_2032": -0.1790000000000005,
-   "solde_2040": 6.779999999999999,
-   "solde_2050": 7.113999999999999,
-   "cumul_2028_2050": 106.908
+   "retour_cumul_positif": "2028",
+   "solde_2032": 6.1418,
+   "solde_2040": 13.1008,
+   "solde_2050": 13.4348,
+   "cumul_2028_2050": 243.64190000000002
   },
   "C": {
-   "deficit_annuel_max": -3.789,
-   "annee_deficit_max": "2031",
-   "besoin_max": -12.036000000000001,
-   "annee_besoin_max": "2033",
+   "deficit_annuel_max": -0.164,
+   "annee_deficit_max": "2027",
+   "besoin_max": -0.164,
+   "annee_besoin_max": "2027",
    "annees_deficit": [
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "2032",
-    "2033"
+    "2027"
    ],
-   "retour_cumul_positif": "2038",
-   "solde_2032": -1.8839999999999997,
-   "solde_2040": 4.522,
-   "solde_2050": 6.947000000000001,
-   "cumul_2028_2050": 72.7
+   "retour_cumul_positif": "2028",
+   "solde_2032": 4.436800000000001,
+   "solde_2040": 10.8428,
+   "solde_2050": 13.267800000000001,
+   "cumul_2028_2050": 209.4339
   }
  }
 }

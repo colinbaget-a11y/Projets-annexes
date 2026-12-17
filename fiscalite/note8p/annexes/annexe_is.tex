@@ -1,15 +1,16 @@
-% Annexe technique du bloc IS (note8p, scénario du 16/12/2026 : taux de 25 %, déduction de 50 %, CIR hors solde ; taux réduit
-% et déficits recalés le 17/12/2026). Chiffres : note8p/sorties/is3.json
+% Annexe technique du bloc IS (note8p, scénario du 16/12/2026 : taux de 25 %, déduction de 50 % ; taux réduit
+% et déficits recalés le 17/12/2026 ; tiers restant du CIR et niches outre-mer supprimés le 18/12/2026, bouclage4.py). Chiffres : note8p/sorties/is3.json
 % (note8p/calculs/is3_reforme.py), is4.json, is5.json (is5_variantes.py : série du solde) et is6.json ; figure g7 :
 % note8p/calculs/is3_figure_g7.py.
-\subsection{Impôt sur les sociétés : données, méthode et trajectoire}\label{ann:is}
+\subsection{Impôt sur les sociétés : données, méthode et trajectoire}\label{ann:is_detail}
 
-\paragraph{Chiffrage retenu (16/12/2026, recalé le 17/12/2026).} Le solde chiffre ce que propose la note : fin du taux réduit de 15~\%, fin
+\paragraph{Chiffrage retenu (16/12/2026, recalé les 17 et 18/12/2026).} Le solde chiffre ce que propose la note : fin du taux réduit de 15~\%, fin
 des crédits d'impôt culture, déduction immédiate de 50~\% des équipements (25~\% pour l'exercice 2028, 50~\% dès 2029)
 et des logiciels acquis (50~\% dès l'exercice 2030), revalorisation des déficits reportables. La déduction de 100~\% est
-une variante, chiffrée plus bas avec sa version cohérente. \textbf{Le crédit d'impôt recherche n'entre pas dans le
-solde} : son recentrage (+5,2~Md€) est compté dans la partie III du rapport, comme le mécénat, les zonages et le crédit
-famille ; la suppression du tiers restant (+2,1~Md€) n'est qu'une variante. Les montants de trajectoire sont en Md€ de
+une variante, chiffrée plus bas avec sa version cohérente. \textbf{Le recentrage du crédit d'impôt recherche
+n'entre pas dans le solde} : il est compté dans la partie III du rapport (+5,2~Md€), comme le mécénat, les zonages et le
+crédit famille. Le tiers restant du crédit est en revanche supprimé ici à partir de 2032 (+2,1~Md€), ainsi que les niches
+outre-mer de l'impôt sur les sociétés (+0,65~Md€), par décision du 18/12/2026. Les montants de trajectoire sont en Md€ de
 2025 et en années d'encaissement ; les autres paragraphes gardent l'unité de leur programme d'origine, indiquée à
 chaque fois.
 
@@ -99,6 +100,14 @@ exceptionnelle et extinction du CII (droit en vigueur). Source : \texttt{note8p/
 \texttt{sorties/is5.json}.}
 \end{table}
 
+\paragraph{Lignes ajoutées le 18/12/2026.} Le solde compte en outre la suppression du tiers restant du crédit d'impôt
+recherche, $2{,}6\times0{,}8 = 2{,}08$~Md€ par an à partir de 2032, et celle des niches outre-mer de l'impôt sur les
+sociétés, $0{,}366 + 0{,}157 + 0{,}126 = 0{,}65$~Md€ (Voies et moyens, PLF~2026 : crédit pour investissements productifs
+outre-mer, 210325 ; crédit pour le logement social outre-mer, 320136 ; abattement sur les bénéfices dans les DOM,
+210322), moitié en 2028, sans réaction comptée. Avec ces deux lignes, le bloc de l'impôt sur les sociétés vaut
++0,32~Md€ en 2028, $-$1,07 en 2029, $-$2,10 en 2030, $-$3,32 en 2031, +0,34 en 2032, +3,48 en 2035 et +4,07 à partir de
+2037, soit +22,2~Md€ cumulés de 2028 à 2040 (\texttt{sorties/bouclage4.json}).
+
 \paragraph{Déduction immédiate.} Coût permanent des seuls équipements : 0,67~Md€ de 2027 par an (0,54 à 0,81 selon le
 plan actuel) ; avec les logiciels acquis, 0,74~Md€ de 2025, valeur atteinte en 2037 dans le tableau. Coût actualisé
 d'une année d'achats : 1,07~Md€ à 5~\% (0,73 au taux de l'État de 3,25~\%). Le coût des premières années (jusqu'à
@@ -113,7 +122,7 @@ source), volume retenu par les auteurs le 17/12/2026 à la place de l'hypothèse
 4~ans (hypothèse), taux de l'OAT à 10~ans de 2025. Fourchette : 0,43 (25~Md€, 2~ans) à 2,20 (40~Md€, 6~ans). Seuls les
 déficits nés à partir de 2028 sont revalorisés, d'où la montée en charge du tableau.
 
-\paragraph{Niches.} Seuls les crédits culture entrent dans le solde de cette partie ; le mécénat, les zonages et le crédit famille, décrits ici pour mémoire, sont comptés dans la partie III du rapport. Coûts statiques des Voies et moyens (2026). Mécénat des entreprises (210309,
+\paragraph{Niches.} Les crédits culture et, depuis le 18/12/2026, les niches outre-mer (paragraphe précédent) entrent dans le solde de cette partie ; le mécénat, les zonages et le crédit famille, décrits ici pour mémoire, sont comptés dans la partie III du rapport. Coûts statiques des Voies et moyens (2026). Mécénat des entreprises (210309,
 1\,730~M€, 157\,399~bénéficiaires) : réduction remplacée par la déduction du don, $1{,}73\,(1-0{,}25/0{,}60) = 1{,}01$~Md€ à
 dons inchangés. Crédits culture (320121, 129, 140, 135, 142, 128, 145, 148) : 0,71~Md€, moitié en 2028. Zonages (220104,
 220109, 220102, 230602, 230606, 230608, 230605, 210305) : 0,66~Md€, fermés aux entrants, extinction linéaire sur huit ans
@@ -121,13 +130,13 @@ dons inchangés. Crédits culture (320121, 129, 140, 135, 142, 128, 145, 148) : 
 (hypothèses) : mécénat $\times 0{,}85$ (taux de 40~\% au-delà de 2~M€ de dons et report des excédents sur cinq ans ; la
 baisse des dons accroît au contraire la recette) ; culture $\times 0{,}75$ (tournages perdus, recettes de TVA et de
 cotisations en moins) ; zonages $\times 0{,}80$ (substitution) ; crédit famille $\times 0{,}90$. Hors paquet : taxe au
-tonnage (régime européen, base mobile), outre-mer (à budgétiser), PTZ et HLM (logement), SIIC et SPPICAV (transparence).
+tonnage (régime européen, base mobile), PTZ et HLM (logement), SIIC et SPPICAV (transparence).
 La quote-part de frais et charges et le régime mère-fille éliminent la double imposition : ils ne sont pas des niches.
 Doubles comptes : les dispositifs communs IR-IS sont comptés ici en entier (le bloc IR ne les reprend pas) ; les
 exonérations de fiscalité locale en zone et le mécénat des ménages relèvent d'autres blocs.
 
-\paragraph{Crédit d'impôt recherche (hors solde).} Le rapport recentre le crédit dans sa partie III (coût divisé par
-trois, +5,2~Md€) ; rien n'est compté ici. Variante, hors solde : suppression du tiers restant, 2,6~Md€ $\times$ 0,8 =
+\paragraph{Crédit d'impôt recherche.} Le rapport recentre le crédit dans sa partie III (coût divisé par
+trois, +5,2~Md€), compté là-bas. Le tiers restant est supprimé ici depuis le 18/12/2026 : 2,6~Md€ $\times$ 0,8 =
 2,1~Md€ à partir de 2032 (décote de 20~\% pour l'emploi de recherche perdu et les soutiens recréés hors de l'impôt ;
 hypothèse, aucune élasticité ne la calibre). Repères : coût de 7,3~Md€ exécutés en 2025, plus de 7,4~Md€ projetés en
 2027 (Sénat, PLF~2027) ; 8,0~Md€ en 2026 selon les Voies et moyens du PLF~2026 (borne haute). Créance 2023 : 7,85~Md€,
@@ -137,7 +146,7 @@ l'effet du crédit, et qui borne ce que coûterait une suppression complète : u
 R\&D dans les PME (CNEPI, cité par le Sénat ; Bozio, Cottet et Py, 2019), aucun effet établi pour les ETI et grandes
 entreprises (CNEPI 2021, IPP 2021). Supprimer le crédit des PME réduirait leur R\&D de 2,1 à 3,4~Md€ par an et le PIB
 potentiel de 0,07 à 0,12~\%, le double si le rendement social est double du rendement privé (Bloom, Schankerman et Van
-Reenen, 2013) ; c'est pourquoi la suppression du tiers restant n'est qu'une variante. TMEI de la
+Reenen, 2013) ; la décote de 20~\% appliquée au tiers restant ne mesure pas cette perte, qui n'est pas comptée. TMEI de la
 R\&D : $-$67~\% avec le CIR à 30~\%, nul sans.
 
 \begin{table}[!htbp]\centering\scriptsize
@@ -232,8 +241,8 @@ bénéfice ; la déduction sur 10\,000~€ d'informatique annuelle lui vaut envi
 \paragraph{Variantes écartées et hypothèses retirées.} Taux à 22,5~\% : 7,5~Md€ par an pour un effet sur le capital
 domestique moindre. Retirés par parcimonie : rendement « central » du taux
 réduit (fuite de 16~\%), effet de trésorerie des PME, multiplicateur d'investissement de court terme, retour par les
-bénéfices déclarés ; aucune décote comportementale sur les niches (la boîte à brevets
-est exclue du bouclage prudent).
+bénéfices déclarés ; aucune décote comportementale sur les niches. La boîte à brevets est gardée
+(décision du 18/12/2026) et n'entre pas dans le bouclage.
 
 \paragraph{Limites.} Part imposable de l'investissement (non mesurée en France) et plan actuel (non mesuré) ; élasticité des bâtiments ;
 décotes de réaction (hypothèses) ; déficits imputés chaque année (35~Md€, non relus à la source) et leur ancienneté (hypothèse) ; charges financières nettes déduites non chiffrées ; tome~II des Voies et moyens du PLF~2027 non lu ; durées d'extinction des

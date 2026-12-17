@@ -189,7 +189,7 @@ NICHES["demi_part_invalides"] = ({n: _k * v for n, v in _iv.items()}, False)
 # épargne salariale concentrée sur la moitié haute (grandes entreprises) [H]
 _es = {n: (M.SAL_A * (0.5 + M.Q) if g == "A" else 0 * M.Q) for n, g, f, w, pp, k in TYPES}
 HORS = {}
-for cle in ("epargne_salariale", "ij_ald", "impatries"):
+for cle in ("epargne_salariale", "ij_ald", "impatries", "titres_restaurant", "apprentis"):   # deux dernières : 18/12/2026
     part = [r for r in D4.TABLEAU if r[0] == cle][0][6]
     base = _es if cle == "epargne_salariale" else ({n: _es[n] * (M.Q >= 0.99) for n in _es} if cle == "impatries" else
                                                     {n: (M.SAL_A if g == "A" else 0 * M.Q) for n, g, *_ in TYPES})

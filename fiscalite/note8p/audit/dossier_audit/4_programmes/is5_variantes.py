@@ -94,9 +94,9 @@ md += ["## Revalorisation des déficits reportables : à quoi elle sert, ce qu'e
        " viennent d'abord. Revaloriser chaque année les déficits reportés au taux d'emprunt de l'État"
        f" ({100*i:.2f} % en 2025, OAT à 10 ans) rend à la perte sa valeur, sans verser d'argent aux entreprises qui échouent.",
        "",
-       f"Coût = 25 % × déficits imputés chaque année × ((1 + {100*i:.2f} %)^âge − 1). Avec 32 Md€ imputés par an"
-       f" (hypothèse : 25 Md€ mesurés en 2007-2010, non publiés depuis) et un âge moyen de 4 ans à l'imputation"
-       f" (hypothèse), 25 % × 32 × {(1+i)**4-1:.3f} = {PAL['central']:.2f} Md€ par an en régime permanent ; de"
+       f"Coût = 25 % × déficits imputés chaque année × ((1 + {100*i:.2f} %)^âge − 1). Avec {PAL.get('deficits_imputes_central_Md', 32):g} Md€ imputés par an"
+       f" (DGFiP, Statistiques n° 51 : environ 35 Md€ en 2024 et en 2025) et un âge moyen de 4 ans à l'imputation"
+       f" (hypothèse), 25 % × {PAL.get('deficits_imputes_central_Md', 32):g} × {(1+i)**4-1:.3f} = {PAL['central']:.2f} Md€ par an en régime permanent ; de"
        f" {PAL['grille']['C25_a2']:.1f} à {PAL['grille']['C40_a6']:.1f} Md€ selon ces deux paramètres. Seuls les"
        " déficits nés à partir de 2028 sont revalorisés ; l'économie d'impôt est encaissée l'année qui suit l'exercice :"
        " le coût monte de 2030 à 2033.", ""]

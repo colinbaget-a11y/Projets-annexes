@@ -1,16 +1,18 @@
 \section{Solde d'ensemble}
 
 \begin{formule}{Solde public de l'année $a$}
-\[ \text{Solde}_a = \underbrace{0}_{\text{impôt sur le revenu}} \;+\; \text{Net}^{\text{foncier}}_a \;+\;
-\text{Net}^{\text{IS}}_a \;-\; \underbrace{1{,}2}_{\text{PFU, dès 2028}} \]
+\[ \text{Solde}_a = \underbrace{0}_{\text{impôt sur le revenu}} \;+\; \underbrace{1{,}88}_{\text{heures sup.}}
+\;+\; \text{Net}^{\text{foncier}}_a \;+\; \text{Net}^{\text{IS}}_a \;+\; \text{Net}^{\text{épargne}}_a \]
 \end{formule}
 \begin{termes}
 Impôt sur le revenu & Neutre par construction : le barème est calé pour rapporter autant que les prélèvements qu'il remplace & 0 & Section 1 \\
+Heures sup. & Fin de l'exonération de cotisations salariales : coût 2025 de 2,351~Md€ (CCSS, oct.~2026) moins l'impôt sur le revenu que la hausse du salaire net aurait épargné, 20~\% \statut{HYP} & +1,88 dès 2028 & Décision du 18/12 \\
 $\text{Net}^{\text{foncier}}_a$ & Taxe sur le sol, droits supprimés, déductibilité, report, calendrier des ventes & +6,4 en 2032 ; +6,8 en 2040 & Section 2 \\
-$\text{Net}^{\text{IS}}_a$ & Fin du taux réduit, crédits culture, déduction immédiate de 50~\%, déficits revalorisés & $-2{,}4$ en 2032 ; $+1{,}3$ en 2040 & Section 3 \\
+$\text{Net}^{\text{IS}}_a$ & Fin du taux réduit, crédits culture, déduction immédiate de 50~\%, déficits revalorisés ; tiers restant du CIR (2,08 dès 2032) et niches outre-mer (0,65) & $+0{,}3$ en 2032 ; $+4{,}1$ en 2040 & Section 3 \\
+$\text{Net}^{\text{épargne}}_a$ & PFU ramené à 30~\% ($-1{,}20$) ; livrets et épargne logement (+1,13) et assurance-vie (+0,58) au PFU & $+0{,}51$ dès 2028 & Section 4 \\
 \end{termes}
-\application{2032 : $0 + 6{,}41 - 2{,}39 - 1{,}20 = +2{,}8$~Md€. À terme (2040) : $0 + 6{,}79 + 1{,}34 - 1{,}20 =
-+6{,}9$~Md€, soit 0,23~point de PIB. Programme : \texttt{calculs/bouclage4.py} ; sortie :
+\application{2032 : $0 + 1{,}88 + 6{,}41 + 0{,}34 + 0{,}51 = +9{,}1$~Md€. À terme (2040) : $0 + 1{,}88 + 6{,}79 + 4{,}07
++ 0{,}51 = +13{,}3$~Md€, soit 0,44~point de PIB. Programme : \texttt{calculs/bouclage4.py} ; sortie :
 \texttt{sorties/bouclage4.json}.}
 
 \textbf{Conventions.} Montants en milliards d'euros de 2025 : les séries en euros courants sont divisées par
@@ -21,24 +23,25 @@ la même convention vaut pour le PFU. Après 2040, l'impôt sur les sociétés, 
 prolongés à leur niveau de 2040 ; seul le foncier poursuit sa trajectoire jusqu'en 2050.
 
 \textbf{Ce qui n'est pas dans le solde.} Le recentrage du crédit d'impôt recherche (+5,2~Md€) et la réforme du
-mécénat, des zonages et du crédit famille sont comptés dans la partie III du rapport, pas ici. La suppression du tiers
-restant du crédit d'impôt recherche (+2,1~Md€) et la fin de l'effacement des plus-values à la transmission sont des
-variantes ou des réserves, hors solde. Les recettes supplémentaires ne financent aucune mesure nouvelle : elles
+mécénat, des zonages et du crédit famille sont comptés dans la partie III du rapport, pas ici. La fin de l'effacement des plus-values à la
+transmission est une réserve, hors solde. Le tiers restant du crédit d'impôt recherche, supprimé ici, est en revanche
+compté depuis le 18/12. Les recettes supplémentaires ne financent aucune mesure nouvelle : elles
 forment une marge de sécurité.
 
 \input{tableaux/tab1}
 
 \subsection{Le solde selon le calendrier foncier}
 
-Étaler la réforme foncière ne la rend pas déficitaire, mais retarde le surplus qui finance la transition de l'impôt
-sur les sociétés et le PFU. Le tableau~\ref{tab:t9} donne, pour chaque calendrier, le déficit annuel le plus élevé, le
+Étaler la réforme foncière ne la rend pas déficitaire, mais retarde le surplus qui couvre la transition de l'impôt
+sur les sociétés. Le tableau~\ref{tab:t9} donne, pour chaque calendrier, le déficit annuel le plus élevé, le
 besoin de financement cumulé le plus élevé et l'année où le cumul redevient positif.
 
 \input{tableaux/tab9}
 
 \graphique{g21_solde_calendriers}{Solde de l'ensemble de la réforme selon le calendrier foncier}{fig:dt_g21}
 
-\textbf{Lecture.} Sur dix ans, le solde est négatif de 2027 à 2031, de 2,2~Md€ au plus, et l'État avance au total
-5,7~Md€, remboursés en 2034. Sur vingt ans, le solde est négatif jusqu'en 2033, de 4,1~Md€ au plus ; le besoin cumulé
-atteint 12,8~Md€ en 2033 et il est résorbé en 2038. Ces montants restent modestes, de l'ordre de 0,2 à 0,4~point de
-PIB au total, mais ils ne sont pas nuls : recommander une transition longue suppose d'accepter ce portage.
+\textbf{Lecture.} Depuis les suppressions de niches du 18/12, aucun calendrier n'est en déficit après 2027. Sur dix
+ans, le solde est au plus bas de +1,8~Md€ en 2031 ; sur vingt ans, de +0,5~Md€ la même année. Le seul déficit est celui
+de 2027 (0,2 à 1,1~Md€ selon le calendrier), dû aux ventes reportées dans l'attente de la baisse des droits. La marge
+de sécurité est donc mince en 2031 avec une transition de vingt ans : un aléa de 0,5~Md€ sur l'une des recettes
+suffirait à la faire disparaître.

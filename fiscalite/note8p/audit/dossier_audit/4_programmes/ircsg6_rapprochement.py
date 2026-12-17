@@ -117,8 +117,12 @@ rows = [
     ("Rémunérations des gérants et associés (cases 1GB, 1HB)", cases("1GB", "1HB", "1IB", "1JB"), float(x.ger.sum()), "idem"),
     ("Chômage, préretraites (« autres revenus imposables », 1AP…)", cases("1AP", "1BP", "1CP", "1DP"), float(x.cho.sum()),
      "IR au barème ; CSG au taux effectif ; dans l'impôt fusionné"),
-    ("Salaires de source étrangère (1AF, 1AG…)", cases("1AF", "1BF", "1CF", "1DF", "1AG", "1BG", "1CG", "1DG"), etr_sal,
+    ("Salaires de source étrangère exonérés ou ouvrant droit à un crédit égal à l'impôt français (1AF…)",
+     cases("1AF", "1BF", "1CF", "1DF"), etr_sal - float(x.etr.sum()),
      "hors assiette (ni CSG française, ni IR net : crédit d'impôt) ; retirés dans la même proportion à tous les niveaux de revenu [H]"),
+    ("Salaires de source étrangère imposables au barème en France (1AG à 1DG ; réintégrés, décision du 17/12/2026)",
+     cases("1AG", "1BG", "1CG", "1DG"), float(x.etr.sum()),
+     "IR au barème, sans CSG ni CRDS françaises ; dans l'impôt fusionné ; répartis comme les salaires [H]"),
     ("Pensions soumises à la CSG (1AS…, invalidité 1AZ…)", cases("1AS", "1BS", "1CS", "1DS", "1AZ", "1BZ", "1CZ", "1DZ"), float(x.pens.sum()),
      "IR au barème + CSG des pensions ; dans l'impôt fusionné"),
     ("Autres pensions (source étrangère, pensions alimentaires reçues, rentes)", cat("PENSIONS") - cases("1AS", "1BS", "1CS", "1DS", "1AZ", "1BZ", "1CZ", "1DZ"), etr_pens, "hors assiette du modèle"),
@@ -254,9 +258,17 @@ p(f"Lecture : le modèle simule {IRSIM:.1f} Md€ d'impôt sans aucune niche ; i
   f"l'impôt au barème, puis les réductions et crédits, dispositif par dispositif (coûts des Voies et moyens). Il "
   f"**surestime l'impôt au barème net de {bar_mod - rici_mod - IR25['bareme_net']:.1f} Md€ "
   f"({100 * (bar_mod - rici_mod) / IR25['bareme_net'] - 100:.0f} %)**. Cet écart est entièrement dans le dixième le plus aisé "
-  f"({V8['decomposition_residu']['ecart_inexplique']['deciles_Md'][-1]:.1f} Md€). Il n'est pas compté comme une recette : le "
-  f"barème est calé pour que le nouvel impôt rapporte, dans le modèle, autant que le droit actuel simulé dans le modèle moins "
-  f"les seules niches supprimées.")
+  f"({V8['decomposition_residu']['ecart_inexplique']['deciles_Md'][-1]:.1f} Md€). Depuis la décision du 17/12/2026, l'écart "
+  f"inexpliqué ({V8['recette_a_tenir'].get('ecart_inexplique', float('nan')):.1f} Md€) est retiré en totalité de la recette à "
+  f"tenir : on suppose qu'il correspond à des avantages réels du droit actuel, que la réforme supprime, et non à une erreur du "
+  f"modèle [H]. La recette à tenir est donc l'impôt perçu, augmenté des avantages gardés ou non supprimables et diminué des "
+  f"revenus exonérés qui entrent dans l'assiette.")
+p()
+_FU = V8["recette_a_tenir"].get("fuite_emploi_domicile", {})
+p(f"Fuite sur l'emploi à domicile [H] : la suppression du crédit d'impôt (coût {_FU.get('cout_vm_2025_Md', float('nan')):.2f} Md€, "
+  f"Voies et moyens, PLF 2026) est comptée avec une fuite de {100 * _FU.get('taux', 0):.0f} % (retour au travail non déclaré), "
+  f"soit {_FU.get('Md', float('nan')):.2f} Md€ de recette en moins, repris sur le barème. Hypothèse des auteurs, sans source "
+  f"(décision du 17/12/2026).")
 p()
 p("L'écart sur les réductions et crédits tient presque entièrement à la réduction pour revenus de source étrangère "
   f"({IR25['rici'] - 15.82:.1f} Md€ en 2025, n° 53, tableau 3) : ces revenus sont hors de l'assiette du modèle, qui ne retient "

@@ -23,6 +23,7 @@ C = L("is4.json")["annuel_caisse"]["2040"]
 F = L("foncier3.json")["annuel_par_scenario"][json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8"))["scenario_foncier"]]["2040"]
 PX = L("pal.json")["pertes"]["national"]["indexation_cout_regime_Md"]["central"]
 B = L("bouclage4.json")["annuel"]["2040"]
+BA = L("bouclage4.json")["annuel"]
 PAR = json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8"))
 F3 = L("foncier3.json")
 TX = F3["scenarios"][PAR["scenario_foncier"]]["taux"]
@@ -71,11 +72,12 @@ def blocs(an):
             ("Niches : réduction pour dons", K25 * ND["dons"]),
             ("Niches : crédit pour la garde des jeunes enfants", K25 * ND["garde"]),
             ("Niches : demi-parts dérogatoires", K25 * ND["demi_parts"]),
-            ("Niches : autres (scolarité, outre-mer, indemnités…)", K25 * (K["vraies_niches"] - sum(ND[x] for x in PRINC) - GIR)),
+            ("Niches : titres-restaurant, transport, chèques-vacances, apprentis", K25 * (ND["titres_restaurant"] + ND["apprentis"])),
+            ("Niches : autres (scolarité, outre-mer, indemnités…)", K25 * (K["vraies_niches"] - sum(ND[x] for x in PRINC)
+                                                                         - ND["titres_restaurant"] - ND["apprentis"] - GIR)),
             # décisions du 17/12/2026 (parametres.json : ir_decisions_1712) : fuite de 10 % sur la recette de la suppression
             # du crédit emploi à domicile [H, hypothèse des auteurs, sans source] ; écart inexpliqué retiré de la recette à tenir
             ("Emploi à domicile : fuite de 10 % de la recette [H]", K25 * K.get("fuite_emploi_domicile", 0.0)),
-            ("Avantages non recensés supprimés (écart entre droit simulé et impôt perçu)", K25 * K.get("ecart_inexplique_retire", 0.0)),
             ("Retraités : fin de l'abattement de 10 % sur les pensions", K25 * (CB["abatpen"] - CSG_ABAT)),
             ("Retraités : CSG alignée sur celle des actifs", K25 * (CB["csg_ret"] + CSG_ABAT)),
             ("Retraités : fin de l'abattement des personnes âgées", K25 * AGE_VM),
@@ -86,21 +88,27 @@ def blocs(an):
             (f"Franchise de {_fr(PAR['franchise_enfant'])} € par enfant", K25 * (K["quotient_familial_vers_franchise"] - CB["qf"])),
             ("Baisse des taux (nouveau barème)", K25 * K["bareme"]),
             ("Minimum vieillesse ; contribution sur les hauts revenus", K25 * (K["aspa_nette"] + K["cehr_absorbee"])),
+            # niches supprimées en plus le 18/12/2026 (parametres.json : niches_1812) ; hors barème, dans le solde
+            ("Heures supplémentaires : fin de l'exonération de cotisations salariales", BA[str(an)]["heures_sup_cotisations"]),
         ]),
         ("Fiscalité foncière", [
             ("Taxe communale sur le bâti : valeur de marché, même recette", 0.0),
             ("Taxe communale sur le sol : valeur de marché, même recette", 0.0),
             ("Taxe nationale sur la valeur du sol", K25 * (f["net"] - f["dmto"])),
-            ("Droits de mutation divisés par deux", K25 * f["dmto"]),
+            ("Droits de mutation supprimés", K25 * f["dmto"]),
         ]),
         ("Impôt sur les sociétés", [
             ("Fin du taux réduit", K25 * IS5["taux_reduit"][str(an)]),          # calendrier 2028 (is5.json)
             ("Fin des crédits d'impôt culture", K25 * IS5["culture"][str(an)]),
             ("Déduction immédiate des investissements", K25 * IS5["deduction"][str(an)]),
             ("Revalorisation des déficits reportables", K25 * IS5["deficits"][str(an)]),
+            ("Fin du tiers restant du crédit d'impôt recherche", BA[str(an)]["cir_tiers_restant"]),
+            ("Fin des niches outre-mer", BA[str(an)]["is_outre_mer"]),
         ]),
-        ("Prélèvement forfaitaire unique", [
-            ("Retour de 31,4 % à 30 % (hausse de CSG de 2026 annulée)", -K25 * L("pfu_options.json")["30"]["central"]),
+        ("Épargne", [
+            ("Prélèvement forfaitaire unique : retour de 31,4 % à 30 %", BA[str(an)]["pfu_30"]),
+            ("Fin des avantages de l'assurance-vie", BA[str(an)]["assurance_vie"]),
+            ("Fin des exonérations des livrets et de l'épargne logement", BA[str(an)]["livrets_epargne_logement"]),
         ]),
     ]
 
@@ -132,7 +140,10 @@ PO = L("pfu_options.json")
 y -= 1.4
 OPTS = []
 for k, lib in (("25", "Option : prélèvement forfaitaire unique à 25 %"),):
-    v = -(PO[k]["central"] - PO["30"]["central"])          # coût au-delà du retour à 30 %, déjà compté
+    # coût au-delà du retour à 30 %, à méthode égale (les deux taux après réaction, élasticité 0,77, comme la note
+    # en 3.4) : le 30 % après réaction vaut statique × (1 − 0,30 × 0,77 × hausse du taux net / 1,4 point) ≈ 0,76
+    c30 = PO["30"]["statique"] * (1 - 0.30 * 0.77 * PO["30"]["hausse_taux_net_pct"] / 100 / 0.014)
+    v = -(PO[k]["central"] - c30)
     OPTS.append((lib, v, y))
     V32[lib] = v
     y -= 1
@@ -160,7 +171,7 @@ for typ, t, v, yy in lignes:
 ax.text(-110, lignes[0][3] + 0.9, f"Recettes de {ANNEE}", ha="left", fontsize=7.2, color=ENCRE, fontweight="bold")
 for lib, v, yy in OPTS:
     ax.barh(yy, v, color="white", edgecolor=HAUSSE, hatch="////", height=0.66, zorder=2, lw=0.8)
-    ax.text(v - 1.2, yy, lab(v) + f"  (solde : {lab(solde + v)})", va="center", ha="right", fontsize=7.2, color=HAUSSE)
+    ax.text(v - 1.2, yy, f"−{_fr(abs(v), 1)}  (solde : +{_fr(solde + v, 1)})", va="center", ha="right", fontsize=7.2, color=HAUSSE)
 lignes += [("option", lib, v, yy) for lib, v, yy in OPTS]
 ax.axvline(0, color=ENCRE2, lw=0.7)
 ax.set_yticks([l[3] for l in lignes])
@@ -180,7 +191,7 @@ axes(ax, grille="x")
 ax.spines["left"].set_visible(False)
 ax.tick_params(axis="y", length=0)
 _B = L("bouclage4.json")["annuel"]
-TRANS33 = f"la marge de l'ensemble tombe à {_fr(_B['2033']['solde'], 0)} Md€ en 2033"
+TRANS33 = f"la marge de l'ensemble est de {_fr(_B['2031']['solde'], 0)} Md€ en 2031, au plus fort de ce coût"
 M40 = _fr(_B["2040"]["solde"], 0)
 sauver(fig, "figure_bilan",
        "calculs des auteurs : modèle de foyers calé sur les statistiques de l'impôt sur le revenu 2024 (DGFiP) ; coûts des"
@@ -188,10 +199,10 @@ sauver(fig, "figure_bilan",
        " impôt sur les sociétés : recettes 2025 (Insee) ; annexes B à F.",
        "Recettes de 2032, en Md€ de 2025 (montants rapportés à l'économie de 2025), arrondies au milliard. Gris : total de chaque bloc. Impôt sur le revenu :"
        " décomposition séquentielle avant réaction des comportements (l'ordre change la taille de chaque ligne, pas le"
-       " total). Taxe foncière communale assise sur la valeur de marché, en deux parts (sol et bâti), à recette communale inchangée : le total ne change pas, mais la charge se redistribue entre logements. Taxe nationale sur le sol : 15 Md€ bruts, montant affiché net de sa déductibilité des bénéfices."
+       " total). Taxe foncière communale assise sur la valeur de marché, en deux parts (sol et bâti), à recette communale inchangée : le total ne change pas, mais la charge se redistribue entre logements. Taxe nationale sur le sol : 28,5 Md€ bruts, montant affiché net de sa déductibilité des bénéfices."
        " Impôt sur les sociétés : rendements prudents, après réaction des entreprises. En 2032, la déduction immédiate"
-       " coûte cher parce que l'État rembourse aussi la transition ("+TRANS33+") ; une fois celle-ci passée,"
-       " vers 2040, la marge de l'ensemble atteint environ "+M40+" Md€. Niches : coûts des Voies et moyens du PLF 2026, hors dispositifs qui s'éteignent avant 2032 en droit actuel (Girardin). Quotients conjugal et familial : la Cour des comptes les chiffrait à 11,1 et 16,5 Md€ en 2021. Fin de la CSG déductible : 16 Md€ si la mesure était prise isolément. Prélèvement forfaitaire unique ramené à 30 % : annulation de la hausse de 1,4 point de CSG sur les revenus du capital de 2026, dont le rendement constaté est de 1,2 à 1,3 Md€ (Sénat). Hachures : option non retenue, non comptée dans le solde (coût supplémentaire après réaction des"
+       " coûte cher parce que l'État rembourse aussi les amortissements des investissements passés ("+TRANS33+") ; une fois cette transition passée,"
+       " vers 2040, la marge de l'ensemble atteint environ "+M40+" Md€. Niches : coûts des Voies et moyens du PLF 2026, hors dispositifs qui s'éteignent avant 2032 en droit actuel (Girardin) ; livrets et assurance-vie : Voies et moyens du PLF 2027 ; heures supplémentaires : Commission des comptes de la sécurité sociale, octobre 2026, net de 20 % d'impôt sur le revenu. Quotients conjugal et familial : la Cour des comptes les chiffrait à 11,1 et 16,5 Md€ en 2021. Fin de la CSG déductible : 16 Md€ si la mesure était prise isolément. Prélèvement forfaitaire unique ramené à 30 % : annulation de la hausse de 1,4 point de CSG sur les revenus du capital de 2026, dont le rendement prévu est de 1,2 à 1,3 Md€ (Commission des comptes de la sécurité sociale, Sénat). Hachures : option non retenue, non comptée dans le solde (coût supplémentaire par rapport au retour à 30 %, les deux après réaction des"
        " contribuables ; entre parenthèses, le solde qui en résulterait). Comptés dans la partie III du rapport et retirés ici :"
        " recentrage du crédit d'impôt recherche, mécénat, zonages et crédit famille (mesure 2), fin de l'effacement des plus-values à la transmission (mesure 3).")
 out = dict(blocs=[dict(titre=t, items=[dict(libelle=l, Md=v) for l, v in it], sous_total=sum(v for _, v in it))

@@ -1,6 +1,6 @@
 # Pour Corentin : méthode de vérification, conventions, effets non chiffrés, chiffres sans source
 
-État au 16 décembre 2026, mis à jour le 17 décembre (section 0 bis et chiffres clés). Le document accompagne la note
+État au 16 décembre 2026, mis à jour les 17 et 18 décembre (sections 0 bis et 0 ter, chiffres clés). Le document accompagne la note
 `note.tex` et le dossier
 `audit/calculs_complets/`. Il sert à trois choses : vérifier qu'on a les bonnes formules et les bonnes assiettes,
 savoir ce que le chiffrage laisse de côté (dans les deux sens), et repérer les chiffres dont on n'a pas retrouvé l'origine.
@@ -27,13 +27,30 @@ Les recettes en plus ne financent aucune mesure nouvelle : elles forment une mar
 | Coût de la suppression des DMTO | moyenne 2016-2025 des droits en % du PIB (0,665 %) au lieu des ventes de 2025 (0,571 %) | 18,8 au lieu de 16,1 ; un point de droits = 3,2. Sur 2000-2025 corrigé des taux : 16,7 |
 | Fin du taux réduit d'IS | 2,8 Md€ « actuellement » (rapporteur général AN, CR n° 21 du 18/10/2024, chiffre oral) = 4,9 % de l'IS net 2024, appliqué à 2025 | 2,82 encaissé au lieu de 1,97 |
 | Déficits imputés | 35 Md€ par an | revalorisation 1,24 au lieu de 1,13 |
-| Part de l'investissement faite par des sociétés imposables | 75 % gardé, entre Cohen-Cummins (≈ 50 %, États-Unis 2002-2003) et DGE Théma n° 40 (83 % en nombre) | à 100 %, solde 2031 de −1,2 |
-| Écart inexpliqué de l'IR (10,1 après réintégration des salaires étrangers) | retiré en totalité de la recette à tenir, imputé aux foyers | recette à tenir 230,8 ; taux −0,76 point |
+| Part de l'investissement faite par des sociétés imposables | 75 % gardé, entre Cohen-Cummins (≈ 50 %, États-Unis 2002-2003) et DGE Théma n° 40 (83 % en nombre) | à 100 %, solde 2031 de +3,1 (après le 18/12) |
+| Écart inexpliqué de l'IR (10,1 après réintégration des salaires étrangers) | retiré en totalité de la recette à tenir, imputé aux foyers | **annulé le 18/12** (voir 0 ter) |
 | Salaires étrangers imposables au barème (13,3) | réintégrés dans l'assiette | — |
 | Option 2OP | subsiste, imposée au nouveau barème | non chiffrable |
 | Niches | coûts du PLF 2026, fuite de 10 % sur l'emploi à domicile | −0,7 |
-| Terrains non bâtis | gardés ; exclusion en variante | variante : solde ≈ +0,5 en 2032 |
+| Terrains non bâtis | gardés ; exclusion en variante | variante : solde ≈ +6,8 en 2032 (après le 18/12) |
 | PFU | coût 1,2 gardé | — |
+
+## 0 ter. Décisions du 18 décembre
+
+| Point | Décision | Effet |
+|---|---|---|
+| Écart inexpliqué de l'IR (10,14) | traité comme une erreur du modèle, qui touche autant l'ancien impôt que le nouveau : réintégré dans la recette à tenir (logique du 16/12) | recette à tenir 239,6 ; premier taux 1,29 % (au lieu de 0,66 %), cohérent avec le contre-calcul de l'audit (1,0-1,5 %) |
+| Titres-restaurant, transport, chèques-vacances ; apprentis | supprimés, dans le bloc IR (le barème baisse d'autant) | 0,88 + 0,53 = 1,41 (PLF 2026) |
+| Heures supplémentaires : cotisations salariales | exonération supprimée ; dans le solde | 2,351 (CCSS oct. 2026) × 0,8 = +1,88 ; part patronale non retenue |
+| Tiers restant du CIR | supprimé à partir de 2032 ; dans le solde | 2,6 × 0,8 = +2,08 |
+| Niches outre-mer de l'IS | supprimées ; moitié en 2028 | +0,65 (210325, 320136, 210322) |
+| Livrets réglementés et épargne logement | au PFU | +1,13 (VM PLF 2027, prévision 2027) |
+| Assurance-vie | au PFU | +0,58 (VM, réalisé 2025, « ordre de grandeur ») |
+| Micro-régimes, LMNP | à supprimer, mais aucun coût officiel trouvé | non comptés |
+| Boîte à brevets, Pinel, invalidité, PEA, terres agricoles, tonnage | gardés | — |
+
+Barème : 1,29 / 15,29 / 22,29 / 28,56 / 36,18 / 48 % aux points 0 / 19 176 / 28 765 / 38 353 / 67 118 / 163 425 €.
+Smic seul : 1 515 € d'impôt (7,9 %) contre 2 061 € (10,7 %). Détail : `audit/niches_supplementaires_1812.md`.
 
 Chiffres clés (Md€ de 2025) :
 
@@ -41,8 +58,8 @@ Chiffres clés (Md€ de 2025) :
   S' = S·r/(r+t) = 5 705 Md€, soit −14,3 %. Sans capitalisation, on aurait 33,3.
 - Net foncier en régime permanent : 28,5 − 18,8 (DMTO) − 2,4 (déductibilité) = 7,3. En 2040, le net est de 6,8, car le
   stock de reports de paiement se constitue encore (−0,5).
-- Solde de l'ensemble de la réforme (calendrier A) : +2,8 en 2032 et +6,9 à terme. Avec B, le besoin cumulé atteint au plus
-  6,5 (en 2032) et est remboursé en 2035. Avec C, il atteint au plus 12,0 (en 2033) et est remboursé en 2038
+- Solde de l'ensemble de la réforme (calendrier A) : +9,1 en 2032 et +13,3 à terme (+2,8 et +6,9 avant le 18/12). Avec B
+  et C, plus aucun déficit après 2027 : au plus bas +1,8 et +0,5 en 2031 ; +6,1 et +4,4 en 2032
   (`sorties/foncier6.json`, `tableaux/tab9.tex`).
 
 ## 1. Méthode générale : s'assurer qu'on a les bonnes formules et les bonnes assiettes
@@ -55,7 +72,7 @@ La même suite de contrôles vaut pour chaque impôt. Aucun n'exige de modèle c
    (OFGL) contre 17,658 (Insee).
 2. **Écrire la formule recette = taux × assiette, et reconstituer la recette actuelle avec l'assiette qu'on va utiliser.**
    Si on ne retombe pas sur la recette observée, l'assiette ou le taux sont faux. L'écart doit alors être nommé et montré,
-   jamais absorbé en silence. Pour l'IR, l'écart inexpliqué (10,1 Md€) est affiché, puis retiré par décision. Pour les DMTO,
+   jamais absorbé en silence. Pour l'IR, l'écart inexpliqué (10,1 Md€) est affiché, et traité comme une erreur du modèle (décision du 18/12). Pour les DMTO,
    18,8 Md€ au taux permanent de 5,807 % donne 3,2 Md€ par point.
 3. **Appliquer la réforme à cette même assiette (chiffrage statique).** On ajoute ensuite seulement les effets sur
    l'assiette qui sont arithmétiques. La capitalisation de la taxe sur le sol en est un : le loyer foncier rS ne change
@@ -80,7 +97,7 @@ Où cela en est pour chaque impôt :
 
 | Impôt | Assiette retenue et source | Formule | Contrôle de calage | Point le plus fragile |
 |---|---|---|---|---|
-| Nouvel IR | Totaux de la 2042, revenus 2024 ; CSG reconstituée | barème individuel ; recette à tenir 230,8 | neutre par construction | écart inexpliqué de 10,1, retiré par hypothèse ; abattement de 1,75 % peut-être compté deux fois (F_SAL × ACT) ; COUPLES = 13,05 M sans source |
+| Nouvel IR | Totaux de la 2042, revenus 2024 ; CSG reconstituée | barème individuel ; recette à tenir 239,6 | neutre par construction | écart inexpliqué de 10,1, traité comme erreur du modèle ; abattement de 1,75 % peut-être compté deux fois (F_SAL × ACT) ; COUPLES = 13,05 M sans source |
 | Taxe sur le sol | Insee, comptes de patrimoine fin 2025, terrains bâtis et non bâtis des secteurs S11, S12, S14, S15 : 6 656 Md€ | T = S·r·t/(r+t) | baisse de valeur de 14,3 % = t/(r+t) ; IPP n° 71 retrouve le même ordre de grandeur | S (±10 % → ±2,9) ; r (2,5 % → −0,8 ; 4 % → +1,1) |
 | DMTO | « CSL 2025 », ramené au taux permanent : 16,15, porté à la moyenne de cycle 2016-2025 : 18,8 | taux × valeur des ventes × (moyenne en % du PIB / 2025) | OFGL 16,70, Insee 17,66 | choix de la période (16,7 sur 2000-2025 corrigé des taux) |
 | Taxe foncière communale | DGFiP n° 46 : 43,1 Md€ hors taxes annexes ; 44,2 au tableau 1 (Insee) | taux sol = 4 × taux bâti | recette inchangée | K = 4 est un choix ; TAU0_NU = 0,08 % sans source |
@@ -178,13 +195,12 @@ Incohérences internes repérées, non corrigées dans la chaîne :
 
 - l'abattement de 1,75 % est peut-être compté deux fois dans la CSG reconstituée (F_SAL = 1,20 l'inclut déjà, puis
   ACT = 0,9825 est appliqué) : +2,0 Md€ sur la recette à tenir, soit ≈ +0,15 point de barème, solde inchangé ;
-- Antoine et Béatrice (§ 4) sont calculés sur un barème antérieur : 47 061 / 58 421 € au lieu de ≈ 46 999 / 58 364 €.
-  Les arrondis de la note (47 100 / 58 400) bougent à peine ;
+- Antoine et Béatrice (§ 4) : recalculés le 18/12 sur le nouveau barème, 46 677 / 58 061 € (note : 46 700 / 58 100) ;
 - la franchise apparaît à 14 Md€ à un endroit et à 16,5 Md€ à un autre. Ce sont sans doute deux définitions (coût brut et
   gain à recette constante) ; une phrase devrait le dire ;
 - au tableau 1, la ligne foncière met côte à côte les DMTO 2025 de l'Insee (17,7) et la référence de chiffrage (18,8, moyenne de cycle). La
   note du tableau l'explique, mais la colonne « après réforme » n'additionne pas les mêmes choses que la colonne « solde » ;
-- le gain d'efficacité est de 3,0 (1,3-6,5) depuis le 17/12 ; `sorties/ircsg4.md` est à vérifier contre le JSON.
+- le gain d'efficacité est de 2,4 (1,0-5,2) depuis le 18/12 ; `sorties/ircsg4.md` est à vérifier contre le JSON.
 
 ## 5. Ce qui a été vérifié sur sources cette fois, et ce qui ne l'a pas été
 

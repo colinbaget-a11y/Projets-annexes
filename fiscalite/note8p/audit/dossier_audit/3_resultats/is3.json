@@ -7,26 +7,35 @@
  },
  "taux_reduit": {
   "statique_2027": 3.183624,
-  "prudent_2027": 2.153509138358948,
+  "prudent_2027": 3.0810007494407157,
+  "ancien_prudent_2027_cout_2019": 2.153509138358948,
+  "parametres": {
+   "cout_officiel_Md": 2.8,
+   "annee": 2024,
+   "ecart_points": 10,
+   "recettes_is_annee_Md": 57.216,
+   "recettes_is_2025_Md": 59.344,
+   "note": "Décision de l'auteur du 17/12/2026 : rendement de la fin du taux réduit = (coût officiel le plus récent / recettes d'IS de la même année) × recettes d'IS de 2025, ramené à 10 points d'écart de taux. Coût : 2,8 Md€ « actuellement » selon le rapporteur général de la commission des finances de l'Assemblée nationale (compte rendu n° 21 du 18/10/2024, examen du PLF 2025), écart de 10 points (25 − 15) ; le taux réduit n'est plus une dépense fiscale chiffrée dans les Voies et moyens (tome II du PLF 2026 : « partie intégrante de la norme »). Recettes d'IS nettes des crédits d'impôt (Insee, tableau 3.217) : 67,955 − 4,146 − 6,593 = 57,216 en 2024 ; 69,473 − 3,930 − 6,199 = 59,344 en 2025. Remplace le coût de 2019 actualisé (1,7 Md€ × 1,03^n). Lu par calculs/is3_reforme.py."
+  },
   "calendrier": {
    "2027": "20 %",
    "2028+": "25 %"
   },
   "serie_prudente": {
-   "2027": 1.076754569179474,
-   "2028": 2.2181144125097165,
-   "2029": 2.284657844885008,
-   "2030": 2.353197580231558,
-   "2031": 2.4237935076385053,
-   "2032": 2.49650731286766,
-   "2033": 2.57140253225369,
-   "2034": 2.648544608221301,
-   "2035": 2.7280009464679402,
-   "2036": 2.8098409748619786,
-   "2037": 2.894136204107838,
-   "2038": 2.980960290231073,
-   "2039": 3.070389098938005,
-   "2040": 3.1625007719061453
+   "2027": 1.5405003747203578,
+   "2028": 3.1734307719239374,
+   "2029": 3.2686336950816552,
+   "2030": 3.366692705934105,
+   "2031": 3.4676934871121285,
+   "2032": 3.5717242917254923,
+   "2033": 3.678876020477257,
+   "2034": 3.789242301091575,
+   "2035": 3.9029195701243222,
+   "2036": 4.0200071572280525,
+   "2037": 4.140607371944894,
+   "2038": 4.26482559310324,
+   "2039": 4.392770360896338,
+   "2040": 4.5245534717232285
   },
   "serie_statique": {
    "2027": 1.591812,
@@ -324,7 +333,7 @@
    "p2026": null,
    "beneficiaires": "1 065",
    "classe": "convenance (localisation des revenus)",
-   "decision": "supprimer"
+   "decision": "garder (hors solde ; non retenue le 18/12/2026)"
   },
   {
    "code": "210309",
@@ -659,23 +668,23 @@
    }
   },
   "credits_culture": {
-   "montant_2026": 0.7060000000000001,
+   "montant_2026": 0.706,
    "statut": "S (statique)",
    "serie": {
     "2027": 0.0,
-    "2028": 0.37449770000000004,
-    "2029": 0.7714652620000001,
-    "2030": 0.7946092198600002,
-    "2031": 0.8184474964558002,
-    "2032": 0.8430009213494741,
-    "2033": 0.8682909489899584,
-    "2034": 0.8943396774596573,
-    "2035": 0.921169867783447,
-    "2036": 0.9488049638169503,
-    "2037": 0.9772691127314589,
+    "2028": 0.3744977,
+    "2029": 0.771465262,
+    "2030": 0.7946092198600001,
+    "2031": 0.8184474964558,
+    "2032": 0.843000921349474,
+    "2033": 0.8682909489899583,
+    "2034": 0.8943396774596571,
+    "2035": 0.9211698677834469,
+    "2036": 0.9488049638169502,
+    "2037": 0.9772691127314588,
     "2038": 1.0065871861134026,
-    "2039": 1.0367848016968049,
-    "2040": 1.067888345747709
+    "2039": 1.0367848016968046,
+    "2040": 1.0678883457477089
    }
   },
   "zonages_fermes_aux_entrants": {
@@ -745,7 +754,7 @@
    "2030": 3.549338928535417,
    "2031": 3.751024479743367,
    "2032": 3.961616758988112,
-   "2033": 4.181468652955774,
+   "2033": 4.181468652955773,
    "2034": 4.410946205478405,
    "2035": 4.650429089364733,
    "2036": 4.789941962045676,
@@ -1008,7 +1017,7 @@
  },
  "annuel": {
   "2027": {
-   "is_fin_taux_reduit_prudent": 1.077,
+   "is_fin_taux_reduit_prudent": 1.541,
    "is_fin_taux_reduit_statique": 1.592,
    "is_deduction_50_depart_2027": -3.692,
    "is_deduction_50_depart_2027_permanent": -0.337,
@@ -1027,7 +1036,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.0
   },
   "2028": {
-   "is_fin_taux_reduit_prudent": 2.218,
+   "is_fin_taux_reduit_prudent": 3.173,
    "is_fin_taux_reduit_statique": 3.279,
    "is_deduction_50_depart_2027": -6.745,
    "is_deduction_50_depart_2027_permanent": -0.695,
@@ -1046,7 +1055,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2029": {
-   "is_fin_taux_reduit_prudent": 2.285,
+   "is_fin_taux_reduit_prudent": 3.269,
    "is_fin_taux_reduit_statique": 3.378,
    "is_deduction_50_depart_2027": -5.378,
    "is_deduction_50_depart_2027_permanent": -0.716,
@@ -1065,7 +1074,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2030": {
-   "is_fin_taux_reduit_prudent": 2.353,
+   "is_fin_taux_reduit_prudent": 3.367,
    "is_fin_taux_reduit_statique": 3.479,
    "is_deduction_50_depart_2027": -4.281,
    "is_deduction_50_depart_2027_permanent": -0.737,
@@ -1084,7 +1093,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2031": {
-   "is_fin_taux_reduit_prudent": 2.424,
+   "is_fin_taux_reduit_prudent": 3.468,
    "is_fin_taux_reduit_statique": 3.583,
    "is_deduction_50_depart_2027": -3.354,
    "is_deduction_50_depart_2027_permanent": -0.759,
@@ -1103,7 +1112,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2032": {
-   "is_fin_taux_reduit_prudent": 2.497,
+   "is_fin_taux_reduit_prudent": 3.572,
    "is_fin_taux_reduit_statique": 3.691,
    "is_deduction_50_depart_2027": -2.478,
    "is_deduction_50_depart_2027_permanent": -0.782,
@@ -1122,7 +1131,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2033": {
-   "is_fin_taux_reduit_prudent": 2.571,
+   "is_fin_taux_reduit_prudent": 3.679,
    "is_fin_taux_reduit_statique": 3.801,
    "is_deduction_50_depart_2027": -1.576,
    "is_deduction_50_depart_2027_permanent": -0.805,
@@ -1141,7 +1150,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2034": {
-   "is_fin_taux_reduit_prudent": 2.649,
+   "is_fin_taux_reduit_prudent": 3.789,
    "is_fin_taux_reduit_statique": 3.915,
    "is_deduction_50_depart_2027": -0.979,
    "is_deduction_50_depart_2027_permanent": -0.83,
@@ -1160,7 +1169,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2035": {
-   "is_fin_taux_reduit_prudent": 2.728,
+   "is_fin_taux_reduit_prudent": 3.903,
    "is_fin_taux_reduit_statique": 4.033,
    "is_deduction_50_depart_2027": -0.854,
    "is_deduction_50_depart_2027_permanent": -0.854,
@@ -1179,7 +1188,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2036": {
-   "is_fin_taux_reduit_prudent": 2.81,
+   "is_fin_taux_reduit_prudent": 4.02,
    "is_fin_taux_reduit_statique": 4.154,
    "is_deduction_50_depart_2027": -0.88,
    "is_deduction_50_depart_2027_permanent": -0.88,
@@ -1198,7 +1207,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2037": {
-   "is_fin_taux_reduit_prudent": 2.894,
+   "is_fin_taux_reduit_prudent": 4.141,
    "is_fin_taux_reduit_statique": 4.279,
    "is_deduction_50_depart_2027": -0.907,
    "is_deduction_50_depart_2027_permanent": -0.907,
@@ -1217,7 +1226,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2038": {
-   "is_fin_taux_reduit_prudent": 2.981,
+   "is_fin_taux_reduit_prudent": 4.265,
    "is_fin_taux_reduit_statique": 4.407,
    "is_deduction_50_depart_2027": -0.934,
    "is_deduction_50_depart_2027_permanent": -0.934,
@@ -1236,7 +1245,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2039": {
-   "is_fin_taux_reduit_prudent": 3.07,
+   "is_fin_taux_reduit_prudent": 4.393,
    "is_fin_taux_reduit_statique": 4.539,
    "is_deduction_50_depart_2027": -0.962,
    "is_deduction_50_depart_2027_permanent": -0.962,
@@ -1255,7 +1264,7 @@
    "memo_extinction_cii_suramortissement_droit_en_vigueur_non_comptee": 0.43
   },
   "2040": {
-   "is_fin_taux_reduit_prudent": 3.163,
+   "is_fin_taux_reduit_prudent": 4.525,
    "is_fin_taux_reduit_statique": 4.675,
    "is_deduction_50_depart_2027": -0.991,
    "is_deduction_50_depart_2027_permanent": -0.991,
@@ -1293,7 +1302,7 @@
    "is_niches_boite_a_brevets": 0.0
   },
   "2028": {
-   "is_fin_taux_reduit_prudent": 1.077,
+   "is_fin_taux_reduit_prudent": 1.541,
    "is_fin_taux_reduit_statique": 1.592,
    "is_deduction_50_depart_2027": -3.692,
    "is_deduction_50_depart_2027_permanent": -0.337,
@@ -1310,7 +1319,7 @@
    "is_niches_boite_a_brevets": 0.0
   },
   "2029": {
-   "is_fin_taux_reduit_prudent": 2.218,
+   "is_fin_taux_reduit_prudent": 3.173,
    "is_fin_taux_reduit_statique": 3.279,
    "is_deduction_50_depart_2027": -6.745,
    "is_deduction_50_depart_2027_permanent": -0.695,
@@ -1327,7 +1336,7 @@
    "is_niches_boite_a_brevets": 1.335
   },
   "2030": {
-   "is_fin_taux_reduit_prudent": 2.285,
+   "is_fin_taux_reduit_prudent": 3.269,
    "is_fin_taux_reduit_statique": 3.378,
    "is_deduction_50_depart_2027": -5.378,
    "is_deduction_50_depart_2027_permanent": -0.716,
@@ -1344,7 +1353,7 @@
    "is_niches_boite_a_brevets": 1.375
   },
   "2031": {
-   "is_fin_taux_reduit_prudent": 2.353,
+   "is_fin_taux_reduit_prudent": 3.367,
    "is_fin_taux_reduit_statique": 3.479,
    "is_deduction_50_depart_2027": -4.281,
    "is_deduction_50_depart_2027_permanent": -0.737,
@@ -1361,7 +1370,7 @@
    "is_niches_boite_a_brevets": 1.416
   },
   "2032": {
-   "is_fin_taux_reduit_prudent": 2.424,
+   "is_fin_taux_reduit_prudent": 3.468,
    "is_fin_taux_reduit_statique": 3.583,
    "is_deduction_50_depart_2027": -3.354,
    "is_deduction_50_depart_2027_permanent": -0.759,
@@ -1378,7 +1387,7 @@
    "is_niches_boite_a_brevets": 1.458
   },
   "2033": {
-   "is_fin_taux_reduit_prudent": 2.497,
+   "is_fin_taux_reduit_prudent": 3.572,
    "is_fin_taux_reduit_statique": 3.691,
    "is_deduction_50_depart_2027": -2.478,
    "is_deduction_50_depart_2027_permanent": -0.782,
@@ -1395,7 +1404,7 @@
    "is_niches_boite_a_brevets": 1.502
   },
   "2034": {
-   "is_fin_taux_reduit_prudent": 2.571,
+   "is_fin_taux_reduit_prudent": 3.679,
    "is_fin_taux_reduit_statique": 3.801,
    "is_deduction_50_depart_2027": -1.576,
    "is_deduction_50_depart_2027_permanent": -0.805,
@@ -1412,7 +1421,7 @@
    "is_niches_boite_a_brevets": 1.547
   },
   "2035": {
-   "is_fin_taux_reduit_prudent": 2.649,
+   "is_fin_taux_reduit_prudent": 3.789,
    "is_fin_taux_reduit_statique": 3.915,
    "is_deduction_50_depart_2027": -0.979,
    "is_deduction_50_depart_2027_permanent": -0.83,
@@ -1429,7 +1438,7 @@
    "is_niches_boite_a_brevets": 1.594
   },
   "2036": {
-   "is_fin_taux_reduit_prudent": 2.728,
+   "is_fin_taux_reduit_prudent": 3.903,
    "is_fin_taux_reduit_statique": 4.033,
    "is_deduction_50_depart_2027": -0.854,
    "is_deduction_50_depart_2027_permanent": -0.854,
@@ -1446,7 +1455,7 @@
    "is_niches_boite_a_brevets": 1.641
   },
   "2037": {
-   "is_fin_taux_reduit_prudent": 2.81,
+   "is_fin_taux_reduit_prudent": 4.02,
    "is_fin_taux_reduit_statique": 4.154,
    "is_deduction_50_depart_2027": -0.88,
    "is_deduction_50_depart_2027_permanent": -0.88,
@@ -1463,7 +1472,7 @@
    "is_niches_boite_a_brevets": 1.691
   },
   "2038": {
-   "is_fin_taux_reduit_prudent": 2.894,
+   "is_fin_taux_reduit_prudent": 4.141,
    "is_fin_taux_reduit_statique": 4.279,
    "is_deduction_50_depart_2027": -0.907,
    "is_deduction_50_depart_2027_permanent": -0.907,
@@ -1480,7 +1489,7 @@
    "is_niches_boite_a_brevets": 1.741
   },
   "2039": {
-   "is_fin_taux_reduit_prudent": 2.981,
+   "is_fin_taux_reduit_prudent": 4.265,
    "is_fin_taux_reduit_statique": 4.407,
    "is_deduction_50_depart_2027": -0.934,
    "is_deduction_50_depart_2027_permanent": -0.934,
@@ -1497,7 +1506,7 @@
    "is_niches_boite_a_brevets": 1.794
   },
   "2040": {
-   "is_fin_taux_reduit_prudent": 3.07,
+   "is_fin_taux_reduit_prudent": 4.393,
    "is_fin_taux_reduit_statique": 4.539,
    "is_deduction_50_depart_2027": -0.962,
    "is_deduction_50_depart_2027_permanent": -0.962,
@@ -1516,7 +1525,7 @@
  },
  "annuel_notes": {
   "convention": "exercices ; en caisse, solde et acomptes : environ un an plus tard (annuel_caisse = décalage d'un an)",
-  "is_fin_taux_reduit_prudent": "20 % pour l'exercice 2027, 25 % ensuite ; coût officiel 2019 actualisé (retenu au bouclage)",
+  "is_fin_taux_reduit_prudent": "20 % pour l'exercice 2027, 25 % ensuite ; part du coût officiel le plus récent dans les recettes d'IS, appliquée à 2025 (parametres.json, is_taux_reduit ; retenu au bouclage)",
   "is_fin_taux_reduit_statique": "10 points sur la base imposée à 15 % (borne haute mécanique)",
   "is_deduction_50_depart_XXXX": "coût brut, 25 % l'année de départ puis 50 % ; _permanent : coût de régime établi (repère)",
   "is_niches_noyau": "CIR recentré + mécénat + crédits culture + zonages + crédit famille, dès les exercices 2028, statique",
@@ -1526,59 +1535,59 @@
  },
  "solde_bloc_is": {
   "2027": {
-   "2027": -2.615,
-   "2028": -1.73,
-   "2029": 0.263,
-   "2030": 1.621,
-   "2031": 2.821,
-   "2032": 3.981,
-   "2033": 5.176,
-   "2034": 6.081,
-   "2035": 6.524,
-   "2036": 6.72,
-   "2037": 6.921,
-   "2038": 7.129,
-   "2039": 7.342,
-   "2040": 7.563
+   "2027": -2.151,
+   "2028": -0.775,
+   "2029": 1.247,
+   "2030": 2.635,
+   "2031": 3.865,
+   "2032": 5.056,
+   "2033": 6.284,
+   "2034": 7.221,
+   "2035": 7.699,
+   "2036": 7.93,
+   "2037": 8.168,
+   "2038": 8.413,
+   "2039": 8.665,
+   "2040": 8.925
   },
   "2028": {
-   "2027": 1.077,
-   "2028": 1.212,
-   "2029": -1.306,
-   "2030": 0.362,
-   "2031": 1.766,
-   "2032": 3.005,
-   "2033": 4.2,
-   "2034": 5.437,
-   "2035": 6.37,
-   "2036": 6.72,
-   "2037": 6.921,
-   "2038": 7.129,
-   "2039": 7.342,
-   "2040": 7.563
+   "2027": 1.541,
+   "2028": 2.167,
+   "2029": -0.322,
+   "2030": 1.376,
+   "2031": 2.81,
+   "2032": 4.08,
+   "2033": 5.308,
+   "2034": 6.577,
+   "2035": 7.545,
+   "2036": 7.93,
+   "2037": 8.168,
+   "2038": 8.413,
+   "2039": 8.665,
+   "2040": 8.925
   },
   "2029": {
-   "2027": 1.077,
-   "2028": 5.015,
-   "2029": 1.724,
-   "2030": -1.253,
-   "2031": 0.469,
-   "2032": 1.917,
-   "2033": 3.194,
-   "2034": 4.431,
-   "2035": 5.706,
-   "2036": 6.562,
-   "2037": 6.921,
-   "2038": 7.129,
-   "2039": 7.342,
-   "2040": 7.563
+   "2027": 1.541,
+   "2028": 5.97,
+   "2029": 2.708,
+   "2030": -0.239,
+   "2031": 1.513,
+   "2032": 2.992,
+   "2033": 4.302,
+   "2034": 5.571,
+   "2035": 6.881,
+   "2036": 7.772,
+   "2037": 8.168,
+   "2038": 8.413,
+   "2039": 8.665,
+   "2040": 8.925
   }
  },
  "marge_regime_permanent_2027": {
-  "prudent": 5.150055540594785,
-  "avec_brevets": 6.445795540594785,
-  "avec_taux_reduit_statique": 6.180170402235837,
-  "point_de_taux_equivalent": 1.722363468079827
+  "prudent": 6.077547151676553,
+  "avec_brevets": 7.3732871516765535,
+  "avec_taux_reduit_statique": 6.180170402235838,
+  "point_de_taux_equivalent": 2.0325499612711697
  },
  "comparaison_taux_225": {
   "cout_2027": 7.475274000000001,

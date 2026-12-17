@@ -108,36 +108,36 @@ Le modèle place trop de foyers à 0 % et à 30 %, pas assez à 11 % : il repré
 | Droit actuel simulé sans niche − recette actuelle | 27,1 | 34,2 |
 | dont niches supprimées | 16,8 | 16,8 |
 | dont écart inexpliqué | 2,7 | 10,1 |
-| Recette que le nouvel impôt doit dégager dans le modèle | 236,0 | 230,8 |
+| Recette que le nouvel impôt doit dégager dans le modèle | 236,0 | 239,6 |
 
 | Taux marginal du nouvel impôt (%) | 0 € | 19 176 € | 28 765 € | 38 353 € | 67 118 € | 163 425 € |
 |---|---:|---:|---:|---:|---:|---:|
 | Ancienne version | 1,45 | 15,45 | 22,45 | 28,71 | 36,33 | 48,00 |
-| Version corrigée | 0,66 | 14,66 | 21,66 | 27,93 | 35,55 | 48,00 |
+| Version corrigée | 1,29 | 15,29 | 22,29 | 28,56 | 36,18 | 48,00 |
 
 | € par foyer et par an (net des niches supprimées) | Ancienne version | Version corrigée |
 |---|---:|---:|
-| Tous les foyers (41,6 M) | +31 | +46 |
+| Tous les foyers (41,6 M) | +31 | +47 |
 | Actifs (27,7 M) | -327 | -257 |
-| Retraités (13,9 M) | +701 | +647 |
-| Actifs seuls sans enfant (13,9 M) | -459 | -331 |
-| Couples d'actifs sans enfant (3,8 M) | +269 | +355 |
-| Couples, 1 enfant (2,4 M) | +66 | -80 |
-| Couples, 2 enfants (2,2 M) | -352 | -421 |
-| Couples, 3 enfants ou plus (1,0 M) | -347 | -293 |
-| Couples à un seul revenu (avec ou sans enfant) (1,4 M) | +3004 | +3405 |
-| Parents isolés (4,4 M) | -272 | -553 |
-| Retraités seuls (10,3 M) | +465 | +487 |
-| Couples de retraités (3,7 M) | +1378 | +1097 |
-| Dixième 1 | +21 | -72 |
-| Dixième 2 | -17 | -120 |
-| Dixième 3 | -8 | +26 |
-| Dixième 4 | -152 | -12 |
-| Dixième 5 | -123 | -545 |
-| Dixième 6 | -189 | -453 |
-| Dixième 7 | -214 | -576 |
-| Dixième 8 | -303 | +78 |
-| Dixième 9 | -54 | +72 |
-| Dixième 10 | +1320 | +2019 |
+| Retraités (13,9 M) | +701 | +651 |
+| Actifs seuls sans enfant (13,9 M) | -459 | -413 |
+| Couples d'actifs sans enfant (3,8 M) | +269 | +275 |
+| Couples, 1 enfant (2,4 M) | +66 | +110 |
+| Couples, 2 enfants (2,2 M) | -352 | -289 |
+| Couples, 3 enfants ou plus (1,0 M) | -347 | -246 |
+| Couples à un seul revenu (avec ou sans enfant) (1,4 M) | +3004 | +3317 |
+| Parents isolés (4,4 M) | -272 | -413 |
+| Retraités seuls (10,3 M) | +465 | +419 |
+| Couples de retraités (3,7 M) | +1378 | +1304 |
+| Dixième 1 | +21 | +20 |
+| Dixième 2 | -17 | -33 |
+| Dixième 3 | -8 | -60 |
+| Dixième 4 | -152 | -193 |
+| Dixième 5 | -123 | -94 |
+| Dixième 6 | -189 | -134 |
+| Dixième 7 | -214 | -86 |
+| Dixième 8 | -303 | -184 |
+| Dixième 9 | -54 | +118 |
+| Dixième 10 | +1320 | +1088 |
 
-Gain d'efficacité (jeu central) : 2,3 → 3,0 Md€ (fourchette 1,3 à 6,5).
+Gain d'efficacité (jeu central) : 2,3 → 2,4 Md€ (fourchette 1,0 à 5,2).

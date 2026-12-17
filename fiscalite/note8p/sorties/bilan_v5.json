@@ -28,16 +28,16 @@
      "Md": 1.274
     },
     {
+     "libelle": "Niches : titres-restaurant, transport, chèques-vacances, apprentis",
+     "Md": 1.415
+    },
+    {
      "libelle": "Niches : autres (scolarité, outre-mer, indemnités…)",
-     "Md": 2.240399999999992
+     "Md": 2.240399999999995
     },
     {
      "libelle": "Emploi à domicile : fuite de 10 % de la recette [H]",
      "Md": -0.7029000000000001
-    },
-    {
-     "libelle": "Avantages non recensés supprimés (écart entre droit simulé et impôt perçu)",
-     "Md": 10.138357808696739
     },
     {
      "libelle": "Retraités : fin de l'abattement de 10 % sur les pensions",
@@ -73,14 +73,18 @@
     },
     {
      "libelle": "Baisse des taux (nouveau barème)",
-     "Md": -105.27210682316048
+     "Md": -96.51751949819975
     },
     {
      "libelle": "Minimum vieillesse ; contribution sur les hauts revenus",
-     "Md": -0.7681465247191825
+     "Md": -0.7993760409831838
+    },
+    {
+     "libelle": "Heures supplémentaires : fin de l'exonération de cotisations salariales",
+     "Md": 1.8808
     }
    ],
-   "sous_total": -0.006791577110532965
+   "sous_total": 1.8740084228894678
   },
   {
    "titre": "Fiscalité foncière",
@@ -98,7 +102,7 @@
      "Md": 25.235
     },
     {
-     "libelle": "Droits de mutation divisés par deux",
+     "libelle": "Droits de mutation supprimés",
      "Md": -18.824
     }
    ],
@@ -122,22 +126,38 @@
     {
      "libelle": "Revalorisation des déficits reportables",
      "Md": -0.685
+    },
+    {
+     "libelle": "Fin du tiers restant du crédit d'impôt recherche",
+     "Md": 2.08
+    },
+    {
+     "libelle": "Fin des niches outre-mer",
+     "Md": 0.649
     }
    ],
-   "sous_total": -2.39
+   "sous_total": 0.33899999999999986
   },
   {
-   "titre": "Prélèvement forfaitaire unique",
+   "titre": "Épargne",
    "items": [
     {
-     "libelle": "Retour de 31,4 % à 30 % (hausse de CSG de 2026 annulée)",
+     "libelle": "Prélèvement forfaitaire unique : retour de 31,4 % à 30 %",
      "Md": -1.2
+    },
+    {
+     "libelle": "Fin des avantages de l'assurance-vie",
+     "Md": 0.584
+    },
+    {
+     "libelle": "Fin des exonérations des livrets et de l'épargne logement",
+     "Md": 1.127
     }
    ],
-   "sous_total": -1.2
+   "sous_total": 0.511
   }
  ],
- "solde": 2.8142084228894646,
+ "solde": 9.135008422889465,
  "annee": 2032,
  "unite": "Md€ de 2025"
 }

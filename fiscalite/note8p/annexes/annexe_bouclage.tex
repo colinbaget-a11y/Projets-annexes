@@ -1,6 +1,6 @@
 \subsection{Un seul scénario central, des recettes prudentes}
 Règles [C] : chaque baisse n'entre en vigueur qu'avec la recette qui la finance ; les recettes
-incertaines (niches de l'IS ; le crédit d'impôt recherche n'apporte rien à ce solde) sont comptées à leur rendement prudent, après réaction des
+incertaines (niches de l'IS, dont le tiers du crédit d'impôt recherche que la partie III laisse) sont comptées à leur rendement prudent, après réaction des
 entreprises ; les recettes de la fin de l'effacement des plus-values ne financent
 rien (réserve) ; les évolutions du droit en vigueur (fin de la contribution exceptionnelle sur l'IS ; extinction de la
 CRDS fin 2033) ne sont ni comptées ni utilisées. Toutes les réformes démarrent en 2028. La fusion de l'IR et de la CSG monte en charge à recette
@@ -8,9 +8,12 @@ constante chaque année (les niches supprimées financent la baisse du barème a
 « baisse supplémentaire » est le financement externe qu'elle reçoit, minimum vieillesse corrigé compris, et net du coût de la revalorisation des déficits reportables de l'impôt sur les sociétés, qu'il finance. Taxe
 nationale sur le sol par tiers en 2028-2030, droits de mutation baissés au même rythme. Déduction immédiate de 25~\% pour
 l'exercice 2028, de 50~\% ensuite, logiciels acquis inclus dès 2030 (IS encaissé l'année suivante) ; le passage à 100~\% est
-chiffré en variante dans la note. Prélèvement forfaitaire unique ramené à 30~\% à partir de 2028. Montants en Md€ de 2025 (séries d'IS
+chiffré en variante dans la note. Prélèvement forfaitaire unique ramené à 30~\% à partir de 2028. Niches supprimées en plus le 18/12/2026, à partir de 2028
+(coûts statiques des Voies et moyens du PLF 2027 et de la CCSS d'octobre 2026) : exonération des cotisations salariales sur
+les heures supplémentaires, nette de l'effet sur le nouvel impôt ; tiers restant du crédit d'impôt recherche, dès 2032 ;
+niches outre-mer de l'IS ; assurance-vie ; livrets réglementés et épargne logement. Montants en Md€ de 2025 (séries d'IS
 déflatées de 3~\% par an). Le solde est négatif en 2027, au plus bas
-de $-$1{,}1~Md€, et de 6{,}9~Md€ à terme (programme
+de $-$1{,}1~Md€, et de 13{,}3~Md€ à terme (programme
 \texttt{calculs/bouclage4.py}).
 
 \begin{table}[!htbp]\centering\scriptsize\setlength{\tabcolsep}{2.1pt}
@@ -27,7 +30,12 @@ Impôt sur les sociétés & 0{,}0 & 0{,}0 & $-$1{,}7 & $-$2{,}7 & $-$3{,}7 & $-$
 Revalorisation des déficits reportables & 0{,}0 & 0{,}0 & 0{,}0 & $-$0{,}1 & $-$0{,}3 & $-$0{,}7 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 \\
 Baisse supplémentaire de l'impôt sur le travail & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 \\
 Prélèvement forfaitaire unique ramené à 30~\% & 0{,}0 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 & $-$1{,}2 \\
-\textbf{Solde} & \textbf{$-$1{,}1} & \textbf{1{,}7} & \textbf{2{,}0} & \textbf{3{,}1} & \textbf{1{,}2} & \textbf{2{,}8} & \textbf{4{,}1} & \textbf{5{,}3} & \textbf{6{,}1} & \textbf{6{,}7} & \textbf{6{,}8} & \textbf{6{,}9} & \textbf{6{,}9} & \textbf{6{,}9} \\
+Heures supplémentaires : cotisations salariales (net) & 0{,}0 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 & 1{,}9 \\
+Tiers restant du crédit d'impôt recherche & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 2{,}1 & 2{,}1 & 2{,}1 & 2{,}1 & 2{,}1 & 2{,}1 & 2{,}1 & 2{,}1 & 2{,}1 \\
+Niches outre-mer de l'IS & 0{,}0 & 0{,}3 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 \\
+Assurance-vie & 0{,}0 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 & 0{,}6 \\
+Livrets réglementés et épargne logement & 0{,}0 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 & 1{,}1 \\
+\textbf{Solde} & \textbf{$-$1{,}1} & \textbf{5{,}6} & \textbf{6{,}3} & \textbf{7{,}4} & \textbf{5{,}4} & \textbf{9{,}1} & \textbf{10{,}4} & \textbf{11{,}6} & \textbf{12{,}5} & \textbf{13{,}0} & \textbf{13{,}1} & \textbf{13{,}2} & \textbf{13{,}2} & \textbf{13{,}3} \\
 \emph{Réserve : plus-values (prudent)} & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}2 & 0{,}4 & 0{,}5 & 0{,}5 & 0{,}6 & 0{,}6 & 0{,}7 & 0{,}7 & 0{,}8 & 0{,}8 & 0{,}8 \\
 \bottomrule\end{tabular}
 \end{table}

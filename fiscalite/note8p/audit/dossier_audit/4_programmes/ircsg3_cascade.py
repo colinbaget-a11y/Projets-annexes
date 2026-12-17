@@ -52,6 +52,8 @@ if BASE_V8:
     PIND_N = M.par_tranche(M.G_ACT * _v.F_AUT_N * _x.ind / _den_n)     # part des indépendants et des loyers
     PFORF = 1.0 - PIND_N
     PCHO_B = M.par_tranche(M.G_REMP * _cho_b / _den_b)                 # part du chômage dans le brut
+    # salaires étrangers imposables au barème en France (17/12/2026) : part du brut sans CSG ni CRDS
+    PETR_B = M.par_tranche(M.G_ACT * _m.F_ETR * _x.etr / _den_b)
     CSG_CHO_2025, CRDS_CHO_2025 = 0.560, 0.560 * 0.5 / 6.2
     CHO_BRUT_MD = float((M.W_A * M.Z_A * PCHO_B).sum() / 1e9)
     T_CHO = (CSG_CHO_2025 + CRDS_CHO_2025) / CHO_BRUT_MD
@@ -63,7 +65,7 @@ else:
 def _foyer(g, parts, fl, fe=0.0, kids=0):
     zn = M.ZNG[g]
     if g == "A":
-        ad = [("A", sh * zn, M.R_A) + ((PFORF, (PCHO_B, T_CHO, D_CHO)) if BASE_V8 else ()) for sh in parts]
+        ad = [("A", sh * zn, M.R_A) + ((PFORF, (PCHO_B, T_CHO, D_CHO, PETR_B)) if BASE_V8 else ()) for sh in parts]
         fr = [sh * N.FR for sh in parts]
         per = [sh * N.DED_PER0 for sh in parts]       # épargne retraite déductible, avant et après
     else:

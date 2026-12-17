@@ -189,7 +189,7 @@ NICHES["demi_part_invalides"] = ({n: _k * v for n, v in _iv.items()}, False)
 # épargne salariale concentrée sur la moitié haute (grandes entreprises) [H]
 _es = {n: (M.SAL_A * (0.5 + M.Q) if g == "A" else 0 * M.Q) for n, g, f, w, pp, k in TYPES}
 HORS = {}
-for cle in ("epargne_salariale", "ij_ald", "impatries"):
+for cle in ("epargne_salariale", "ij_ald", "impatries", "titres_restaurant", "apprentis"):   # deux dernières : 18/12/2026
     part = [r for r in D4.TABLEAU if r[0] == cle][0][6]
     base = _es if cle == "epargne_salariale" else ({n: _es[n] * (M.Q >= 0.99) for n in _es} if cle == "impatries" else
                                                     {n: (M.SAL_A if g == "A" else 0 * M.Q) for n, g, *_ in TYPES})
@@ -229,7 +229,19 @@ p("  par décile, écart inexpliqué : " + " ".join(f"{x:.2f}" for x in DECOMP["
 
 # ================================================================== 3. recette à tenir et barème recalé
 U_TOT = DECOMP["ecart_inexplique"]["Md"]
-CORR = DECOMP["non_supprimables_ou_stock"]["Md"] + max(U_TOT, 0.0)
+# Décisions de l'auteur du 17/12/2026 (parametres.json, ir_decisions_1712) :
+# - l'écart inexpliqué est retiré de la recette à tenir (part PART_ECART_RETIREE = 1) : on suppose que ce sont des
+#   avantages réels du droit actuel, absents du recensement, que la réforme supprime ; il devient une ressource de la
+#   réforme (cascade) et une perte des foyers (distribution, ECART) ;
+# - fuite de 10 % sur la recette de la suppression du crédit d'impôt emploi à domicile [H, hypothèse des auteurs, sans
+#   source] : la recette publique baisse de FUITE_DOM, que le barème doit compenser.
+_D17 = json.loads((Path(__file__).resolve().parent.parent / "parametres.json").read_text(encoding="utf-8"))["ir_decisions_1712"]
+PART_ECART_RETIREE = float(_D17["ecart_inexplique_part_retiree"])
+TAUX_FUITE_DOM = float(_D17["fuite_emploi_domicile_taux"])
+FUITE_DOM = TAUX_FUITE_DOM * VM["emploi_domicile"]
+ECART_RETENU = (1.0 - PART_ECART_RETIREE) * max(U_TOT, 0.0)
+ECART_RETIRE = U_TOT - ECART_RETENU
+CORR = DECOMP["non_supprimables_ou_stock"]["Md"] + ECART_RETENU
 HORS_MD = DECOMP["niches_hors_modele"]["Md"]
 PRUD = PART_PRUDENTE * IR_NON_ATTRIBUE
 import os
@@ -261,7 +273,7 @@ def cale(cible, lo=-0.03, hi=0.05):
 
 
 def cible(F):
-    return N.CIBLE + CORR - HORS_MD + PRUD - F
+    return N.CIBLE + CORR - HORS_MD + PRUD + FUITE_DOM - F
 
 
 OPTIONS = {"actuel_v3": None, "suppression": ("suppression",), "fixe_500": ("fixe", 500.0), "fixe_1000": ("fixe", 1000.0),
@@ -317,7 +329,9 @@ D0 = cale(cible(0.0))
 S0 = bareme(D0)
 TT = list(np.array(T0) + DFIN * W_UNI)
 p(f"\n[BARÈME] recette à tenir : cible v3 {N.CIBLE:.2f} + avantages gardés ou non supprimables {DECOMP['non_supprimables_ou_stock']['Md']:.2f}"
-  f" + écart inexpliqué {max(U_TOT, 0):.2f} − recettes hors modèle {HORS_MD:.2f} + IR non attribué (moitié) {PRUD:.2f}"
+  f" + écart inexpliqué retenu {ECART_RETENU:.2f} (écart {U_TOT:.2f}, dont retiré {ECART_RETIRE:.2f}, décision du 17/12/2026)"
+  f" − recettes hors modèle {HORS_MD:.2f} + IR non attribué (moitié) {PRUD:.2f}"
+  f" + fuite de {100 * TAUX_FUITE_DOM:.0f} % sur l'emploi à domicile [H] {FUITE_DOM:.2f}"
   f" − financement {FIN} = {cible(FIN):.2f} ; frais : {OPTION}")
 p(f"  ajustement uniforme {100 * DFIN:+.2f} point (à recette constante, sans financement : {100 * D0:+.2f}) ; taux"
   f" {[round(100 * x, 2) for x in TT]} aux points {[round(x) for x in P0]}")
@@ -429,9 +443,13 @@ _k = R.CEHR_BAR * 1e9 / sum((w * _c[n]).sum() for n, g, f, w, pp, k in TYPES)
 CEHR_I = {n: _k * v for n, v in _c.items()}                   # CEHR due aujourd'hui sur les revenus du barème (absorbée)
 GAIN = {n: NEW[n] - SIMF[n] + FREX[n] - CEHR_I[n] for n in NEW}   # gain du nouveau système (hors niches individuelles)
 PERTE = {n: SUPP[n] + HSUP[n] for n in NEW}                  # perte des niches supprimées
-NET = {n: GAIN[n] + PERTE[n] for n in NEW}
-p(f"\n[CONTRÔLE] Σ net = {somme(NET):+.2f} Md€ (attendu : −financement {FIN} + recettes hors modèle déjà retirées"
-  f" ⇒ {-FIN:+.2f} à l'écart de calage près)")
+# écart inexpliqué retiré de la recette à tenir (17/12/2026) : avantages non recensés supposés supprimés, donc perdus par
+# les foyers, point par point (peut être négatif là où le modèle sous-estime le droit actuel)
+_PART_E = (ECART_RETIRE / U_TOT) if U_TOT else 0.0
+ECART = {n: _PART_E * UNEX[n] for n in NEW}
+NET = {n: GAIN[n] + PERTE[n] + ECART[n] for n in NEW}
+p(f"\n[CONTRÔLE] Σ net = {somme(NET):+.2f} Md€ (attendu : −financement du barème {-FIN:+.2f} + fuite emploi à domicile"
+  f" {FUITE_DOM:.2f} = {-FIN + FUITE_DOM:+.2f}) ; dont écart inexpliqué imputé aux foyers {somme(ECART):+.2f}")
 
 
 def cat_moy(filtre, d):
@@ -454,21 +472,23 @@ CATS = {"Tous les foyers": lambda n, g, f, k: True, "Actifs": lambda n, g, f, k:
 MOY = {}
 for c, flt in CATS.items():
     gnew, nb = cat_moy(flt, GAIN)
-    MOY[c] = dict(foyers_M=nb, gain_systeme=gnew, perte_niches=cat_moy(flt, PERTE)[0], net=cat_moy(flt, NET)[0])
+    MOY[c] = dict(foyers_M=nb, gain_systeme=gnew, perte_niches=cat_moy(flt, PERTE)[0],
+                  ecart_inexplique=cat_moy(flt, ECART)[0], net=cat_moy(flt, NET)[0])
 DECS = []
 for dcl in range(10):
     flt = lambda n, g, f, k, dcl=dcl: True  # noqa: E731
     num = {x: sum((w * d[n] * (M.DEC == dcl)).sum() for n, g, f, w, pp, k in TYPES) for x, d in
-           (("gain", GAIN), ("perte", PERTE), ("net", NET))}
+           (("gain", GAIN), ("perte", PERTE), ("ecart", ECART), ("net", NET))}
     den = sum((w * (M.DEC == dcl)).sum() for n, g, f, w, pp, k in TYPES)
     act = sum((w * (M.DEC == dcl)).sum() for n, g, f, w, pp, k in TYPES if g == "A") / den
-    DECS.append(dict(decile=dcl + 1, gain_systeme=num["gain"] / den, perte_niches=num["perte"] / den, net=num["net"] / den,
-                     part_actifs=act))
-p("\n[MOYENNES] € par foyer et par an : gain du nouveau système (− = baisse) / perte des niches (+) / net")
+    DECS.append(dict(decile=dcl + 1, gain_systeme=num["gain"] / den, perte_niches=num["perte"] / den,
+                     ecart_inexplique=num["ecart"] / den, net=num["net"] / den, part_actifs=act))
+p("\n[MOYENNES] € par foyer et par an : gain du nouveau système (− = baisse) / perte des niches (+) / écart inexpliqué"
+  " retiré (avantages non recensés) / net")
 for c, v in MOY.items():
-    p(f"  {c:46s} {v['foyers_M']:5.1f} M : {v['gain_systeme']:+7.0f} / {v['perte_niches']:+6.0f} / {v['net']:+7.0f}")
+    p(f"  {c:46s} {v['foyers_M']:5.1f} M : {v['gain_systeme']:+7.0f} / {v['perte_niches']:+6.0f} / {v['ecart_inexplique']:+6.0f} / {v['net']:+7.0f}")
 for v in DECS:
-    p(f"  D{v['decile']:<2d} (actifs {100 * v['part_actifs']:.0f} %) : {v['gain_systeme']:+7.0f} / {v['perte_niches']:+6.0f} / {v['net']:+7.0f}")
+    p(f"  D{v['decile']:<2d} (actifs {100 * v['part_actifs']:.0f} %) : {v['gain_systeme']:+7.0f} / {v['perte_niches']:+6.0f} / {v['ecart_inexplique']:+6.0f} / {v['net']:+7.0f}")
 
 # sous-groupes : bénéficiaires d'un dispositif, par décile (montant conditionnel = coût de la cellule / bénéficiaires)
 BENEF = {"emploi_domicile": D4.FICHES["emploi_domicile"]["benef"], "garde": D4.FICHES["garde"]["benef"],
@@ -512,13 +532,21 @@ p("\n[EFFICACITÉ] gain d'efficacité statique lié à la modification des incit
 grid = np.array(V3["taux"]["z"])
 TAUX = dict(z=list(grid), auj_tm=V3["taux"]["auj_tm"], auj_ta=V3["taux"]["auj_ta"], final_tm=list(100 * S[0](grid)),
             final_ta=list(100 * S[1](grid) / grid), v3_tm=V3["taux"]["final_tm"], v3_ta=V3["taux"]["final_ta"])
+# salarié : forfait de 500 € pour frais professionnels compris (même règle que ircsg4_cas.ded) ; figures g1 et g2
+# (décision du 17/12/2026). final_tm et final_ta restent le barème nu (revenu après cotisations, sans forfait).
+FORFAIT_SAL = 500.0
+_zf = np.where(grid > FORFAIT_SAL, grid - FORFAIT_SAL, grid)
+TAUX["final_tm_forfait"] = list(100 * S[0](_zf))
+TAUX["final_ta_forfait"] = list(100 * S[1](_zf) / grid)
+TAUX["forfait_salarie"] = FORFAIT_SAL
 ta_a, ta_n = np.array(TAUX["auj_ta"]), np.array(TAUX["final_ta"])
 for zz in (19176.0, 38353.0, 60e3, 100e3, 200e3, 400e3):
     i = int(np.argmin(np.abs(grid - zz)))
     p(f"  z {zz:8,.0f} : taux moyen {ta_a[i]:5.1f} → {ta_n[i]:5.1f} % ; marginal {TAUX['auj_tm'][i]:5.1f} → {TAUX['final_tm'][i]:5.1f} %")
 i1, i2 = int(np.argmin(np.abs(grid - 19176))), int(np.argmin(np.abs(grid - 200e3)))
 PROGR = dict(ecart_ta_smic_200k_auj=float(ta_a[i2] - ta_a[i1]), ecart_ta_smic_200k_nouveau=float(ta_n[i2] - ta_n[i1]),
-             tm_max_nouveau=float(max(TAUX["final_tm"])))
+             tm_max_nouveau=float(max(TAUX["final_tm"])),
+             ecart_ta_smic_200k_nouveau_forfait=float(TAUX["final_ta_forfait"][i2] - TAUX["final_ta_forfait"][i1]))
 p(f"  progressivité (taux moyen 200 k€ − Smic) : {PROGR['ecart_ta_smic_200k_auj']:.1f} → {PROGR['ecart_ta_smic_200k_nouveau']:.1f}"
   f" points ; taux marginal maximal {PROGR['tm_max_nouveau']:.1f} %")
 
@@ -544,6 +572,8 @@ SRC = dict(
     quotient_familial_vers_franchise=CASC["qf"]["Md"] + CASC["franchise"]["Md"],
     cehr_absorbee=-R.CEHR_BAR,
 )
+SRC["ecart_inexplique_retire"] = ECART_RETIRE          # avantages non recensés supposés supprimés (17/12/2026)
+SRC["fuite_emploi_domicile"] = -FUITE_DOM              # [H] 10 % de la recette du crédit emploi à domicile (17/12/2026)
 SRC["financement_externe"] = FIN_TOT
 SRC["aspa_nette"] = -ASPA_C["central"]
 SRC["bareme"] = -sum(SRC.values())                # baisse des taux financée (solde = 0)
@@ -555,7 +585,7 @@ p(f"  (barème brut {CASC['bareme']['Md']:+.1f} ; correction des avantages gard�
 # ================================================================== 7. trajectoire 2027-2040
 RECETTE_DISP = {r["cle"]: r for r in D4.tableau()}
 ann = {}
-NETX0 = {n: NEW0[n] - SIMF[n] + FREX[n] + PERTE[n] for n in NEW0}   # net hors CEHR, sans financement
+NETX0 = {n: NEW0[n] - SIMF[n] + FREX[n] + PERTE[n] + ECART[n] for n in NEW0}   # net hors CEHR, sans financement
 NETX1 = {n: NET[n] + CEHR_I[n] for n in NEW}
 g0 = dict(actifs=somme(NETX0, lambda n, g, f, k: g == "A"), retraites=somme(NETX0, lambda n, g, f, k: g == "R"))
 g1 = dict(actifs=somme(NETX1, lambda n, g, f, k: g == "A"), retraites=somme(NETX1, lambda n, g, f, k: g == "R"))
@@ -578,6 +608,7 @@ for i, an in enumerate(range(2027, 2041)):
                ircsg_actifs=lam * ((1 - kf) * g0["actifs"] + kf * g1["actifs"]),
                ircsg_retraites=lam * ((1 - kf) * g0["retraites"] + kf * g1["retraites"]),
                ircsg_cehr_bareme_absorbee=-lam * R.CEHR_BAR, aspa_nette_depense=-asp,
+               fuite_emploi_domicile=-lam * FUITE_DOM,
                extinction_progressive_niches=-lam * manque, ajustement_bareme_transitoire=lam * manque)
     row["ircsg_ecart_calage"] = -f - sum(v for kk, v in row.items() if kk not in ("lambda_fusion", "financement_externe_recu"))
     row["ircsg_total"] = sum(v for kk, v in row.items() if kk not in ("lambda_fusion", "financement_externe_recu"))
@@ -594,7 +625,8 @@ p("\n[TRAJECTOIRE] total (= −financement) ; recette des niches supprimées ; m
 
 # ================================================================== 8. sorties
 J.update(
-    version="v4 final, 7,0 Md€ (19/11/2026)",
+    version="v4 final, décisions du 17/12/2026 (écart inexpliqué retiré, fuite emploi à domicile [H], salaires"
+            " étrangers imposables réintégrés)",
     sources=dict(cpo="CPO, L'impôt sur le revenu, ses réductions et crédits d'impôt depuis 2017, septembre 2026 (vie-publique.fr/files/rapport/pdf/304837.pdf)",
                  dgfip="DGFiP Statistiques n° 41, novembre 2025 (impots.gouv.fr, classeur dgfip_stat_41.xlsx)",
                  vm="Voies et moyens, t. II, PLF 2026, coût 2025 (copie assemblee-nationale.fr)"),
@@ -613,7 +645,11 @@ J.update(
         residu_v3_Md=DECOMP["residu"]["Md"]),
     decomposition_residu=DECOMP, niches_reparties=PAR_DISP,
     recette_a_tenir=dict(cible_v3=N.CIBLE, gardes_non_supprimables=DECOMP["non_supprimables_ou_stock"]["Md"],
-                         ecart_inexplique=U_TOT, ecart_retenu=max(U_TOT, 0.0), recettes_hors_modele=HORS_MD,
+                         ecart_inexplique=U_TOT, ecart_retenu=ECART_RETENU, ecart_retire=ECART_RETIRE,
+                         part_ecart_retiree=PART_ECART_RETIREE,
+                         fuite_emploi_domicile=dict(taux=TAUX_FUITE_DOM, cout_vm_2025_Md=VM["emploi_domicile"], Md=FUITE_DOM,
+                                                    statut="[H] hypothèse des auteurs, sans source (décision du 17/12/2026)"),
+                         salaires_etrangers_imposables_bareme_Md=M.m.ETR_BAREME_MD, recettes_hors_modele=HORS_MD,
                          ir_non_attribue_prudence=PRUD, financement=FIN, cible_finale=cible(FIN), cible_sans_financement=cible(0.0)),
     frais=dict(options=FRAIS, recommandee=OPTION),
     final=dict(description="Version finale « bas et milieu » : financement externe de 7,0 Md€ en croisière (paliers"

@@ -20,8 +20,98 @@
    "bati": 0.0
   }
  },
- "dmto_demi": 8.07478122150153,
- "dmto_total": 16.14956244300306,
+ "dmto_demi": 9.412101077442644,
+ "dmto_total": 18.82420215488529,
+ "dmto_ventes_2025": 16.14956244300306,
+ "dmto_cycle": {
+  "periode": [
+   2016,
+   2025
+  ],
+  "moyenne_pct_pib": 0.6653330232607038,
+  "ratio_2025_taux_permanent_pct": 0.5707990764300321,
+  "coefficient": 1.165616853169978,
+  "ratios_pct_pib": {
+   "1995": 0.32682553326937236,
+   "1996": 0.294500820315762,
+   "1997": 0.3542488681154601,
+   "1998": 0.3976724797861658,
+   "1999": 0.3803897507647935,
+   "2000": 0.36294110696901893,
+   "2001": 0.3507680591794799,
+   "2002": 0.37343258420416914,
+   "2003": 0.39918319081252396,
+   "2004": 0.4443114078192086,
+   "2005": 0.4880117604080752,
+   "2006": 0.5345551902773794,
+   "2007": 0.5408497952113868,
+   "2008": 0.4923116320067787,
+   "2009": 0.3781820420921107,
+   "2010": 0.48760690416908664,
+   "2011": 0.5390512988100622,
+   "2012": 0.5125254113814928,
+   "2013": 0.4613385164981341,
+   "2014": 0.4833467990996656,
+   "2015": 0.5415186397611412,
+   "2016": 0.5767940342120903,
+   "2017": 0.6500033490706929,
+   "2018": 0.6672857361931674,
+   "2019": 0.7109181669913924,
+   "2020": 0.7292056054408013,
+   "2021": 0.8375655171641125,
+   "2022": 0.8140551165615397,
+   "2023": 0.5944612556365485,
+   "2024": 0.50224237490666,
+   "2025": 0.5903600798634356
+  },
+  "variantes": {
+   "2016-2025": {
+    "periode": [
+     2016,
+     2025
+    ],
+    "moyenne_pct_pib": 0.6653330232607038,
+    "ratio_2025_taux_permanent_pct": 0.5707990764300321,
+    "coefficient": 1.165616853169978
+   },
+   "2015-2025": {
+    "periode": [
+     2015,
+     2025
+    ],
+    "moyenne_pct_pib": 0.654077170215289,
+    "ratio_2025_taux_permanent_pct": 0.5707990764300321,
+    "coefficient": 1.1458973870562403
+   },
+   "2021-2025": {
+    "periode": [
+     2021,
+     2025
+    ],
+    "moyenne_pct_pib": 0.6638246681397786,
+    "ratio_2025_taux_permanent_pct": 0.5707990764300321,
+    "coefficient": 1.1629743206516021
+   },
+   "2000-2025": {
+    "periode": [
+     2000,
+     2025
+    ],
+    "moyenne_pct_pib": 0.540125560434875,
+    "ratio_2025_taux_permanent_pct": 0.5707990764300321,
+    "coefficient": 0.9462621485181799
+   },
+   "1995-2025": {
+    "periode": [
+     1995,
+     2025
+    ],
+    "moyenne_pct_pib": 0.509577484630913,
+    "ratio_2025_taux_permanent_pct": 0.5707990764300321,
+    "coefficient": 0.8927440594648131
+   }
+  }
+ },
  "assiette": {
   "sol": 6655.874000000001,
   "nus": 564.8900000000003,
@@ -47,582 +137,582 @@
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.938,
+    "calendrier_ventes": -1.093,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.938
+    "net": -1.093
    },
    "2028": {
     "taxe_fonciere_nouvelle": 9.51,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.368,
     "deductibilite_is_ir": -0.0,
-    "net": 3.759
+    "net": 2.867
    },
    "2029": {
     "taxe_fonciere_nouvelle": 19.02,
-    "dmto": -10.766,
+    "dmto": -12.549,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.712,
     "deductibilite_is_ir": -0.799,
-    "net": 6.743
+    "net": 4.96
    },
    "2030": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -1.033,
     "deductibilite_is_ir": -1.597,
-    "net": 9.751
+    "net": 7.076
    },
    "2031": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.964,
     "deductibilite_is_ir": -2.396,
-    "net": 9.021
+    "net": 6.346
    },
    "2032": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.899,
     "deductibilite_is_ir": -2.396,
-    "net": 9.085
+    "net": 6.411
    },
    "2033": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.839,
     "deductibilite_is_ir": -2.396,
-    "net": 9.145
+    "net": 6.471
    },
    "2034": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.784,
     "deductibilite_is_ir": -2.396,
-    "net": 9.201
+    "net": 6.527
    },
    "2035": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.731,
     "deductibilite_is_ir": -2.396,
-    "net": 9.253
+    "net": 6.579
    },
    "2036": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.683,
     "deductibilite_is_ir": -2.396,
-    "net": 9.302
+    "net": 6.628
    },
    "2037": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.637,
     "deductibilite_is_ir": -2.396,
-    "net": 9.348
+    "net": 6.673
    },
    "2038": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.595,
     "deductibilite_is_ir": -2.396,
-    "net": 9.39
+    "net": 6.715
    },
    "2039": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.555,
     "deductibilite_is_ir": -2.396,
-    "net": 9.43
+    "net": 6.755
    },
    "2040": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.518,
     "deductibilite_is_ir": -2.396,
-    "net": 9.467
+    "net": 6.792
    },
    "2041": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.483,
     "deductibilite_is_ir": -2.396,
-    "net": 9.501
+    "net": 6.827
    },
    "2042": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.451,
     "deductibilite_is_ir": -2.396,
-    "net": 9.534
+    "net": 6.859
    },
    "2043": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.421,
     "deductibilite_is_ir": -2.396,
-    "net": 9.564
+    "net": 6.889
    },
    "2044": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.393,
     "deductibilite_is_ir": -2.396,
-    "net": 9.592
+    "net": 6.917
    },
    "2045": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.367,
     "deductibilite_is_ir": -2.396,
-    "net": 9.618
+    "net": 6.943
    },
    "2046": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.342,
     "deductibilite_is_ir": -2.396,
-    "net": 9.642
+    "net": 6.968
    },
    "2047": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.32,
     "deductibilite_is_ir": -2.396,
-    "net": 9.665
+    "net": 6.991
    },
    "2048": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.298,
     "deductibilite_is_ir": -2.396,
-    "net": 9.686
+    "net": 7.012
    },
    "2049": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.278,
     "deductibilite_is_ir": -2.396,
-    "net": 9.706
+    "net": 7.032
    },
    "2050": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.26,
     "deductibilite_is_ir": -2.396,
-    "net": 9.725
+    "net": 7.05
    }
   },
   "B": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.281,
+    "calendrier_ventes": -0.328,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.281
+    "net": -0.328
    },
    "2028": {
     "taxe_fonciere_nouvelle": 2.853,
-    "dmto": -1.615,
+    "dmto": -1.882,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.11,
     "deductibilite_is_ir": -0.0,
-    "net": 1.128
+    "net": 0.86
    },
    "2029": {
     "taxe_fonciere_nouvelle": 5.706,
-    "dmto": -3.23,
+    "dmto": -3.765,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.214,
     "deductibilite_is_ir": -0.24,
-    "net": 2.023
+    "net": 1.488
    },
    "2030": {
     "taxe_fonciere_nouvelle": 8.559,
-    "dmto": -4.845,
+    "dmto": -5.647,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.31,
     "deductibilite_is_ir": -0.479,
-    "net": 2.925
+    "net": 2.123
    },
    "2031": {
     "taxe_fonciere_nouvelle": 11.412,
-    "dmto": -6.46,
+    "dmto": -7.53,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.4,
     "deductibilite_is_ir": -0.719,
-    "net": 3.834
+    "net": 2.764
    },
    "2032": {
     "taxe_fonciere_nouvelle": 14.265,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.483,
     "deductibilite_is_ir": -0.958,
-    "net": 4.749
+    "net": 3.411
    },
    "2033": {
     "taxe_fonciere_nouvelle": 17.118,
-    "dmto": -9.69,
+    "dmto": -11.295,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.562,
     "deductibilite_is_ir": -1.198,
-    "net": 5.669
+    "net": 4.064
    },
    "2034": {
     "taxe_fonciere_nouvelle": 19.971,
-    "dmto": -11.305,
+    "dmto": -13.177,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.635,
     "deductibilite_is_ir": -1.437,
-    "net": 6.594
+    "net": 4.722
    },
    "2035": {
     "taxe_fonciere_nouvelle": 22.824,
-    "dmto": -12.92,
+    "dmto": -15.059,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.703,
     "deductibilite_is_ir": -1.677,
-    "net": 7.525
+    "net": 5.385
    },
    "2036": {
     "taxe_fonciere_nouvelle": 25.677,
-    "dmto": -14.535,
+    "dmto": -16.942,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.766,
     "deductibilite_is_ir": -1.917,
-    "net": 8.459
+    "net": 6.052
    },
    "2037": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.826,
     "deductibilite_is_ir": -2.156,
-    "net": 9.399
+    "net": 6.724
    },
    "2038": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.771,
     "deductibilite_is_ir": -2.396,
-    "net": 9.214
+    "net": 6.539
    },
    "2039": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.719,
     "deductibilite_is_ir": -2.396,
-    "net": 9.265
+    "net": 6.591
    },
    "2040": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.671,
     "deductibilite_is_ir": -2.396,
-    "net": 9.313
+    "net": 6.639
    },
    "2041": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.627,
     "deductibilite_is_ir": -2.396,
-    "net": 9.358
+    "net": 6.683
    },
    "2042": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.585,
     "deductibilite_is_ir": -2.396,
-    "net": 9.4
+    "net": 6.725
    },
    "2043": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.546,
     "deductibilite_is_ir": -2.396,
-    "net": 9.439
+    "net": 6.764
    },
    "2044": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.509,
     "deductibilite_is_ir": -2.396,
-    "net": 9.475
+    "net": 6.801
    },
    "2045": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.475,
     "deductibilite_is_ir": -2.396,
-    "net": 9.509
+    "net": 6.835
    },
    "2046": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.444,
     "deductibilite_is_ir": -2.396,
-    "net": 9.541
+    "net": 6.866
    },
    "2047": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.414,
     "deductibilite_is_ir": -2.396,
-    "net": 9.57
+    "net": 6.896
    },
    "2048": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.387,
     "deductibilite_is_ir": -2.396,
-    "net": 9.598
+    "net": 6.923
    },
    "2049": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.361,
     "deductibilite_is_ir": -2.396,
-    "net": 9.624
+    "net": 6.949
    },
    "2050": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.337,
     "deductibilite_is_ir": -2.396,
-    "net": 9.648
+    "net": 6.973
    }
   },
   "C": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.141,
+    "calendrier_ventes": -0.164,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.141
+    "net": -0.164
    },
    "2028": {
     "taxe_fonciere_nouvelle": 1.427,
-    "dmto": -0.807,
+    "dmto": -0.941,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.055,
     "deductibilite_is_ir": -0.0,
-    "net": 0.564
+    "net": 0.43
    },
    "2029": {
     "taxe_fonciere_nouvelle": 2.853,
-    "dmto": -1.615,
+    "dmto": -1.882,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.107,
     "deductibilite_is_ir": -0.12,
-    "net": 1.011
+    "net": 0.744
    },
    "2030": {
     "taxe_fonciere_nouvelle": 4.279,
-    "dmto": -2.422,
+    "dmto": -2.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.155,
     "deductibilite_is_ir": -0.24,
-    "net": 1.463
+    "net": 1.061
    },
    "2031": {
     "taxe_fonciere_nouvelle": 5.706,
-    "dmto": -3.23,
+    "dmto": -3.765,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.2,
     "deductibilite_is_ir": -0.359,
-    "net": 1.917
+    "net": 1.382
    },
    "2032": {
     "taxe_fonciere_nouvelle": 7.133,
-    "dmto": -4.037,
+    "dmto": -4.706,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.242,
     "deductibilite_is_ir": -0.479,
-    "net": 2.374
+    "net": 1.706
    },
    "2033": {
     "taxe_fonciere_nouvelle": 8.559,
-    "dmto": -4.845,
+    "dmto": -5.647,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.281,
     "deductibilite_is_ir": -0.599,
-    "net": 2.834
+    "net": 2.032
    },
    "2034": {
     "taxe_fonciere_nouvelle": 9.986,
-    "dmto": -5.652,
+    "dmto": -6.588,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.317,
     "deductibilite_is_ir": -0.719,
-    "net": 3.297
+    "net": 2.361
    },
    "2035": {
     "taxe_fonciere_nouvelle": 11.412,
-    "dmto": -6.46,
+    "dmto": -7.53,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.351,
     "deductibilite_is_ir": -0.839,
-    "net": 3.762
+    "net": 2.692
    },
    "2036": {
     "taxe_fonciere_nouvelle": 12.839,
-    "dmto": -7.267,
+    "dmto": -8.471,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.383,
     "deductibilite_is_ir": -0.958,
-    "net": 4.23
+    "net": 3.026
    },
    "2037": {
     "taxe_fonciere_nouvelle": 14.265,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.413,
     "deductibilite_is_ir": -1.078,
-    "net": 4.699
+    "net": 3.362
    },
    "2038": {
     "taxe_fonciere_nouvelle": 15.692,
-    "dmto": -8.882,
+    "dmto": -10.353,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.441,
     "deductibilite_is_ir": -1.198,
-    "net": 5.171
+    "net": 3.7
    },
    "2039": {
     "taxe_fonciere_nouvelle": 17.118,
-    "dmto": -9.69,
+    "dmto": -11.295,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.466,
     "deductibilite_is_ir": -1.318,
-    "net": 5.644
+    "net": 4.039
    },
    "2040": {
     "taxe_fonciere_nouvelle": 18.545,
-    "dmto": -10.497,
+    "dmto": -12.236,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.491,
     "deductibilite_is_ir": -1.437,
-    "net": 6.119
+    "net": 4.381
    },
    "2041": {
     "taxe_fonciere_nouvelle": 19.971,
-    "dmto": -11.305,
+    "dmto": -13.177,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.513,
     "deductibilite_is_ir": -1.557,
-    "net": 6.596
+    "net": 4.724
    },
    "2042": {
     "taxe_fonciere_nouvelle": 21.398,
-    "dmto": -12.112,
+    "dmto": -14.118,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.534,
     "deductibilite_is_ir": -1.677,
-    "net": 7.074
+    "net": 5.068
    },
    "2043": {
     "taxe_fonciere_nouvelle": 22.824,
-    "dmto": -12.92,
+    "dmto": -15.059,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.554,
     "deductibilite_is_ir": -1.797,
-    "net": 7.554
+    "net": 5.414
    },
    "2044": {
     "taxe_fonciere_nouvelle": 24.25,
-    "dmto": -13.727,
+    "dmto": -16.001,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.572,
     "deductibilite_is_ir": -1.917,
-    "net": 8.035
+    "net": 5.761
    },
    "2045": {
     "taxe_fonciere_nouvelle": 25.677,
-    "dmto": -14.535,
+    "dmto": -16.942,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.589,
     "deductibilite_is_ir": -2.036,
-    "net": 8.517
+    "net": 6.11
    },
    "2046": {
     "taxe_fonciere_nouvelle": 27.104,
-    "dmto": -15.342,
+    "dmto": -17.883,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.605,
     "deductibilite_is_ir": -2.156,
-    "net": 9.0
+    "net": 6.459
    },
    "2047": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.62,
     "deductibilite_is_ir": -2.276,
-    "net": 9.485
+    "net": 6.81
    },
    "2048": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.579,
     "deductibilite_is_ir": -2.396,
-    "net": 9.406
+    "net": 6.731
    },
    "2049": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.54,
     "deductibilite_is_ir": -2.396,
-    "net": 9.445
+    "net": 6.77
    },
    "2050": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.504,
     "deductibilite_is_ir": -2.396,
-    "net": 9.481
+    "net": 6.806
    }
   }
  },
@@ -631,2522 +721,2522 @@
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 3.0,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.127,
     "deductibilite_is_ir": -0.0,
-    "net": 0.182
+    "net": -0.264
    },
    "2029": {
     "taxe_fonciere_nouvelle": 6.0,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.245,
     "deductibilite_is_ir": -0.237,
-    "net": 0.135
+    "net": -0.757
    },
    "2030": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.355,
     "deductibilite_is_ir": -0.475,
-    "net": 0.33
+    "net": -0.968
    },
    "2031": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.331,
     "deductibilite_is_ir": -0.712,
-    "net": -0.118
+    "net": -1.455
    },
    "2032": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.309,
     "deductibilite_is_ir": -0.712,
-    "net": -0.096
+    "net": -1.433
    },
    "2033": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.288,
     "deductibilite_is_ir": -0.712,
-    "net": -0.075
+    "net": -1.412
    },
    "2034": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.269,
     "deductibilite_is_ir": -0.712,
-    "net": -0.056
+    "net": -1.393
    },
    "2035": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.251,
     "deductibilite_is_ir": -0.712,
-    "net": -0.038
+    "net": -1.375
    },
    "2036": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.235,
     "deductibilite_is_ir": -0.712,
-    "net": -0.021
+    "net": -1.358
    },
    "2037": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.219,
     "deductibilite_is_ir": -0.712,
-    "net": -0.005
+    "net": -1.343
    },
    "2038": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.204,
     "deductibilite_is_ir": -0.712,
-    "net": 0.009
+    "net": -1.328
    },
    "2039": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.191,
     "deductibilite_is_ir": -0.712,
-    "net": 0.023
+    "net": -1.315
    },
    "2040": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.178,
     "deductibilite_is_ir": -0.712,
-    "net": 0.035
+    "net": -1.302
    },
    "2041": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.166,
     "deductibilite_is_ir": -0.712,
-    "net": 0.047
+    "net": -1.29
    },
    "2042": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.155,
     "deductibilite_is_ir": -0.712,
-    "net": 0.058
+    "net": -1.279
    },
    "2043": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.145,
     "deductibilite_is_ir": -0.712,
-    "net": 0.069
+    "net": -1.269
    },
    "2044": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.135,
     "deductibilite_is_ir": -0.712,
-    "net": 0.078
+    "net": -1.259
    },
    "2045": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.126,
     "deductibilite_is_ir": -0.712,
-    "net": 0.087
+    "net": -1.25
    },
    "2046": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.118,
     "deductibilite_is_ir": -0.712,
-    "net": 0.096
+    "net": -1.241
    },
    "2047": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.11,
     "deductibilite_is_ir": -0.712,
-    "net": 0.104
+    "net": -1.234
    },
    "2048": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.102,
     "deductibilite_is_ir": -0.712,
-    "net": 0.111
+    "net": -1.226
    },
    "2049": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.096,
     "deductibilite_is_ir": -0.712,
-    "net": 0.118
+    "net": -1.22
    },
    "2050": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.089,
     "deductibilite_is_ir": -0.712,
-    "net": 0.124
+    "net": -1.213
    }
   },
   "A_E10": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 3.333,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.14,
     "deductibilite_is_ir": -0.0,
-    "net": 0.502
+    "net": 0.056
    },
    "2029": {
     "taxe_fonciere_nouvelle": 6.667,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.27,
     "deductibilite_is_ir": -0.264,
-    "net": 0.75
+    "net": -0.142
    },
    "2030": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.392,
     "deductibilite_is_ir": -0.527,
-    "net": 1.241
+    "net": -0.058
    },
    "2031": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.366,
     "deductibilite_is_ir": -0.791,
-    "net": 0.769
+    "net": -0.569
    },
    "2032": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.341,
     "deductibilite_is_ir": -0.791,
-    "net": 0.793
+    "net": -0.544
    },
    "2033": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.318,
     "deductibilite_is_ir": -0.791,
-    "net": 0.816
+    "net": -0.521
    },
    "2034": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.297,
     "deductibilite_is_ir": -0.791,
-    "net": 0.837
+    "net": -0.5
    },
    "2035": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.277,
     "deductibilite_is_ir": -0.791,
-    "net": 0.857
+    "net": -0.48
    },
    "2036": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.259,
     "deductibilite_is_ir": -0.791,
-    "net": 0.875
+    "net": -0.462
    },
    "2037": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.242,
     "deductibilite_is_ir": -0.791,
-    "net": 0.893
+    "net": -0.445
    },
    "2038": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.226,
     "deductibilite_is_ir": -0.791,
-    "net": 0.909
+    "net": -0.428
    },
    "2039": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.211,
     "deductibilite_is_ir": -0.791,
-    "net": 0.924
+    "net": -0.413
    },
    "2040": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.196,
     "deductibilite_is_ir": -0.791,
-    "net": 0.938
+    "net": -0.399
    },
    "2041": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.183,
     "deductibilite_is_ir": -0.791,
-    "net": 0.951
+    "net": -0.386
    },
    "2042": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.171,
     "deductibilite_is_ir": -0.791,
-    "net": 0.963
+    "net": -0.374
    },
    "2043": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.16,
     "deductibilite_is_ir": -0.791,
-    "net": 0.975
+    "net": -0.363
    },
    "2044": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.149,
     "deductibilite_is_ir": -0.791,
-    "net": 0.985
+    "net": -0.352
    },
    "2045": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.139,
     "deductibilite_is_ir": -0.791,
-    "net": 0.995
+    "net": -0.342
    },
    "2046": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.13,
     "deductibilite_is_ir": -0.791,
-    "net": 1.005
+    "net": -0.333
    },
    "2047": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.121,
     "deductibilite_is_ir": -0.791,
-    "net": 1.013
+    "net": -0.324
    },
    "2048": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.113,
     "deductibilite_is_ir": -0.791,
-    "net": 1.021
+    "net": -0.316
    },
    "2049": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.106,
     "deductibilite_is_ir": -0.791,
-    "net": 1.029
+    "net": -0.309
    },
    "2050": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.099,
     "deductibilite_is_ir": -0.791,
-    "net": 1.036
+    "net": -0.301
    }
   },
   "A_E12": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 4.0,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.166,
     "deductibilite_is_ir": -0.0,
-    "net": 1.142
+    "net": 0.696
    },
    "2029": {
     "taxe_fonciere_nouvelle": 8.0,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.321,
     "deductibilite_is_ir": -0.316,
-    "net": 1.979
+    "net": 1.088
    },
    "2030": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.466,
     "deductibilite_is_ir": -0.633,
-    "net": 3.061
+    "net": 1.763
    },
    "2031": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.435,
     "deductibilite_is_ir": -0.949,
-    "net": 2.541
+    "net": 1.204
    },
    "2032": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.406,
     "deductibilite_is_ir": -0.949,
-    "net": 2.57
+    "net": 1.233
    },
    "2033": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.379,
     "deductibilite_is_ir": -0.949,
-    "net": 2.597
+    "net": 1.26
    },
    "2034": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.354,
     "deductibilite_is_ir": -0.949,
-    "net": 2.623
+    "net": 1.285
    },
    "2035": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.33,
     "deductibilite_is_ir": -0.949,
-    "net": 2.646
+    "net": 1.309
    },
    "2036": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.308,
     "deductibilite_is_ir": -0.949,
-    "net": 2.668
+    "net": 1.331
    },
    "2037": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.287,
     "deductibilite_is_ir": -0.949,
-    "net": 2.689
+    "net": 1.351
    },
    "2038": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.268,
     "deductibilite_is_ir": -0.949,
-    "net": 2.708
+    "net": 1.371
    },
    "2039": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.25,
     "deductibilite_is_ir": -0.949,
-    "net": 2.726
+    "net": 1.388
    },
    "2040": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.234,
     "deductibilite_is_ir": -0.949,
-    "net": 2.742
+    "net": 1.405
    },
    "2041": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.218,
     "deductibilite_is_ir": -0.949,
-    "net": 2.758
+    "net": 1.421
    },
    "2042": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.204,
     "deductibilite_is_ir": -0.949,
-    "net": 2.773
+    "net": 1.435
    },
    "2043": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.19,
     "deductibilite_is_ir": -0.949,
-    "net": 2.786
+    "net": 1.449
    },
    "2044": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.177,
     "deductibilite_is_ir": -0.949,
-    "net": 2.799
+    "net": 1.462
    },
    "2045": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.166,
     "deductibilite_is_ir": -0.949,
-    "net": 2.811
+    "net": 1.473
    },
    "2046": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.155,
     "deductibilite_is_ir": -0.949,
-    "net": 2.822
+    "net": 1.484
    },
    "2047": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.144,
     "deductibilite_is_ir": -0.949,
-    "net": 2.832
+    "net": 1.495
    },
    "2048": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.135,
     "deductibilite_is_ir": -0.949,
-    "net": 2.842
+    "net": 1.504
    },
    "2049": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.126,
     "deductibilite_is_ir": -0.949,
-    "net": 2.851
+    "net": 1.513
    },
    "2050": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.117,
     "deductibilite_is_ir": -0.949,
-    "net": 2.859
+    "net": 1.522
    }
   },
   "A_E15": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 5.0,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.206,
     "deductibilite_is_ir": -0.0,
-    "net": 2.102
+    "net": 1.656
    },
    "2029": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.399,
     "deductibilite_is_ir": -0.395,
-    "net": 3.823
+    "net": 2.931
    },
    "2030": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.578,
     "deductibilite_is_ir": -0.791,
-    "net": 5.791
+    "net": 4.492
    },
    "2031": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.54,
     "deductibilite_is_ir": -1.186,
-    "net": 5.199
+    "net": 3.862
    },
    "2032": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.504,
     "deductibilite_is_ir": -1.186,
-    "net": 5.235
+    "net": 3.898
    },
    "2033": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.47,
     "deductibilite_is_ir": -1.186,
-    "net": 5.269
+    "net": 3.931
    },
    "2034": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.439,
     "deductibilite_is_ir": -1.186,
-    "net": 5.3
+    "net": 3.963
    },
    "2035": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.41,
     "deductibilite_is_ir": -1.186,
-    "net": 5.329
+    "net": 3.992
    },
    "2036": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.382,
     "deductibilite_is_ir": -1.186,
-    "net": 5.357
+    "net": 4.019
    },
    "2037": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.357,
     "deductibilite_is_ir": -1.186,
-    "net": 5.382
+    "net": 4.045
    },
    "2038": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.333,
     "deductibilite_is_ir": -1.186,
-    "net": 5.406
+    "net": 4.069
    },
    "2039": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.311,
     "deductibilite_is_ir": -1.186,
-    "net": 5.428
+    "net": 4.091
    },
    "2040": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.29,
     "deductibilite_is_ir": -1.186,
-    "net": 5.449
+    "net": 4.112
    },
    "2041": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.271,
     "deductibilite_is_ir": -1.186,
-    "net": 5.468
+    "net": 4.131
    },
    "2042": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.253,
     "deductibilite_is_ir": -1.186,
-    "net": 5.486
+    "net": 4.149
    },
    "2043": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.236,
     "deductibilite_is_ir": -1.186,
-    "net": 5.503
+    "net": 4.166
    },
    "2044": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.22,
     "deductibilite_is_ir": -1.186,
-    "net": 5.519
+    "net": 4.182
    },
    "2045": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.205,
     "deductibilite_is_ir": -1.186,
-    "net": 5.534
+    "net": 4.196
    },
    "2046": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.192,
     "deductibilite_is_ir": -1.186,
-    "net": 5.547
+    "net": 4.21
    },
    "2047": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.179,
     "deductibilite_is_ir": -1.186,
-    "net": 5.56
+    "net": 4.223
    },
    "2048": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.167,
     "deductibilite_is_ir": -1.186,
-    "net": 5.572
+    "net": 4.235
    },
    "2049": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.156,
     "deductibilite_is_ir": -1.186,
-    "net": 5.583
+    "net": 4.246
    },
    "2050": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.146,
     "deductibilite_is_ir": -1.186,
-    "net": 5.593
+    "net": 4.256
    }
   },
   "A_E18": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 6.0,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.247,
     "deductibilite_is_ir": -0.0,
-    "net": 3.062
+    "net": 2.616
    },
    "2029": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.477,
     "deductibilite_is_ir": -0.475,
-    "net": 5.666
+    "net": 4.774
    },
    "2030": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.691,
     "deductibilite_is_ir": -0.949,
-    "net": 8.519
+    "net": 7.221
    },
    "2031": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.645,
     "deductibilite_is_ir": -1.424,
-    "net": 7.856
+    "net": 6.519
    },
    "2032": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.602,
     "deductibilite_is_ir": -1.424,
-    "net": 7.899
+    "net": 6.562
    },
    "2033": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.562,
     "deductibilite_is_ir": -1.424,
-    "net": 7.94
+    "net": 6.602
    },
    "2034": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.525,
     "deductibilite_is_ir": -1.424,
-    "net": 7.977
+    "net": 6.64
    },
    "2035": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.49,
     "deductibilite_is_ir": -1.424,
-    "net": 8.012
+    "net": 6.675
    },
    "2036": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.457,
     "deductibilite_is_ir": -1.424,
-    "net": 8.045
+    "net": 6.707
    },
    "2037": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.427,
     "deductibilite_is_ir": -1.424,
-    "net": 8.075
+    "net": 6.738
    },
    "2038": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.398,
     "deductibilite_is_ir": -1.424,
-    "net": 8.104
+    "net": 6.766
    },
    "2039": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.372,
     "deductibilite_is_ir": -1.424,
-    "net": 8.13
+    "net": 6.793
    },
    "2040": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.347,
     "deductibilite_is_ir": -1.424,
-    "net": 8.155
+    "net": 6.818
    },
    "2041": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.324,
     "deductibilite_is_ir": -1.424,
-    "net": 8.178
+    "net": 6.841
    },
    "2042": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.302,
     "deductibilite_is_ir": -1.424,
-    "net": 8.2
+    "net": 6.862
    },
    "2043": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.282,
     "deductibilite_is_ir": -1.424,
-    "net": 8.22
+    "net": 6.882
    },
    "2044": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.263,
     "deductibilite_is_ir": -1.424,
-    "net": 8.239
+    "net": 6.901
    },
    "2045": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.246,
     "deductibilite_is_ir": -1.424,
-    "net": 8.256
+    "net": 6.919
    },
    "2046": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.229,
     "deductibilite_is_ir": -1.424,
-    "net": 8.272
+    "net": 6.935
    },
    "2047": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.214,
     "deductibilite_is_ir": -1.424,
-    "net": 8.288
+    "net": 6.95
    },
    "2048": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.2,
     "deductibilite_is_ir": -1.424,
-    "net": 8.302
+    "net": 6.965
    },
    "2049": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.186,
     "deductibilite_is_ir": -1.424,
-    "net": 8.315
+    "net": 6.978
    },
    "2050": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.174,
     "deductibilite_is_ir": -1.424,
-    "net": 8.328
+    "net": 6.99
    }
   },
   "A_substitution": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
-    "taxe_fonciere_nouvelle": 2.69,
-    "dmto": -2.692,
+    "taxe_fonciere_nouvelle": 3.137,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.114,
+    "report_paiement": -0.132,
     "deductibilite_is_ir": -0.0,
-    "net": -0.116
+    "net": -0.133
    },
    "2029": {
-    "taxe_fonciere_nouvelle": 5.38,
-    "dmto": -5.383,
+    "taxe_fonciere_nouvelle": 6.273,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
-    "report_paiement": -0.221,
-    "deductibilite_is_ir": -0.213,
-    "net": -0.437
+    "report_paiement": -0.255,
+    "deductibilite_is_ir": -0.248,
+    "net": -0.504
    },
    "2030": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
-    "report_paiement": -0.321,
-    "deductibilite_is_ir": -0.425,
-    "net": -0.516
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
+    "report_paiement": -0.37,
+    "deductibilite_is_ir": -0.496,
+    "net": -0.595
    },
    "2031": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.299,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.942
+    "report_paiement": -0.345,
+    "deductibilite_is_ir": -0.744,
+    "net": -1.092
    },
    "2032": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.279,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.922
+    "report_paiement": -0.322,
+    "deductibilite_is_ir": -0.744,
+    "net": -1.069
    },
    "2033": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.261,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.904
+    "report_paiement": -0.301,
+    "deductibilite_is_ir": -0.744,
+    "net": -1.047
    },
    "2034": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.243,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.886
+    "report_paiement": -0.281,
+    "deductibilite_is_ir": -0.744,
+    "net": -1.027
    },
    "2035": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.227,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.87
+    "report_paiement": -0.262,
+    "deductibilite_is_ir": -0.744,
+    "net": -1.008
    },
    "2036": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.212,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.855
+    "report_paiement": -0.245,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.991
    },
    "2037": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.198,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.841
+    "report_paiement": -0.228,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.974
    },
    "2038": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.185,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.828
+    "report_paiement": -0.213,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.959
    },
    "2039": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.172,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.815
+    "report_paiement": -0.199,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.945
    },
    "2040": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.161,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.804
+    "report_paiement": -0.186,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.932
    },
    "2041": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.15,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.793
+    "report_paiement": -0.173,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.919
    },
    "2042": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.14,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.783
+    "report_paiement": -0.162,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.908
    },
    "2043": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.131,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.774
+    "report_paiement": -0.151,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.897
    },
    "2044": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.122,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.765
+    "report_paiement": -0.141,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.887
    },
    "2045": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.114,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.757
+    "report_paiement": -0.131,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.878
    },
    "2046": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.106,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.749
+    "report_paiement": -0.123,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.869
    },
    "2047": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.099,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.742
+    "report_paiement": -0.114,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.861
    },
    "2048": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.093,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.736
+    "report_paiement": -0.107,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.853
    },
    "2049": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.086,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.729
+    "report_paiement": -0.1,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.846
    },
    "2050": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.081,
-    "deductibilite_is_ir": -0.638,
-    "net": -0.724
+    "report_paiement": -0.093,
+    "deductibilite_is_ir": -0.744,
+    "net": -0.839
    }
   },
   "B_E9": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 3.0,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.121,
     "deductibilite_is_ir": -0.0,
-    "net": 0.187
+    "net": -0.259
    },
    "2029": {
     "taxe_fonciere_nouvelle": 6.0,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.235,
     "deductibilite_is_ir": -0.252,
-    "net": 0.13
+    "net": -0.761
    },
    "2030": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.34,
     "deductibilite_is_ir": -0.504,
-    "net": 0.315
+    "net": -0.983
    },
    "2031": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.318,
     "deductibilite_is_ir": -0.756,
-    "net": -0.148
+    "net": -1.486
    },
    "2032": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.296,
     "deductibilite_is_ir": -0.756,
-    "net": -0.127
+    "net": -1.464
    },
    "2033": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.277,
     "deductibilite_is_ir": -0.756,
-    "net": -0.107
+    "net": -1.445
    },
    "2034": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.258,
     "deductibilite_is_ir": -0.756,
-    "net": -0.089
+    "net": -1.426
    },
    "2035": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.241,
     "deductibilite_is_ir": -0.756,
-    "net": -0.072
+    "net": -1.409
    },
    "2036": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.225,
     "deductibilite_is_ir": -0.756,
-    "net": -0.056
+    "net": -1.393
    },
    "2037": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.21,
     "deductibilite_is_ir": -0.756,
-    "net": -0.041
+    "net": -1.378
    },
    "2038": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.196,
     "deductibilite_is_ir": -0.756,
-    "net": -0.027
+    "net": -1.364
    },
    "2039": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.183,
     "deductibilite_is_ir": -0.756,
-    "net": -0.013
+    "net": -1.351
    },
    "2040": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.171,
     "deductibilite_is_ir": -0.756,
-    "net": -0.001
+    "net": -1.339
    },
    "2041": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.159,
     "deductibilite_is_ir": -0.756,
-    "net": 0.01
+    "net": -1.327
    },
    "2042": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.149,
     "deductibilite_is_ir": -0.756,
-    "net": 0.021
+    "net": -1.317
    },
    "2043": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.139,
     "deductibilite_is_ir": -0.756,
-    "net": 0.031
+    "net": -1.307
    },
    "2044": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.13,
     "deductibilite_is_ir": -0.756,
-    "net": 0.04
+    "net": -1.297
    },
    "2045": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.121,
     "deductibilite_is_ir": -0.756,
-    "net": 0.049
+    "net": -1.289
    },
    "2046": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.113,
     "deductibilite_is_ir": -0.756,
-    "net": 0.057
+    "net": -1.281
    },
    "2047": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.105,
     "deductibilite_is_ir": -0.756,
-    "net": 0.064
+    "net": -1.273
    },
    "2048": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.098,
     "deductibilite_is_ir": -0.756,
-    "net": 0.071
+    "net": -1.266
    },
    "2049": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.092,
     "deductibilite_is_ir": -0.756,
-    "net": 0.078
+    "net": -1.26
    },
    "2050": {
     "taxe_fonciere_nouvelle": 9.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.086,
     "deductibilite_is_ir": -0.756,
-    "net": 0.084
+    "net": -1.253
    }
   },
   "B_E10": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 3.333,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.134,
     "deductibilite_is_ir": -0.0,
-    "net": 0.508
+    "net": 0.062
    },
    "2029": {
     "taxe_fonciere_nouvelle": 6.667,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.259,
     "deductibilite_is_ir": -0.28,
-    "net": 0.745
+    "net": -0.147
    },
    "2030": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.375,
     "deductibilite_is_ir": -0.56,
-    "net": 1.225
+    "net": -0.074
    },
    "2031": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.35,
     "deductibilite_is_ir": -0.84,
-    "net": 0.735
+    "net": -0.602
    },
    "2032": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.327,
     "deductibilite_is_ir": -0.84,
-    "net": 0.759
+    "net": -0.579
    },
    "2033": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.305,
     "deductibilite_is_ir": -0.84,
-    "net": 0.78
+    "net": -0.557
    },
    "2034": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.285,
     "deductibilite_is_ir": -0.84,
-    "net": 0.801
+    "net": -0.537
    },
    "2035": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.266,
     "deductibilite_is_ir": -0.84,
-    "net": 0.82
+    "net": -0.518
    },
    "2036": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.248,
     "deductibilite_is_ir": -0.84,
-    "net": 0.837
+    "net": -0.5
    },
    "2037": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.231,
     "deductibilite_is_ir": -0.84,
-    "net": 0.854
+    "net": -0.483
    },
    "2038": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.216,
     "deductibilite_is_ir": -0.84,
-    "net": 0.869
+    "net": -0.468
    },
    "2039": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.202,
     "deductibilite_is_ir": -0.84,
-    "net": 0.884
+    "net": -0.453
    },
    "2040": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.188,
     "deductibilite_is_ir": -0.84,
-    "net": 0.897
+    "net": -0.44
    },
    "2041": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.176,
     "deductibilite_is_ir": -0.84,
-    "net": 0.91
+    "net": -0.428
    },
    "2042": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.164,
     "deductibilite_is_ir": -0.84,
-    "net": 0.922
+    "net": -0.416
    },
    "2043": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.153,
     "deductibilite_is_ir": -0.84,
-    "net": 0.932
+    "net": -0.405
    },
    "2044": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.143,
     "deductibilite_is_ir": -0.84,
-    "net": 0.943
+    "net": -0.395
    },
    "2045": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.133,
     "deductibilite_is_ir": -0.84,
-    "net": 0.952
+    "net": -0.385
    },
    "2046": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.124,
     "deductibilite_is_ir": -0.84,
-    "net": 0.961
+    "net": -0.376
    },
    "2047": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.116,
     "deductibilite_is_ir": -0.84,
-    "net": 0.969
+    "net": -0.368
    },
    "2048": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.108,
     "deductibilite_is_ir": -0.84,
-    "net": 0.977
+    "net": -0.36
    },
    "2049": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.101,
     "deductibilite_is_ir": -0.84,
-    "net": 0.984
+    "net": -0.353
    },
    "2050": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.094,
     "deductibilite_is_ir": -0.84,
-    "net": 0.991
+    "net": -0.346
    }
   },
   "B_E12": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 4.0,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.159,
     "deductibilite_is_ir": -0.0,
-    "net": 1.15
+    "net": 0.704
    },
    "2029": {
     "taxe_fonciere_nouvelle": 8.0,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.307,
     "deductibilite_is_ir": -0.336,
-    "net": 1.974
+    "net": 1.082
    },
    "2030": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.445,
     "deductibilite_is_ir": -0.672,
-    "net": 3.043
+    "net": 1.744
    },
    "2031": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.416,
     "deductibilite_is_ir": -1.008,
-    "net": 2.502
+    "net": 1.165
    },
    "2032": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.388,
     "deductibilite_is_ir": -1.008,
-    "net": 2.53
+    "net": 1.192
    },
    "2033": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.362,
     "deductibilite_is_ir": -1.008,
-    "net": 2.556
+    "net": 1.218
    },
    "2034": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.338,
     "deductibilite_is_ir": -1.008,
-    "net": 2.58
+    "net": 1.242
    },
    "2035": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.315,
     "deductibilite_is_ir": -1.008,
-    "net": 2.602
+    "net": 1.265
    },
    "2036": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.294,
     "deductibilite_is_ir": -1.008,
-    "net": 2.623
+    "net": 1.286
    },
    "2037": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.275,
     "deductibilite_is_ir": -1.008,
-    "net": 2.643
+    "net": 1.306
    },
    "2038": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.256,
     "deductibilite_is_ir": -1.008,
-    "net": 2.661
+    "net": 1.324
    },
    "2039": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.239,
     "deductibilite_is_ir": -1.008,
-    "net": 2.678
+    "net": 1.341
    },
    "2040": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.223,
     "deductibilite_is_ir": -1.008,
-    "net": 2.694
+    "net": 1.357
    },
    "2041": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.208,
     "deductibilite_is_ir": -1.008,
-    "net": 2.709
+    "net": 1.372
    },
    "2042": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.195,
     "deductibilite_is_ir": -1.008,
-    "net": 2.723
+    "net": 1.386
    },
    "2043": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.182,
     "deductibilite_is_ir": -1.008,
-    "net": 2.736
+    "net": 1.399
    },
    "2044": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.169,
     "deductibilite_is_ir": -1.008,
-    "net": 2.748
+    "net": 1.411
    },
    "2045": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.158,
     "deductibilite_is_ir": -1.008,
-    "net": 2.759
+    "net": 1.422
    },
    "2046": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.148,
     "deductibilite_is_ir": -1.008,
-    "net": 2.77
+    "net": 1.433
    },
    "2047": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.138,
     "deductibilite_is_ir": -1.008,
-    "net": 2.78
+    "net": 1.442
    },
    "2048": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.129,
     "deductibilite_is_ir": -1.008,
-    "net": 2.789
+    "net": 1.452
    },
    "2049": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.12,
     "deductibilite_is_ir": -1.008,
-    "net": 2.798
+    "net": 1.46
    },
    "2050": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.112,
     "deductibilite_is_ir": -1.008,
-    "net": 2.806
+    "net": 1.468
    }
   },
   "B_E15": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 5.0,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.196,
     "deductibilite_is_ir": -0.0,
-    "net": 2.112
+    "net": 1.666
    },
    "2029": {
     "taxe_fonciere_nouvelle": 10.0,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.38,
     "deductibilite_is_ir": -0.42,
-    "net": 3.817
+    "net": 2.926
    },
    "2030": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.551,
     "deductibilite_is_ir": -0.84,
-    "net": 5.769
+    "net": 4.47
    },
    "2031": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.514,
     "deductibilite_is_ir": -1.26,
-    "net": 5.151
+    "net": 3.814
    },
    "2032": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.48,
     "deductibilite_is_ir": -1.26,
-    "net": 5.186
+    "net": 3.848
    },
    "2033": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.448,
     "deductibilite_is_ir": -1.26,
-    "net": 5.218
+    "net": 3.88
    },
    "2034": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.418,
     "deductibilite_is_ir": -1.26,
-    "net": 5.247
+    "net": 3.91
    },
    "2035": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.39,
     "deductibilite_is_ir": -1.26,
-    "net": 5.275
+    "net": 3.938
    },
    "2036": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.364,
     "deductibilite_is_ir": -1.26,
-    "net": 5.301
+    "net": 3.964
    },
    "2037": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.34,
     "deductibilite_is_ir": -1.26,
-    "net": 5.326
+    "net": 3.988
    },
    "2038": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.317,
     "deductibilite_is_ir": -1.26,
-    "net": 5.348
+    "net": 4.011
    },
    "2039": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.296,
     "deductibilite_is_ir": -1.26,
-    "net": 5.369
+    "net": 4.032
    },
    "2040": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.276,
     "deductibilite_is_ir": -1.26,
-    "net": 5.389
+    "net": 4.052
    },
    "2041": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.258,
     "deductibilite_is_ir": -1.26,
-    "net": 5.408
+    "net": 4.07
    },
    "2042": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.241,
     "deductibilite_is_ir": -1.26,
-    "net": 5.425
+    "net": 4.088
    },
    "2043": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.225,
     "deductibilite_is_ir": -1.26,
-    "net": 5.441
+    "net": 4.104
    },
    "2044": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.21,
     "deductibilite_is_ir": -1.26,
-    "net": 5.456
+    "net": 4.119
    },
    "2045": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.196,
     "deductibilite_is_ir": -1.26,
-    "net": 5.47
+    "net": 4.133
    },
    "2046": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.183,
     "deductibilite_is_ir": -1.26,
-    "net": 5.483
+    "net": 4.146
    },
    "2047": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.171,
     "deductibilite_is_ir": -1.26,
-    "net": 5.495
+    "net": 4.158
    },
    "2048": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.159,
     "deductibilite_is_ir": -1.26,
-    "net": 5.506
+    "net": 4.169
    },
    "2049": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.149,
     "deductibilite_is_ir": -1.26,
-    "net": 5.517
+    "net": 4.18
    },
    "2050": {
     "taxe_fonciere_nouvelle": 15.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.139,
     "deductibilite_is_ir": -1.26,
-    "net": 5.527
+    "net": 4.19
    }
   },
   "B_E18": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
     "taxe_fonciere_nouvelle": 6.0,
-    "dmto": -2.692,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.234,
     "deductibilite_is_ir": -0.0,
-    "net": 3.074
+    "net": 2.628
    },
    "2029": {
     "taxe_fonciere_nouvelle": 12.0,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.453,
     "deductibilite_is_ir": -0.504,
-    "net": 5.66
+    "net": 4.768
    },
    "2030": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
     "report_paiement": -0.657,
     "deductibilite_is_ir": -1.008,
-    "net": 8.495
+    "net": 7.196
    },
    "2031": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.613,
     "deductibilite_is_ir": -1.512,
-    "net": 7.8
+    "net": 6.463
    },
    "2032": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.573,
     "deductibilite_is_ir": -1.512,
-    "net": 7.841
+    "net": 6.504
    },
    "2033": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.534,
     "deductibilite_is_ir": -1.512,
-    "net": 7.879
+    "net": 6.542
    },
    "2034": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.499,
     "deductibilite_is_ir": -1.512,
-    "net": 7.915
+    "net": 6.578
    },
    "2035": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.466,
     "deductibilite_is_ir": -1.512,
-    "net": 7.948
+    "net": 6.611
    },
    "2036": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.435,
     "deductibilite_is_ir": -1.512,
-    "net": 7.979
+    "net": 6.642
    },
    "2037": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.406,
     "deductibilite_is_ir": -1.512,
-    "net": 8.008
+    "net": 6.671
    },
    "2038": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.379,
     "deductibilite_is_ir": -1.512,
-    "net": 8.035
+    "net": 6.698
    },
    "2039": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.353,
     "deductibilite_is_ir": -1.512,
-    "net": 8.06
+    "net": 6.723
    },
    "2040": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.33,
     "deductibilite_is_ir": -1.512,
-    "net": 8.084
+    "net": 6.747
    },
    "2041": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.308,
     "deductibilite_is_ir": -1.512,
-    "net": 8.106
+    "net": 6.769
    },
    "2042": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.287,
     "deductibilite_is_ir": -1.512,
-    "net": 8.126
+    "net": 6.789
    },
    "2043": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.268,
     "deductibilite_is_ir": -1.512,
-    "net": 8.146
+    "net": 6.808
    },
    "2044": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.25,
     "deductibilite_is_ir": -1.512,
-    "net": 8.163
+    "net": 6.826
    },
    "2045": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.234,
     "deductibilite_is_ir": -1.512,
-    "net": 8.18
+    "net": 6.843
    },
    "2046": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.218,
     "deductibilite_is_ir": -1.512,
-    "net": 8.196
+    "net": 6.858
    },
    "2047": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.203,
     "deductibilite_is_ir": -1.512,
-    "net": 8.21
+    "net": 6.873
    },
    "2048": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.19,
     "deductibilite_is_ir": -1.512,
-    "net": 8.224
+    "net": 6.887
    },
    "2049": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.177,
     "deductibilite_is_ir": -1.512,
-    "net": 8.236
+    "net": 6.899
    },
    "2050": {
     "taxe_fonciere_nouvelle": 18.0,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.165,
     "deductibilite_is_ir": -1.512,
-    "net": 8.248
+    "net": 6.911
    }
   },
   "B_substitution": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.469,
+    "calendrier_ventes": -0.547,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.469
+    "net": -0.547
    },
    "2028": {
-    "taxe_fonciere_nouvelle": 2.69,
-    "dmto": -2.692,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.11,
-    "deductibilite_is_ir": -0.0,
-    "net": -0.111
-   },
-   "2029": {
-    "taxe_fonciere_nouvelle": 5.38,
-    "dmto": -5.383,
-    "calendrier_ventes": -0.0,
-    "report_paiement": -0.212,
-    "deductibilite_is_ir": -0.226,
-    "net": -0.441
-   },
-   "2030": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.234,
-    "report_paiement": -0.308,
-    "deductibilite_is_ir": -0.452,
-    "net": -0.53
-   },
-   "2031": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.288,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.97
-   },
-   "2032": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.268,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.951
-   },
-   "2033": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.25,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.933
-   },
-   "2034": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.234,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.916
-   },
-   "2035": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.218,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.901
-   },
-   "2036": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.204,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.886
-   },
-   "2037": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.19,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.873
-   },
-   "2038": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.177,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.86
-   },
-   "2039": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.166,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.848
-   },
-   "2040": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.155,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.837
-   },
-   "2041": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.144,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.827
-   },
-   "2042": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
-    "calendrier_ventes": 0.0,
-    "report_paiement": -0.135,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.817
-   },
-   "2043": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 3.137,
+    "dmto": -3.137,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.126,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.808
+    "deductibilite_is_ir": -0.0,
+    "net": -0.127
+   },
+   "2029": {
+    "taxe_fonciere_nouvelle": 6.273,
+    "dmto": -6.275,
+    "calendrier_ventes": -0.0,
+    "report_paiement": -0.244,
+    "deductibilite_is_ir": -0.263,
+    "net": -0.509
+   },
+   "2030": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.273,
+    "report_paiement": -0.355,
+    "deductibilite_is_ir": -0.527,
+    "net": -0.61
+   },
+   "2031": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.331,
+    "deductibilite_is_ir": -0.79,
+    "net": -1.123
+   },
+   "2032": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.309,
+    "deductibilite_is_ir": -0.79,
+    "net": -1.101
+   },
+   "2033": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.288,
+    "deductibilite_is_ir": -0.79,
+    "net": -1.081
+   },
+   "2034": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.269,
+    "deductibilite_is_ir": -0.79,
+    "net": -1.061
+   },
+   "2035": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.251,
+    "deductibilite_is_ir": -0.79,
+    "net": -1.043
+   },
+   "2036": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.234,
+    "deductibilite_is_ir": -0.79,
+    "net": -1.027
+   },
+   "2037": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.219,
+    "deductibilite_is_ir": -0.79,
+    "net": -1.011
+   },
+   "2038": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.204,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.997
+   },
+   "2039": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.191,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.983
+   },
+   "2040": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.178,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.97
+   },
+   "2041": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.166,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.958
+   },
+   "2042": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.155,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.947
+   },
+   "2043": {
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
+    "calendrier_ventes": 0.0,
+    "report_paiement": -0.145,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.937
    },
    "2044": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.117,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.8
+    "report_paiement": -0.135,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.927
    },
    "2045": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.109,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.792
+    "report_paiement": -0.126,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.918
    },
    "2046": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.102,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.785
+    "report_paiement": -0.118,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.91
    },
    "2047": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.095,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.778
+    "report_paiement": -0.11,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.902
    },
    "2048": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.089,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.771
+    "report_paiement": -0.102,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.895
    },
    "2049": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.083,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.765
+    "report_paiement": -0.096,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.888
    },
    "2050": {
-    "taxe_fonciere_nouvelle": 8.07,
-    "dmto": -8.075,
+    "taxe_fonciere_nouvelle": 9.41,
+    "dmto": -9.412,
     "calendrier_ventes": 0.0,
-    "report_paiement": -0.078,
-    "deductibilite_is_ir": -0.678,
-    "net": -0.76
+    "report_paiement": -0.089,
+    "deductibilite_is_ir": -0.79,
+    "net": -0.882
    }
   },
   "B_E28.53": {
    "2027": {
     "taxe_fonciere_nouvelle": 0.0,
     "dmto": -0.0,
-    "calendrier_ventes": -0.938,
+    "calendrier_ventes": -1.093,
     "report_paiement": -0.0,
     "deductibilite_is_ir": -0.0,
-    "net": -0.938
+    "net": -1.093
    },
    "2028": {
     "taxe_fonciere_nouvelle": 9.51,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "calendrier_ventes": -0.0,
     "report_paiement": -0.368,
     "deductibilite_is_ir": -0.0,
-    "net": 3.759
+    "net": 2.867
    },
    "2029": {
     "taxe_fonciere_nouvelle": 19.02,
-    "dmto": -10.766,
+    "dmto": -12.549,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.712,
     "deductibilite_is_ir": -0.799,
-    "net": 6.743
+    "net": 4.96
    },
    "2030": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -1.033,
     "deductibilite_is_ir": -1.597,
-    "net": 9.751
+    "net": 7.076
    },
    "2031": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.964,
     "deductibilite_is_ir": -2.396,
-    "net": 9.021
+    "net": 6.346
    },
    "2032": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.899,
     "deductibilite_is_ir": -2.396,
-    "net": 9.085
+    "net": 6.411
    },
    "2033": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.839,
     "deductibilite_is_ir": -2.396,
-    "net": 9.145
+    "net": 6.471
    },
    "2034": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.784,
     "deductibilite_is_ir": -2.396,
-    "net": 9.201
+    "net": 6.527
    },
    "2035": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.731,
     "deductibilite_is_ir": -2.396,
-    "net": 9.253
+    "net": 6.579
    },
    "2036": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.683,
     "deductibilite_is_ir": -2.396,
-    "net": 9.302
+    "net": 6.628
    },
    "2037": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.637,
     "deductibilite_is_ir": -2.396,
-    "net": 9.348
+    "net": 6.673
    },
    "2038": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.595,
     "deductibilite_is_ir": -2.396,
-    "net": 9.39
+    "net": 6.715
    },
    "2039": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.555,
     "deductibilite_is_ir": -2.396,
-    "net": 9.43
+    "net": 6.755
    },
    "2040": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.518,
     "deductibilite_is_ir": -2.396,
-    "net": 9.467
+    "net": 6.792
    },
    "2041": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.483,
     "deductibilite_is_ir": -2.396,
-    "net": 9.501
+    "net": 6.827
    },
    "2042": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.451,
     "deductibilite_is_ir": -2.396,
-    "net": 9.534
+    "net": 6.859
    },
    "2043": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.421,
     "deductibilite_is_ir": -2.396,
-    "net": 9.564
+    "net": 6.889
    },
    "2044": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.393,
     "deductibilite_is_ir": -2.396,
-    "net": 9.592
+    "net": 6.917
    },
    "2045": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.367,
     "deductibilite_is_ir": -2.396,
-    "net": 9.618
+    "net": 6.943
    },
    "2046": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.342,
     "deductibilite_is_ir": -2.396,
-    "net": 9.642
+    "net": 6.968
    },
    "2047": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.32,
     "deductibilite_is_ir": -2.396,
-    "net": 9.665
+    "net": 6.991
    },
    "2048": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.298,
     "deductibilite_is_ir": -2.396,
-    "net": 9.686
+    "net": 7.012
    },
    "2049": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.278,
     "deductibilite_is_ir": -2.396,
-    "net": 9.706
+    "net": 7.032
    },
    "2050": {
     "taxe_fonciere_nouvelle": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "calendrier_ventes": 0.0,
     "report_paiement": -0.26,
     "deductibilite_is_ir": -2.396,
-    "net": 9.725
+    "net": 7.05
    }
   }
  },
@@ -3768,117 +3858,117 @@
     "part_taxe": 0.0
    },
    "2028": {
-    "stock_report": 0.114,
+    "stock_report": 0.132,
     "taux_dmto_pct": 4.84,
     "part_taxe": 0.333
    },
    "2029": {
-    "stock_report": 0.335,
+    "stock_report": 0.387,
     "taux_dmto_pct": 3.87,
     "part_taxe": 0.667
    },
    "2030": {
-    "stock_report": 0.656,
+    "stock_report": 0.757,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2031": {
-    "stock_report": 0.955,
+    "stock_report": 1.102,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2032": {
-    "stock_report": 1.235,
+    "stock_report": 1.424,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2033": {
-    "stock_report": 1.495,
+    "stock_report": 1.725,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2034": {
-    "stock_report": 1.738,
+    "stock_report": 2.006,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2035": {
-    "stock_report": 1.966,
+    "stock_report": 2.268,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2036": {
-    "stock_report": 2.177,
+    "stock_report": 2.512,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2037": {
-    "stock_report": 2.375,
+    "stock_report": 2.74,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2038": {
-    "stock_report": 2.56,
+    "stock_report": 2.953,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2039": {
-    "stock_report": 2.732,
+    "stock_report": 3.152,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2040": {
-    "stock_report": 2.893,
+    "stock_report": 3.338,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2041": {
-    "stock_report": 3.043,
+    "stock_report": 3.511,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2042": {
-    "stock_report": 3.183,
+    "stock_report": 3.672,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2043": {
-    "stock_report": 3.314,
+    "stock_report": 3.823,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2044": {
-    "stock_report": 3.436,
+    "stock_report": 3.964,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2045": {
-    "stock_report": 3.55,
+    "stock_report": 4.096,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2046": {
-    "stock_report": 3.656,
+    "stock_report": 4.218,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2047": {
-    "stock_report": 3.756,
+    "stock_report": 4.333,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2048": {
-    "stock_report": 3.848,
+    "stock_report": 4.44,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2049": {
-    "stock_report": 3.935,
+    "stock_report": 4.539,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2050": {
-    "stock_report": 4.015,
+    "stock_report": 4.632,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    }
@@ -4500,117 +4590,117 @@
     "part_taxe": 0.0
    },
    "2028": {
-    "stock_report": 0.11,
+    "stock_report": 0.126,
     "taux_dmto_pct": 4.84,
     "part_taxe": 0.333
    },
    "2029": {
-    "stock_report": 0.322,
+    "stock_report": 0.371,
     "taux_dmto_pct": 3.87,
     "part_taxe": 0.667
    },
    "2030": {
-    "stock_report": 0.63,
+    "stock_report": 0.726,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2031": {
-    "stock_report": 0.918,
+    "stock_report": 1.057,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2032": {
-    "stock_report": 1.186,
+    "stock_report": 1.366,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2033": {
-    "stock_report": 1.437,
+    "stock_report": 1.654,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2034": {
-    "stock_report": 1.67,
+    "stock_report": 1.923,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2035": {
-    "stock_report": 1.889,
+    "stock_report": 2.174,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2036": {
-    "stock_report": 2.092,
+    "stock_report": 2.409,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2037": {
-    "stock_report": 2.282,
+    "stock_report": 2.627,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2038": {
-    "stock_report": 2.46,
+    "stock_report": 2.832,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2039": {
-    "stock_report": 2.625,
+    "stock_report": 3.022,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2040": {
-    "stock_report": 2.78,
+    "stock_report": 3.2,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2041": {
-    "stock_report": 2.924,
+    "stock_report": 3.366,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2042": {
-    "stock_report": 3.059,
+    "stock_report": 3.521,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2043": {
-    "stock_report": 3.184,
+    "stock_report": 3.666,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2044": {
-    "stock_report": 3.302,
+    "stock_report": 3.801,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2045": {
-    "stock_report": 3.411,
+    "stock_report": 3.927,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2046": {
-    "stock_report": 3.513,
+    "stock_report": 4.044,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2047": {
-    "stock_report": 3.609,
+    "stock_report": 4.154,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2048": {
-    "stock_report": 3.698,
+    "stock_report": 4.256,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2049": {
-    "stock_report": 3.781,
+    "stock_report": 4.352,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    },
    "2050": {
-    "stock_report": 3.858,
+    "stock_report": 4.441,
     "taux_dmto_pct": 2.9,
     "part_taxe": 1.0
    }
@@ -4764,13 +4854,13 @@
     "tn_statique": 0.1084884791412968
    },
    "taux_k100": {
-    "tn_sol": 0.10889330240744707,
-    "tn_bati": 0.02722332560186177,
-    "tc_sol": 0.5481879003344379,
-    "tc_bati": 0.13704697508360947,
-    "sol_apres": 6625.033374050052,
-    "baisse_sol_pct": 0.46335952197936736,
-    "base": 8264.971124050051,
+    "tn_sol": 0.10830913438147272,
+    "tn_bati": 0.02707728359536818,
+    "tc_sol": 0.5452470964785389,
+    "tc_bati": 0.13631177411963472,
+    "sol_apres": 6669.610702581423,
+    "baisse_sol_pct": -0.20638465483904245,
+    "base": 8309.548452581423,
     "tn_statique": 0.1084884791412968
    },
    "logements": {
@@ -4878,18 +4968,18 @@
      "pct_logements_menages": 2.1624328887028184
     },
     "r3_k50": {
-     "tous": 165.4203129749745,
-     "pct_sol_prive": 2.485328192435351,
-     "pct_immobilier_prive": 1.2517025337430088,
-     "menages_logements": 84.16615892483837,
-     "pct_logements_menages": 0.9406532046069228
+     "tous": 143.13164870928927,
+     "pct_sol_prive": 2.1504561040261465,
+     "pct_immobilier_prive": 1.0830486542202071,
+     "menages_logements": 66.0608726435226,
+     "pct_logements_menages": 0.7383058980599507
     },
     "r3_k100": {
-     "tous": 30.840625949949008,
-     "pct_sol_prive": 0.4633595219793675,
-     "pct_immobilier_prive": 0.23336486885750019,
-     "menages_logements": -25.154154405434397,
-     "pct_logements_menages": -0.28112647948897296
+     "tous": -13.736702581421472,
+     "pct_sol_prive": -0.206384654839041,
+     "pct_immobilier_prive": -0.10394289018810289,
+     "menages_logements": -61.364726968065945,
+     "pct_logements_menages": -0.6858210925829171
     },
     "r4_k0": {
      "tous": 225.0,
@@ -4899,18 +4989,18 @@
      "pct_logements_menages": 1.6218246665271139
     },
     "r4_k50": {
-     "tous": 124.06523473123087,
-     "pct_sol_prive": 1.863996144326513,
-     "pct_immobilier_prive": 0.9387769003072565,
-     "menages_logements": 63.124619193628774,
-     "pct_logements_menages": 0.7054899034551921
+     "tous": 107.34873653196695,
+     "pct_sol_prive": 1.61284207801961,
+     "pct_immobilier_prive": 0.8122864906651555,
+     "menages_logements": 49.54565448264194,
+     "pct_logements_menages": 0.553729423544963
     },
     "r4_k100": {
-     "tous": 23.130469462461754,
-     "pct_sol_prive": 0.3475196414845256,
-     "pct_immobilier_prive": 0.17502365164312514,
-     "menages_logements": -18.865615804075798,
-     "pct_logements_menages": -0.21084485961672972
+     "tous": -10.302526936066103,
+     "pct_sol_prive": -0.15478849112928073,
+     "pct_immobilier_prive": -0.07795716764107716,
+     "menages_logements": -46.02354522604946,
+     "pct_logements_menages": -0.5143658194371877
     }
    }
   },
@@ -4939,13 +5029,13 @@
     "tn_statique": 0.12054275460144089
    },
    "taux_k100": {
-    "tn_sol": 0.12148250754275855,
-    "tn_bati": 0.030370626885689637,
-    "tc_sol": 0.5504077416923455,
-    "tc_bati": 0.13760193542308638,
-    "sol_apres": 6591.700040716718,
-    "baisse_sol_pct": 0.9641702845228584,
-    "base": 8231.637790716717,
+    "tn_sol": 0.12082817877392873,
+    "tn_bati": 0.030207044693482184,
+    "tc_sol": 0.5474431369335148,
+    "tc_bati": 0.1368607842333787,
+    "sol_apres": 6636.277369248089,
+    "baisse_sol_pct": 0.29442610770443745,
+    "base": 8276.215119248089,
     "tn_statique": 0.12054275460144089
    },
    "logements": {
@@ -5053,18 +5143,18 @@
      "pct_logements_menages": 2.4027032096697982
     },
     "r3_k50": {
-     "tous": 198.75364630830785,
-     "pct_sol_prive": 2.9861389549788324,
-     "pct_immobilier_prive": 1.5039292224795107,
-     "menages_logements": 105.66465584207293,
-     "pct_logements_menages": 1.1809235255739026
+     "tous": 176.4649820426226,
+     "pct_sol_prive": 2.6512668665696286,
+     "pct_immobilier_prive": 1.3352753429567092,
+     "menages_logements": 87.55936956075716,
+     "pct_logements_menages": 0.9785762190269306
     },
     "r3_k100": {
-     "tous": 64.17395928328234,
-     "pct_sol_prive": 0.9641702845228491,
-     "pct_immobilier_prive": 0.48559155759400213,
-     "menages_logements": -3.6556574881998336,
-     "pct_logements_menages": -0.04085615852199318
+     "tous": 19.596630751911864,
+     "pct_sol_prive": 0.29442610770444066,
+     "pct_immobilier_prive": 0.14828379854839907,
+     "menages_logements": -39.86623005083138,
+     "pct_logements_menages": -0.44555077161593737
     },
     "r4_k0": {
      "tous": 250.0,
@@ -5074,18 +5164,18 @@
      "pct_logements_menages": 1.8020274072523486
     },
     "r4_k50": {
-     "tous": 149.06523473123087,
-     "pct_sol_prive": 2.2396042162341243,
-     "pct_immobilier_prive": 1.127946916859633,
-     "menages_logements": 79.2484918815547,
-     "pct_logements_menages": 0.8856926441804269
+     "tous": 132.34873653196695,
+     "pct_sol_prive": 1.9884501499272211,
+     "pct_immobilier_prive": 1.0014565072175319,
+     "menages_logements": 65.66952717056786,
+     "pct_logements_menages": 0.7339321642701978
     },
     "r4_k100": {
-     "tous": 48.130469462461754,
-     "pct_sol_prive": 0.7231277133921368,
-     "pct_immobilier_prive": 0.36419366819550153,
-     "menages_logements": -2.741743116149875,
-     "pct_logements_menages": -0.030642118891494884
+     "tous": 14.697473063933897,
+     "pct_sol_prive": 0.22081958077833047,
+     "pct_immobilier_prive": 0.11121284891129929,
+     "menages_logements": -29.899672538123532,
+     "pct_logements_menages": -0.33416307871195294
     }
    }
   },
@@ -5114,13 +5204,13 @@
     "tn_statique": 0.14465130552172906
    },
    "taux_k100": {
-    "tn_sol": 0.14696928890114272,
-    "tn_bati": 0.03674232222528568,
-    "tc_sol": 0.5549017991591347,
-    "tc_bati": 0.13872544978978368,
-    "sol_apres": 6525.033374050052,
-    "baisse_sol_pct": 1.965791809609807,
-    "base": 8164.971124050052,
+    "tn_sol": 0.14617125496380626,
+    "tn_bati": 0.036542813740951564,
+    "tc_sol": 0.5518887175083423,
+    "tc_bati": 0.13797217937708559,
+    "sol_apres": 6569.610702581422,
+    "baisse_sol_pct": 1.2960476327914083,
+    "base": 8209.54845258142,
     "tn_statique": 0.14465130552172906
    },
    "logements": {
@@ -5228,18 +5318,18 @@
      "pct_logements_menages": 2.883243851603758
     },
     "r3_k50": {
-     "tous": 265.42031297497454,
-     "pct_sol_prive": 3.987760480065796,
-     "pct_immobilier_prive": 2.008382599952515,
-     "menages_logements": 148.66164967654208,
-     "pct_logements_menages": 1.6614641675078623
+     "tous": 243.13164870928927,
+     "pct_sol_prive": 3.6528883916565915,
+     "pct_immobilier_prive": 1.839728720429713,
+     "menages_logements": 130.55636339522633,
+     "pct_logements_menages": 1.4591168609608904
     },
     "r3_k100": {
-     "tous": 130.84062594994901,
-     "pct_sol_prive": 1.9657918096098121,
-     "pct_immobilier_prive": 0.990044935067006,
-     "menages_logements": 39.34133634626932,
-     "pct_logements_menages": 0.43968448341196664
+     "tous": 86.26329741857853,
+     "pct_sol_prive": 1.296047632791404,
+     "pct_immobilier_prive": 0.6527371760214029,
+     "menages_logements": 3.1307637836377764,
+     "pct_logements_menages": 0.03498987031802253
     },
     "r4_k0": {
      "tous": 300.0,
@@ -5249,18 +5339,18 @@
      "pct_logements_menages": 2.1624328887028184
     },
     "r4_k50": {
-     "tous": 199.06523473123087,
-     "pct_sol_prive": 2.990820360049347,
-     "pct_immobilier_prive": 1.506286949964386,
-     "menages_logements": 111.49623725740656,
-     "pct_logements_menages": 1.2460981256308967
+     "tous": 182.34873653196695,
+     "pct_sol_prive": 2.7396662937424434,
+     "pct_immobilier_prive": 1.3797965403222847,
+     "menages_logements": 97.91727254641972,
+     "pct_logements_menages": 1.0943376457206675
     },
     "r4_k100": {
-     "tous": 98.13046946246175,
-     "pct_sol_prive": 1.474343857207359,
-     "pct_immobilier_prive": 0.7425337013002544,
-     "menages_logements": 29.50600225970199,
-     "pct_logements_menages": 0.329763362558975
+     "tous": 64.6974730639339,
+     "pct_sol_prive": 0.9720357245935529,
+     "pct_immobilier_prive": 0.48955288201605224,
+     "menages_logements": 2.348072837728332,
+     "pct_logements_menages": 0.026242402738516895
     }
    }
   },
@@ -5289,13 +5379,13 @@
     "tn_statique": 0.18081413190216133
    },
    "taux_k100": {
-    "tn_sol": 0.1859895065869415,
-    "tn_bati": 0.046497376646735374,
-    "tc_sol": 0.5617821932811223,
-    "tc_bati": 0.14044554832028058,
-    "sol_apres": 6425.033374050052,
-    "baisse_sol_pct": 3.468224097240258,
-    "base": 8064.971124050052,
+    "tn_sol": 0.18496714197724803,
+    "tn_bati": 0.04624178549431201,
+    "tc_sol": 0.5586941360928094,
+    "tc_bati": 0.13967353402320234,
+    "sol_apres": 6469.610702581422,
+    "baisse_sol_pct": 2.798479920421859,
+    "base": 8109.548452581422,
     "tn_statique": 0.18081413190216133
    },
    "logements": {
@@ -5403,18 +5493,18 @@
      "pct_logements_menages": 3.604054814504697
     },
     "r3_k50": {
-     "tous": 365.4203129749745,
-     "pct_sol_prive": 5.49019276769624,
-     "pct_immobilier_prive": 2.7650626661620206,
-     "menages_logements": 213.15714042824578,
-     "pct_logements_menages": 2.3822751304088015
+     "tous": 343.1316487092893,
+     "pct_sol_prive": 5.155320679287037,
+     "pct_immobilier_prive": 2.596408786639219,
+     "menages_logements": 195.05185414693,
+     "pct_logements_menages": 2.179927823861829
     },
     "r3_k100": {
-     "tous": 230.84062594994901,
-     "pct_sol_prive": 3.4682240972402574,
-     "pct_immobilier_prive": 1.7467250012765119,
-     "menages_logements": 103.83682709797301,
-     "pct_logements_menages": 1.160495446312906
+     "tous": 186.26329741857853,
+     "pct_sol_prive": 2.7984799204218485,
+     "pct_immobilier_prive": 1.4094172422309086,
+     "menages_logements": 67.62625453534147,
+     "pct_logements_menages": 0.755800833218962
     },
     "r4_k0": {
      "tous": 375.0,
@@ -5424,18 +5514,18 @@
      "pct_logements_menages": 2.703041110878523
     },
     "r4_k50": {
-     "tous": 274.0652347312309,
-     "pct_sol_prive": 4.1176445757721805,
-     "pct_immobilier_prive": 2.0737969996215155,
-     "menages_logements": 159.86785532118432,
-     "pct_logements_menages": 1.7867063478066012
+     "tous": 257.34873653196695,
+     "pct_sol_prive": 3.866490509465277,
+     "pct_immobilier_prive": 1.947306589979414,
+     "menages_logements": 146.28889061019748,
+     "pct_logements_menages": 1.634945867896372
     },
     "r4_k100": {
-     "tous": 173.13046946246175,
-     "pct_sol_prive": 2.6011680729301925,
-     "pct_immobilier_prive": 1.3100437509573837,
-     "menages_logements": 77.87762032347976,
-     "pct_logements_menages": 0.8703715847346795
+     "tous": 139.6974730639339,
+     "pct_sol_prive": 2.0988599403163866,
+     "pct_immobilier_prive": 1.0570629316731817,
+     "menages_logements": 50.7196909015061,
+     "pct_logements_menages": 0.5668506249142213
     }
    }
   },
@@ -5464,13 +5554,13 @@
     "tn_statique": 0.2169769582825936
    },
    "taux_k100": {
-    "tn_sol": 0.225989519857133,
-    "tn_bati": 0.05649737996428325,
-    "tc_sol": 0.5688353537324494,
-    "tc_bati": 0.14220883843311236,
-    "sol_apres": 6325.033374050052,
-    "baisse_sol_pct": 4.970656384870697,
-    "base": 7964.971124050052,
+    "tn_sol": 0.22473176991892377,
+    "tn_bati": 0.05618294247973094,
+    "tc_sol": 0.5656694873176683,
+    "tc_bati": 0.14141737182941708,
+    "sol_apres": 6369.610702581422,
+    "baisse_sol_pct": 4.300912208052299,
+    "base": 8009.548452581422,
     "tn_statique": 0.2169769582825936
    },
    "logements": {
@@ -5578,18 +5668,18 @@
      "pct_logements_menages": 4.324865777405637
     },
     "r3_k50": {
-     "tous": 465.4203129749745,
-     "pct_sol_prive": 6.992625055326686,
-     "pct_immobilier_prive": 3.5217427323715262,
-     "menages_logements": 277.6526311799495,
-     "pct_logements_menages": 3.103086093309741
+     "tous": 443.1316487092893,
+     "pct_sol_prive": 6.6577529669174815,
+     "pct_immobilier_prive": 3.353088852848725,
+     "menages_logements": 259.5473448986337,
+     "pct_logements_menages": 2.900738786762769
     },
     "r3_k100": {
-     "tous": 330.840625949949,
-     "pct_sol_prive": 4.970656384870702,
-     "pct_immobilier_prive": 2.5034050674860175,
-     "menages_logements": 168.33231784967674,
-     "pct_logements_menages": 1.8813064092138456
+     "tous": 286.26329741857853,
+     "pct_sol_prive": 4.300912208052293,
+     "pct_immobilier_prive": 2.1660973084404143,
+     "menages_logements": 132.1217452870452,
+     "pct_logements_menages": 1.4766117961199015
     },
     "r4_k0": {
      "tous": 450.0,
@@ -5599,127 +5689,127 @@
      "pct_logements_menages": 3.2436493330542278
     },
     "r4_k50": {
-     "tous": 349.0652347312309,
-     "pct_sol_prive": 5.244468791495014,
-     "pct_immobilier_prive": 2.6413070492786446,
-     "menages_logements": 208.23947338496208,
-     "pct_logements_menages": 2.3273145699823052
+     "tous": 332.34873653196695,
+     "pct_sol_prive": 4.99331472518811,
+     "pct_immobilier_prive": 2.5148166396365434,
+     "menages_logements": 194.66050867397527,
+     "pct_logements_menages": 2.175554090072077
     },
     "r4_k100": {
-     "tous": 248.13046946246175,
-     "pct_sol_prive": 3.727992288653026,
-     "pct_immobilier_prive": 1.877553800614513,
-     "menages_logements": 126.24923838725755,
-     "pct_logements_menages": 1.4109798069103843
+     "tous": 214.6974730639339,
+     "pct_sol_prive": 3.22568415603922,
+     "pct_immobilier_prive": 1.624572981330311,
+     "menages_logements": 99.09130896528389,
+     "pct_logements_menages": 1.107458847089926
     }
    }
   },
   "A_substitution": {
-   "E": 8.07,
+   "E": 9.41,
    "archi": "A",
    "x_dmto": 0.5,
    "taux": {
-    "tn_sol": 0.1005380498676825,
-    "tn_bati": 0.025134512466920625,
-    "tc_sol": 0.5644528995983688,
-    "tc_bati": 0.1411132248995922,
-    "sol_apres": 6386.874000000001,
-    "baisse_sol_pct": 4.041542853725899,
-    "base": 8026.811750000001,
-    "tn_statique": 0.0972780029633628
+    "tn_sol": 0.11788811029817058,
+    "tn_bati": 0.029472027574542644,
+    "tc_sol": 0.5676114778066297,
+    "tc_bati": 0.14190286945165742,
+    "sol_apres": 6342.207333333334,
+    "baisse_sol_pct": 4.712629275534164,
+    "base": 7982.145083333334,
+    "tn_statique": 0.11343073207995588
    },
    "taux_r4": {
-    "tn_sol": 0.09970272341942535,
-    "tn_bati": 0.024925680854856337,
-    "tc_sol": 0.5597631086540396,
-    "tc_bati": 0.1399407771635099,
-    "sol_apres": 6454.124000000001,
-    "baisse_sol_pct": 3.031157140294427,
-    "base": 8094.061750000001,
-    "tn_statique": 0.0972780029633628
+    "tn_sol": 0.11674124325143963,
+    "tn_bati": 0.029185310812859907,
+    "tc_sol": 0.5620895053397186,
+    "tc_bati": 0.14052237633492964,
+    "sol_apres": 6420.624000000001,
+    "baisse_sol_pct": 3.53447195665062,
+    "base": 8060.561750000001,
+    "tn_statique": 0.11343073207995588
    },
    "taux_k100": {
-    "tn_sol": 0.09727613415390321,
-    "tn_bati": 0.024319033538475802,
-    "tc_sol": 0.546139457221961,
-    "tc_bati": 0.13653486430549025,
-    "sol_apres": 6656.033374050052,
-    "baisse_sol_pct": -0.0023944871860637207,
-    "base": 8295.971124050051,
-    "tn_statique": 0.0972780029633628
+    "tn_sol": 0.11342977446926572,
+    "tn_bati": 0.02835744361731643,
+    "tc_sol": 0.5461453385835786,
+    "tc_bati": 0.13653633464589465,
+    "sol_apres": 6655.944035914756,
+    "baisse_sol_pct": -0.0010522421962200212,
+    "base": 8295.881785914755,
+    "tn_statique": 0.11343073207995588
    },
    "logements": {
-    "paye_logements_fr": 5.20478610366249,
-    "moyenne": 161.67380047587355,
-    "moyenne_pct": 20.337321746460542,
+    "paye_logements_fr": 6.0690256797353195,
+    "moyenne": 188.51926424757997,
+    "moyenne_pct": 23.714274799776177,
     "pctl": {
-     "10": 15.308193045133578,
-     "25": 60.81270046337596,
-     "50": 128.49535147252755,
-     "75": 238.4003600881399,
-     "90": 387.5266956347309,
-     "95": 461.91757281024707,
-     "99": 591.9599240428956
+     "10": 24.15676650286889,
+     "25": 73.53516004243255,
+     "50": 148.7279719571086,
+     "75": 275.7466807717401,
+     "90": 437.33771744122464,
+     "95": 536.9237069679136,
+     "99": 675.6512991190151
     },
-    "plus300": 16.95381675702445,
-    "plus600": 0.9492826580180006,
-    "baisse": 8.45381382048683,
-    "double": 0.5698383661494363,
-    "paris_pct": 84.07230414792178,
-    "paris_a": 461.91757281024707,
+    "plus300": 21.611462456937893,
+    "plus600": 1.6334873685502012,
+    "baisse": 7.800219086505895,
+    "double": 4.544376204041658,
+    "paris_pct": 98.03226543146766,
+    "paris_a": 536.9237069679136,
     "dtf": [
-     27.050702689310143,
-     47.02548537137671,
-     61.4462404521831,
-     102.74382360070825,
-     132.15754137020687,
-     150.98705790109,
-     191.62363385308038,
-     226.52587964046455,
-     266.50337264618713,
-     410.39496983421975
+     33.40132117001502,
+     56.593048853556375,
+     73.52853517352649,
+     118.53652830158654,
+     152.13582840715682,
+     174.84009194241744,
+     220.3653654416758,
+     262.6099074048075,
+     310.94633354831143,
+     481.91302680250305
     ],
     "dtf_pct": [
-     6.021688710685129,
-     8.147490731981348,
-     8.924676990579417,
-     13.502820232230189,
-     15.842893759558219,
-     17.15475928172081,
-     20.70364851626186,
-     22.887081706725343,
-     26.411094145478213,
-     49.15782018897485
+     7.4353838760325734,
+     9.805137307728321,
+     10.679553723467336,
+     15.578332366033882,
+     18.23786778633526,
+     19.864879359600085,
+     23.80899985833722,
+     26.532837737166727,
+     30.815493282475803,
+     57.724376904160465
     ],
     "tfv": [
-     0.567705492776046,
-     0.5280706990190583,
-     0.532470569945242,
-     0.5244592922289817,
-     0.5014923918775632,
-     0.48568465293861596,
-     0.473538878046682,
-     0.4385425172488025,
-     0.3863762716278663,
-     0.26869943459213935
+     0.5752752883550311,
+     0.536164780352398,
+     0.541049160582011,
+     0.5340495528276188,
+     0.5118604102703526,
+     0.49691990908626904,
+     0.48572164640988524,
+     0.45155298999060306,
+     0.39983834415257435,
+     0.2841316053147711
     ],
     "net_parc": [
-     -54.11874669188984,
-     -58.028318836386816,
-     -68.31153445859474,
-     -43.52667245358017,
-     -33.22532447935192,
-     -36.4069725501503,
-     -17.934704719112403,
-     -4.897159816842723,
-     -27.92290975805853,
-     -59.63097164463111
+     -47.76812821118497,
+     -48.46075535420714,
+     -56.22923973725134,
+     -27.733967752701876,
+     -13.247037442401945,
+     -12.553938508822865,
+     10.807026869483009,
+     31.18686794750022,
+     16.52005114406576,
+     11.887085323652219
     ],
-    "maisons": 133.03215887276895,
-    "apparts": 200.3543263552085,
-    "hausse_po_fr": 2.7438039301219854,
-    "hausse_bailleurs_fr": 1.3431072906882167,
-    "impot_bati": 8.45733940305106,
+    "maisons": 158.2321575040416,
+    "apparts": 229.4219901610496,
+    "hausse_po_fr": 3.1654908962919697,
+    "hausse_bailleurs_fr": 1.5661263451519358,
+    "impot_bati": 8.6415952680743,
     "rapport_sol_bati": {
      "p10": 4.0,
      "p50": 4.0,
@@ -5728,64 +5818,64 @@
      "moyenne": 4.0
     },
     "perte_valeur_pct": {
-     "p5": -4.958769730811325,
-     "plus5": 4.866069900546516,
+     "p5": -5.4422660543289885,
+     "plus5": 7.643491053011122,
      "par_decile": [
-      -1.0747944747330818,
-      -1.3261060110188856,
-      -1.4542550488542365,
-      -2.079736734764619,
-      -2.2861683405554665,
-      -2.3705974783754975,
-      -2.707452677246578,
-      -2.7225423222542706,
-      -2.6908556179408896,
-      -2.9518350594077503
+      -1.327120994032587,
+      -1.595908722130207,
+      -1.7402080700798703,
+      -2.3994120880525225,
+      -2.6317689536484488,
+      -2.7451060166306,
+      -3.113544956020021,
+      -3.1562247469809552,
+      -3.13959136876449,
+      -3.4662407501621426
      ]
     }
    },
    "capitalisation": {
     "r3_k0": {
-     "tous": 269.0,
-     "pct_sol_prive": 4.041542853725897,
-     "pct_immobilier_prive": 2.0354693781035706,
-     "menages_logements": 173.492870122083,
-     "pct_logements_menages": 1.9389814902035276
+     "tous": 313.6666666666667,
+     "pct_sol_prive": 4.712629275534162,
+     "pct_immobilier_prive": 2.3734531410104833,
+     "menages_logements": 202.30085599117731,
+     "pct_logements_menages": 2.2609437202992804
     },
     "r3_k50": {
-     "tous": 134.4203129749745,
-     "pct_sol_prive": 2.019574183269913,
-     "pct_immobilier_prive": 1.017131713218062,
-     "menages_logements": 64.17255679181024,
-     "pct_logements_menages": 0.7172018061076317
+     "tous": 156.79831537595595,
+     "pct_sol_prive": 2.3557885166689743,
+     "pct_immobilier_prive": 1.1864615966021732,
+     "menages_logements": 74.87525637958879,
+     "pct_logements_menages": 0.8368167296564127
     },
     "r3_k100": {
-     "tous": -0.1593740500509829,
-     "pct_sol_prive": -0.0023944871860702723,
-     "pct_immobilier_prive": -0.0012059516674465484,
-     "menages_logements": -45.14775653846253,
-     "pct_logements_menages": -0.5045778779882639
+     "tous": -0.07003591475479946,
+     "pct_sol_prive": -0.0010522421962134417,
+     "pct_immobilier_prive": -0.0005299478061370496,
+     "menages_logements": -52.55034323199975,
+     "pct_logements_menages": -0.5873102609864551
     },
     "r4_k0": {
-     "tous": 201.75,
-     "pct_sol_prive": 3.031157140294422,
-     "pct_immobilier_prive": 1.526602033577678,
-     "menages_logements": 130.11965259156224,
-     "pct_logements_menages": 1.4542361176526455
+     "tous": 235.25,
+     "pct_sol_prive": 3.5344719566506213,
+     "pct_immobilier_prive": 1.7800898557578624,
+     "menages_logements": 151.725641993383,
+     "pct_logements_menages": 1.6957077902244604
     },
     "r4_k50": {
-     "tous": 100.81523473123089,
-     "pct_sol_prive": 1.5146806374524349,
-     "pct_immobilier_prive": 0.7628487849135466,
-     "menages_logements": 48.12941759385767,
-     "pct_logements_menages": 0.5379013545807237
+     "tous": 117.59873653196695,
+     "pct_sol_prive": 1.7668413875017306,
+     "pct_immobilier_prive": 0.8898461974516299,
+     "menages_logements": 56.156442284691586,
+     "pct_logements_menages": 0.6276125472423094
     },
     "r4_k100": {
-     "tous": -0.11953053753823717,
-     "pct_sol_prive": -0.0017958653895527041,
-     "pct_immobilier_prive": -0.0009044637505849112,
-     "menages_logements": -33.8608174038469,
-     "pct_logements_menages": -0.378433408491198
+     "tous": -0.052526936066099594,
+     "pct_sol_prive": -0.0007891816471600813,
+     "pct_immobilier_prive": -0.00039746085460278717,
+     "menages_logements": -39.412757423999814,
+     "pct_logements_menages": -0.4404826957398414
     }
    }
   },
@@ -5814,13 +5904,13 @@
     "tn_statique": 0.13521890588674004
    },
    "taux_k100": {
-    "tn_sol": 0.1358483722550377,
+    "tn_sol": 0.13494040958817308,
     "tn_bati": 0.0,
-    "tc_sol": 0.5481879003344379,
-    "tc_bati": 0.13704697508360947,
-    "sol_apres": 6625.033374050052,
-    "baisse_sol_pct": 0.46335952197936736,
-    "base": 6625.033374050052,
+    "tc_sol": 0.5452470964785389,
+    "tc_bati": 0.13631177411963472,
+    "sol_apres": 6669.610702581423,
+    "baisse_sol_pct": -0.20638465483904245,
+    "base": 6669.610702581423,
     "tn_statique": 0.13521890588674004
    },
    "logements": {
@@ -5928,18 +6018,18 @@
      "pct_logements_menages": 2.083540538429039
     },
     "r3_k50": {
-     "tous": 165.4203129749745,
-     "pct_sol_prive": 2.485328192435351,
-     "pct_immobilier_prive": 1.2517025337430088,
-     "menages_logements": 77.1071641129601,
-     "pct_logements_menages": 0.8617608543331434
+     "tous": 143.13164870928927,
+     "pct_sol_prive": 2.1504561040261465,
+     "pct_immobilier_prive": 1.0830486542202071,
+     "menages_logements": 59.00187783164433,
+     "pct_logements_menages": 0.6594135477861713
     },
     "r3_k100": {
-     "tous": 30.840625949949008,
-     "pct_sol_prive": 0.4633595219793675,
-     "pct_immobilier_prive": 0.23336486885750019,
-     "menages_logements": -32.21314921731266,
-     "pct_logements_menages": -0.36001882976275235
+     "tous": -13.736702581421472,
+     "pct_sol_prive": -0.206384654839041,
+     "pct_immobilier_prive": -0.10394289018810289,
+     "menages_logements": -68.4237217799442,
+     "pct_logements_menages": -0.7647134428566964
     },
     "r4_k0": {
      "tous": 225.0,
@@ -5949,18 +6039,18 @@
      "pct_logements_menages": 1.5626554038217795
     },
     "r4_k50": {
-     "tous": 124.06523473123087,
-     "pct_sol_prive": 1.863996144326513,
-     "pct_immobilier_prive": 0.9387769003072565,
-     "menages_logements": 57.83037308472007,
-     "pct_logements_menages": 0.6463206407498575
+     "tous": 107.34873653196695,
+     "pct_sol_prive": 1.61284207801961,
+     "pct_immobilier_prive": 0.8122864906651555,
+     "menages_logements": 44.25140837373325,
+     "pct_logements_menages": 0.4945601608396285
     },
     "r4_k100": {
-     "tous": 23.130469462461754,
-     "pct_sol_prive": 0.3475196414845256,
-     "pct_immobilier_prive": 0.17502365164312514,
-     "menages_logements": -24.159861912984493,
-     "pct_logements_menages": -0.27001412232206423
+     "tous": -10.302526936066103,
+     "pct_sol_prive": -0.15478849112928073,
+     "pct_immobilier_prive": -0.07795716764107716,
+     "menages_logements": -51.31779133495815,
+     "pct_logements_menages": -0.5735350821425224
     }
    }
   },
@@ -5989,13 +6079,13 @@
     "tn_statique": 0.15024322876304447
    },
    "taux_k100": {
-    "tn_sol": 0.15170593228196555,
+    "tn_sol": 0.15068689030900215,
     "tn_bati": 0.0,
-    "tc_sol": 0.5504077416923455,
-    "tc_bati": 0.13760193542308638,
-    "sol_apres": 6591.700040716718,
-    "baisse_sol_pct": 0.9641702845228584,
-    "base": 6591.700040716718,
+    "tc_sol": 0.5474431369335148,
+    "tc_bati": 0.1368607842333787,
+    "sol_apres": 6636.277369248089,
+    "baisse_sol_pct": 0.29442610770443745,
+    "base": 6636.277369248089,
     "tn_statique": 0.15024322876304447
    },
    "logements": {
@@ -6103,18 +6193,18 @@
      "pct_logements_menages": 2.3150450426989324
     },
     "r3_k50": {
-     "tous": 198.75364630830785,
-     "pct_sol_prive": 2.9861389549788324,
-     "pct_immobilier_prive": 1.5039292224795107,
-     "menages_logements": 97.8213282733193,
-     "pct_logements_menages": 1.0932653586030365
+     "tous": 176.4649820426226,
+     "pct_sol_prive": 2.6512668665696286,
+     "pct_immobilier_prive": 1.3352753429567092,
+     "menages_logements": 79.71604199200353,
+     "pct_logements_menages": 0.8909180520560644
     },
     "r3_k100": {
-     "tous": 64.17395928328234,
-     "pct_sol_prive": 0.9641702845228491,
-     "pct_immobilier_prive": 0.48559155759400213,
-     "menages_logements": -11.498985056953467,
-     "pct_logements_menages": -0.12851432549285924
+     "tous": 19.596630751911864,
+     "pct_sol_prive": 0.29442610770444066,
+     "pct_immobilier_prive": 0.14828379854839907,
+     "menages_logements": -47.70955761958501,
+     "pct_logements_menages": -0.5332089385868034
     },
     "r4_k0": {
      "tous": 250.0,
@@ -6124,18 +6214,18 @@
      "pct_logements_menages": 1.736283782024199
     },
     "r4_k50": {
-     "tous": 149.06523473123087,
-     "pct_sol_prive": 2.2396042162341243,
-     "pct_immobilier_prive": 1.127946916859633,
-     "menages_logements": 73.36599620498947,
-     "pct_logements_menages": 0.8199490189522773
+     "tous": 132.34873653196695,
+     "pct_sol_prive": 1.9884501499272211,
+     "pct_immobilier_prive": 1.0014565072175319,
+     "menages_logements": 59.78703149400264,
+     "pct_logements_menages": 0.6681885390420483
     },
     "r4_k100": {
-     "tous": 48.130469462461754,
-     "pct_sol_prive": 0.7231277133921368,
-     "pct_immobilier_prive": 0.36419366819550153,
-     "menages_logements": -8.624238792715099,
-     "pct_logements_menages": -0.09638574411964441
+     "tous": 14.697473063933897,
+     "pct_sol_prive": 0.22081958077833047,
+     "pct_immobilier_prive": 0.11121284891129929,
+     "menages_logements": -35.78216821468876,
+     "pct_logements_menages": -0.3999067039401025
     }
    }
   },
@@ -6164,13 +6254,13 @@
     "tn_statique": 0.18029187451565337
    },
    "taux_k100": {
-    "tn_sol": 0.18390710532951138,
+    "tn_sol": 0.18265922507835655,
     "tn_bati": 0.0,
-    "tc_sol": 0.5549017991591347,
-    "tc_bati": 0.13872544978978368,
-    "sol_apres": 6525.033374050052,
-    "baisse_sol_pct": 1.965791809609807,
-    "base": 6525.033374050052,
+    "tc_sol": 0.5518887175083423,
+    "tc_bati": 0.13797217937708559,
+    "sol_apres": 6569.610702581422,
+    "baisse_sol_pct": 1.2960476327914083,
+    "base": 6569.610702581422,
     "tn_statique": 0.18029187451565337
    },
    "logements": {
@@ -6278,18 +6368,18 @@
      "pct_logements_menages": 2.7780540512387186
     },
     "r3_k50": {
-     "tous": 265.42031297497454,
-     "pct_sol_prive": 3.987760480065796,
-     "pct_immobilier_prive": 2.008382599952515,
-     "menages_logements": 139.2496565940377,
-     "pct_logements_menages": 1.5562743671428227
+     "tous": 243.13164870928927,
+     "pct_sol_prive": 3.6528883916565915,
+     "pct_immobilier_prive": 1.839728720429713,
+     "menages_logements": 121.14437031272193,
+     "pct_logements_menages": 1.3539270605958509
     },
     "r3_k100": {
-     "tous": 130.84062594994901,
-     "pct_sol_prive": 1.9657918096098121,
-     "pct_immobilier_prive": 0.990044935067006,
-     "menages_logements": 29.929343263764945,
-     "pct_logements_menages": 0.3344946830469272
+     "tous": 86.26329741857853,
+     "pct_sol_prive": 1.296047632791404,
+     "pct_immobilier_prive": 0.6527371760214029,
+     "menages_logements": -6.281229298866601,
+     "pct_logements_menages": -0.07019993004701694
     },
     "r4_k0": {
      "tous": 300.0,
@@ -6299,18 +6389,18 @@
      "pct_logements_menages": 2.083540538429039
     },
     "r4_k50": {
-     "tous": 199.06523473123087,
-     "pct_sol_prive": 2.990820360049347,
-     "pct_immobilier_prive": 1.506286949964386,
-     "menages_logements": 104.43724244552827,
-     "pct_logements_menages": 1.167205775357117
+     "tous": 182.34873653196695,
+     "pct_sol_prive": 2.7396662937424434,
+     "pct_immobilier_prive": 1.3797965403222847,
+     "menages_logements": 90.85827773454145,
+     "pct_logements_menages": 1.015445295446888
     },
     "r4_k100": {
-     "tous": 98.13046946246175,
-     "pct_sol_prive": 1.474343857207359,
-     "pct_immobilier_prive": 0.7425337013002544,
-     "menages_logements": 22.447007447823708,
-     "pct_logements_menages": 0.25087101228519537
+     "tous": 64.6974730639339,
+     "pct_sol_prive": 0.9720357245935529,
+     "pct_immobilier_prive": 0.48955288201605224,
+     "menages_logements": -4.710921974149951,
+     "pct_logements_menages": -0.0526499475352627
     }
    }
   },
@@ -6339,13 +6429,13 @@
     "tn_statique": 0.22536484314456673
    },
    "taux_k100": {
-    "tn_sol": 0.2334618223242734,
+    "tn_sol": 0.23185320863301542,
     "tn_bati": 0.0,
-    "tc_sol": 0.5617821932811223,
-    "tc_bati": 0.14044554832028058,
-    "sol_apres": 6425.033374050052,
-    "baisse_sol_pct": 3.468224097240258,
-    "base": 6425.033374050052,
+    "tc_sol": 0.5586941360928094,
+    "tc_bati": 0.13967353402320234,
+    "sol_apres": 6469.610702581422,
+    "baisse_sol_pct": 2.798479920421859,
+    "base": 6469.610702581422,
     "tn_statique": 0.22536484314456673
    },
    "logements": {
@@ -6453,18 +6543,18 @@
      "pct_logements_menages": 3.472567564048398
     },
     "r3_k50": {
-     "tous": 365.4203129749745,
-     "pct_sol_prive": 5.49019276769624,
-     "pct_immobilier_prive": 2.7650626661620206,
-     "menages_logements": 201.3921490751153,
-     "pct_logements_menages": 2.2507878799525023
+     "tous": 343.1316487092893,
+     "pct_sol_prive": 5.155320679287037,
+     "pct_immobilier_prive": 2.596408786639219,
+     "menages_logements": 183.28686279379954,
+     "pct_logements_menages": 2.0484405734055304
     },
     "r3_k100": {
-     "tous": 230.84062594994901,
-     "pct_sol_prive": 3.4682240972402574,
-     "pct_immobilier_prive": 1.7467250012765119,
-     "menages_logements": 92.07183574484255,
-     "pct_logements_menages": 1.0290081958566066
+     "tous": 186.26329741857853,
+     "pct_sol_prive": 2.7984799204218485,
+     "pct_immobilier_prive": 1.4094172422309086,
+     "menages_logements": 55.861263182211005,
+     "pct_logements_menages": 0.6243135827626626
     },
     "r4_k0": {
      "tous": 375.0,
@@ -6474,18 +6564,18 @@
      "pct_logements_menages": 2.6044256730362987
     },
     "r4_k50": {
-     "tous": 274.0652347312309,
-     "pct_sol_prive": 4.1176445757721805,
-     "pct_immobilier_prive": 2.0737969996215155,
-     "menages_logements": 151.04411180633647,
-     "pct_logements_menages": 1.6880909099643768
+     "tous": 257.34873653196695,
+     "pct_sol_prive": 3.866490509465277,
+     "pct_immobilier_prive": 1.947306589979414,
+     "menages_logements": 137.46514709534964,
+     "pct_logements_menages": 1.5363304300541476
     },
     "r4_k100": {
-     "tous": 173.13046946246175,
-     "pct_sol_prive": 2.6011680729301925,
-     "pct_immobilier_prive": 1.3100437509573837,
-     "menages_logements": 69.05387680863191,
-     "pct_logements_menages": 0.7717561468924551
+     "tous": 139.6974730639339,
+     "pct_sol_prive": 2.0988599403163866,
+     "pct_immobilier_prive": 1.0570629316731817,
+     "menages_logements": 41.89594738665825,
+     "pct_logements_menages": 0.46823518707199696
     }
    }
   },
@@ -6514,13 +6604,13 @@
     "tn_statique": 0.2704378117734801
    },
    "taux_k100": {
-    "tn_sol": 0.2845834786239906,
+    "tn_sol": 0.2825918386614289,
     "tn_bati": 0.0,
-    "tc_sol": 0.5688353537324494,
-    "tc_bati": 0.14220883843311236,
-    "sol_apres": 6325.033374050052,
-    "baisse_sol_pct": 4.970656384870697,
-    "base": 6325.033374050052,
+    "tc_sol": 0.5656694873176683,
+    "tc_bati": 0.14141737182941708,
+    "sol_apres": 6369.610702581422,
+    "baisse_sol_pct": 4.300912208052299,
+    "base": 6369.610702581422,
     "tn_statique": 0.2704378117734801
    },
    "logements": {
@@ -6628,18 +6718,18 @@
      "pct_logements_menages": 4.167081076858078
     },
     "r3_k50": {
-     "tous": 465.4203129749745,
-     "pct_sol_prive": 6.992625055326686,
-     "pct_immobilier_prive": 3.5217427323715262,
-     "menages_logements": 263.534641556193,
-     "pct_logements_menages": 2.9453013927621825
+     "tous": 443.1316487092893,
+     "pct_sol_prive": 6.6577529669174815,
+     "pct_immobilier_prive": 3.353088852848725,
+     "menages_logements": 245.4293552748772,
+     "pct_logements_menages": 2.7429540862152106
     },
     "r3_k100": {
-     "tous": 330.840625949949,
-     "pct_sol_prive": 4.970656384870702,
-     "pct_immobilier_prive": 2.5034050674860175,
-     "menages_logements": 154.2143282259202,
-     "pct_logements_menages": 1.7235217086662868
+     "tous": 286.26329741857853,
+     "pct_sol_prive": 4.300912208052293,
+     "pct_immobilier_prive": 2.1660973084404143,
+     "menages_logements": 118.00375566328866,
+     "pct_logements_menages": 1.3188270955723427
     },
     "r4_k0": {
      "tous": 450.0,
@@ -6649,193 +6739,193 @@
      "pct_logements_menages": 3.125310807643559
     },
     "r4_k50": {
-     "tous": 349.0652347312309,
-     "pct_sol_prive": 5.244468791495014,
-     "pct_immobilier_prive": 2.6413070492786446,
-     "menages_logements": 197.65098116714472,
-     "pct_logements_menages": 2.208976044571637
+     "tous": 332.34873653196695,
+     "pct_sol_prive": 4.99331472518811,
+     "pct_immobilier_prive": 2.5148166396365434,
+     "menages_logements": 184.07201645615788,
+     "pct_logements_menages": 2.0572155646614076
     },
     "r4_k100": {
-     "tous": 248.13046946246175,
-     "pct_sol_prive": 3.727992288653026,
-     "pct_immobilier_prive": 1.877553800614513,
-     "menages_logements": 115.66074616944015,
-     "pct_logements_menages": 1.292641281499715
+     "tous": 214.6974730639339,
+     "pct_sol_prive": 3.22568415603922,
+     "pct_immobilier_prive": 1.624572981330311,
+     "menages_logements": 88.5028167474665,
+     "pct_logements_menages": 0.989120321679257
     }
    }
   },
   "B_substitution": {
-   "E": 8.07,
+   "E": 9.41,
    "archi": "B",
    "x_dmto": 0.5,
    "taux": {
-    "tn_sol": 0.12635289188419874,
+    "tn_sol": 0.14837105609182755,
     "tn_bati": 0.0,
-    "tc_sol": 0.5644528995983688,
-    "tc_bati": 0.1411132248995922,
-    "sol_apres": 6386.874000000001,
-    "baisse_sol_pct": 4.041542853725899,
-    "base": 6386.874000000001,
-    "tn_statique": 0.12124628561177689
+    "tc_sol": 0.5676114778066297,
+    "tc_bati": 0.14190286945165742,
+    "sol_apres": 6342.207333333334,
+    "baisse_sol_pct": 4.712629275534164,
+    "base": 6342.207333333334,
+    "tn_statique": 0.14137887826602485
    },
    "taux_r4": {
-    "tn_sol": 0.12503633335833028,
+    "tn_sol": 0.14655896373934993,
     "tn_bati": 0.0,
-    "tc_sol": 0.5597631086540396,
-    "tc_bati": 0.1399407771635099,
-    "sol_apres": 6454.124000000001,
-    "baisse_sol_pct": 3.031157140294427,
-    "base": 6454.124000000001,
-    "tn_statique": 0.12124628561177689
+    "tc_sol": 0.5620895053397186,
+    "tc_bati": 0.14052237633492964,
+    "sol_apres": 6420.624000000001,
+    "baisse_sol_pct": 3.53447195665062,
+    "base": 6420.624000000001,
+    "tn_statique": 0.14137887826602485
    },
    "taux_k100": {
-    "tn_sol": 0.12124338245452006,
+    "tn_sol": 0.1413773906334647,
     "tn_bati": 0.0,
-    "tc_sol": 0.546139457221961,
-    "tc_bati": 0.13653486430549025,
-    "sol_apres": 6656.033374050052,
-    "baisse_sol_pct": -0.0023944871860637207,
-    "base": 6656.033374050052,
-    "tn_statique": 0.12124628561177689
+    "tc_sol": 0.5461453385835786,
+    "tc_bati": 0.13653633464589465,
+    "sol_apres": 6655.944035914756,
+    "baisse_sol_pct": -0.0010522421962200212,
+    "base": 6655.944035914756,
+    "tn_statique": 0.14137887826602485
    },
    "logements": {
-    "paye_logements_fr": 5.014899143222964,
-    "moyenne": 155.7754319466717,
-    "moyenne_pct": 19.595352310444987,
+    "paye_logements_fr": 5.847608542469404,
+    "moyenne": 181.6414888002702,
+    "moyenne_pct": 22.84910349953994,
     "pctl": {
-     "10": -8.801952255750734,
-     "25": 36.45671824918395,
-     "50": 110.3967032588364,
-     "75": 238.79849324308532,
-     "90": 424.95838392423036,
-     "95": 548.6719038395875,
-     "99": 652.7988216351655
+     "10": -1.0108565635873674,
+     "25": 44.91322326321904,
+     "50": 127.99655277658769,
+     "75": 272.66087048447616,
+     "90": 485.1605646594194,
+     "95": 638.083342034344,
+     "99": 734.6269296862627
     },
-    "plus300": 19.082156063424804,
-    "plus600": 1.5298267152169465,
-    "baisse": 10.937156619574804,
-    "double": 4.513055430234732,
-    "paris_pct": 99.46014783148158,
-    "paris_a": 548.6719038395875,
+    "plus300": 22.13464870523284,
+    "plus600": 6.712167252649702,
+    "baisse": 10.099949544427755,
+    "double": 5.33352240001911,
+    "paris_pct": 115.9752157489767,
+    "paris_a": 638.083342034344,
     "dtf": [
-     9.772755546804794,
-     25.138323849710464,
-     38.072747660769146,
-     82.02011142649296,
-     113.84956645597423,
-     138.11506982397833,
-     186.1821394077385,
-     229.2300064871244,
-     275.6329109723324,
-     459.4077693292217
+     13.25442121822128,
+     31.07158789706573,
+     46.27394196817266,
+     94.37170406870351,
+     130.78786757160177,
+     159.83074772858583,
+     214.02032668942454,
+     265.7630466398842,
+     321.5918051281164,
+     539.0642589274062
     ],
     "dtf_pct": [
-     2.1754884678739073,
-     4.3553885508160475,
-     5.529825299574216,
-     10.779264204955957,
-     13.648154825165234,
-     15.692277264986071,
-     20.115731534758808,
-     23.160293633694053,
-     27.31585228734492,
-     55.028658190490454
+     2.9505332831139093,
+     5.383367602057256,
+     6.720996795046149,
+     12.40253779147991,
+     15.678698843009606,
+     18.159556462763167,
+     23.123460974081482,
+     26.85141570901004,
+     31.870483879125818,
+     64.57005045983107
     ],
     "tfv": [
-     0.5471105651653483,
-     0.5095543373725142,
-     0.5158750778608776,
-     0.5118746334206129,
-     0.4919912059002858,
-     0.4796216890856604,
-     0.47123238979029725,
-     0.43951751840051995,
-     0.38914167034498454,
-     0.2792754194757391
+     0.5512606329874146,
+     0.5145738307744573,
+     0.52169803536344,
+     0.5193752480708964,
+     0.5007815800291903,
+     0.48985020774100113,
+     0.48303217249506736,
+     0.45268988724434045,
+     0.40306292927377413,
+     0.2964637016908149
     ],
     "net_parc": [
-     -71.3966938343952,
-     -79.91548035805305,
-     -91.68502725000869,
-     -64.25038462779546,
-     -51.53329939358455,
-     -49.27896062726198,
-     -23.376199164454285,
-     -2.1930329701828293,
-     -18.793371431913272,
-     -10.618172149629121
+     -67.9150281629787,
+     -73.9822163106978,
+     -83.48383294260518,
+     -51.89879198558492,
+     -34.59499827795701,
+     -27.563282722654492,
+     4.461988117231766,
+     34.34000718257691,
+     27.165522723870726,
+     69.0383174485553
     ],
-    "maisons": 112.8376095431355,
-    "apparts": 213.7629444537146,
-    "hausse_po_fr": 2.636482017942548,
-    "hausse_bailleurs_fr": 1.3420348867707075,
+    "maisons": 134.6843620651505,
+    "apparts": 245.0570702486508,
+    "hausse_po_fr": 3.0349552833014886,
+    "hausse_bailleurs_fr": 1.5648758716867857,
     "impot_bati": 7.347679081605131,
     "rapport_sol_bati": {
-     "p10": 4.398639657951447,
-     "p50": 4.808646247909845,
-     "p90": 5.898239650098351,
-     "paris": 8.182525150357456,
-     "moyenne": 5.051507154714977
+     "p10": 4.464832612307697,
+     "p50": 4.942919602581369,
+     "p90": 6.213436816285686,
+     "paris": 8.877021271978148,
+     "moyenne": 5.226106855745717
     },
     "perte_valeur_pct": {
-     "p5": -5.212970127821824,
-     "plus5": 6.0934938314836,
+     "p5": -5.768079886613141,
+     "plus5": 14.435643392028297,
      "par_decile": [
-      -0.38829688770982307,
-      -0.7088939561340781,
-      -0.9010719793754236,
-      -1.660248107818997,
-      -1.9694621413128857,
-      -2.1684986832769795,
-      -2.630569735367087,
-      -2.755042360644853,
-      -2.783035575178163,
-      -3.3043678888610755
+      -0.5266324817786999,
+      -0.876210402865518,
+      -1.0951705627941661,
+      -1.9102685961617782,
+      -2.2624746122763684,
+      -2.5094493051216706,
+      -3.0238958255260897,
+      -3.1941213221055373,
+      -3.2470775394711477,
+      -3.877310629363602
      ]
     }
    },
    "capitalisation": {
     "r3_k0": {
-     "tous": 269.0,
-     "pct_sol_prive": 4.041542853725897,
-     "pct_immobilier_prive": 2.0354693781035706,
-     "menages_logements": 167.1633047740988,
-     "pct_logements_menages": 1.8682413494580383
+     "tous": 313.6666666666667,
+     "pct_sol_prive": 4.712629275534162,
+     "pct_immobilier_prive": 2.3734531410104833,
+     "menages_logements": 194.92028474898012,
+     "pct_logements_menages": 2.178457385179695
     },
     "r3_k50": {
-     "tous": 134.4203129749745,
-     "pct_sol_prive": 2.019574183269913,
-     "pct_immobilier_prive": 1.017131713218062,
-     "menages_logements": 57.84299144382604,
-     "pct_logements_menages": 0.6464616653621427
+     "tous": 156.79831537595595,
+     "pct_sol_prive": 2.3557885166689743,
+     "pct_immobilier_prive": 1.1864615966021732,
+     "menages_logements": 67.4946851373916,
+     "pct_logements_menages": 0.7543303945368275
     },
     "r3_k100": {
-     "tous": -0.1593740500509829,
-     "pct_sol_prive": -0.0023944871860702723,
-     "pct_immobilier_prive": -0.0012059516674465484,
-     "menages_logements": -51.477321886446724,
-     "pct_logements_menages": -0.5753180187337531
+     "tous": -0.07003591475479946,
+     "pct_sol_prive": -0.0010522421962134417,
+     "pct_immobilier_prive": -0.0005299478061370496,
+     "menages_logements": -59.93091447419694,
+     "pct_logements_menages": -0.6697965961060404
     },
     "r4_k0": {
-     "tous": 201.75,
-     "pct_sol_prive": 3.031157140294422,
-     "pct_immobilier_prive": 1.526602033577678,
-     "menages_logements": 125.3724785805741,
-     "pct_logements_menages": 1.4011810120935289
+     "tous": 235.25,
+     "pct_sol_prive": 3.5344719566506213,
+     "pct_immobilier_prive": 1.7800898557578624,
+     "menages_logements": 146.19021356173508,
+     "pct_logements_menages": 1.6338430388847711
     },
     "r4_k50": {
-     "tous": 100.81523473123089,
-     "pct_sol_prive": 1.5146806374524349,
-     "pct_immobilier_prive": 0.7628487849135466,
-     "menages_logements": 43.38224358286953,
-     "pct_logements_menages": 0.48484624902160695
+     "tous": 117.59873653196695,
+     "pct_sol_prive": 1.7668413875017306,
+     "pct_immobilier_prive": 0.8898461974516299,
+     "menages_logements": 50.62101385304369,
+     "pct_logements_menages": 0.5657477959026206
     },
     "r4_k100": {
-     "tous": -0.11953053753823717,
-     "pct_sol_prive": -0.0017958653895527041,
-     "pct_immobilier_prive": -0.0009044637505849112,
-     "menages_logements": -38.60799141483504,
-     "pct_logements_menages": -0.43148851405031474
+     "tous": -0.052526936066099594,
+     "pct_sol_prive": -0.0007891816471600813,
+     "pct_immobilier_prive": -0.00039746085460278717,
+     "menages_logements": -44.9481858556477,
+     "pct_logements_menages": -0.5023474470795302
     }
    }
   },
@@ -6864,13 +6954,13 @@
     "tn_statique": 0.42864393166096587
    },
    "taux_k100": {
-    "tn_sol": 0.45697772199460135,
+    "tn_sol": 0.45054382165986545,
     "tn_bati": 0.0,
-    "tc_sol": 0.5747408555407912,
-    "tc_bati": 0.1436852138851978,
-    "sol_apres": 6243.192748100103,
-    "baisse_sol_pct": 6.20025637354159,
-    "base": 6243.192748100103,
+    "tc_sol": 0.5683134858621612,
+    "tc_bati": 0.1420783714655403,
+    "sol_apres": 6332.347405162844,
+    "baisse_sol_pct": 4.860768019904782,
+    "base": 6332.347405162844,
     "tn_statique": 0.42864393166096587
    },
    "logements": {
@@ -6978,18 +7068,18 @@
      "pct_logements_menages": 6.604823506820054
     },
     "r3_k50": {
-     "tous": 681.840625949949,
-     "pct_sol_prive": 10.244193714453564,
-     "pct_immobilier_prive": 5.159352099881383,
-     "menages_logements": 372.33447683450265,
-     "pct_logements_menages": 4.161264138628263
+     "tous": 637.2632974185786,
+     "pct_sol_prive": 9.574449537635157,
+     "pct_immobilier_prive": 4.822044340835781,
+     "menages_logements": 336.1239042718711,
+     "pct_logements_menages": 3.756569525534318
     },
     "r3_k100": {
-     "tous": 412.6812518998981,
-     "pct_sol_prive": 6.200256373541596,
-     "pct_immobilier_prive": 3.122676770110366,
-     "menages_logements": 153.69385017395712,
-     "pct_logements_menages": 1.717704770436471
+     "tous": 323.5265948371571,
+     "pct_sol_prive": 4.86076801990478,
+     "pct_immobilier_prive": 2.4480612520191602,
+     "menages_logements": 81.27270504869404,
+     "pct_logements_menages": 0.9083155442485827
     },
     "r4_k0": {
      "tous": 713.25,
@@ -6999,18 +7089,18 @@
      "pct_logements_menages": 4.9536176301150405
     },
     "r4_k50": {
-     "tous": 511.38046946246175,
-     "pct_sol_prive": 7.6831452858401725,
-     "pct_immobilier_prive": 3.8695140749110375,
-     "menages_logements": 279.25085762587696,
-     "pct_logements_menages": 3.1209481039711964
+     "tous": 477.94747306393396,
+     "pct_sol_prive": 7.180837153226366,
+     "pct_immobilier_prive": 3.6165332556268353,
+     "menages_logements": 252.0929282039033,
+     "pct_logements_menages": 2.817427144150739
     },
     "r4_k100": {
-     "tous": 309.51093892492355,
-     "pct_sol_prive": 4.6501922801561975,
-     "pct_immobilier_prive": 2.3420075775827747,
-     "menages_logements": 115.27038763046784,
-     "pct_logements_menages": 1.288278577827353
+     "tous": 242.64494612786783,
+     "pct_sol_prive": 3.645576014928585,
+     "pct_immobilier_prive": 1.83604593901437,
+     "menages_logements": 60.95452878652052,
+     "pct_logements_menages": 0.6812366581864371
     }
    }
   }
@@ -7029,10 +7119,10 @@
   "clause": "chaque palier de baisse des droits (1/1/2028, 2029, 2030) ne s'applique que si le palier de taxe correspondant est mis en recouvrement la même année"
  },
  "par_point": {
-  "md_par_point_dmto": 2.7812185068848754,
+  "md_par_point_dmto": 3.241835163973253,
   "net_permanent_par_md_enveloppe": {
    "A": 0.9022222222222221,
-   "B": 0.8983333333333332
+   "B": 0.8984444444444445
   }
  },
  "is_transition_caisse": {
@@ -7053,342 +7143,342 @@
  },
  "foncier_plus_is_caisse": {
   "A_E9": {
-   "2027": -0.469,
-   "2028": -2.176,
-   "2029": -3.861,
-   "2030": -2.217,
-   "2031": -1.483,
-   "2032": -0.447,
-   "2033": 0.541,
-   "2034": 1.554,
-   "2035": 2.265,
-   "2036": 2.505,
-   "2037": 2.597,
-   "2038": 2.688,
-   "2039": 2.783,
-   "2040": 2.878,
-   "2041": 0.047,
-   "2042": 0.058,
-   "2043": 0.069,
-   "2044": 0.078,
-   "2045": 0.087,
-   "2046": 0.096,
-   "2047": 0.104,
-   "2048": 0.111,
-   "2049": 0.118,
-   "2050": 0.124
+   "2027": -0.547,
+   "2028": -2.622,
+   "2029": -4.753,
+   "2030": -3.515,
+   "2031": -2.82,
+   "2032": -1.784,
+   "2033": -0.796,
+   "2034": 0.217,
+   "2035": 0.928,
+   "2036": 1.168,
+   "2037": 1.259,
+   "2038": 1.351,
+   "2039": 1.445,
+   "2040": 1.541,
+   "2041": -1.29,
+   "2042": -1.279,
+   "2043": -1.269,
+   "2044": -1.259,
+   "2045": -1.25,
+   "2046": -1.241,
+   "2047": -1.234,
+   "2048": -1.226,
+   "2049": -1.22,
+   "2050": -1.213
   },
   "A_E10": {
-   "2027": -0.469,
-   "2028": -1.856,
-   "2029": -3.246,
-   "2030": -1.306,
-   "2031": -0.596,
-   "2032": 0.442,
-   "2033": 1.432,
-   "2034": 2.447,
-   "2035": 3.16,
-   "2036": 3.401,
-   "2037": 3.495,
-   "2038": 3.588,
-   "2039": 3.684,
-   "2040": 3.781,
-   "2041": 0.951,
-   "2042": 0.963,
-   "2043": 0.975,
-   "2044": 0.985,
-   "2045": 0.995,
-   "2046": 1.005,
-   "2047": 1.013,
-   "2048": 1.021,
-   "2049": 1.029,
-   "2050": 1.036
+   "2027": -0.547,
+   "2028": -2.302,
+   "2029": -4.138,
+   "2030": -2.605,
+   "2031": -1.934,
+   "2032": -0.895,
+   "2033": 0.095,
+   "2034": 1.11,
+   "2035": 1.823,
+   "2036": 2.064,
+   "2037": 2.157,
+   "2038": 2.251,
+   "2039": 2.347,
+   "2040": 2.444,
+   "2041": -0.386,
+   "2042": -0.374,
+   "2043": -0.363,
+   "2044": -0.352,
+   "2045": -0.342,
+   "2046": -0.333,
+   "2047": -0.324,
+   "2048": -0.316,
+   "2049": -0.309,
+   "2050": -0.301
   },
   "A_E12": {
-   "2027": -0.469,
-   "2028": -1.216,
-   "2029": -2.017,
-   "2030": 0.514,
-   "2031": 1.176,
-   "2032": 2.219,
-   "2033": 3.213,
-   "2034": 4.233,
-   "2035": 4.949,
-   "2036": 5.194,
-   "2037": 5.291,
-   "2038": 5.387,
-   "2039": 5.486,
-   "2040": 5.585,
-   "2041": 2.758,
-   "2042": 2.773,
-   "2043": 2.786,
-   "2044": 2.799,
-   "2045": 2.811,
-   "2046": 2.822,
-   "2047": 2.832,
-   "2048": 2.842,
-   "2049": 2.851,
-   "2050": 2.859
+   "2027": -0.547,
+   "2028": -1.662,
+   "2029": -2.908,
+   "2030": -0.784,
+   "2031": -0.161,
+   "2032": 0.882,
+   "2033": 1.876,
+   "2034": 2.895,
+   "2035": 3.612,
+   "2036": 3.857,
+   "2037": 3.953,
+   "2038": 4.05,
+   "2039": 4.148,
+   "2040": 4.248,
+   "2041": 1.421,
+   "2042": 1.435,
+   "2043": 1.449,
+   "2044": 1.462,
+   "2045": 1.473,
+   "2046": 1.484,
+   "2047": 1.495,
+   "2048": 1.504,
+   "2049": 1.513,
+   "2050": 1.522
   },
   "A_E15": {
-   "2027": -0.469,
-   "2028": -0.256,
-   "2029": -0.173,
-   "2030": 3.244,
-   "2031": 3.834,
-   "2032": 4.884,
-   "2033": 5.885,
-   "2034": 6.91,
-   "2035": 7.632,
-   "2036": 7.883,
-   "2037": 7.984,
-   "2038": 8.085,
-   "2039": 8.188,
-   "2040": 8.292,
-   "2041": 5.468,
-   "2042": 5.486,
-   "2043": 5.503,
-   "2044": 5.519,
-   "2045": 5.534,
-   "2046": 5.547,
-   "2047": 5.56,
-   "2048": 5.572,
-   "2049": 5.583,
-   "2050": 5.593
+   "2027": -0.547,
+   "2028": -0.702,
+   "2029": -1.065,
+   "2030": 1.945,
+   "2031": 2.497,
+   "2032": 3.547,
+   "2033": 4.547,
+   "2034": 5.573,
+   "2035": 6.295,
+   "2036": 6.545,
+   "2037": 6.647,
+   "2038": 6.748,
+   "2039": 6.851,
+   "2040": 6.955,
+   "2041": 4.131,
+   "2042": 4.149,
+   "2043": 4.166,
+   "2044": 4.182,
+   "2045": 4.196,
+   "2046": 4.21,
+   "2047": 4.223,
+   "2048": 4.235,
+   "2049": 4.246,
+   "2050": 4.256
   },
   "A_E18": {
-   "2027": -0.469,
-   "2028": 0.704,
-   "2029": 1.67,
-   "2030": 5.972,
-   "2031": 6.491,
-   "2032": 7.548,
-   "2033": 8.556,
-   "2034": 9.587,
-   "2035": 10.315,
-   "2036": 10.571,
-   "2037": 10.677,
-   "2038": 10.783,
-   "2039": 10.89,
-   "2040": 10.998,
-   "2041": 8.178,
-   "2042": 8.2,
-   "2043": 8.22,
-   "2044": 8.239,
-   "2045": 8.256,
-   "2046": 8.272,
-   "2047": 8.288,
-   "2048": 8.302,
-   "2049": 8.315,
-   "2050": 8.328
+   "2027": -0.547,
+   "2028": 0.258,
+   "2029": 0.778,
+   "2030": 4.674,
+   "2031": 5.154,
+   "2032": 6.211,
+   "2033": 7.218,
+   "2034": 8.25,
+   "2035": 8.978,
+   "2036": 9.233,
+   "2037": 9.34,
+   "2038": 9.445,
+   "2039": 9.553,
+   "2040": 9.661,
+   "2041": 6.841,
+   "2042": 6.862,
+   "2043": 6.882,
+   "2044": 6.901,
+   "2045": 6.919,
+   "2046": 6.935,
+   "2047": 6.95,
+   "2048": 6.965,
+   "2049": 6.978,
+   "2050": 6.99
   },
   "A_substitution": {
-   "2027": -0.469,
-   "2028": -2.474,
-   "2029": -4.433,
-   "2030": -3.063,
-   "2031": -2.307,
-   "2032": -1.273,
-   "2033": -0.288,
-   "2034": 0.724,
-   "2035": 1.433,
-   "2036": 1.671,
-   "2037": 1.761,
-   "2038": 1.851,
-   "2039": 1.945,
-   "2040": 2.039,
-   "2041": -0.793,
-   "2042": -0.783,
-   "2043": -0.774,
-   "2044": -0.765,
-   "2045": -0.757,
-   "2046": -0.749,
-   "2047": -0.742,
-   "2048": -0.736,
-   "2049": -0.729,
-   "2050": -0.724
+   "2027": -0.547,
+   "2028": -2.491,
+   "2029": -4.5,
+   "2030": -3.142,
+   "2031": -2.457,
+   "2032": -1.42,
+   "2033": -0.431,
+   "2034": 0.583,
+   "2035": 1.295,
+   "2036": 1.535,
+   "2037": 1.628,
+   "2038": 1.72,
+   "2039": 1.815,
+   "2040": 1.911,
+   "2041": -0.919,
+   "2042": -0.908,
+   "2043": -0.897,
+   "2044": -0.887,
+   "2045": -0.878,
+   "2046": -0.869,
+   "2047": -0.861,
+   "2048": -0.853,
+   "2049": -0.846,
+   "2050": -0.839
   },
   "B_E9": {
-   "2027": -0.469,
-   "2028": -2.171,
-   "2029": -3.866,
-   "2030": -2.232,
-   "2031": -1.513,
-   "2032": -0.478,
-   "2033": 0.509,
-   "2034": 1.521,
-   "2035": 2.231,
-   "2036": 2.47,
-   "2037": 2.561,
-   "2038": 2.652,
-   "2039": 2.747,
-   "2040": 2.842,
-   "2041": 0.01,
-   "2042": 0.021,
-   "2043": 0.031,
-   "2044": 0.04,
-   "2045": 0.049,
-   "2046": 0.057,
-   "2047": 0.064,
-   "2048": 0.071,
-   "2049": 0.078,
-   "2050": 0.084
+   "2027": -0.547,
+   "2028": -2.617,
+   "2029": -4.757,
+   "2030": -3.53,
+   "2031": -2.851,
+   "2032": -1.815,
+   "2033": -0.829,
+   "2034": 0.184,
+   "2035": 0.894,
+   "2036": 1.133,
+   "2037": 1.224,
+   "2038": 1.315,
+   "2039": 1.409,
+   "2040": 1.504,
+   "2041": -1.327,
+   "2042": -1.317,
+   "2043": -1.307,
+   "2044": -1.297,
+   "2045": -1.289,
+   "2046": -1.281,
+   "2047": -1.273,
+   "2048": -1.266,
+   "2049": -1.26,
+   "2050": -1.253
   },
   "B_E10": {
-   "2027": -0.469,
-   "2028": -1.85,
-   "2029": -3.251,
-   "2030": -1.322,
-   "2031": -0.63,
-   "2032": 0.408,
-   "2033": 1.396,
-   "2034": 2.411,
-   "2035": 3.123,
-   "2036": 3.363,
-   "2037": 3.456,
-   "2038": 3.548,
-   "2039": 3.644,
-   "2040": 3.74,
-   "2041": 0.91,
-   "2042": 0.922,
-   "2043": 0.932,
-   "2044": 0.943,
-   "2045": 0.952,
-   "2046": 0.961,
-   "2047": 0.969,
-   "2048": 0.977,
-   "2049": 0.984,
-   "2050": 0.991
+   "2027": -0.547,
+   "2028": -2.296,
+   "2029": -4.143,
+   "2030": -2.621,
+   "2031": -1.967,
+   "2032": -0.93,
+   "2033": 0.059,
+   "2034": 1.073,
+   "2035": 1.785,
+   "2036": 2.026,
+   "2037": 2.119,
+   "2038": 2.211,
+   "2039": 2.307,
+   "2040": 2.403,
+   "2041": -0.428,
+   "2042": -0.416,
+   "2043": -0.405,
+   "2044": -0.395,
+   "2045": -0.385,
+   "2046": -0.376,
+   "2047": -0.368,
+   "2048": -0.36,
+   "2049": -0.353,
+   "2050": -0.346
   },
   "B_E12": {
-   "2027": -0.469,
-   "2028": -1.208,
-   "2029": -2.022,
-   "2030": 0.496,
-   "2031": 1.137,
-   "2032": 2.179,
-   "2033": 3.172,
-   "2034": 4.19,
-   "2035": 4.905,
-   "2036": 5.149,
-   "2037": 5.245,
-   "2038": 5.34,
-   "2039": 5.438,
-   "2040": 5.537,
-   "2041": 2.709,
-   "2042": 2.723,
-   "2043": 2.736,
-   "2044": 2.748,
-   "2045": 2.759,
-   "2046": 2.77,
-   "2047": 2.78,
-   "2048": 2.789,
-   "2049": 2.798,
-   "2050": 2.806
+   "2027": -0.547,
+   "2028": -1.654,
+   "2029": -2.914,
+   "2030": -0.803,
+   "2031": -0.2,
+   "2032": 0.841,
+   "2033": 1.834,
+   "2034": 2.852,
+   "2035": 3.568,
+   "2036": 3.812,
+   "2037": 3.908,
+   "2038": 4.003,
+   "2039": 4.101,
+   "2040": 4.2,
+   "2041": 1.372,
+   "2042": 1.386,
+   "2043": 1.399,
+   "2044": 1.411,
+   "2045": 1.422,
+   "2046": 1.433,
+   "2047": 1.442,
+   "2048": 1.452,
+   "2049": 1.46,
+   "2050": 1.468
   },
   "B_E15": {
-   "2027": -0.469,
-   "2028": -0.246,
-   "2029": -0.179,
-   "2030": 3.222,
-   "2031": 3.786,
-   "2032": 4.835,
-   "2033": 5.834,
-   "2034": 6.857,
-   "2035": 7.578,
-   "2036": 7.827,
-   "2037": 7.928,
-   "2038": 8.027,
-   "2039": 8.129,
-   "2040": 8.232,
-   "2041": 5.408,
-   "2042": 5.425,
-   "2043": 5.441,
-   "2044": 5.456,
-   "2045": 5.47,
-   "2046": 5.483,
-   "2047": 5.495,
-   "2048": 5.506,
-   "2049": 5.517,
-   "2050": 5.527
+   "2027": -0.547,
+   "2028": -0.692,
+   "2029": -1.07,
+   "2030": 1.923,
+   "2031": 2.449,
+   "2032": 3.497,
+   "2033": 4.496,
+   "2034": 5.52,
+   "2035": 6.241,
+   "2036": 6.49,
+   "2037": 6.59,
+   "2038": 6.69,
+   "2039": 6.792,
+   "2040": 6.895,
+   "2041": 4.07,
+   "2042": 4.088,
+   "2043": 4.104,
+   "2044": 4.119,
+   "2045": 4.133,
+   "2046": 4.146,
+   "2047": 4.158,
+   "2048": 4.169,
+   "2049": 4.18,
+   "2050": 4.19
   },
   "B_E18": {
-   "2027": -0.469,
-   "2028": 0.716,
-   "2029": 1.664,
-   "2030": 5.948,
-   "2031": 6.435,
-   "2032": 7.49,
-   "2033": 8.495,
-   "2034": 9.525,
-   "2035": 10.251,
-   "2036": 10.505,
-   "2037": 10.61,
-   "2038": 10.714,
-   "2039": 10.82,
-   "2040": 10.927,
-   "2041": 8.106,
-   "2042": 8.126,
-   "2043": 8.146,
-   "2044": 8.163,
-   "2045": 8.18,
-   "2046": 8.196,
-   "2047": 8.21,
-   "2048": 8.224,
-   "2049": 8.236,
-   "2050": 8.248
+   "2027": -0.547,
+   "2028": 0.27,
+   "2029": 0.772,
+   "2030": 4.649,
+   "2031": 5.098,
+   "2032": 6.153,
+   "2033": 7.158,
+   "2034": 8.188,
+   "2035": 8.914,
+   "2036": 9.168,
+   "2037": 9.273,
+   "2038": 9.377,
+   "2039": 9.483,
+   "2040": 9.59,
+   "2041": 6.769,
+   "2042": 6.789,
+   "2043": 6.808,
+   "2044": 6.826,
+   "2045": 6.843,
+   "2046": 6.858,
+   "2047": 6.873,
+   "2048": 6.887,
+   "2049": 6.899,
+   "2050": 6.911
   },
   "B_substitution": {
-   "2027": -0.469,
-   "2028": -2.469,
-   "2029": -4.437,
-   "2030": -3.077,
-   "2031": -2.335,
-   "2032": -1.302,
-   "2033": -0.317,
-   "2034": 0.694,
-   "2035": 1.402,
-   "2036": 1.64,
-   "2037": 1.729,
-   "2038": 1.819,
-   "2039": 1.912,
-   "2040": 2.006,
-   "2041": -0.827,
-   "2042": -0.817,
-   "2043": -0.808,
-   "2044": -0.8,
-   "2045": -0.792,
-   "2046": -0.785,
-   "2047": -0.778,
-   "2048": -0.771,
-   "2049": -0.765,
-   "2050": -0.76
+   "2027": -0.547,
+   "2028": -2.485,
+   "2029": -4.505,
+   "2030": -3.157,
+   "2031": -2.488,
+   "2032": -1.452,
+   "2033": -0.465,
+   "2034": 0.549,
+   "2035": 1.26,
+   "2036": 1.499,
+   "2037": 1.591,
+   "2038": 1.682,
+   "2039": 1.777,
+   "2040": 1.873,
+   "2041": -0.958,
+   "2042": -0.947,
+   "2043": -0.937,
+   "2044": -0.927,
+   "2045": -0.918,
+   "2046": -0.91,
+   "2047": -0.902,
+   "2048": -0.895,
+   "2049": -0.888,
+   "2050": -0.882
   },
   "B_E28.53": {
-   "2027": -0.938,
-   "2028": 1.401,
-   "2029": 2.747,
-   "2030": 7.204,
-   "2031": 7.656,
-   "2032": 8.734,
-   "2033": 9.761,
-   "2034": 10.811,
-   "2035": 11.556,
-   "2036": 11.828,
-   "2037": 11.95,
-   "2038": 12.069,
-   "2039": 12.19,
-   "2040": 12.31,
-   "2041": 9.501,
-   "2042": 9.534,
-   "2043": 9.564,
-   "2044": 9.592,
-   "2045": 9.618,
-   "2046": 9.642,
-   "2047": 9.665,
-   "2048": 9.686,
-   "2049": 9.706,
-   "2050": 9.725
+   "2027": -1.093,
+   "2028": 0.509,
+   "2029": 0.964,
+   "2030": 4.529,
+   "2031": 4.981,
+   "2032": 6.06,
+   "2033": 7.087,
+   "2034": 8.137,
+   "2035": 8.882,
+   "2036": 9.154,
+   "2037": 9.275,
+   "2038": 9.394,
+   "2039": 9.515,
+   "2040": 9.635,
+   "2041": 6.827,
+   "2042": 6.859,
+   "2043": 6.889,
+   "2044": 6.917,
+   "2045": 6.943,
+   "2046": 6.968,
+   "2047": 6.991,
+   "2048": 7.012,
+   "2049": 7.032,
+   "2050": 7.05
   }
  },
  "cas": {
@@ -8447,16 +8537,16 @@
     "conso_us_6": 35.45850620970289
    },
    "50": {
-    "perte_menages": 372.33447683450265,
-    "conso_07": 2.606341337841519,
-    "conso_14": 5.212682675683038,
-    "conso_us_6": 22.34006861007016
+    "perte_menages": 336.1239042718711,
+    "conso_07": 2.3528673299030975,
+    "conso_14": 4.705734659806195,
+    "conso_us_6": 20.167434256312266
    },
    "100": {
-    "perte_menages": 153.69385017395712,
-    "conso_07": 1.0758569512176999,
-    "conso_14": 2.1517139024353997,
-    "conso_us_6": 9.221631010437427
+    "perte_menages": 81.27270504869404,
+    "conso_07": 0.5689089353408583,
+    "conso_14": 1.1378178706817166,
+    "conso_us_6": 4.876362302921642
    }
   },
   "B_E12": {
@@ -8467,16 +8557,16 @@
     "conso_us_6": 14.914198195458628
    },
    "50": {
-    "perte_menages": 139.2496565940377,
-    "conso_07": 0.9747475961582639,
-    "conso_14": 1.9494951923165278,
-    "conso_us_6": 8.354979395642262
+    "perte_menages": 121.14437031272193,
+    "conso_07": 0.8480105921890535,
+    "conso_14": 1.696021184378107,
+    "conso_us_6": 7.268662218763316
    },
    "100": {
-    "perte_menages": 29.929343263764945,
-    "conso_07": 0.20950540284635463,
-    "conso_14": 0.41901080569270927,
-    "conso_us_6": 1.7957605958258966
+    "perte_menages": -6.281229298866601,
+    "conso_07": -0.04396860509206621,
+    "conso_14": -0.08793721018413242,
+    "conso_us_6": -0.37687375793199607
    }
   },
   "B_E15": {
@@ -8487,16 +8577,16 @@
     "conso_us_6": 18.642747744323284
    },
    "50": {
-    "perte_menages": 201.3921490751153,
-    "conso_07": 1.4097450435258072,
-    "conso_14": 2.8194900870516144,
-    "conso_us_6": 12.083528944506918
+    "perte_menages": 183.28686279379954,
+    "conso_07": 1.2830080395565968,
+    "conso_14": 2.5660160791131936,
+    "conso_us_6": 10.997211767627972
    },
    "100": {
-    "perte_menages": 92.07183574484255,
-    "conso_07": 0.6445028502138979,
-    "conso_14": 1.2890057004277957,
-    "conso_us_6": 5.524310144690553
+    "perte_menages": 55.861263182211005,
+    "conso_07": 0.391028842275477,
+    "conso_14": 0.782057684550954,
+    "conso_us_6": 3.35167579093266
    }
   },
   "B_E18": {
@@ -8507,16 +8597,16 @@
     "conso_us_6": 22.371297293187943
    },
    "50": {
-    "perte_menages": 263.534641556193,
-    "conso_07": 1.844742490893351,
-    "conso_14": 3.689484981786702,
-    "conso_us_6": 15.812078493371578
+    "perte_menages": 245.4293552748772,
+    "conso_07": 1.7180054869241403,
+    "conso_14": 3.4360109738482807,
+    "conso_us_6": 14.725761316492632
    },
    "100": {
-    "perte_menages": 154.2143282259202,
-    "conso_07": 1.0795002975814416,
-    "conso_14": 2.1590005951628832,
-    "conso_us_6": 9.252859693555212
+    "perte_menages": 118.00375566328866,
+    "conso_07": 0.8260262896430206,
+    "conso_14": 1.6520525792860412,
+    "conso_us_6": 7.08022533979732
    }
   },
   "B_E9": {
@@ -8527,16 +8617,16 @@
     "conso_us_6": 11.185648646593972
    },
    "50": {
-    "perte_menages": 77.1071641129601,
-    "conso_07": 0.5397501487907208,
-    "conso_14": 1.0795002975814416,
-    "conso_us_6": 4.626429846777606
+    "perte_menages": 59.00187783164433,
+    "conso_07": 0.4130131448215103,
+    "conso_14": 0.8260262896430206,
+    "conso_us_6": 3.54011266989866
    },
    "100": {
-    "perte_menages": -32.21314921731266,
-    "conso_07": -0.22549204452118862,
-    "conso_14": -0.45098408904237725,
-    "conso_us_6": -1.9327889530387596
+    "perte_menages": -68.4237217799442,
+    "conso_07": -0.47896605245960944,
+    "conso_14": -0.9579321049192189,
+    "conso_us_6": -4.105423306796652
    }
   },
   "A_E12": {
@@ -8547,16 +8637,16 @@
     "conso_us_6": 15.47891778040889
    },
    "50": {
-    "perte_menages": 148.66164967654208,
-    "conso_07": 1.0406315477357946,
-    "conso_14": 2.081263095471589,
-    "conso_us_6": 8.919698980592525
+    "perte_menages": 130.55636339522633,
+    "conso_07": 0.9138945437665843,
+    "conso_14": 1.8277890875331686,
+    "conso_us_6": 7.833381803713579
    },
    "100": {
-    "perte_menages": 39.34133634626932,
-    "conso_07": 0.2753893544238853,
-    "conso_14": 0.5507787088477706,
-    "conso_us_6": 2.3604801807761593
+    "perte_menages": 3.1307637836377764,
+    "conso_07": 0.021915346485464435,
+    "conso_14": 0.04383069297092887,
+    "conso_us_6": 0.18784582701826658
    }
   }
  }

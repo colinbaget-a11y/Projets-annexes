@@ -76,6 +76,8 @@ comme des fautes de chiffrage.
 | Recettes supplémentaires | aucune réaffectation : elles servent de marge de sécurité |
 | Mécanismes | aucun mécanisme compensatoire, aucune franchise ni exonération en plus de celles décrites |
 | Effets de comportement | non chiffrés, sauf s'ils sont observés. Le PFU à 30 % coûte 1,2 Md€, rendement prévu de la hausse de 2026 (CCSS, octobre 2026) |
+| Écart inexpliqué de l'IR (10,1 Md€) | traité comme une erreur du modèle et gardé dans la recette à tenir (décision du 18/12, qui annule le retrait du 17/12) : premier taux 1,29 % |
+| Niches supprimées le 18/12 | dans le barème : titres-restaurant, transport, chèques-vacances, apprentis ; dans le solde : cotisations salariales des heures supplémentaires (+1,88), tiers restant du CIR dès 2032 (+2,08), niches outre-mer de l'IS (+0,65), livrets (+1,13) et assurance-vie (+0,58) au PFU. Micro-régimes et LMNP : non chiffrés faute de coût officiel |
 
 ## Pièges connus (à ne pas signaler comme des découvertes)
 
@@ -91,12 +93,12 @@ comme des fautes de chiffrage.
 
 **Sur le bouclage et l'IS**
 
-- Deux colonnes de `bouclage4.json` sont imprimées mais **hors solde** : `reserve_plus_values` et
-  `variante_cir_tiers_restant` (`bouclage4.py:52`).
+- Une colonne de `bouclage4.json` est imprimée mais **hors solde** : `reserve_plus_values`. Le tiers restant du CIR
+  (`cir_tiers_restant`) est dans le solde depuis le 18/12.
 - Après 2040, l'IS, l'IR et le PFU sont figés à leur valeur de 2040 ; seul le foncier continue sa trajectoire.
 - `is3.json` et `is4` chiffrent aussi la suppression du crédit d'impôt recherche et d'autres niches. Elles ne sont pas
-  dans le solde : seuls comptent la fin du taux réduit, les crédits culture, la déduction immédiate et la revalorisation
-  des déficits. Les séries d'IS sont en euros courants ; `bouclage4.py` les ramène en euros de 2025.
+  dans le solde par ce canal : comptent la fin du taux réduit, les crédits culture, la déduction immédiate, la
+  revalorisation des déficits et, ajoutés dans `bouclage4.py` le 18/12, le tiers restant du CIR et les niches outre-mer. Les séries d'IS sont en euros courants ; `bouclage4.py` les ramène en euros de 2025.
 
 **Sur le foncier**
 

@@ -48,8 +48,8 @@ La règle de trois (recette = taux de l'année × assiette finale) sous-estime l
 | Déductibilité + report | −0,4 | −2,6 | −3,3 | −3,1 | −2,9 | −2,8 | −2,7 |
 | Calendrier des ventes | −0,0 | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 |
 | Foncier net | +2,9 | +7,1 | +6,4 | +6,6 | +6,8 | +6,9 | +7,0 |
-| Solde de l'ensemble | +1,7 | +3,1 | +2,8 | +6,1 | +6,9 | +7,1 | +7,2 |
-| Solde cumulé | +0,6 | +5,7 | +9,7 | +25,3 | +59,4 | +94,6 | +130,3 |
+| Solde de l'ensemble | +5,6 | +7,4 | +9,1 | +12,5 | +13,3 | +13,4 | +13,5 |
+| Solde cumulé | +4,5 | +18,1 | +32,7 | +67,2 | +133,0 | +199,7 | +267,1 |
 
 Déficit annuel maximal −1,09 (2027) ; besoin de financement cumulé maximal −1,09 (2027) ; cumul de nouveau positif en 2028 ; années en déficit : 2027.
 
@@ -62,10 +62,10 @@ Déficit annuel maximal −1,09 (2027) ; besoin de financement cumulé maximal �
 | Déductibilité + report | −0,1 | −0,8 | −1,4 | −2,4 | −3,1 | −2,9 | −2,7 |
 | Calendrier des ventes | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 |
 | Foncier net | +0,9 | +2,1 | +3,4 | +5,4 | +6,6 | +6,8 | +7,0 |
-| Solde de l'ensemble | −0,3 | −1,8 | −0,2 | +4,9 | +6,8 | +7,0 | +7,1 |
-| Solde cumulé | −0,7 | −3,9 | −6,5 | +3,6 | +36,8 | +71,3 | +106,6 |
+| Solde de l'ensemble | +3,6 | +2,4 | +6,1 | +11,3 | +13,1 | +13,3 | +13,4 |
+| Solde cumulé | +3,2 | +8,5 | +16,4 | +45,5 | +110,3 | +176,4 | +243,3 |
 
-Déficit annuel maximal −2,41 (2031) ; besoin de financement cumulé maximal −6,51 (2032) ; cumul de nouveau positif en 2035 ; années en déficit : 2027, 2028, 2029, 2030, 2031, 2032.
+Déficit annuel maximal −0,33 (2027) ; besoin de financement cumulé maximal −0,33 (2027) ; cumul de nouveau positif en 2028 ; années en déficit : 2027.
 
 ### Calendrier C, très progressif (2028-2047)
 
@@ -76,8 +76,8 @@ Déficit annuel maximal −2,41 (2031) ; besoin de financement cumulé maximal �
 | Déductibilité + report | −0,1 | −0,4 | −0,7 | −1,2 | −1,9 | −2,6 | −2,9 |
 | Calendrier des ventes | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 |
 | Foncier net | +0,4 | +1,1 | +1,7 | +2,7 | +4,4 | +6,1 | +6,8 |
-| Solde de l'ensemble | −0,8 | −2,9 | −1,9 | +2,2 | +4,5 | +6,3 | +6,9 |
-| Solde cumulé | −0,9 | −6,0 | −11,7 | −8,6 | +10,5 | +38,3 | +72,5 |
+| Solde de l'ensemble | +3,1 | +1,4 | +4,4 | +8,6 | +10,8 | +12,6 | +13,3 |
+| Solde cumulé | +3,0 | +6,4 | +11,3 | +33,3 | +84,0 | +143,4 | +209,3 |
 
-Déficit annuel maximal −3,79 (2031) ; besoin de financement cumulé maximal −12,04 (2033) ; cumul de nouveau positif en 2038 ; années en déficit : 2027, 2028, 2029, 2030, 2031, 2032, 2033.
+Déficit annuel maximal −0,16 (2027) ; besoin de financement cumulé maximal −0,16 (2027) ; cumul de nouveau positif en 2028 ; années en déficit : 2027.
 
