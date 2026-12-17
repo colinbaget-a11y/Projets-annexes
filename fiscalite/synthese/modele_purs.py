@@ -100,8 +100,11 @@ def par_tranche(serie):
 
 
 # ------------------------------------------------------------------ composition des tranches
-ACT_B = m.F_SAL * x.sal + m.F_GER * x.ger + m.F_AUT * x.ind + m.F_CHO * x.cho          # actifs, brut (type CSG)
-ACT_N = v.F_SAL_N * x.sal + v.F_GER_N * x.ger + v.F_AUT_N * x.ind + v.F_CHO_N * x.cho  # actifs, après cotisations
+# x.etr : salaires étrangers imposables au barème en France (ir_csg.ETR_BAREME_MD, décision du 17/12/2026), traités
+# comme des salaires (travail, forfait, frais) mais sans CSG ni CRDS aujourd'hui
+ACT_B = m.F_SAL * x.sal + m.F_GER * x.ger + m.F_AUT * x.ind + m.F_CHO * x.cho + m.F_ETR * x.etr  # actifs, brut (type CSG)
+ACT_N = (v.F_SAL_N * x.sal + v.F_GER_N * x.ger + v.F_AUT_N * x.ind + v.F_CHO_N * x.cho
+         + m.F_ETR_N * x.etr)                                                           # actifs, après cotisations
 PEN_N = v.F_PENS_N * x.pens                                                              # pensions (brut = net)
 PI = par_tranche(PEN_N / x.assiette3)          # part des foyers de retraités dans le point (masse des pensions)
 W_A, W_R = W * (1 - PI), W * PI
@@ -115,9 +118,9 @@ ZNG = {"A": ZNA, "R": ZNR}
 Z_A = ZNA * par_tranche(ACT_B / ACT_N)         # revenu brut d'un foyer d'actifs
 Z_R = ZNR.copy()                               # pension : brut = net (assiette du modèle)
 R_A = ZNA / Z_A                                # rapport net / brut des actifs (0,90 ; défaut 3 de la vérification)
-LAB_A = par_tranche((m.F_SAL * x.sal + m.F_GER * x.ger + 0.7 * m.F_AUT * x.ind) / ACT_B)  # part qui réagit
+LAB_A = par_tranche((m.F_SAL * x.sal + m.F_GER * x.ger + 0.7 * m.F_AUT * x.ind + m.F_ETR * x.etr) / ACT_B)  # part qui réagit
 ACTIV_A = ZN_2024 * par_tranche(G_ACT * (ACT_N - v.F_CHO_N * x.cho) / ACT_N)   # revenus d'activité nets (sans le chômage)
-SAL_A = ACTIV_A * par_tranche((v.F_SAL_N * x.sal + v.F_GER_N * x.ger) / (ACT_N - v.F_CHO_N * x.cho))  # salaires et gérants
+SAL_A = ACTIV_A * par_tranche((v.F_SAL_N * x.sal + v.F_GER_N * x.ger + m.F_ETR_N * x.etr) / (ACT_N - v.F_CHO_N * x.cho))  # salaires et gérants
 # Épargne retraite (option « per ») : versements déduits du revenu en 2024, cases 6NS à 6NU, 6RS à 6RU, 6QS à 6QU
 # (9,64 Md€) et 6OS, 6OT (0,94 Md€), donnees/ir_2042_cases_revenus2024.csv. Leur répartition par tranche n'est pas
 # publiée : on suppose la déduction proportionnelle aux revenus d'activité des actifs de la moitié haute de la
@@ -127,7 +130,7 @@ PER_TOTAL = 10.58e9 * G_ACT
 _PER_BASE = ACTIV_A * (Q >= 0.5)
 DED_PER = _PER_BASE * PER_TOTAL / (W_A * _PER_BASE).sum()
 # RFR d'un foyer d'actifs : 90 % des salaires, gérants et chômage (frais professionnels), indépendants et loyers
-RFR_A = ZNA * par_tranche((0.9 * (x.sal + x.ger + x.cho) + x.ind) / ACT_N)
+RFR_A = ZNA * par_tranche((0.9 * (x.sal + x.ger + x.cho + x.etr) + x.ind) / ACT_N)
 
 # ------------------------------------------------------------------ enfants et parents isolés
 ENFANTS = v.bl.ENFANTS                         # 18,0 M (0CF + 0DJ + 0CH / 2)

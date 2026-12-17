@@ -31,7 +31,8 @@ for _f, _b in _GARDE.items():   # l'import réécrit foncier.json (bruit d'arron
 
 F3 = json.loads((OUT / "foncier3.json").read_text(encoding="utf-8"))
 PARTS = F3["parts_recette_nationale"]
-D_FR, T, K, R = fc.D_FR, fc.T, fc.K, 0.03
+import dmto_cycle  # noqa: E402
+D_FR, T, K, R = fc.D_FR * dmto_cycle.coefficient(fc.RAP_PERM)[0], fc.T, fc.K, 0.03   # moyenne de cycle (17/12/2026)
 SOL, BATI, REC_COMM, NLOG, CHAMP = fc.SOL_TOT, fc.BATI_TOT, fc.REC_COMM, fc.NLOG, fc.PART_CHAMP
 PHI, I_REP, H_REP, ELIG, RECOURS, DED_IS, DED_BAIL = (fc.PHI, fc.I_REP, fc.H_REP, fc.ELIG, fc.RECOURS,
                                                        fc.DED_IS, fc.DED_BAIL)
@@ -95,7 +96,7 @@ res = {"conventions": "Md€ de 2025, années de caisse ; départ 2028, trois pa
        "dmto_modele": D_FR, "ecart_interpolation": ECART, "variantes": {}, "communal": {}}
 L = ["# Foncier : variantes du 16/12/2026", "",
      f"Droits de mutation pris en compte : {D_FR:.2f} Md€ (part départementale et communale, taux de"
-     f" {100*T:.2f} %, ventes 2025). Départ en 2028, trois paliers égaux. Md€ de 2025.", "",
+     f" {100*T:.2f} %, moyenne de cycle, parametres.json foncier.dmto_cycle). Départ en 2028, trois paliers égaux. Md€ de 2025.", "",
      "## Baisse des droits et taxe sur le sol qui la finance (scénario central : sans déductibilité)", "",
      "| Baisse des droits | Coût | Taxe sur le sol qui finance | Taux sur le sol | Hausse moyenne par logement"
      " | Solde 2032 | Solde à terme | Avec déductibilité : taxe nécessaire (taux) |",

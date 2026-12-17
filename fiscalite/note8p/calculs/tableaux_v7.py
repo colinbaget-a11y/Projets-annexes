@@ -103,6 +103,8 @@ table("tab1", "Recettes des impôts concernés et solde public (Md€ de 2025)",
 it = {i["libelle"]: i["Md"] for i in BI["blocs"][0]["items"]}
 g = lambda pref: sum(v for k, v in it.items() if k.startswith(pref))  # noqa: E731
 L2 = [("Suppression des niches (réductions et crédits, exonérations, demi-parts)", g("Niches"), "DED"),
+      ("Fuite de 10 % sur la recette du crédit emploi à domicile [H]", g("Emploi à domicile"), "HYP"),
+      ("Avantages non recensés supprimés (écart entre droit simulé et impôt perçu)", g("Avantages non recensés"), "HYP"),
       ("Pensions imposées comme les salaires (abattement, CSG, âge)", g("Retraités"), "DED"),
       ("Forfait de 500 € au lieu de l'abattement de 10 % et des frais réels", g("Salariés"), "DED"),
       ("Fin de la CSG déductible", g("Fin de la CSG"), "DED"),

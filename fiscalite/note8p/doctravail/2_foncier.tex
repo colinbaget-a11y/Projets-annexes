@@ -49,8 +49,8 @@ effectivement capitalisé est $(1-p)\,t$ et $T = t\,rS/(r + (1-p)\,t)$. Le chiff
 \textbf{Hypothèse} & \textbf{Recette} & \textbf{Écart} \\
 \midrule
 Central & 28,5 & \\
-La moitié des droits supprimés se retrouve dans les prix ($\kappa = 0{,}5$) & 29,7 & +1,2 \\
-Tous les droits supprimés se retrouvent dans les prix ($\kappa = 1$) & 30,8 & +2,3 \\
+La moitié des droits supprimés se retrouve dans les prix ($\kappa = 0{,}5$) & 29,9 & +1,3 \\
+Tous les droits supprimés se retrouvent dans les prix ($\kappa = 1$) & 31,2 & +2,7 \\
 La déductibilité se retrouve dans les prix & 28,9 & +0,3 \\
 Rendement $r$ de 2,5~\% & 27,7 & $-$0,8 \\
 Rendement $r$ de 4~\% & 29,6 & +1,1 \\
@@ -69,8 +69,11 @@ dernière ligne : $6\,091 \times 0{,}03 \times 0{,}005/0{,}035$.\par}
 d'eau »), détenu à 80~\% par les ménages (452~Md€) et à 20~\% par les sociétés non financières (113~Md€). Les terres
 agricoles (N2112, 902~Md€) n'y sont pas : elles ne sont pas taxées. Le contenu exact de N2119 (terrains à bâtir,
 jardins, espaces naturels) n'est pas détaillé dans le fichier de l'Insee que nous utilisons ; c'est le maillon le plus
-faible de l'assiette. Sans ces terrains, la recette brute est de 26,1~Md€ au lieu de 28,5, le gain net permanent de 7,7
-au lieu de 10,0, et le solde d'ensemble de +2,4~Md€ en 2032 et +6,5 en 2040 (au lieu de +4,7 et +8,9).
+faible de l'assiette. La note les garde dans le scénario central et affiche leur exclusion comme une variante (décision
+du 17/12) : la recette brute tombe alors à 26,1~Md€ au lieu de 28,5 ; une fois retirée la part correspondante de la
+déductibilité, le gain net permanent passe d'environ 7,3 à 5,0~Md€ et le solde d'ensemble à environ +0,5~Md€ en 2032 et
++4,6 en 2040 (au lieu de +2,8 et +6,9). Ces trois derniers chiffres sont une soustraction faite à la main
+($-2{,}33$~Md€ par an), pas une relance du modèle.
 
 \textbf{La taxe communale.} Les taux communaux qui maintiennent la recette des communes sont calculés sur la valeur
 du sol \emph{après} la baisse due à la taxe nationale, et non sur la valeur d'aujourd'hui.
@@ -95,24 +98,60 @@ recette à maintenir.}
 
 \subsection{Coût de la suppression des droits de mutation}
 
-\begin{formule}{Droits de mutation au taux permanent}
-\[ D = \underbrace{D^{\text{log}}_{2025}\times\rho}_{\text{logements}} \;+\;
-\underbrace{\bigl(D^{\text{tous}}_{2025} - D^{\text{log}}_{2025}\bigr)\times\rho}_{\text{locaux, terrains}} \]
+Les droits suivent les ventes, qui varient fortement d'une année à l'autre (0,84~\% du PIB en 2021, 0,50~\% en 2024).
+Prendre une seule année comme référence revient à parier sur un point du cycle. Le coût retenu (décision du 17/12) est
+donc le niveau moyen des droits en part du PIB sur la dernière décennie, appliqué au PIB de 2025.
+
+\begin{formule}{Droits de mutation en moyenne de cycle}
+\[ D = \underbrace{D_{2025}\times\rho}_{\text{ventes de 2025, taux permanent}}\;\times\;
+\underbrace{\frac{\overline{m}_{2016\text{-}2025}}{m_{2025}}}_{\text{correction de cycle}}
+\qquad \overline{m}_{2016\text{-}2025} = \frac{1}{10}\sum_{a=2016}^{2025} \frac{\text{DMTO}_a}{\text{PIB}_a} \]
 \end{formule}
 \begin{termes}
-$D^{\text{log}}_{2025}$ & Droits perçus en 2025 sur les ventes de logements & 13,568~Md€ & SDES, Compte du logement 2025 \statut{S} \\
-$D^{\text{tous}}_{2025}$ & Droits perçus en 2025 sur tous les biens & 16,703~Md€ & OFGL \statut{OBS} \\
+$D_{2025}$ & Droits perçus en 2025 sur tous les biens & 16,703~Md€, dont 13,568 sur les logements & OFGL ; SDES, Compte du logement 2025 \statut{OBS} \\
 $\rho$ & Rapport entre les droits simulés au taux permanent de 5,807~\% sur les ventes de logements de 2025 (13,118~Md€) et les droits perçus (13,568). Il retire la majoration départementale temporaire (5~\% au lieu de 4,5~\%, autorisée jusqu'au 31 mars 2028), mais absorbe aussi l'erreur du modèle : ce n'est pas un rapport de taux légaux & 0,967 & Fichiers DVF, calcul \statut{HYP} pour les biens autres que les logements \\
-$D$ & Droits de 2025 au taux permanent de 5,807~\% & 16,15~Md€, dont 13,1 sur les logements & Calcul \\
+$\text{DMTO}_a/\text{PIB}_a$ & Droits de mutation perçus par les collectivités, rapportés au PIB de l'année & de 0,50~\% (2024) à 0,84~\% (2021) & Insee, comptes nationaux 2025, tableau 3.217 \statut{OBS} \\
+$m_{2025}$ & Même ratio en 2025, ramené au taux permanent ($0{,}590 \times \rho$) & 0,571~\% & Calcul \\
+$\overline{m}_{2016\text{-}2025}$ & Moyenne des dix ratios annuels, 2025 au taux permanent & 0,665~\% & Calcul, \texttt{calculs/dmto\_cycle.py} \\
+$D$ & Coût annuel de la suppression & 18,82~Md€ & Calcul \\
 \end{termes}
-\application{Chaque point de taux représente $16{,}15/5{,}807 = 2{,}8$~Md€. Le coût de la suppression est $D$, soit
-16,15~Md€ : aucune hausse durable du nombre de ventes n'est comptée.}
+\application{$D = 16{,}703 \times 0{,}967 \times 0{,}665/0{,}571 = 16{,}15 \times 1{,}166 = 18{,}82$~Md€. Un point de
+taux représente $18{,}82/5{,}807 = 3{,}2$~Md€. Aucune hausse durable du nombre de ventes n'est comptée. Le rapport
+$\overline{m}/m_{2025}$ est appliqué au périmètre OFGL (16,70~Md€ perçus en 2025) et non au montant de l'Insee
+(17,66) : seul le niveau relatif du cycle est emprunté à la série longue.}
 
-\textbf{Points fragiles.} (i) Le niveau des ventes de 2025 est pris comme niveau normal : avec 10~\% de ventes en
-plus ou en moins, le coût se déplace de 1,5 à 1,8~Md€ ; au niveau de 2022, il monterait d'environ 3,9~Md€. (ii) Les
-comptes nationaux donnent 17,66~Md€ de droits en 2025 contre 16,70 pour l'OFGL ; l'écart de 0,95~Md€ n'est pas
-expliqué. (iii) La Cour des comptes (finances publiques locales, juillet 2026) donne 16,1~Md€ de DMTO perçus en 2025,
-majoration comprise, selon la lecture du relecteur externe ; nous n'avons pas pu consulter ce rapport.
+\begin{table}[!htbp]\small
+\caption{Coût de la suppression des droits selon la période de référence (Md€ de 2025)}\label{tab:dt_dmto}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Période} & \textbf{\% du PIB} & \textbf{Coût} \\
+\midrule
+Ventes de 2025 seules (ancien central, variante) & 0,571 & 16,15 \\
+\textbf{2016-2025 (retenu)} & \textbf{0,665} & \textbf{18,82} \\
+2021-2025 & 0,664 & 18,78 \\
+2015-2025 & 0,654 & 18,51 \\
+2000-2025, corrigée des hausses de taux (ordre de grandeur) & 0,589 & 16,67 \\
+2000-2025, sans correction (non comparable) & 0,540 & 15,28 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}{\raggedright\scriptsize\color{gris}Source : \texttt{calculs/dmto\_cycle.py},
+\texttt{calculs/donnees\_dmto\_pib.csv} ; rapport d'étape \texttt{audit/recalcul\_foncier\_is\_1712.md}, section 2.\par}
+\end{table}
+
+\textbf{Pourquoi 2016-2025, et ce que ce choix coûte.} C'est la plus longue période à taux légal à peu près homogène :
+le plafond départemental est passé de 3,80 à 4,50~\% entre mars 2014 et janvier 2016 (Paris au 1\textsuperscript{er}
+janvier 2016). Avant, les ratios ne sont pas comparables. Mais cette décennie est aussi la plus haute de la série, avec
+le pic de 2021-2022 : sur 2000-2025 corrigée des hausses de taux, le coût serait de 16,7~Md€, presque celui des ventes
+de 2025. Retenir 2016-2025 alourdit le coût de 2,67~Md€ par an par rapport à l'ancien central ; c'est un choix
+prudent pour le solde.
+
+\textbf{Points fragiles.} (i) La correction des taux d'avant 2014 (5,7/4,8 pour 2000-2010, 5,7/5,0 pour 2011-2013)
+n'a pas été relue à la source : la ligne 2000-2025 corrigée n'est qu'un ordre de grandeur, absente du code. (ii) Le
+rapport $\rho$, calculé sur les ventes de 2025, est appliqué à la série de l'Insee ; il suppose que le poids de la
+majoration temporaire est le même partout. (iii) Les comptes nationaux donnent 17,66~Md€ de droits en 2025 contre
+16,70 pour l'OFGL ; l'écart de 0,95~Md€ n'est pas expliqué. C'est pourquoi le tableau des recettes de 2025 affiche
+17,7~Md€ de droits perçus (Insee, majoration comprise) et le bouclage un coût de 18,8 (OFGL, taux permanent, moyenne
+de cycle) : les deux chiffres ne mesurent pas la même chose.
 
 \subsection{Déductibilité et report de paiement}
 
@@ -156,14 +195,15 @@ permanent, quand les remboursements égalent les nouveaux reports.}
 $f_a$ & Part de la réforme atteinte l'année $a$ : $\min(a-2027,\,n)/n$ & $n = 3$, 10 ou 20 ans & Calendriers A, B, C \\
 $V_a$ & Ventes décalées de décembre à janvier à chaque baisse annoncée : 3~\% des ventes par point de baisse & $-0{,}9$~Md€ en 2027 (A) & Hypothèse, d'après Bérard et Trannoy (2018) \statut{HYP} \\
 \end{termes}
-\application{Calendrier rapide. En 2032 : $28{,}53 - 16{,}15 - 2{,}40 - 0{,}90 = +9{,}09$~Md€. En 2040 : $+9{,}47$.
-En régime permanent : $28{,}53 - 16{,}15 - 2{,}40 = +9{,}98$~Md€.}
+\application{Calendrier rapide. En 2032 : $28{,}53 - 18{,}82 - 2{,}40 - 0{,}90 = +6{,}41$~Md€. En 2040 : $+6{,}79$.
+En régime permanent : $28{,}53 - 18{,}82 - 2{,}40 = +7{,}30$~Md€.}
 
 \input{tableaux/tab3}
 
-\textbf{Une taxe qui ne financerait que la suppression des droits} aurait un taux de 0,27~\% sans déductibilité
-(16,5~Md€) et de 0,30~\% avec (18,0~Md€). Le taux de 0,5~\% dégage donc environ 10~Md€ de marge, que la note
-n'affecte à aucune mesure.
+\textbf{Une taxe qui ne financerait que la suppression des droits} aurait un taux de 0,31~\% sans déductibilité
+(recette 18,8~Md€) et de 0,34~\% avec (20,5~Md€, dont 1,7 rendus par la déductibilité). On résout
+$S\,rt/(r+t)\,(1 - 0{,}2\times0{,}212) - 0{,}25\times4{,}74\times t/0{,}005 = 18{,}82$. Le taux de 0,5~\% dégage donc
+environ 7~Md€ de marge, que la note n'affecte à aucune mesure.
 
 \subsection{Montée en charge progressive : la capitalisation anticipée}
 
@@ -195,20 +235,22 @@ les deux cas, la règle de trois est une borne basse.
 \end{formule}
 \begin{termes}
 $\lambda$ & Part du terrain dans la valeur du logement & 0,12 (1\textsuperscript{er} décile), 0,36 (médiane), 0,72 (9\textsuperscript{e} décile) ; 0,46 en moyenne pondérée & Modèle de logements, ventes DVF \\
-$\delta$ & Droits payés chaque année, rapportés à la valeur des logements des ménages & $13{,}1/8\,993 = 0{,}146$~\% & Calcul \\
+$\delta$ & Droits payés chaque année (moyenne de cycle), rapportés à la valeur des logements des ménages & $15{,}3/8\,993 = 0{,}170$~\% & Calcul \\
 $\kappa$ & Part de la suppression des droits qui se retrouve dans les prix & de 0 à 1 & Non tranché par les études \\
 \end{termes}
 \application{La construction garde sa valeur, qui est son coût de remplacement : toute la baisse porte sur le terrain.
 Sans effet des droits sur les prix ($\kappa = 0$), un logement perd 1,7~\%, 5,1~\% ou 10,3~\% selon que le terrain
 pèse 12, 36 ou 72~\% de son prix ; 6,6~\% en moyenne, soit 591~Md€ pour les logements des ménages et 951~Md€ pour tout
-le sol privé. Si les droits se capitalisent entièrement ($\kappa = 1$), il faut ajouter 4,2~points : la perte moyenne
-tombe à 2,4~\%.}
+le sol privé. Si les droits se capitalisent entièrement ($\kappa = 1$), il faut ajouter 4,9~points : la perte moyenne
+tombe à 1,7~\%.}
 
 \subsection{Trois calendriers}
 
 Le calendrier rapide (trois paliers, 2028 à 2030) est une convention de chiffrage, qui montre l'architecture visée.
 Les calendriers progressif (un dixième par an, 2028 à 2037) et très progressif (un vingtième par an, 2028 à 2047)
-relèvent le taux et baissent les droits au même rythme. La réforme foncière n'est donc jamais déficitaire ; seule
-change la date à laquelle elle atteint son rendement.
+relèvent le taux et baissent les droits au même rythme. La réforme foncière n'est donc jamais déficitaire, hormis
+l'année de l'annonce (ventes avancées) ; seule change la date à laquelle elle atteint son rendement : 6,4~Md€ en 2032
+avec le calendrier rapide, 3,4 avec le progressif, 1,7 avec le très progressif, environ 7 une fois chaque transition
+achevée.
 
 \input{tableaux/tab7}

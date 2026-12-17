@@ -49,7 +49,8 @@ x["charge3"] = x.charge + x.crds
 # déductible (6,8 % d'une assiette de 1,35 fois le revenu) : 1,09 ; foncier 1,0 ; mélange 1,06 ;
 # chômage : 1,0 ; pensions : brut (1,055 fois l'imposable).
 F_SAL_N, F_GER_N, F_AUT_N, F_CHO_N, F_PENS_N = 1.082, 1.09, 1.06, 1.00, m.F_PENS
-x["assiette3"] = F_SAL_N * x.sal + F_GER_N * x.ger + F_AUT_N * x.ind + F_CHO_N * x.cho + F_PENS_N * x.pens
+x["assiette3"] = (F_SAL_N * x.sal + F_GER_N * x.ger + F_AUT_N * x.ind + F_CHO_N * x.cho + F_PENS_N * x.pens
+                  + m.F_ETR_N * x.etr)   # salaires étrangers imposables au barème (17/12/2026), sans CSG ni CRDS
 R_K = dict(zip(x.tranche, (x.assiette3 / x.assiette).values))
 ZN = Z * f.tranche.map(R_K).values                     # assiette nette du foyer représentatif
 RATE3 = dict(zip(x.tranche, (x.charge3 / x.assiette).values))

@@ -72,6 +72,10 @@ def blocs(an):
             ("Niches : crédit pour la garde des jeunes enfants", K25 * ND["garde"]),
             ("Niches : demi-parts dérogatoires", K25 * ND["demi_parts"]),
             ("Niches : autres (scolarité, outre-mer, indemnités…)", K25 * (K["vraies_niches"] - sum(ND[x] for x in PRINC) - GIR)),
+            # décisions du 17/12/2026 (parametres.json : ir_decisions_1712) : fuite de 10 % sur la recette de la suppression
+            # du crédit emploi à domicile [H, hypothèse des auteurs, sans source] ; écart inexpliqué retiré de la recette à tenir
+            ("Emploi à domicile : fuite de 10 % de la recette [H]", K25 * K.get("fuite_emploi_domicile", 0.0)),
+            ("Avantages non recensés supprimés (écart entre droit simulé et impôt perçu)", K25 * K.get("ecart_inexplique_retire", 0.0)),
             ("Retraités : fin de l'abattement de 10 % sur les pensions", K25 * (CB["abatpen"] - CSG_ABAT)),
             ("Retraités : CSG alignée sur celle des actifs", K25 * (CB["csg_ret"] + CSG_ABAT)),
             ("Retraités : fin de l'abattement des personnes âgées", K25 * AGE_VM),

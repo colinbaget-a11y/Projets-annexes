@@ -29,15 +29,23 @@
     },
     {
      "libelle": "Niches : autres (scolarité, outre-mer, indemnités…)",
-     "Md": 2.2403999999999957
+     "Md": 2.240399999999992
+    },
+    {
+     "libelle": "Emploi à domicile : fuite de 10 % de la recette [H]",
+     "Md": -0.7029000000000001
+    },
+    {
+     "libelle": "Avantages non recensés supprimés (écart entre droit simulé et impôt perçu)",
+     "Md": 10.138357808696739
     },
     {
      "libelle": "Retraités : fin de l'abattement de 10 % sur les pensions",
-     "Md": 5.997439148055474
+     "Md": 5.987115568983706
     },
     {
      "libelle": "Retraités : CSG alignée sur celle des actifs",
-     "Md": 8.876709303694145
+     "Md": 8.793066344816372
     },
     {
      "libelle": "Retraités : fin de l'abattement des personnes âgées",
@@ -45,34 +53,34 @@
     },
     {
      "libelle": "Salariés : forfait de 500 € au lieu de l'abattement de 10 %",
-     "Md": 23.096926689287628
+     "Md": 23.54461212445378
     },
     {
      "libelle": "Fin de la CSG déductible",
-     "Md": 24.029666718321412
+     "Md": 24.182833512463553
     },
     {
      "libelle": "Impôt individuel : fin du quotient conjugal",
-     "Md": 13.182750024917697
+     "Md": 13.350420153886963
     },
     {
      "libelle": "Fin du quotient familial",
-     "Md": 14.821414924838082
+     "Md": 15.011299652094843
     },
     {
      "libelle": "Franchise de 4 700 € par enfant",
-     "Md": -13.775248535932473
+     "Md": -13.905743394626816
     },
     {
      "libelle": "Baisse des taux (nouveau barème)",
-     "Md": -95.07318132312156
+     "Md": -105.27210682316048
     },
     {
      "libelle": "Minimum vieillesse ; contribution sur les hauts revenus",
-     "Md": -0.8082894006330594
+     "Md": -0.7681465247191825
     }
    ],
-   "sous_total": -0.017412450572658555
+   "sous_total": -0.006791577110532965
   },
   {
    "titre": "Fiscalité foncière",
@@ -91,17 +99,17 @@
     },
     {
      "libelle": "Droits de mutation divisés par deux",
-     "Md": -16.15
+     "Md": -18.824
     }
    ],
-   "sous_total": 9.085
+   "sous_total": 6.410999999999998
   },
   {
    "titre": "Impôt sur les sociétés",
    "items": [
     {
      "libelle": "Fin du taux réduit",
-     "Md": 1.971
+     "Md": 2.82
     },
     {
      "libelle": "Fin des crédits d'impôt culture",
@@ -113,10 +121,10 @@
     },
     {
      "libelle": "Revalorisation des déficits reportables",
-     "Md": -0.627
+     "Md": -0.685
     }
    ],
-   "sous_total": -3.181
+   "sous_total": -2.39
   },
   {
    "titre": "Prélèvement forfaitaire unique",
@@ -129,7 +137,7 @@
    "sous_total": -1.2
   }
  ],
- "solde": 4.686587549427342,
+ "solde": 2.8142084228894646,
  "annee": 2032,
  "unite": "Md€ de 2025"
 }

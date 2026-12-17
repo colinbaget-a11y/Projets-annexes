@@ -1,259 +1,137 @@
 {
  "conventions": "Md€ de 2025, années de caisse ; départ 2028, trois paliers (2028, 2029, 2030) ; architecture B ; capitalisation κ = 0, r = 3 % ; + = recette publique en plus",
- "dmto_modele": 16.14956244300306,
- "ecart_interpolation": 0.011049084123799346,
+ "dmto_modele": 18.82420215488529,
+ "ecart_interpolation": 0.009600705351839878,
  "variantes": {
   "50": {
-   "cout_dmto": 8.07478122150153,
-   "E": 8.23153902904398,
-   "taux_sol": 0.12899087591197345,
-   "moyenne_logement": 158.89362426706475,
-   "E_avec_deductibilite": 9.001059000155138,
-   "taux_avec_deductibilite": 0.14161874498423724,
+   "cout_dmto": 9.412101077442644,
+   "E": 9.59292717398019,
+   "taux_sol": 0.1514008995429247,
+   "moyenne_logement": 185.17253707059837,
+   "E_avec_deductibilite": 10.489726523907603,
+   "taux_avec_deductibilite": 0.1663394621545728,
    "annuel": {
     "2027": {
      "taxe_sol": 0.0,
      "dmto": -0.0,
-     "calendrier_ventes": -0.469,
+     "calendrier_ventes": -0.547,
      "report_paiement": -0.0,
      "deductibilite": 0.0,
-     "net": -0.469
+     "net": -0.547
     },
     "2028": {
-     "taxe_sol": 2.744,
-     "dmto": -2.692,
+     "taxe_sol": 3.198,
+     "dmto": -3.137,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.111,
+     "report_paiement": -0.129,
      "deductibilite": 0.0,
-     "net": -0.059
+     "net": -0.068
     },
     "2029": {
-     "taxe_sol": 5.488,
-     "dmto": -5.383,
+     "taxe_sol": 6.395,
+     "dmto": -6.275,
      "calendrier_ventes": -0.0,
-     "report_paiement": -0.215,
+     "report_paiement": -0.249,
      "deductibilite": 0.0,
-     "net": -0.111
+     "net": -0.128
     },
     "2030": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
-     "calendrier_ventes": 0.234,
-     "report_paiement": -0.313,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
+     "calendrier_ventes": 0.273,
+     "report_paiement": -0.36,
      "deductibilite": 0.0,
-     "net": 0.079
+     "net": 0.094
     },
     "2031": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.292,
+     "report_paiement": -0.336,
      "deductibilite": 0.0,
-     "net": -0.135
+     "net": -0.156
     },
     "2032": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.272,
+     "report_paiement": -0.314,
      "deductibilite": 0.0,
-     "net": -0.115
+     "net": -0.133
     },
     "2033": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.254,
+     "report_paiement": -0.293,
      "deductibilite": 0.0,
-     "net": -0.097
+     "net": -0.112
     },
     "2034": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.237,
+     "report_paiement": -0.274,
      "deductibilite": 0.0,
-     "net": -0.08
+     "net": -0.093
     },
     "2035": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.221,
+     "report_paiement": -0.255,
      "deductibilite": 0.0,
-     "net": -0.065
+     "net": -0.074
     },
     "2036": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.207,
+     "report_paiement": -0.238,
      "deductibilite": 0.0,
-     "net": -0.05
+     "net": -0.057
     },
     "2037": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.193,
+     "report_paiement": -0.222,
      "deductibilite": 0.0,
-     "net": -0.036
+     "net": -0.042
     },
     "2038": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.18,
+     "report_paiement": -0.208,
      "deductibilite": 0.0,
-     "net": -0.023
+     "net": -0.027
     },
     "2039": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.168,
+     "report_paiement": -0.194,
      "deductibilite": 0.0,
-     "net": -0.011
+     "net": -0.013
     },
     "2040": {
-     "taxe_sol": 8.232,
-     "dmto": -8.075,
+     "taxe_sol": 9.593,
+     "dmto": -9.412,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.157,
+     "report_paiement": -0.181,
      "deductibilite": 0.0,
      "net": 0.0
     }
    }
   },
   "60": {
-   "cout_dmto": 9.689737465801835,
-   "E": 9.875706245166512,
-   "taux_sol": 0.1560960934687936,
-   "moyenne_logement": 190.63102925889177,
-   "E_avec_deductibilite": 10.798930098891645,
-   "taux_avec_deductibilite": 0.1715229518256913,
-   "annuel": {
-    "2027": {
-     "taxe_sol": 0.0,
-     "dmto": -0.0,
-     "calendrier_ventes": -0.563,
-     "report_paiement": -0.0,
-     "deductibilite": 0.0,
-     "net": -0.563
-    },
-    "2028": {
-     "taxe_sol": 3.292,
-     "dmto": -3.23,
-     "calendrier_ventes": -0.0,
-     "report_paiement": -0.132,
-     "deductibilite": 0.0,
-     "net": -0.07
-    },
-    "2029": {
-     "taxe_sol": 6.584,
-     "dmto": -6.46,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.256,
-     "deductibilite": 0.0,
-     "net": -0.132
-    },
-    "2030": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.225,
-     "report_paiement": -0.371,
-     "deductibilite": 0.0,
-     "net": 0.04
-    },
-    "2031": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.346,
-     "deductibilite": 0.0,
-     "net": -0.16
-    },
-    "2032": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.323,
-     "deductibilite": 0.0,
-     "net": -0.137
-    },
-    "2033": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.301,
-     "deductibilite": 0.0,
-     "net": -0.115
-    },
-    "2034": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.281,
-     "deductibilite": 0.0,
-     "net": -0.095
-    },
-    "2035": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.263,
-     "deductibilite": 0.0,
-     "net": -0.077
-    },
-    "2036": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.245,
-     "deductibilite": 0.0,
-     "net": -0.059
-    },
-    "2037": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.229,
-     "deductibilite": 0.0,
-     "net": -0.043
-    },
-    "2038": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.213,
-     "deductibilite": 0.0,
-     "net": -0.028
-    },
-    "2039": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.199,
-     "deductibilite": 0.0,
-     "net": -0.013
-    },
-    "2040": {
-     "taxe_sol": 9.876,
-     "dmto": -9.69,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.186,
-     "deductibilite": 0.0,
-     "net": -0.0
-    }
-   }
-  },
-  "70": {
-   "cout_dmto": 11.304693710102141,
-   "E": 11.519873461289048,
-   "taux_sol": 0.1836750182474281,
-   "moyenne_logement": 222.3684342507189,
-   "E_avec_deductibilite": 12.596801197628157,
-   "taux_avec_deductibilite": 0.20200192963399,
+   "cout_dmto": 11.294521292931172,
+   "E": 11.509417512843712,
+   "taux_sol": 0.18349810956099935,
+   "moyenne_logement": 222.1666027903119,
+   "E_avec_deductibilite": 12.585380871718971,
+   "taux_avec_deductibilite": 0.2018064742831634,
    "annuel": {
     "2027": {
      "taxe_sol": 0.0,
@@ -264,104 +142,104 @@
      "net": -0.656
     },
     "2028": {
-     "taxe_sol": 3.84,
-     "dmto": -3.768,
+     "taxe_sol": 3.836,
+     "dmto": -3.765,
      "calendrier_ventes": -0.0,
      "report_paiement": -0.153,
      "deductibilite": 0.0,
      "net": -0.081
     },
     "2029": {
-     "taxe_sol": 7.68,
-     "dmto": -7.536,
-     "calendrier_ventes": -0.0,
-     "report_paiement": -0.296,
+     "taxe_sol": 7.673,
+     "dmto": -7.53,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.295,
      "deductibilite": 0.0,
      "net": -0.152
     },
     "2030": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
-     "calendrier_ventes": 0.197,
-     "report_paiement": -0.429,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
+     "calendrier_ventes": 0.262,
+     "report_paiement": -0.428,
      "deductibilite": 0.0,
-     "net": -0.017
+     "net": 0.049
     },
     "2031": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
      "report_paiement": -0.4,
      "deductibilite": 0.0,
      "net": -0.185
     },
     "2032": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.374,
+     "report_paiement": -0.373,
      "deductibilite": 0.0,
-     "net": -0.159
+     "net": -0.158
     },
     "2033": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.349,
+     "report_paiement": -0.348,
      "deductibilite": 0.0,
-     "net": -0.134
+     "net": -0.133
     },
     "2034": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.326,
+     "report_paiement": -0.325,
      "deductibilite": 0.0,
      "net": -0.11
     },
     "2035": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.304,
+     "report_paiement": -0.303,
      "deductibilite": 0.0,
      "net": -0.089
     },
     "2036": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.284,
+     "report_paiement": -0.283,
      "deductibilite": 0.0,
      "net": -0.068
     },
     "2037": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.265,
+     "report_paiement": -0.264,
      "deductibilite": 0.0,
      "net": -0.049
     },
     "2038": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
      "report_paiement": -0.247,
      "deductibilite": 0.0,
      "net": -0.032
     },
     "2039": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.231,
+     "report_paiement": -0.23,
      "deductibilite": 0.0,
      "net": -0.015
     },
     "2040": {
-     "taxe_sol": 11.52,
-     "dmto": -11.305,
+     "taxe_sol": 11.509,
+     "dmto": -11.295,
      "calendrier_ventes": 0.0,
      "report_paiement": -0.215,
      "deductibilite": 0.0,
@@ -369,367 +247,489 @@
     }
    }
   },
-  "80": {
-   "cout_dmto": 12.919649954402448,
-   "E": 13.164040677411585,
-   "taux_sol": 0.21174017791047214,
-   "moyenne_logement": 254.10583924254604,
-   "E_avec_deductibilite": 14.394672296364668,
-   "taux_avec_deductibilite": 0.23307241020119512,
+  "70": {
+   "cout_dmto": 13.1769415084197,
+   "E": 13.425907851707237,
+   "taux_sol": 0.21625587141594976,
+   "moyenne_logement": 259.1606685100256,
+   "E_avec_deductibilite": 14.681035219530337,
+   "taux_avec_deductibilite": 0.23807703811780906,
    "annuel": {
     "2027": {
      "taxe_sol": 0.0,
      "dmto": -0.0,
-     "calendrier_ventes": -0.75,
+     "calendrier_ventes": -0.765,
      "report_paiement": -0.0,
      "deductibilite": 0.0,
-     "net": -0.75
+     "net": -0.765
     },
     "2028": {
-     "taxe_sol": 4.388,
-     "dmto": -4.307,
+     "taxe_sol": 4.475,
+     "dmto": -4.392,
      "calendrier_ventes": -0.0,
-     "report_paiement": -0.174,
+     "report_paiement": -0.177,
      "deductibilite": 0.0,
-     "net": -0.092
+     "net": -0.094
     },
     "2029": {
-     "taxe_sol": 8.776,
-     "dmto": -8.613,
+     "taxe_sol": 8.951,
+     "dmto": -8.785,
      "calendrier_ventes": -0.0,
-     "report_paiement": -0.336,
+     "report_paiement": -0.342,
      "deductibilite": 0.0,
-     "net": -0.173
+     "net": -0.176
     },
     "2030": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
-     "calendrier_ventes": 0.15,
-     "report_paiement": -0.487,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
+     "calendrier_ventes": 0.23,
+     "report_paiement": -0.496,
      "deductibilite": 0.0,
-     "net": -0.093
+     "net": -0.018
     },
     "2031": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.455,
+     "report_paiement": -0.463,
      "deductibilite": 0.0,
-     "net": -0.21
+     "net": -0.214
     },
     "2032": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.424,
+     "report_paiement": -0.432,
      "deductibilite": 0.0,
-     "net": -0.18
+     "net": -0.183
     },
     "2033": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.396,
+     "report_paiement": -0.404,
      "deductibilite": 0.0,
-     "net": -0.152
+     "net": -0.155
     },
     "2034": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.37,
+     "report_paiement": -0.377,
      "deductibilite": 0.0,
-     "net": -0.125
+     "net": -0.128
     },
     "2035": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.345,
-     "deductibilite": 0.0,
-     "net": -0.101
-    },
-    "2036": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.322,
-     "deductibilite": 0.0,
-     "net": -0.078
-    },
-    "2037": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.301,
-     "deductibilite": 0.0,
-     "net": -0.056
-    },
-    "2038": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.281,
-     "deductibilite": 0.0,
-     "net": -0.036
-    },
-    "2039": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.262,
-     "deductibilite": 0.0,
-     "net": -0.017
-    },
-    "2040": {
-     "taxe_sol": 13.164,
-     "dmto": -12.92,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.244,
-     "deductibilite": 0.0,
-     "net": -0.0
-    }
-   }
-  },
-  "90": {
-   "cout_dmto": 14.534606198702754,
-   "E": 14.80820789353412,
-   "taux_sol": 0.2403045457913948,
-   "moyenne_logement": 285.8432442343731,
-   "E_avec_deductibilite": 16.192543395101175,
-   "taux_avec_deductibilite": 0.26475178110752196,
-   "annuel": {
-    "2027": {
-     "taxe_sol": 0.0,
-     "dmto": -0.0,
-     "calendrier_ventes": -0.844,
-     "report_paiement": -0.0,
-     "deductibilite": 0.0,
-     "net": -0.844
-    },
-    "2028": {
-     "taxe_sol": 4.936,
-     "dmto": -4.845,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.194,
+     "report_paiement": -0.352,
      "deductibilite": 0.0,
      "net": -0.103
     },
-    "2029": {
-     "taxe_sol": 9.872,
-     "dmto": -9.69,
-     "calendrier_ventes": -0.0,
-     "report_paiement": -0.376,
-     "deductibilite": 0.0,
-     "net": -0.194
-    },
-    "2030": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
-     "calendrier_ventes": 0.084,
-     "report_paiement": -0.545,
-     "deductibilite": 0.0,
-     "net": -0.187
-    },
-    "2031": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.509,
-     "deductibilite": 0.0,
-     "net": -0.235
-    },
-    "2032": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.475,
-     "deductibilite": 0.0,
-     "net": -0.202
-    },
-    "2033": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.443,
-     "deductibilite": 0.0,
-     "net": -0.17
-    },
-    "2034": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.414,
-     "deductibilite": 0.0,
-     "net": -0.14
-    },
-    "2035": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
-     "calendrier_ventes": 0.0,
-     "report_paiement": -0.386,
-     "deductibilite": 0.0,
-     "net": -0.113
-    },
     "2036": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.361,
+     "report_paiement": -0.328,
      "deductibilite": 0.0,
-     "net": -0.087
+     "net": -0.079
     },
     "2037": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.337,
+     "report_paiement": -0.306,
      "deductibilite": 0.0,
-     "net": -0.063
+     "net": -0.057
     },
     "2038": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.314,
+     "report_paiement": -0.286,
      "deductibilite": 0.0,
-     "net": -0.04
+     "net": -0.037
     },
     "2039": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.293,
+     "report_paiement": -0.267,
+     "deductibilite": 0.0,
+     "net": -0.018
+    },
+    "2040": {
+     "taxe_sol": 13.426,
+     "dmto": -13.177,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.249,
+     "deductibilite": 0.0,
+     "net": 0.0
+    }
+   }
+  },
+  "80": {
+   "cout_dmto": 15.059361723908232,
+   "E": 15.342398190570766,
+   "taux_sol": 0.24969478807473988,
+   "moyenne_logement": 296.15473422973923,
+   "E_avec_deductibilite": 16.776689567341705,
+   "taux_avec_deductibilite": 0.2751787748331925,
+   "annuel": {
+    "2027": {
+     "taxe_sol": 0.0,
+     "dmto": -0.0,
+     "calendrier_ventes": -0.874,
+     "report_paiement": -0.0,
+     "deductibilite": 0.0,
+     "net": -0.874
+    },
+    "2028": {
+     "taxe_sol": 5.114,
+     "dmto": -5.02,
+     "calendrier_ventes": -0.0,
+     "report_paiement": -0.201,
+     "deductibilite": 0.0,
+     "net": -0.107
+    },
+    "2029": {
+     "taxe_sol": 10.228,
+     "dmto": -10.04,
+     "calendrier_ventes": -0.0,
+     "report_paiement": -0.389,
+     "deductibilite": 0.0,
+     "net": -0.2
+    },
+    "2030": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.175,
+     "report_paiement": -0.564,
+     "deductibilite": 0.0,
+     "net": -0.106
+    },
+    "2031": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.527,
+     "deductibilite": 0.0,
+     "net": -0.244
+    },
+    "2032": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.492,
+     "deductibilite": 0.0,
+     "net": -0.208
+    },
+    "2033": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.459,
+     "deductibilite": 0.0,
+     "net": -0.176
+    },
+    "2034": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.428,
+     "deductibilite": 0.0,
+     "net": -0.145
+    },
+    "2035": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.4,
+     "deductibilite": 0.0,
+     "net": -0.117
+    },
+    "2036": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.373,
+     "deductibilite": 0.0,
+     "net": -0.09
+    },
+    "2037": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.348,
+     "deductibilite": 0.0,
+     "net": -0.065
+    },
+    "2038": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.325,
+     "deductibilite": 0.0,
+     "net": -0.042
+    },
+    "2039": {
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.303,
      "deductibilite": 0.0,
      "net": -0.02
     },
     "2040": {
-     "taxe_sol": 14.808,
-     "dmto": -14.535,
+     "taxe_sol": 15.342,
+     "dmto": -15.059,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.274,
+     "report_paiement": -0.283,
+     "deductibilite": 0.0,
+     "net": 0.0
+    }
+   }
+  },
+  "90": {
+   "cout_dmto": 16.94178193939676,
+   "E": 17.258888529434287,
+   "taux_sol": 0.28383632832967615,
+   "moyenne_logement": 333.1487999494528,
+   "E_avec_deductibilite": 18.872343915153067,
+   "taux_avec_deductibilite": 0.3131405862056308,
+   "annuel": {
+    "2027": {
+     "taxe_sol": 0.0,
+     "dmto": -0.0,
+     "calendrier_ventes": -0.984,
+     "report_paiement": -0.0,
+     "deductibilite": 0.0,
+     "net": -0.984
+    },
+    "2028": {
+     "taxe_sol": 5.753,
+     "dmto": -5.647,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.225,
+     "deductibilite": 0.0,
+     "net": -0.12
+    },
+    "2029": {
+     "taxe_sol": 11.506,
+     "dmto": -11.295,
+     "calendrier_ventes": -0.0,
+     "report_paiement": -0.436,
+     "deductibilite": 0.0,
+     "net": -0.224
+    },
+    "2030": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.098,
+     "report_paiement": -0.632,
+     "deductibilite": 0.0,
+     "net": -0.217
+    },
+    "2031": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.59,
+     "deductibilite": 0.0,
+     "net": -0.273
+    },
+    "2032": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.551,
+     "deductibilite": 0.0,
+     "net": -0.234
+    },
+    "2033": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.514,
+     "deductibilite": 0.0,
+     "net": -0.197
+    },
+    "2034": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.48,
+     "deductibilite": 0.0,
+     "net": -0.163
+    },
+    "2035": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.448,
+     "deductibilite": 0.0,
+     "net": -0.131
+    },
+    "2036": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.418,
+     "deductibilite": 0.0,
+     "net": -0.101
+    },
+    "2037": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.39,
+     "deductibilite": 0.0,
+     "net": -0.073
+    },
+    "2038": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.364,
+     "deductibilite": 0.0,
+     "net": -0.047
+    },
+    "2039": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.34,
+     "deductibilite": 0.0,
+     "net": -0.023
+    },
+    "2040": {
+     "taxe_sol": 17.259,
+     "dmto": -16.942,
+     "calendrier_ventes": 0.0,
+     "report_paiement": -0.317,
      "deductibilite": 0.0,
      "net": 0.0
     }
    }
   },
   "100": {
-   "cout_dmto": 16.14956244300306,
-   "E": 16.452375109656657,
-   "taux_sol": 0.26938156089077514,
-   "moyenne_logement": 317.58064922620025,
-   "E_avec_deductibilite": 17.990414493837683,
-   "taux_avec_deductibilite": 0.29705811816808375,
+   "cout_dmto": 18.82420215488529,
+   "E": 19.175378868297813,
+   "taux_sol": 0.31870287276345466,
+   "moyenne_logement": 370.1428656691664,
+   "E_avec_deductibilite": 20.967998262964436,
+   "taux_avec_deductibilite": 0.3519927296991118,
    "annuel": {
     "2027": {
      "taxe_sol": 0.0,
      "dmto": -0.0,
-     "calendrier_ventes": -0.938,
+     "calendrier_ventes": -1.093,
      "report_paiement": -0.0,
      "deductibilite": 0.0,
-     "net": -0.938
+     "net": -1.093
     },
     "2028": {
-     "taxe_sol": 5.484,
-     "dmto": -5.383,
+     "taxe_sol": 6.392,
+     "dmto": -6.275,
      "calendrier_ventes": -0.0,
-     "report_paiement": -0.215,
+     "report_paiement": -0.25,
      "deductibilite": 0.0,
-     "net": -0.114
+     "net": -0.133
     },
     "2029": {
-     "taxe_sol": 10.968,
-     "dmto": -10.766,
+     "taxe_sol": 12.784,
+     "dmto": -12.549,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.416,
+     "report_paiement": -0.483,
      "deductibilite": 0.0,
-     "net": -0.214
+     "net": -0.249
     },
     "2030": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.604,
+     "report_paiement": -0.7,
      "deductibilite": 0.0,
-     "net": -0.301
+     "net": -0.349
     },
     "2031": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.563,
+     "report_paiement": -0.653,
      "deductibilite": 0.0,
-     "net": -0.261
+     "net": -0.302
     },
     "2032": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.526,
+     "report_paiement": -0.61,
      "deductibilite": 0.0,
-     "net": -0.223
+     "net": -0.259
     },
     "2033": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.491,
+     "report_paiement": -0.569,
      "deductibilite": 0.0,
-     "net": -0.188
+     "net": -0.218
     },
     "2034": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.458,
+     "report_paiement": -0.531,
      "deductibilite": 0.0,
-     "net": -0.155
+     "net": -0.18
     },
     "2035": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.428,
+     "report_paiement": -0.496,
      "deductibilite": 0.0,
-     "net": -0.125
+     "net": -0.145
     },
     "2036": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.399,
+     "report_paiement": -0.463,
      "deductibilite": 0.0,
-     "net": -0.096
+     "net": -0.112
     },
     "2037": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.372,
+     "report_paiement": -0.432,
      "deductibilite": 0.0,
-     "net": -0.07
+     "net": -0.081
     },
     "2038": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.348,
+     "report_paiement": -0.403,
      "deductibilite": 0.0,
-     "net": -0.045
+     "net": -0.052
     },
     "2039": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.324,
+     "report_paiement": -0.376,
      "deductibilite": 0.0,
-     "net": -0.022
+     "net": -0.025
     },
     "2040": {
-     "taxe_sol": 16.452,
-     "dmto": -16.15,
+     "taxe_sol": 19.175,
+     "dmto": -18.824,
      "calendrier_ventes": 0.0,
-     "report_paiement": -0.303,
+     "report_paiement": -0.351,
      "deductibilite": 0.0,
      "net": 0.0
     }
@@ -738,58 +738,58 @@
  },
  "communal": {
   "0": {
-   "taux_sol": 0.5648318062942596,
-   "taux_bati": 0.1412079515735649,
+   "taux_sol": 0.5680454085365741,
+   "taux_bati": 0.14201135213414354,
    "moyenne_logement": 0.0
   },
   "2.5": {
-   "taux_sol": 0.59599833020504,
-   "taux_bati": 0.14899958255126,
+   "taux_sol": 0.5993892539260827,
+   "taux_bati": 0.14984731348152067,
    "moyenne_logement": 50.084820469601475
   },
   "5": {
-   "taux_sol": 0.6271648541158202,
-   "taux_bati": 0.15679121352895506,
+   "taux_sol": 0.6307330993155913,
+   "taux_bati": 0.15768327482889782,
    "moyenne_logement": 100.16964093920295
   },
   "10": {
-   "taux_sol": 0.6894979019373809,
-   "taux_bati": 0.17237447548434523,
+   "taux_sol": 0.6934207900946083,
+   "taux_bati": 0.17335519752365208,
    "moyenne_logement": 200.3392818784059
   }
  },
  "reference_15": {
   "sans_deduc": {
-   "2027": -0.469,
-   "2028": 2.111,
-   "2029": 4.236,
-   "2030": 6.607,
-   "2031": 6.41,
-   "2032": 6.444,
-   "2033": 6.476,
-   "2034": 6.506,
-   "2035": 6.534,
-   "2036": 6.56,
-   "2037": 6.585,
-   "2038": 6.607,
-   "2039": 6.628,
-   "2040": 6.648
+   "2027": -0.547,
+   "2028": 1.666,
+   "2029": 3.345,
+   "2030": 5.309,
+   "2031": 5.073,
+   "2032": 5.107,
+   "2033": 5.139,
+   "2034": 5.169,
+   "2035": 5.197,
+   "2036": 5.223,
+   "2037": 5.247,
+   "2038": 5.27,
+   "2039": 5.291,
+   "2040": 5.311
   },
   "avec_deduc": {
-   "2027": -0.469,
-   "2028": 2.111,
-   "2029": 3.816,
-   "2030": 5.768,
-   "2031": 5.15,
-   "2032": 5.185,
-   "2033": 5.217,
-   "2034": 5.247,
-   "2035": 5.274,
-   "2036": 5.301,
-   "2037": 5.325,
-   "2038": 5.348,
-   "2039": 5.369,
-   "2040": 5.389
+   "2027": -0.547,
+   "2028": 1.666,
+   "2029": 2.925,
+   "2030": 4.469,
+   "2031": 3.813,
+   "2032": 3.847,
+   "2033": 3.879,
+   "2034": 3.909,
+   "2035": 3.937,
+   "2036": 3.963,
+   "2037": 3.988,
+   "2038": 4.01,
+   "2039": 4.032,
+   "2040": 4.051
   },
   "taux_sol": 0.24366970474054533
  }

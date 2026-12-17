@@ -38,7 +38,9 @@ F3 = json.loads((OUT / "foncier3.json").read_text(encoding="utf-8"))
 B4 = json.loads((OUT / "bouclage4.json").read_text(encoding="utf-8"))
 PF = P["foncier"]
 S0, R_, TF = fc.SOL_TOT, 0.03, PF["taux_sol_national"]
-D_FR, D_LOG = fc.D_FR, fc.D_LOG_FR
+import dmto_cycle  # noqa: E402
+_CC = dmto_cycle.coefficient(fc.RAP_PERM)[0]          # moyenne de cycle des droits (17/12/2026) ; 1 = ventes de 2025
+D_FR, D_LOG = fc.D_FR * _CC, fc.D_LOG_FR * _CC
 CAL = PF["calendriers"]
 ANS = [str(a) for a in range(2027, 2051)]
 rec = lambda t, S=S0, r=R_: S * r * t / (r + t)   # noqa: E731
@@ -64,7 +66,7 @@ L += ["# Foncier : taxe de 0,5 % sur le sol, droits supprimés, trois calendrier
       "## 1. Vérification", "",
       f"- Recette brute : {S0:.0f} × 0,03 × 0,005 / 0,035 = **{fr(E, 2)} Md€** (sans capitalisation : {fr(TF*S0, 1)}).",
       f"- Valeur du sol après capitalisation : {S0:.0f} × 0,03/0,035 = {S0*R_/(R_+TF):.0f} Md€ (−{fr(100*TF/(R_+TF))} %).",
-      f"- Droits de mutation supprimés : −{fr(D_FR, 2)} Md€ (taux permanent, ventes 2025, logements {fr(D_LOG, 1)}).",
+      f"- Droits de mutation supprimés : −{fr(D_FR, 2)} Md€ (taux permanent, moyenne de cycle ; {fr(fc.D_FR, 2)} aux ventes de 2025 ; logements {fr(D_LOG, 1)}).",
       f"- Déductibilité (IS, revenus fonciers) : −{fr(ded_terme, 2)} Md€.",
       f"- Net en régime permanent : {fr(net_perm, 2)} Md€ ; en 2040, {fr(traj['2040']['net'], 2)} Md€ parce que le stock de"
       f" taxe reportée par les propriétaires modestes se remplit encore ({fr(traj['2040']['report_paiement'], 2)} Md€).", ""]

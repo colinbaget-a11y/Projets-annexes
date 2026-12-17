@@ -1,3 +1,9 @@
+> **Attention (17/12/2026)** : ce fichier décrit le chiffrage du 16 décembre. Les décisions du 17 décembre (DMTO en
+> moyenne de cycle 18,8 ; taux réduit 2,82 ; déficits 35 Md€ ; écart inexpliqué de l'IR retiré ; salaires étrangers
+> réintégrés ; fuite de 10 % sur l'emploi à domicile) changent les résultats : solde +2,8 en 2032 et +6,9 en 2040
+> (calendrier A). Chiffres à jour : `audit/recalcul_foncier_is_1712.md`, `audit/recalcul_ir_1712.md`,
+> `sorties/bouclage4.json`, `document_travail.pdf`.
+
 # 6. Scénario du 16 décembre 2026 : ce qui remplace les fichiers 2 et 4
 
 Ce fichier documente tout ce qui a changé le 16/12/2026 (commits `0cf19fd` et `a0c797e`).

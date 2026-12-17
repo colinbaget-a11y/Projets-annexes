@@ -1,7 +1,7 @@
 0. BASES : bénéfice 2027 au taux normal 267.2, au taux réduit 31.8 Md€ ; un point de taux normal 2.99 Md€
 
-1. TAUX RÉDUIT (supprimé : 20 % en 2027, 25 % dès 2028) — à plein en 2027 : statique 3.18 Md€ ; prudent 2.15 (chiffre officiel 2019 actualisé). Série prudente retenue pour le bouclage.
-   2027 1.08–1.59 ; 2028 2.22–3.28 ; 2030 2.35–3.48 ; 2035 2.73–4.03 ; 2040 3.16–4.68
+1. TAUX RÉDUIT (supprimé : 20 % en 2027, 25 % dès 2028) — à plein en 2027 : statique 3.18 Md€ ; prudent 3.08 (part du coût officiel le plus récent dans les recettes d'IS, appliquée à 2025 ; parametres.json). Série retenue pour le bouclage.
+   2027 1.54–1.59 ; 2028 3.17–3.28 ; 2030 3.37–3.48 ; 2035 3.90–4.03 ; 2040 4.52–4.68
    perte par société = 10 % du bénéfice jusqu'à 42 500 € (au plus 4 250 €/an) : 10 000 € → +1 000 € ; 20 000 € → +2 000 € ; 30 000 € → +3 000 € ; 42 500 € → +4 250 € ; 60 000 € → +4 250 € ; 150 000 € → +4 250 €
    bénéficiaires : 760 000 en 2019 (CPO 2023) ; au moins 720 000 sociétés en équivalent plafond (base 2025)
 
@@ -47,22 +47,22 @@
 [NICHE] machine de 500 000 € : déduction de 50 % = 8 003 € actualisés ; suramortissement 40 % = 43 598 ; 80 % = 87 195 ; 120 % = 130 793 €
 
 8. TABLE ANNUELLE (exercices, Md€ courants, + = recette)
-2027 : taux réduit +1.08 (stat. +1.59) ; déduction départ 27/28/29 -3.69/-0.00/-0.00 ; niches noyau +0.00 (+ brevets 0.00)
-2028 : taux réduit +2.22 (stat. +3.28) ; déduction départ 27/28/29 -6.74/-3.80/-0.00 ; niches noyau +2.80 (+ brevets 1.33)
-2029 : taux réduit +2.28 (stat. +3.38) ; déduction départ 27/28/29 -5.38/-6.95/-3.92 ; niches noyau +3.36 (+ brevets 1.37)
-2030 : taux réduit +2.35 (stat. +3.48) ; déduction départ 27/28/29 -4.28/-5.54/-7.16 ; niches noyau +3.55 (+ brevets 1.42)
-2031 : taux réduit +2.42 (stat. +3.58) ; déduction départ 27/28/29 -3.35/-4.41/-5.71 ; niches noyau +3.75 (+ brevets 1.46)
-2032 : taux réduit +2.50 (stat. +3.69) ; déduction départ 27/28/29 -2.48/-3.45/-4.54 ; niches noyau +3.96 (+ brevets 1.50)
-2033 : taux réduit +2.57 (stat. +3.80) ; déduction départ 27/28/29 -1.58/-2.55/-3.56 ; niches noyau +4.18 (+ brevets 1.55)
-2034 : taux réduit +2.65 (stat. +3.92) ; déduction départ 27/28/29 -0.98/-1.62/-2.63 ; niches noyau +4.41 (+ brevets 1.59)
-2035 : taux réduit +2.73 (stat. +4.03) ; déduction départ 27/28/29 -0.85/-1.01/-1.67 ; niches noyau +4.65 (+ brevets 1.64)
-2036 : taux réduit +2.81 (stat. +4.15) ; déduction départ 27/28/29 -0.88/-0.88/-1.04 ; niches noyau +4.79 (+ brevets 1.69)
-2037 : taux réduit +2.89 (stat. +4.28) ; déduction départ 27/28/29 -0.91/-0.91/-0.91 ; niches noyau +4.93 (+ brevets 1.74)
-2038 : taux réduit +2.98 (stat. +4.41) ; déduction départ 27/28/29 -0.93/-0.93/-0.93 ; niches noyau +5.08 (+ brevets 1.79)
-2039 : taux réduit +3.07 (stat. +4.54) ; déduction départ 27/28/29 -0.96/-0.96/-0.96 ; niches noyau +5.23 (+ brevets 1.85)
-2040 : taux réduit +3.16 (stat. +4.68) ; déduction départ 27/28/29 -0.99/-0.99/-0.99 ; niches noyau +5.39 (+ brevets 1.90)
-[SOLDE IS, départ 2027] 2027 -2.62 ; 2028 -1.73 ; 2029 +0.26 ; 2030 +1.62 ; 2031 +2.82 ; 2033 +5.18 ; 2035 +6.52 ; 2040 +7.56
-[SOLDE IS, départ 2028] 2027 +1.08 ; 2028 +1.21 ; 2029 -1.31 ; 2030 +0.36 ; 2031 +1.77 ; 2033 +4.20 ; 2035 +6.37 ; 2040 +7.56
-[SOLDE IS, départ 2029] 2027 +1.08 ; 2028 +5.02 ; 2029 +1.72 ; 2030 -1.25 ; 2031 +0.47 ; 2033 +3.19 ; 2035 +5.71 ; 2040 +7.56
-[MARGE] régime permanent (euros 2027) : taux réduit 2.15 + niches noyau 3.67 − déduction 0.67 = 5.15 Md€/an (+1.30 si brevets ; +1.03 si taux réduit statique)
-[MARGE] soit 1.7 point de taux normal ; une baisse à 22,5 % coûterait 7.48 Md€/an (2027)
+2027 : taux réduit +1.54 (stat. +1.59) ; déduction départ 27/28/29 -3.69/-0.00/-0.00 ; niches noyau +0.00 (+ brevets 0.00)
+2028 : taux réduit +3.17 (stat. +3.28) ; déduction départ 27/28/29 -6.74/-3.80/-0.00 ; niches noyau +2.80 (+ brevets 1.33)
+2029 : taux réduit +3.27 (stat. +3.38) ; déduction départ 27/28/29 -5.38/-6.95/-3.92 ; niches noyau +3.36 (+ brevets 1.37)
+2030 : taux réduit +3.37 (stat. +3.48) ; déduction départ 27/28/29 -4.28/-5.54/-7.16 ; niches noyau +3.55 (+ brevets 1.42)
+2031 : taux réduit +3.47 (stat. +3.58) ; déduction départ 27/28/29 -3.35/-4.41/-5.71 ; niches noyau +3.75 (+ brevets 1.46)
+2032 : taux réduit +3.57 (stat. +3.69) ; déduction départ 27/28/29 -2.48/-3.45/-4.54 ; niches noyau +3.96 (+ brevets 1.50)
+2033 : taux réduit +3.68 (stat. +3.80) ; déduction départ 27/28/29 -1.58/-2.55/-3.56 ; niches noyau +4.18 (+ brevets 1.55)
+2034 : taux réduit +3.79 (stat. +3.92) ; déduction départ 27/28/29 -0.98/-1.62/-2.63 ; niches noyau +4.41 (+ brevets 1.59)
+2035 : taux réduit +3.90 (stat. +4.03) ; déduction départ 27/28/29 -0.85/-1.01/-1.67 ; niches noyau +4.65 (+ brevets 1.64)
+2036 : taux réduit +4.02 (stat. +4.15) ; déduction départ 27/28/29 -0.88/-0.88/-1.04 ; niches noyau +4.79 (+ brevets 1.69)
+2037 : taux réduit +4.14 (stat. +4.28) ; déduction départ 27/28/29 -0.91/-0.91/-0.91 ; niches noyau +4.93 (+ brevets 1.74)
+2038 : taux réduit +4.26 (stat. +4.41) ; déduction départ 27/28/29 -0.93/-0.93/-0.93 ; niches noyau +5.08 (+ brevets 1.79)
+2039 : taux réduit +4.39 (stat. +4.54) ; déduction départ 27/28/29 -0.96/-0.96/-0.96 ; niches noyau +5.23 (+ brevets 1.85)
+2040 : taux réduit +4.52 (stat. +4.68) ; déduction départ 27/28/29 -0.99/-0.99/-0.99 ; niches noyau +5.39 (+ brevets 1.90)
+[SOLDE IS, départ 2027] 2027 -2.15 ; 2028 -0.77 ; 2029 +1.25 ; 2030 +2.64 ; 2031 +3.86 ; 2033 +6.28 ; 2035 +7.70 ; 2040 +8.93
+[SOLDE IS, départ 2028] 2027 +1.54 ; 2028 +2.17 ; 2029 -0.32 ; 2030 +1.38 ; 2031 +2.81 ; 2033 +5.31 ; 2035 +7.54 ; 2040 +8.93
+[SOLDE IS, départ 2029] 2027 +1.54 ; 2028 +5.97 ; 2029 +2.71 ; 2030 -0.24 ; 2031 +1.51 ; 2033 +4.30 ; 2035 +6.88 ; 2040 +8.93
+[MARGE] régime permanent (euros 2027) : taux réduit 3.08 + niches noyau 3.67 − déduction 0.67 = 6.08 Md€/an (+1.30 si brevets ; +0.10 si taux réduit statique)
+[MARGE] soit 2.0 point de taux normal ; une baisse à 22,5 % coûterait 7.48 Md€/an (2027)

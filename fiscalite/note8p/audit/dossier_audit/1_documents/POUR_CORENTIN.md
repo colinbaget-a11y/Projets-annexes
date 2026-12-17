@@ -1,6 +1,7 @@
 # Pour Corentin : méthode de vérification, conventions, effets non chiffrés, chiffres sans source
 
-État au 16 décembre 2026. Le document accompagne la note `note.tex` (version du même jour) et le dossier
+État au 16 décembre 2026, mis à jour le 17 décembre (section 0 bis et chiffres clés). Le document accompagne la note
+`note.tex` et le dossier
 `audit/calculs_complets/`. Il sert à trois choses : vérifier qu'on a les bonnes formules et les bonnes assiettes,
 savoir ce que le chiffrage laisse de côté (dans les deux sens), et repérer les chiffres dont on n'a pas retrouvé l'origine.
 Si tu sais d'où vient l'un d'eux, c'est le moment de le dire.
@@ -19,14 +20,29 @@ Les autres pièces restent : taxe foncière communale à deux taux (sol 4 fois p
 déductibilité de la taxe sur le sol (IS, revenus fonciers), report de paiement pour les propriétaires modestes.
 Les recettes en plus ne financent aucune mesure nouvelle : elles forment une marge de sécurité.
 
+## 0 bis. Décisions du 17 décembre
+
+| Point | Décision | Effet |
+|---|---|---|
+| Coût de la suppression des DMTO | moyenne 2016-2025 des droits en % du PIB (0,665 %) au lieu des ventes de 2025 (0,571 %) | 18,8 au lieu de 16,1 ; un point de droits = 3,2. Sur 2000-2025 corrigé des taux : 16,7 |
+| Fin du taux réduit d'IS | 2,8 Md€ « actuellement » (rapporteur général AN, CR n° 21 du 18/10/2024, chiffre oral) = 4,9 % de l'IS net 2024, appliqué à 2025 | 2,82 encaissé au lieu de 1,97 |
+| Déficits imputés | 35 Md€ par an | revalorisation 1,24 au lieu de 1,13 |
+| Part de l'investissement faite par des sociétés imposables | 75 % gardé, entre Cohen-Cummins (≈ 50 %, États-Unis 2002-2003) et DGE Théma n° 40 (83 % en nombre) | à 100 %, solde 2031 de −1,2 |
+| Écart inexpliqué de l'IR (10,1 après réintégration des salaires étrangers) | retiré en totalité de la recette à tenir, imputé aux foyers | recette à tenir 230,8 ; taux −0,76 point |
+| Salaires étrangers imposables au barème (13,3) | réintégrés dans l'assiette | — |
+| Option 2OP | subsiste, imposée au nouveau barème | non chiffrable |
+| Niches | coûts du PLF 2026, fuite de 10 % sur l'emploi à domicile | −0,7 |
+| Terrains non bâtis | gardés ; exclusion en variante | variante : solde ≈ +0,5 en 2032 |
+| PFU | coût 1,2 gardé | — |
+
 Chiffres clés (Md€ de 2025) :
 
 - Taxe sur le sol : T = S·r·t/(r+t), avec S = 6 656 Md€, r = 3 %, t = 0,5 %. On obtient T = 28,5. La valeur du sol passe à
   S' = S·r/(r+t) = 5 705 Md€, soit −14,3 %. Sans capitalisation, on aurait 33,3.
-- Net foncier en régime permanent : 28,5 − 16,1 (DMTO) − 2,4 (déductibilité) = 10,0. En 2040, le net est de 9,5, car le
+- Net foncier en régime permanent : 28,5 − 18,8 (DMTO) − 2,4 (déductibilité) = 7,3. En 2040, le net est de 6,8, car le
   stock de reports de paiement se constitue encore (−0,5).
-- Solde de l'ensemble de la réforme (calendrier A) : +4,7 en 2032 et +8,9 à terme. Avec B, le besoin cumulé atteint au plus
-  5,7 (en 2031) et est remboursé en 2034. Avec C, il atteint au plus 12,8 (en 2033) et est remboursé en 2038
+- Solde de l'ensemble de la réforme (calendrier A) : +2,8 en 2032 et +6,9 à terme. Avec B, le besoin cumulé atteint au plus
+  6,5 (en 2032) et est remboursé en 2035. Avec C, il atteint au plus 12,0 (en 2033) et est remboursé en 2038
   (`sorties/foncier6.json`, `tableaux/tab9.tex`).
 
 ## 1. Méthode générale : s'assurer qu'on a les bonnes formules et les bonnes assiettes
@@ -39,8 +55,8 @@ La même suite de contrôles vaut pour chaque impôt. Aucun n'exige de modèle c
    (OFGL) contre 17,658 (Insee).
 2. **Écrire la formule recette = taux × assiette, et reconstituer la recette actuelle avec l'assiette qu'on va utiliser.**
    Si on ne retombe pas sur la recette observée, l'assiette ou le taux sont faux. L'écart doit alors être nommé et montré,
-   jamais absorbé en silence. Pour l'IR, l'écart inexpliqué (7,5 Md€) est affiché. Pour les DMTO, 16,15 Md€ au taux
-   permanent de 5,807 % donne 2,8 Md€ par point.
+   jamais absorbé en silence. Pour l'IR, l'écart inexpliqué (10,1 Md€) est affiché, puis retiré par décision. Pour les DMTO,
+   18,8 Md€ au taux permanent de 5,807 % donne 3,2 Md€ par point.
 3. **Appliquer la réforme à cette même assiette (chiffrage statique).** On ajoute ensuite seulement les effets sur
    l'assiette qui sont arithmétiques. La capitalisation de la taxe sur le sol en est un : le loyer foncier rS ne change
    pas, il est actualisé à r + t au lieu de r. On n'ajoute une réaction de comportement que si elle est observée : le
@@ -64,9 +80,9 @@ Où cela en est pour chaque impôt :
 
 | Impôt | Assiette retenue et source | Formule | Contrôle de calage | Point le plus fragile |
 |---|---|---|---|---|
-| Nouvel IR | Totaux de la 2042, revenus 2024 ; CSG reconstituée | barème individuel ; recette à tenir 237,7 | neutre par construction | écart inexpliqué de 7,5 ; abattement de 1,75 % peut-être compté deux fois (F_SAL × ACT) ; COUPLES = 13,05 M sans source |
+| Nouvel IR | Totaux de la 2042, revenus 2024 ; CSG reconstituée | barème individuel ; recette à tenir 230,8 | neutre par construction | écart inexpliqué de 10,1, retiré par hypothèse ; abattement de 1,75 % peut-être compté deux fois (F_SAL × ACT) ; COUPLES = 13,05 M sans source |
 | Taxe sur le sol | Insee, comptes de patrimoine fin 2025, terrains bâtis et non bâtis des secteurs S11, S12, S14, S15 : 6 656 Md€ | T = S·r·t/(r+t) | baisse de valeur de 14,3 % = t/(r+t) ; IPP n° 71 retrouve le même ordre de grandeur | S (±10 % → ±2,9) ; r (2,5 % → −0,8 ; 4 % → +1,1) |
-| DMTO | « CSL 2025 », ramené au taux permanent : 16,15 | taux × valeur des ventes | OFGL 16,70, Insee 17,66 | normalisation des ventes de 2025 (±10 % → 1,5 à 1,8 Md€ par an, deux fois plus qu'avec la moitié des droits) |
+| DMTO | « CSL 2025 », ramené au taux permanent : 16,15, porté à la moyenne de cycle 2016-2025 : 18,8 | taux × valeur des ventes × (moyenne en % du PIB / 2025) | OFGL 16,70, Insee 17,66 | choix de la période (16,7 sur 2000-2025 corrigé des taux) |
 | Taxe foncière communale | DGFiP n° 46 : 43,1 Md€ hors taxes annexes ; 44,2 au tableau 1 (Insee) | taux sol = 4 × taux bâti | recette inchangée | K = 4 est un choix ; TAU0_NU = 0,08 % sans source |
 | IS | investissement des SNF 84 Md€ (Insee 8.212) ; bénéfice fiscal 256,8 Md€ | taux × (amortissement accéléré − plan) × part imposable | 1 point de taux ≈ 2,6 Md€ | part de l'investissement faite par des sociétés imposables (75 %, non mesurée) ; âge des déficits (4 ans) |
 | PFU | 79,6 Md€ de revenus (totaux 2042) | 1,2 constaté ; 25 % : taux × assiette, puis élasticité 0,77 | 82 × 12,8 % = 10,5 contre 8,4 d'IR hors barème (DGFiP n° 53) | l'assiette est peut-être surestimée (la case 2DC compte peut-être aussi les foyers à l'option barème) |
@@ -82,7 +98,7 @@ Où cela en est pour chaque impôt :
   changerait la recette à tenir d'environ 7,7 Md€ (non revérifié). Cela modifierait les taux du barème, pas le solde. La
   phrase figure dans la note (§ 2).
 - **Hausse temporaire des DMTO** autorisée jusqu'en 2028 : non comptée. Le coût de la suppression est calculé au taux
-  permanent (16,1 et non 17,7).
+  permanent, puis porté à la moyenne de cycle (18,8 ; 16,1 aux ventes de 2025).
 - **Report de paiement** : intérêt égal à la croissance nominale, donc facteur 1 en € de 2025. Le stock de reports se
   constitue pendant une quinzaine d'années, ce qui explique l'écart entre 9,5 (2040) et 10,0 (régime permanent).
 - **Calendrier A (trois marches 2028-2030)** : c'est une convention de chiffrage qui montre l'architecture cible. Ce n'est
@@ -130,22 +146,22 @@ L'inventaire complet est dans `audit/calculs_complets/5_chiffres_sans_source.md`
 Les plus importants, pour lesquels je n'ai **pas** trouvé la source :
 
 1. **Normalisation des DMTO** : les valeurs de la série « CSL 2025 » (droits sur les logements 2021-2025 : 16,418 /
-   16,818 / 13,002 / 11,239 / 13,568) et le choix de 2025 comme niveau normal des ventes. Avec le niveau de 2022, le coût
-   de la suppression augmente d'environ 3,9 Md€ (le double des 1,93 de l'inventaire). C'est le premier risque sur le solde
-   foncier.
+   16,818 / 13,002 / 11,239 / 13,568). Depuis le 17/12, 2025 n'est plus pris comme niveau normal : le coût est la moyenne
+   2016-2025 en % du PIB (Insee, tableau 3.217), 18,8. C'est toujours le premier risque sur le solde foncier, mais dans
+   l'autre sens : la décennie retenue est la plus haute de la série.
 2. **Écart de 0,955 Md€ entre OFGL (16,703) et Insee (17,658)** pour les DMTO 2025 : inexpliqué.
-3. **Part de l'investissement faite par des sociétés imposables : 75 %**, hypothèse non mesurée. ±10 % → ±0,5 en 2032.
-4. **Âge moyen des déficits imputés : 4 ans** (hypothèse). La mesure de revalorisation coûte 1,13 par an.
-5. **Taux réduit d'IS : « chiffre officiel de 2019 »**, 2,2 Md€ pour 13 points. Le document n'est pas nommé.
+3. **Part de l'investissement faite par des sociétés imposables : 75 %**, hypothèse non mesurée directement, encadrée par
+   Cohen-Cummins (≈ 50 %) et la DGE (83 % en nombre). ±10 % → ±0,5 en 2032.
+4. **Âge moyen des déficits imputés : 4 ans** (hypothèse). La mesure de revalorisation coûte 1,24 par an (35 Md€).
+5. **Taux réduit d'IS** : remplacé le 17/12 par le 2,8 Md€ du rapporteur général de l'AN (CR n° 21, 18/10/2024), chiffre
+   oral sans millésime ni source citée.
 6. **Taux de déduction de la taxe sur le sol** : DED_IS 0,20 (25 % × « environ 80 % de sociétés bénéficiaires ») et
    DED_BAIL 0,25 (40 % × « environ 60 % de bailleurs au réel »). Les deux parts ne sont pas sourcées. ±10 % → ∓0,24.
 7. **Logiciels acquis : 40 %** de la FBCF en logiciels des SNF (hypothèse).
 8. **Déficits imputés : 32 Md€ par an.** Le code dit « 25 Md€ en 2007-2010, portés à 32 » sans montrer le calcul.
    - *Vérifié cette fois* : DGFiP, Statistiques n° 51 (septembre 2026) donne « près de 35 Md€ » imputés en 2025 (et en
      2024).
-   - Avec 35, la mesure coûterait 1,25 au lieu de 1,13.
-   - On garde 32 dans la chaîne, parce que `sorties/pal.json` alimente aussi le modèle IR ; la note le signale en note
-     de bas de page.
+   - Décision du 17/12 : 35 retenu dans la chaîne ; la mesure coûte 1,24.
 9. **PFU à 30 %, 1,2 Md€.** Le code cite le « Sénat, rapport n° 205 ». Or ce rapport donne 1,5 prévu ; le 1,2 constaté
    vient d'un rapport du Sénat sur le PLFSS 2027. Référence à corriger.
 10. **Écart inexpliqué de l'IR : 7,517 Md€.** C'est un résidu calculé : il pèse sur le barème (au plus 0,57 point), pas
@@ -166,9 +182,9 @@ Incohérences internes repérées, non corrigées dans la chaîne :
   Les arrondis de la note (47 100 / 58 400) bougent à peine ;
 - la franchise apparaît à 14 Md€ à un endroit et à 16,5 Md€ à un autre. Ce sont sans doute deux définitions (coût brut et
   gain à recette constante) ; une phrase devrait le dire ;
-- au tableau 1, la ligne foncière met côte à côte les DMTO 2025 de l'Insee (17,7) et la référence de chiffrage (16,1). La
+- au tableau 1, la ligne foncière met côte à côte les DMTO 2025 de l'Insee (17,7) et la référence de chiffrage (18,8, moyenne de cycle). La
   note du tableau l'explique, mais la colonne « après réforme » n'additionne pas les mêmes choses que la colonne « solde » ;
-- le gain d'efficacité est de 2,4 (1,0-5,2) dans le JSON, alors que `sorties/ircsg4.md` affiche encore 3,0 (sortie périmée).
+- le gain d'efficacité est de 3,0 (1,3-6,5) depuis le 17/12 ; `sorties/ircsg4.md` est à vérifier contre le JSON.
 
 ## 5. Ce qui a été vérifié sur sources cette fois, et ce qui ne l'a pas été
 

@@ -145,12 +145,19 @@ def national():
     for C in (25.0, 32.0, 40.0):
         for a in (2, 4, 6):
             grille[f"C{C:g}_a{a}"] = TAU * C * ((1 + I_OAT) ** a - 1)
-    central = TAU * 32.0 * ((1 + I_OAT) ** 4 - 1)
-    montee = {str(2028 + k): TAU * 32.0 * ((1 + I_OAT) ** min(k, 4) - 1) * min(k / 4, 1.0) for k in range(0, 9)}
+    # déficits antérieurs imputés par an : parametres.json (35 Md€, DGFiP Statistiques n° 51 ; décision du 17/12/2026 ;
+    # 32 auparavant, extrapolation du compte général de l'État de 2010)
+    import json
+    C0 = json.loads((ICI.parent / "parametres.json").read_text(encoding="utf-8")).get("deficits_imputes_par_an_Md", 32.0)
+    grille[f"C{C0:g}_a4"] = TAU * C0 * ((1 + I_OAT) ** 4 - 1)
+    central = TAU * C0 * ((1 + I_OAT) ** 4 - 1)
+    montee = {str(2028 + k): TAU * C0 * ((1 + I_OAT) ** min(k, 4) - 1) * min(k / 4, 1.0) for k in range(0, 9)}
     return {"empirique": E, "oat10": {"annee": AN_OAT, "taux": I_OAT},
             "indexation_cout_regime_Md": {"grille": grille, "central": central,
-                                          "hypotheses": "C = déficits imputés par an (25 Md€ en 2007-2010, portés à"
-                                                        " 32 Md€ au centre, 40 en haut) ; a = âge moyen à l'imputation"
+                                          "deficits_imputes_central_Md": C0,
+                                          "hypotheses": f"C = déficits imputés par an ({C0:g} Md€ au centre, DGFiP"
+                                                        " Statistiques n° 51 ; grille : 25 Md€ mesurés en 2007-2010,"
+                                                        " 32, 40) ; a = âge moyen à l'imputation"
                                                         " (2 à 6 ans) [H] ; τ = 25 % ; nouveaux déficits seulement",
                                           "montee_en_charge_indicative": montee}}
 

@@ -1,0 +1,36 @@
+# Droits de mutation à titre onéreux en ressources des collectivités locales et PIB, France, Md€ courants
+# dmto_collectivites : Insee, comptes nationaux annuels 2025 (base 2020), tableau 3.217 « Principaux impôts par catégorie », ligne « dont DMTO en ressources des collectivités locales », https://www.insee.fr/fr/statistiques/fichier/8988845/t_3217_fr.xlsx, lu le 17/12/2026
+# pib : PIB en valeur, Eurostat nama_10_gdp (fiscalite/donnees/pib_france_cp_meur.json, mise à jour du 02/10/2026 ; 2024 et 2025 provisoires ; 2025 = 2 991,1 comme l'Insee)
+# taux_dept_max : taux départemental de droit commun maximal en vigueur (3,80 % jusqu'au 28/2/2014 ; 4,50 % ensuite, adopté par les départements entre mars 2014 et janvier 2016, dont Paris au 1/1/2016 ; 5,00 % possible du 1/4/2025 au 31/3/2028, loi 2025-127 art. 116). Indicatif : 2014-2015 = années de transition.
+annee,dmto_collectivites,pib,taux_dept_max
+1995,3.988,1220.2229,
+1996,3.710,1259.7588,
+1997,4.532,1279.3266,
+1998,5.320,1337.7843,
+1999,5.307,1395.1480,
+2000,5.348,1473.5173,
+2001,5.367,1530.0709,
+2002,5.894,1578.3304,
+2003,6.476,1622.3128,
+2004,7.536,1696.1077,
+2005,8.599,1762.0477,
+2006,9.868,1846.0208,
+2007,10.481,1937.8763,
+2008,9.797,1989.9997,
+2009,7.321,1935.8402,
+2010,9.733,1996.0751,
+2011,11.116,2062.1414,3.80
+2012,10.703,2088.2867,3.80
+2013,9.782,2120.3519,3.80
+2014,10.410,2153.7331,transition
+2015,11.921,2201.4016,transition
+2016,12.873,2231.8192,4.50
+2017,14.896,2291.6805,4.50
+2018,15.717,2355.3628,4.50
+2019,17.291,2432.2068,4.50
+2020,16.905,2318.2762,4.50
+2021,21.007,2508.1023,4.50
+2022,21.605,2653.9972,4.50
+2023,16.846,2833.8264,4.50
+2024,14.742,2935.2362,4.50
+2025,17.658,2991.0559,5.00 temporaire

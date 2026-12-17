@@ -37,15 +37,19 @@ def reperes(ax, xmax, haut):
 
 T = J["taux"]
 z = np.array(T["z"])
+# Décision du 17/12/2026 : le nouvel impôt est tracé pour un salarié, forfait de 500 € pour frais professionnels compris
+# (clés final_ta_forfait et final_tm_forfait de ircsg4.json ; final_ta et final_tm restent le barème sans forfait).
+TA_N, TM_N = T["final_ta_forfait"], T["final_tm_forfait"]
+FORF = "Nouvel impôt : forfait de " + _fr(T["forfait_salarie"]) + " € pour frais professionnels déduit du salaire. "
 
 # ------------------------------------------------------------------ g1 : taux moyens
 fig, ax = plt.subplots(figsize=(PLEINE, 2.4))
 ax.plot(z, T["auj_ta"], color=AUJ, lw=1.8, label="Aujourd'hui (IR, CEHR, CSG, CRDS), sans niche")
-ax.plot(z, T["final_ta"], color=PROP, lw=2.2, label="Nouvel impôt")
+ax.plot(z, TA_N, color=PROP, lw=2.2, label="Nouvel impôt")
 for zz in (SZ, 2 * SZ, 60e3, 100e3, 200e3):
     i = int(np.argmin(np.abs(z - zz)))
-    for k, c, dy in (("auj_ta", AUJ, 1.4), ("final_ta", PROP, -3.2)):
-        ax.text(zz, T[k][i] + dy, _fr(T[k][i], 1) + " %", color=c, fontsize=6.5, ha="center")
+    for v_, c, dy in ((T["auj_ta"], AUJ, 1.4), (TA_N, PROP, -3.2)):
+        ax.text(zz, v_[i] + dy, _fr(v_[i], 1) + " %", color=c, fontsize=6.5, ha="center")
 reperes(ax, 250e3, 44)
 ax.set_xlim(0, 250e3)
 ax.set_ylim(0, 47)
@@ -54,7 +58,7 @@ ax.yaxis.set_major_formatter(pctf)
 ax.set_xlabel("Revenu annuel après cotisations sociales", fontsize=7.5)
 ax.legend(loc="lower right", fontsize=7)
 axes(ax)
-sauver(fig, "g1_taux_moyens", SRC_OF, "Salarié vivant seul, sans enfant, sans niche ni frais réels. " + CONV)
+sauver(fig, "g1_taux_moyens", SRC_OF, "Salarié vivant seul, sans enfant, sans niche ni frais réels. " + FORF + CONV)
 
 # ------------------------------------------------------------------ g2 : impôt payé et taux marginal (deux panneaux)
 # Fusion naïve : IR actuel (abattements, décote) avec la recette de la CSG et de la CRDS reportée sur son barème
@@ -82,18 +86,18 @@ XM = 250e3
 # (a) taux moyen : ce que l'on paie
 a1.plot(z, T["auj_ta"], color=AUJ, lw=1.6, label="Aujourd'hui")
 a1.plot(zg, naif_ta, color=NAIF, lw=1.4, label="Fusion naïve")
-a1.plot(z, T["final_ta"], color=PROP, lw=2.2, label="Nouvel impôt")
+a1.plot(z, TA_N, color=PROP, lw=2.2, label="Nouvel impôt")
 for zz in (3 * SZ, 120e3, 210e3):
     i = int(np.argmin(np.abs(z - zz)))
     a1.text(zz, T["auj_ta"][i] + 1.6, _fr(T["auj_ta"][i], 1) + " %", color=AUJ, fontsize=6, ha="center")
-    a1.text(zz, T["final_ta"][i] - 4.2, _fr(T["final_ta"][i], 1) + " %", color=PROP, fontsize=6, ha="center")
+    a1.text(zz, TA_N[i] - 4.2, _fr(TA_N[i], 1) + " %", color=PROP, fontsize=6, ha="center")
 a1.set_title("Impôt payé, en % du revenu", fontsize=7.5, loc="left", color=ENCRE2)
 a1.set_ylim(0, 52)
 # (b) taux marginal : ce que l'on paie sur 100 € de plus
 a2.plot(z, T["auj_tm"], color=AUJ, lw=1.4, drawstyle="steps-post", label="Aujourd'hui")
 a2.plot(zg, naif_tm, color=NAIF, lw=1.4, drawstyle="steps-post", label="Fusion naïve")
-a2.plot(z, T["final_tm"], color=PROP, lw=2.2, label="Nouvel impôt")
-au, fi = np.array(T["auj_tm"]), np.array(T["final_tm"])
+a2.plot(z, TM_N, color=PROP, lw=2.2, label="Nouvel impôt")
+au, fi = np.array(T["auj_tm"]), np.array(TM_N)
 a2.fill_between(z, au, fi, where=(fi > au + 0.05) & (z <= XM), color=HAUSSE, alpha=0.25, lw=0, step=None)
 a2.set_title("Prélèvement sur 100 € de plus", fontsize=7.5, loc="left", color=ENCRE2)
 a2.set_ylim(0, 68)
@@ -121,7 +125,7 @@ sauver(fig, "g2_taux_marginaux", SRC_OF,
        " (abattement de 10 %, décote, quotient familial) et la recette de la CSG et de la CRDS est reportée sur son barème,"
        " à recette égale : " + _fr(100 * pn["parametre"], 1) + " points de plus sur chaque tranche imposée (taux de "
        + " / ".join(_fr(100 * t, 0) for t in pn["taux"][1:]) + " %). Zones orangées : le nouveau taux marginal, qui monte en"
-       " ligne droite, dépasse les marches d'aujourd'hui juste avant chacune d'elles. " + CONV)
+       " ligne droite, dépasse les marches d'aujourd'hui juste avant chacune d'elles. " + FORF + CONV)
 
 # ------------------------------------------------------------------ g3 : cas-types nets des niches (€ par mois, + = gain)
 C = J["cas_types_nets"]
@@ -195,6 +199,8 @@ ITEMS = [("Suppression des vraies niches", K["vraies_niches"], "src"),
          ("Fin du quotient familial", CB["qf"], "src"),
          ("Assiette avant CSG (fin de la CSG déductible)", K["technique_csg_deductible"], "tec"),
          ("Fin du forfait de 10 % pour frais", K["technique_frais"], "tec"),
+         ("Avantages non recensés supprimés (écart du modèle)", K.get("ecart_inexplique_retire", 0.0), "src"),
+         ("Fuite de 10 % sur l'emploi à domicile [H]", K.get("fuite_emploi_domicile", 0.0), "use"),
          ("Apport des autres réformes (IS, foncier)", K["financement_externe"], "src"),
          ("Franchise de 6 000 € par enfant", K["quotient_familial_vers_franchise"] - CB["qf"], "use"),
          ("Minimum vieillesse sur la pension nette", K["aspa_nette"], "use"),
@@ -220,5 +226,6 @@ sauver(fig, "g11_cascade", "calculs des auteurs (modèle de foyers calé sur l'I
        "Ocre : ressources ; ocre clair : ajustements techniques de la fusion ; bleu : emplois. Le solde est nul : la fusion est à recette constante. Décomposition séquentielle, avant réaction des comportements (l'ordre change la taille de chaque ligne, pas le total). Vraies niches : coût des"
        " réductions, crédits et exonérations supprimés (dont 3,3 Md€ de revenus aujourd'hui exonérés, comme l'épargne"
        " salariale) ; les avantages gardés (engagements Pinel, revenus de source étrangère, invalidité, dépendance) et"
-       " l'écart inexpliqué du modèle ne sont pas comptés. Forfait : frais réels gardés, en hausse.")
+       " ne sont pas comptés ; l'écart inexpliqué du modèle est compté à part (décision du 17/12/2026), de même que la fuite"
+       " de 10 % sur l'emploi à domicile (hypothèse des auteurs, sans source). Forfait : frais réels gardés, en hausse.")
 print("figures écrites")

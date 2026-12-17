@@ -1,68 +1,69 @@
-[DMTO] division par deux : 8.07 Md€ (France entière, taux permanent, ventes 2025) ; logements 6.56
+[DMTO] total 18.82 Md€ = 16.15 (ventes 2025) × 1.1656 (moyenne de cycle, dmto_cycle.py)
+[DMTO] division par deux : 9.41 Md€ (France entière, taux permanent, moyenne de cycle) ; logements 7.65
 [PARTS A] recette nationale payée par : logements des ménages 64.5 % ; terrains nus 6.8 % ; sociétés 29.3 % (soumises à l'IS hors HLM 18.7 %) ; part qui porte sur le bâti 19.8 %
 [PARTS B] recette nationale payée par : logements des ménages 62.1 % ; terrains nus 8.5 % ; sociétés 30.3 % (soumises à l'IS hors HLM 21.2 %) ; part qui porte sur le bâti 0.0 %
-[A_E9] taux national 0.113 % du sol, 0.028 % du bâti (statique 0.108 ; r = 4 % 0.112 ; si droits capitalisés 0.109) ; communal moyen 0.57 % sol / 0.14 % bâti
+[A_E9] taux national 0.113 % du sol, 0.028 % du bâti (statique 0.108 ; r = 4 % 0.112 ; si droits capitalisés 0.108) ; communal moyen 0.57 % sol / 0.14 % bâti
    logements : moyenne +180 € (+23 %), médiane +142, P90 +421, P99 +650 ; > 300 € 21 %, > 600 € 1 %, baisse 8 % ; Paris +94 % (appartement médian +514 €) ; maisons +151, appartements +221 ; impôt sur le bâti 8.6 Md€ ; rapport sol/bâti P10 4.0 médiane 4.0 P90 4.0 Paris 4.0
-   valeur : −300 Md€ (r 3 %, κ 0) ; −225 (r 4 %) ; κ 50 % −165 ; κ 100 % −31 ; logements des ménages −2.2 % ; P5 -5.3 % ; > 5 % 7 %
-   net : 2028 +0.18 ; 2029 +0.14 ; 2030 +0.33 ; 2031 -0.12 ; 2032 -0.10 ; 2035 -0.04 ; 2040 +0.04 ; cumul +0.7
+   valeur : −300 Md€ (r 3 %, κ 0) ; −225 (r 4 %) ; κ 50 % −143 ; κ 100 % −-14 ; logements des ménages −2.2 % ; P5 -5.3 % ; > 5 % 7 %
+   net : 2028 -0.26 ; 2029 -0.76 ; 2030 -0.97 ; 2031 -1.46 ; 2032 -1.43 ; 2035 -1.38 ; 2040 -1.30 ; cumul -28.7
 [A_E10] taux national 0.126 % du sol, 0.031 % du bâti (statique 0.121 ; r = 4 % 0.124 ; si droits capitalisés 0.121) ; communal moyen 0.57 % sol / 0.14 % bâti
    logements : moyenne +200 € (+25 %), médiane +158, P90 +461, P99 +707 ; > 300 € 23 %, > 600 € 2 %, baisse 7 % ; Paris +104 % (appartement médian +570 €) ; maisons +169, appartements +242 ; impôt sur le bâti 8.7 Md€ ; rapport sol/bâti P10 4.0 médiane 4.0 P90 4.0 Paris 4.0
-   valeur : −333 Md€ (r 3 %, κ 0) ; −250 (r 4 %) ; κ 50 % −199 ; κ 100 % −64 ; logements des ménages −2.4 % ; P5 -5.7 % ; > 5 % 9 %
-   net : 2028 +0.50 ; 2029 +0.75 ; 2030 +1.24 ; 2031 +0.77 ; 2032 +0.79 ; 2035 +0.86 ; 2040 +0.94 ; cumul +20.6
-[A_E12] taux national 0.152 % du sol, 0.038 % du bâti (statique 0.145 ; r = 4 % 0.150 ; si droits capitalisés 0.147) ; communal moyen 0.57 % sol / 0.14 % bâti
+   valeur : −333 Md€ (r 3 %, κ 0) ; −250 (r 4 %) ; κ 50 % −176 ; κ 100 % −20 ; logements des ménages −2.4 % ; P5 -5.7 % ; > 5 % 9 %
+   net : 2028 +0.06 ; 2029 -0.14 ; 2030 -0.06 ; 2031 -0.57 ; 2032 -0.54 ; 2035 -0.48 ; 2040 -0.40 ; cumul -8.9
+[A_E12] taux national 0.152 % du sol, 0.038 % du bâti (statique 0.145 ; r = 4 % 0.150 ; si droits capitalisés 0.146) ; communal moyen 0.57 % sol / 0.14 % bâti
    logements : moyenne +240 € (+30 %), médiane +189, P90 +542, P99 +813 ; > 300 € 30 %, > 600 € 8 %, baisse 6 % ; Paris +125 % (appartement médian +682 €) ; maisons +207, appartements +286 ; impôt sur le bâti 9.0 Md€ ; rapport sol/bâti P10 4.0 médiane 4.0 P90 4.0 Paris 4.0
-   valeur : −400 Md€ (r 3 %, κ 0) ; −300 (r 4 %) ; κ 50 % −265 ; κ 100 % −131 ; logements des ménages −2.9 % ; P5 -6.4 % ; > 5 % 23 %
-   net : 2028 +1.14 ; 2029 +1.98 ; 2030 +3.06 ; 2031 +2.54 ; 2032 +2.57 ; 2035 +2.65 ; 2040 +2.74 ; cumul +60.4
-[A_E15] taux national 0.192 % du sol, 0.048 % du bâti (statique 0.181 ; r = 4 % 0.189 ; si droits capitalisés 0.186) ; communal moyen 0.58 % sol / 0.15 % bâti
+   valeur : −400 Md€ (r 3 %, κ 0) ; −300 (r 4 %) ; κ 50 % −243 ; κ 100 % −86 ; logements des ménages −2.9 % ; P5 -6.4 % ; > 5 % 23 %
+   net : 2028 +0.70 ; 2029 +1.09 ; 2030 +1.76 ; 2031 +1.20 ; 2032 +1.23 ; 2035 +1.31 ; 2040 +1.41 ; cumul +30.9
+[A_E15] taux national 0.192 % du sol, 0.048 % du bâti (statique 0.181 ; r = 4 % 0.189 ; si droits capitalisés 0.185) ; communal moyen 0.58 % sol / 0.15 % bâti
    logements : moyenne +301 € (+38 %), médiane +237, P90 +655, P99 +975 ; > 300 € 40 %, > 600 € 12 %, baisse 5 % ; Paris +156 % (appartement médian +850 €) ; maisons +263, appartements +351 ; impôt sur le bâti 9.4 Md€ ; rapport sol/bâti P10 4.0 médiane 4.0 P90 4.0 Paris 4.0
-   valeur : −500 Md€ (r 3 %, κ 0) ; −375 (r 4 %) ; κ 50 % −365 ; κ 100 % −231 ; logements des ménages −3.6 % ; P5 -7.5 % ; > 5 % 34 %
-   net : 2028 +2.10 ; 2029 +3.82 ; 2030 +5.79 ; 2031 +5.20 ; 2032 +5.24 ; 2035 +5.33 ; 2040 +5.45 ; cumul +120.0
-[A_E18] taux national 0.234 % du sol, 0.058 % du bâti (statique 0.217 ; r = 4 % 0.229 ; si droits capitalisés 0.226) ; communal moyen 0.59 % sol / 0.15 % bâti
+   valeur : −500 Md€ (r 3 %, κ 0) ; −375 (r 4 %) ; κ 50 % −343 ; κ 100 % −186 ; logements des ménages −3.6 % ; P5 -7.5 % ; > 5 % 34 %
+   net : 2028 +1.66 ; 2029 +2.93 ; 2030 +4.49 ; 2031 +3.86 ; 2032 +3.90 ; 2035 +3.99 ; 2040 +4.11 ; cumul +90.5
+[A_E18] taux national 0.234 % du sol, 0.058 % du bâti (statique 0.217 ; r = 4 % 0.229 ; si droits capitalisés 0.225) ; communal moyen 0.59 % sol / 0.15 % bâti
    logements : moyenne +361 € (+45 %), médiane +284, P90 +776, P99 +1158 ; > 300 € 48 %, > 600 € 17 %, baisse 3 % ; Paris +188 % (appartement médian +1018 €) ; maisons +320, appartements +416 ; impôt sur le bâti 9.8 Md€ ; rapport sol/bâti P10 4.0 médiane 4.0 P90 4.0 Paris 4.0
-   valeur : −600 Md€ (r 3 %, κ 0) ; −450 (r 4 %) ; κ 50 % −465 ; κ 100 % −331 ; logements des ménages −4.3 % ; P5 -8.6 % ; > 5 % 46 %
-   net : 2028 +3.06 ; 2029 +5.67 ; 2030 +8.52 ; 2031 +7.86 ; 2032 +7.90 ; 2035 +8.01 ; 2040 +8.15 ; cumul +179.6
-[A_substitution] taux national 0.101 % du sol, 0.025 % du bâti (statique 0.097 ; r = 4 % 0.100 ; si droits capitalisés 0.097) ; communal moyen 0.56 % sol / 0.14 % bâti
-   logements : moyenne +162 € (+20 %), médiane +128, P90 +388, P99 +592 ; > 300 € 17 %, > 600 € 1 %, baisse 8 % ; Paris +84 % (appartement médian +462 €) ; maisons +133, appartements +200 ; impôt sur le bâti 8.5 Md€ ; rapport sol/bâti P10 4.0 médiane 4.0 P90 4.0 Paris 4.0
-   valeur : −269 Md€ (r 3 %, κ 0) ; −202 (r 4 %) ; κ 50 % −134 ; κ 100 % −-0 ; logements des ménages −1.9 % ; P5 -5.0 % ; > 5 % 5 %
-   net : 2028 -0.12 ; 2029 -0.44 ; 2030 -0.52 ; 2031 -0.94 ; 2032 -0.92 ; 2035 -0.87 ; 2040 -0.80 ; cumul -17.8
-[B_E9] taux national 0.142 % du sol, 0.000 % du bâti (statique 0.135 ; r = 4 % 0.140 ; si droits capitalisés 0.136) ; communal moyen 0.57 % sol / 0.14 % bâti
+   valeur : −600 Md€ (r 3 %, κ 0) ; −450 (r 4 %) ; κ 50 % −443 ; κ 100 % −286 ; logements des ménages −4.3 % ; P5 -8.6 % ; > 5 % 46 %
+   net : 2028 +2.62 ; 2029 +4.77 ; 2030 +7.22 ; 2031 +6.52 ; 2032 +6.56 ; 2035 +6.67 ; 2040 +6.82 ; cumul +150.1
+[A_substitution] taux national 0.118 % du sol, 0.029 % du bâti (statique 0.113 ; r = 4 % 0.117 ; si droits capitalisés 0.113) ; communal moyen 0.57 % sol / 0.14 % bâti
+   logements : moyenne +189 € (+24 %), médiane +149, P90 +437, P99 +676 ; > 300 € 22 %, > 600 € 2 %, baisse 8 % ; Paris +98 % (appartement médian +537 €) ; maisons +158, appartements +229 ; impôt sur le bâti 8.6 Md€ ; rapport sol/bâti P10 4.0 médiane 4.0 P90 4.0 Paris 4.0
+   valeur : −314 Md€ (r 3 %, κ 0) ; −235 (r 4 %) ; κ 50 % −157 ; κ 100 % −-0 ; logements des ménages −2.3 % ; P5 -5.4 % ; > 5 % 8 %
+   net : 2028 -0.13 ; 2029 -0.50 ; 2030 -0.59 ; 2031 -1.09 ; 2032 -1.07 ; 2035 -1.01 ; 2040 -0.93 ; cumul -20.6
+[B_E9] taux national 0.142 % du sol, 0.000 % du bâti (statique 0.135 ; r = 4 % 0.140 ; si droits capitalisés 0.135) ; communal moyen 0.57 % sol / 0.14 % bâti
    logements : moyenne +174 € (+22 %), médiane +122, P90 +467, P99 +710 ; > 300 € 21 %, > 600 € 6 %, baisse 10 % ; Paris +111 % (appartement médian +611 €) ; maisons +128, appartements +235 ; impôt sur le bâti 7.3 Md€ ; rapport sol/bâti P10 4.4 médiane 4.9 P90 6.1 Paris 8.7
-   valeur : −300 Md€ (r 3 %, κ 0) ; −225 (r 4 %) ; κ 50 % −165 ; κ 100 % −31 ; logements des ménages −2.1 % ; P5 -5.6 % ; > 5 % 9 %
-   net : 2028 +0.19 ; 2029 +0.13 ; 2030 +0.32 ; 2031 -0.15 ; 2032 -0.13 ; 2035 -0.07 ; 2040 -0.00 ; cumul -0.0
-[B_E10] taux national 0.158 % du sol, 0.000 % du bâti (statique 0.150 ; r = 4 % 0.156 ; si droits capitalisés 0.152) ; communal moyen 0.57 % sol / 0.14 % bâti
+   valeur : −300 Md€ (r 3 %, κ 0) ; −225 (r 4 %) ; κ 50 % −143 ; κ 100 % −-14 ; logements des ménages −2.1 % ; P5 -5.6 % ; > 5 % 9 %
+   net : 2028 -0.26 ; 2029 -0.76 ; 2030 -0.98 ; 2031 -1.49 ; 2032 -1.46 ; 2035 -1.41 ; 2040 -1.34 ; cumul -29.5
+[B_E10] taux national 0.158 % du sol, 0.000 % du bâti (statique 0.150 ; r = 4 % 0.156 ; si droits capitalisés 0.151) ; communal moyen 0.57 % sol / 0.14 % bâti
    logements : moyenne +193 € (+24 %), médiane +135, P90 +508, P99 +770 ; > 300 € 24 %, > 600 € 7 %, baisse 10 % ; Paris +123 % (appartement médian +677 €) ; maisons +144, appartements +259 ; impôt sur le bâti 7.3 Md€ ; rapport sol/bâti P10 4.5 médiane 5.0 P90 6.4 Paris 9.2
-   valeur : −333 Md€ (r 3 %, κ 0) ; −250 (r 4 %) ; κ 50 % −199 ; κ 100 % −64 ; logements des ménages −2.3 % ; P5 -6.0 % ; > 5 % 19 %
-   net : 2028 +0.51 ; 2029 +0.74 ; 2030 +1.23 ; 2031 +0.73 ; 2032 +0.76 ; 2035 +0.82 ; 2040 +0.90 ; cumul +19.8
-[B_E12] taux national 0.192 % du sol, 0.000 % du bâti (statique 0.180 ; r = 4 % 0.189 ; si droits capitalisés 0.184) ; communal moyen 0.57 % sol / 0.14 % bâti
+   valeur : −333 Md€ (r 3 %, κ 0) ; −250 (r 4 %) ; κ 50 % −176 ; κ 100 % −20 ; logements des ménages −2.3 % ; P5 -6.0 % ; > 5 % 19 %
+   net : 2028 +0.06 ; 2029 -0.15 ; 2030 -0.07 ; 2031 -0.60 ; 2032 -0.58 ; 2035 -0.52 ; 2040 -0.44 ; cumul -9.7
+[B_E12] taux national 0.192 % du sol, 0.000 % du bâti (statique 0.180 ; r = 4 % 0.189 ; si droits capitalisés 0.183) ; communal moyen 0.57 % sol / 0.14 % bâti
    logements : moyenne +232 € (+29 %), médiane +162, P90 +592, P99 +892 ; > 300 € 29 %, > 600 € 10 %, baisse 9 % ; Paris +148 % (appartement médian +811 €) ; maisons +177, appartements +306 ; impôt sur le bâti 7.3 Md€ ; rapport sol/bâti P10 4.6 médiane 5.2 P90 6.8 Paris 10.2
-   valeur : −400 Md€ (r 3 %, κ 0) ; −300 (r 4 %) ; κ 50 % −265 ; κ 100 % −131 ; logements des ménages −2.8 % ; P5 -6.9 % ; > 5 % 25 %
-   net : 2028 +1.15 ; 2029 +1.97 ; 2030 +3.04 ; 2031 +2.50 ; 2032 +2.53 ; 2035 +2.60 ; 2040 +2.69 ; cumul +59.4
-[B_E15] taux national 0.244 % du sol, 0.000 % du bâti (statique 0.225 ; r = 4 % 0.239 ; si droits capitalisés 0.233) ; communal moyen 0.58 % sol / 0.15 % bâti
+   valeur : −400 Md€ (r 3 %, κ 0) ; −300 (r 4 %) ; κ 50 % −243 ; κ 100 % −86 ; logements des ménages −2.8 % ; P5 -6.9 % ; > 5 % 25 %
+   net : 2028 +0.70 ; 2029 +1.08 ; 2030 +1.74 ; 2031 +1.17 ; 2032 +1.19 ; 2035 +1.26 ; 2040 +1.36 ; cumul +29.9
+[B_E15] taux national 0.244 % du sol, 0.000 % du bâti (statique 0.225 ; r = 4 % 0.239 ; si droits capitalisés 0.232) ; communal moyen 0.58 % sol / 0.15 % bâti
    logements : moyenne +290 € (+36 %), médiane +201, P90 +718, P99 +1093 ; > 300 € 38 %, > 600 € 14 %, baisse 8 % ; Paris +185 % (appartement médian +1011 €) ; maisons +226, appartements +376 ; impôt sur le bâti 7.3 Md€ ; rapport sol/bâti P10 4.7 médiane 5.5 P90 7.5 Paris 11.8
-   valeur : −500 Md€ (r 3 %, κ 0) ; −375 (r 4 %) ; κ 50 % −365 ; κ 100 % −231 ; logements des ménages −3.5 % ; P5 -8.2 % ; > 5 % 34 %
-   net : 2028 +2.11 ; 2029 +3.82 ; 2030 +5.77 ; 2031 +5.15 ; 2032 +5.19 ; 2035 +5.28 ; 2040 +5.39 ; cumul +118.8
-[B_E18] taux national 0.297 % du sol, 0.000 % du bâti (statique 0.270 ; r = 4 % 0.290 ; si droits capitalisés 0.285) ; communal moyen 0.59 % sol / 0.15 % bâti
+   valeur : −500 Md€ (r 3 %, κ 0) ; −375 (r 4 %) ; κ 50 % −343 ; κ 100 % −186 ; logements des ménages −3.5 % ; P5 -8.2 % ; > 5 % 34 %
+   net : 2028 +1.67 ; 2029 +2.93 ; 2030 +4.47 ; 2031 +3.81 ; 2032 +3.85 ; 2035 +3.94 ; 2040 +4.05 ; cumul +89.3
+[B_E18] taux national 0.297 % du sol, 0.000 % du bâti (statique 0.270 ; r = 4 % 0.290 ; si droits capitalisés 0.283) ; communal moyen 0.59 % sol / 0.15 % bâti
    logements : moyenne +347 € (+44 %), médiane +241, P90 +846, P99 +1301 ; > 300 € 43 %, > 600 € 20 %, baisse 7 % ; Paris +222 % (appartement médian +1211 €) ; maisons +275, appartements +446 ; impôt sur le bâti 7.3 Md€ ; rapport sol/bâti P10 4.9 médiane 5.8 P90 8.2 Paris 13.3
-   valeur : −600 Md€ (r 3 %, κ 0) ; −450 (r 4 %) ; κ 50 % −465 ; κ 100 % −331 ; logements des ménages −4.2 % ; P5 -9.7 % ; > 5 % 41 %
-   net : 2028 +3.07 ; 2029 +5.66 ; 2030 +8.49 ; 2031 +7.80 ; 2032 +7.84 ; 2035 +7.95 ; 2040 +8.08 ; cumul +178.1
-[B_substitution] taux national 0.126 % du sol, 0.000 % du bâti (statique 0.121 ; r = 4 % 0.125 ; si droits capitalisés 0.121) ; communal moyen 0.56 % sol / 0.14 % bâti
-   logements : moyenne +156 € (+20 %), médiane +110, P90 +425, P99 +653 ; > 300 € 19 %, > 600 € 2 %, baisse 11 % ; Paris +99 % (appartement médian +549 €) ; maisons +113, appartements +214 ; impôt sur le bâti 7.3 Md€ ; rapport sol/bâti P10 4.4 médiane 4.8 P90 5.9 Paris 8.2
-   valeur : −269 Md€ (r 3 %, κ 0) ; −202 (r 4 %) ; κ 50 % −134 ; κ 100 % −-0 ; logements des ménages −1.9 % ; P5 -5.2 % ; > 5 % 6 %
-   net : 2028 -0.11 ; 2029 -0.44 ; 2030 -0.53 ; 2031 -0.97 ; 2032 -0.95 ; 2035 -0.90 ; 2040 -0.84 ; cumul -18.4
-[B_E28.53] taux national 0.500 % du sol, 0.000 % du bâti (statique 0.429 ; r = 4 % 0.480 ; si droits capitalisés 0.457) ; communal moyen 0.62 % sol / 0.15 % bâti
+   valeur : −600 Md€ (r 3 %, κ 0) ; −450 (r 4 %) ; κ 50 % −443 ; κ 100 % −286 ; logements des ménages −4.2 % ; P5 -9.7 % ; > 5 % 41 %
+   net : 2028 +2.63 ; 2029 +4.77 ; 2030 +7.20 ; 2031 +6.46 ; 2032 +6.50 ; 2035 +6.61 ; 2040 +6.75 ; cumul +148.7
+[B_substitution] taux national 0.148 % du sol, 0.000 % du bâti (statique 0.141 ; r = 4 % 0.147 ; si droits capitalisés 0.141) ; communal moyen 0.57 % sol / 0.14 % bâti
+   logements : moyenne +182 € (+23 %), médiane +128, P90 +485, P99 +735 ; > 300 € 22 %, > 600 € 7 %, baisse 10 % ; Paris +116 % (appartement médian +638 €) ; maisons +135, appartements +245 ; impôt sur le bâti 7.3 Md€ ; rapport sol/bâti P10 4.5 médiane 4.9 P90 6.2 Paris 8.9
+   valeur : −314 Md€ (r 3 %, κ 0) ; −235 (r 4 %) ; κ 50 % −157 ; κ 100 % −-0 ; logements des ménages −2.2 % ; P5 -5.8 % ; > 5 % 14 %
+   net : 2028 -0.13 ; 2029 -0.51 ; 2030 -0.61 ; 2031 -1.12 ; 2032 -1.10 ; 2035 -1.04 ; 2040 -0.97 ; cumul -21.4
+[B_E28.53] taux national 0.500 % du sol, 0.000 % du bâti (statique 0.429 ; r = 4 % 0.480 ; si droits capitalisés 0.451) ; communal moyen 0.62 % sol / 0.15 % bâti
    logements : moyenne +551 € (+69 %), médiane +380, P90 +1325, P99 +2055 ; > 300 € 58 %, > 600 € 34 %, baisse 5 % ; Paris +352 % (appartement médian +1914 €) ; maisons +446, appartements +692 ; impôt sur le bâti 7.3 Md€ ; rapport sol/bâti P10 5.4 médiane 6.9 P90 10.7 Paris 18.8
-   valeur : −951 Md€ (r 3 %, κ 0) ; −713 (r 4 %) ; κ 50 % −682 ; κ 100 % −413 ; logements des ménages −6.6 % ; P5 -15.3 % ; > 5 % 63 %
-   net : 2028 +3.76 ; 2029 +6.74 ; 2030 +9.75 ; 2031 +9.02 ; 2032 +9.09 ; 2035 +9.25 ; 2040 +9.47 ; cumul +208.2
-[CALENDRIER A] net : 2027 -0.94 ; 2028 +3.76 ; 2030 +9.75 ; 2032 +9.09 ; 2035 +9.25 ; 2037 +9.35 ; 2040 +9.47 ; 2045 +9.62 ; 2047 +9.66 ; 2050 +9.72
-[CALENDRIER B] net : 2027 -0.28 ; 2028 +1.13 ; 2030 +2.92 ; 2032 +4.75 ; 2035 +7.53 ; 2037 +9.40 ; 2040 +9.31 ; 2045 +9.51 ; 2047 +9.57 ; 2050 +9.65
-[CALENDRIER C] net : 2027 -0.14 ; 2028 +0.56 ; 2030 +1.46 ; 2032 +2.37 ; 2035 +3.76 ; 2037 +4.70 ; 2040 +6.12 ; 2045 +8.52 ; 2047 +9.48 ; 2050 +9.48
+   valeur : −951 Md€ (r 3 %, κ 0) ; −713 (r 4 %) ; κ 50 % −637 ; κ 100 % −324 ; logements des ménages −6.6 % ; P5 -15.3 % ; > 5 % 63 %
+   net : 2028 +2.87 ; 2029 +4.96 ; 2030 +7.08 ; 2031 +6.35 ; 2032 +6.41 ; 2035 +6.58 ; 2040 +6.79 ; cumul +149.2
+[CALENDRIER A] net : 2027 -1.09 ; 2028 +2.87 ; 2030 +7.08 ; 2032 +6.41 ; 2035 +6.58 ; 2037 +6.67 ; 2040 +6.79 ; 2045 +6.94 ; 2047 +6.99 ; 2050 +7.05
+[CALENDRIER B] net : 2027 -0.33 ; 2028 +0.86 ; 2030 +2.12 ; 2032 +3.41 ; 2035 +5.38 ; 2037 +6.72 ; 2040 +6.64 ; 2045 +6.83 ; 2047 +6.90 ; 2050 +6.97
+[CALENDRIER C] net : 2027 -0.16 ; 2028 +0.43 ; 2030 +1.06 ; 2032 +1.71 ; 2035 +2.69 ; 2037 +3.36 ; 2040 +4.38 ; 2045 +6.11 ; 2047 +6.81 ; 2050 +6.81
 [IS] fin du taux réduit + déduction de 50 % (caisse, is.json) : 2027 +0.00 ; 2028 -2.36 ; 2029 -4.00 ; 2030 -2.55 ; 2031 -1.36 ; 2032 -0.35 ; 2033 +0.62 ; 2034 +1.61 ; 2035 +2.30 ; 2036 +2.53
-[FONCIER + IS B_E9] 2027 -0.47 ; 2028 -2.17 ; 2029 -3.87 ; 2030 -2.23 ; 2031 -1.51 ; 2032 -0.48 ; 2033 +0.51 ; 2034 +1.52 ; 2035 +2.23 ; 2040 +2.84 ; minimum 2029-2040 -3.87
-[FONCIER + IS B_E10] 2027 -0.47 ; 2028 -1.85 ; 2029 -3.25 ; 2030 -1.32 ; 2031 -0.63 ; 2032 +0.41 ; 2033 +1.40 ; 2034 +2.41 ; 2035 +3.12 ; 2040 +3.74 ; minimum 2029-2040 -3.25
-[FONCIER + IS B_E12] 2027 -0.47 ; 2028 -1.21 ; 2029 -2.02 ; 2030 +0.50 ; 2031 +1.14 ; 2032 +2.18 ; 2033 +3.17 ; 2034 +4.19 ; 2035 +4.91 ; 2040 +5.54 ; minimum 2029-2040 -2.02
-[FONCIER + IS B_E15] 2027 -0.47 ; 2028 -0.25 ; 2029 -0.18 ; 2030 +3.22 ; 2031 +3.79 ; 2032 +4.83 ; 2033 +5.83 ; 2034 +6.86 ; 2035 +7.58 ; 2040 +8.23 ; minimum 2029-2040 -0.18
-[FONCIER + IS B_E18] 2027 -0.47 ; 2028 +0.72 ; 2029 +1.66 ; 2030 +5.95 ; 2031 +6.43 ; 2032 +7.49 ; 2033 +8.49 ; 2034 +9.53 ; 2035 +10.25 ; 2040 +10.93 ; minimum 2029-2040 +1.66
-[FONCIER + IS A_E12] 2027 -0.47 ; 2028 -1.22 ; 2029 -2.02 ; 2030 +0.51 ; 2031 +1.18 ; 2032 +2.22 ; 2033 +3.21 ; 2034 +4.23 ; 2035 +4.95 ; 2040 +5.58 ; minimum 2029-2040 -2.02
+[FONCIER + IS B_E9] 2027 -0.55 ; 2028 -2.62 ; 2029 -4.76 ; 2030 -3.53 ; 2031 -2.85 ; 2032 -1.81 ; 2033 -0.83 ; 2034 +0.18 ; 2035 +0.89 ; 2040 +1.50 ; minimum 2029-2040 -4.76
+[FONCIER + IS B_E10] 2027 -0.55 ; 2028 -2.30 ; 2029 -4.14 ; 2030 -2.62 ; 2031 -1.97 ; 2032 -0.93 ; 2033 +0.06 ; 2034 +1.07 ; 2035 +1.78 ; 2040 +2.40 ; minimum 2029-2040 -4.14
+[FONCIER + IS B_E12] 2027 -0.55 ; 2028 -1.65 ; 2029 -2.91 ; 2030 -0.80 ; 2031 -0.20 ; 2032 +0.84 ; 2033 +1.83 ; 2034 +2.85 ; 2035 +3.57 ; 2040 +4.20 ; minimum 2029-2040 -2.91
+[FONCIER + IS B_E15] 2027 -0.55 ; 2028 -0.69 ; 2029 -1.07 ; 2030 +1.92 ; 2031 +2.45 ; 2032 +3.50 ; 2033 +4.50 ; 2034 +5.52 ; 2035 +6.24 ; 2040 +6.89 ; minimum 2029-2040 -1.07
+[FONCIER + IS B_E18] 2027 -0.55 ; 2028 +0.27 ; 2029 +0.77 ; 2030 +4.65 ; 2031 +5.10 ; 2032 +6.15 ; 2033 +7.16 ; 2034 +8.19 ; 2035 +8.91 ; 2040 +9.59 ; minimum 2029-2040 +0.77
+[FONCIER + IS A_E12] 2027 -0.55 ; 2028 -1.66 ; 2029 -2.91 ; 2030 -0.78 ; 2031 -0.16 ; 2032 +0.88 ; 2033 +1.88 ; 2034 +2.90 ; 2035 +3.61 ; 2040 +4.25 ; minimum 2029-2040 -2.91
 
 [CAS B_E28.53] orleans 170000 € : droits −9871, taxe +476/an (21 ans) ; lyon 372000 € : droits −21601, taxe +1388/an (16 ans) ; massy 269000 € : droits −15620, taxe +960/an (16 ans) ; sgdb 365000 € : droits −21194, taxe +1089/an (19 ans)
 [CAS B_E12] orleans 170000 € : droits −4936, taxe +243/an (20 ans) ; lyon 372000 € : droits −10800, taxe +595/an (18 ans) ; massy 269000 € : droits −7810, taxe +419/an (19 ans) ; sgdb 365000 € : droits −10597, taxe +466/an (23 ans)
@@ -70,9 +71,9 @@
 [CAS B_E10] orleans 170000 € : droits −4936, taxe +215/an (23 ans) ; lyon 372000 € : droits −10800, taxe +499/an (22 ans) ; massy 269000 € : droits −7810, taxe +354/an (22 ans) ; sgdb 365000 € : droits −10597, taxe +391/an (27 ans)
 [G6] terrain 200 000 €, immeuble 600 000 € : aujourdhui nu 716 €, construire +2149 € ; B_E15 nu 1650 €, construire +872 € ; B_E28.53 nu 2234 €, construire +925 €
 [G10] sol sous les bâtiments / PIB : 1998 53 % ; 2007 276 % ; 2022 298 % ; 2025 235 % ; baisse 2022-2025 -881 Md€
-[CONSO B_E28.53] perte des ménages (r 3 %) κ 0/50/100 : 591 Md€ → 4.1 à 8.3 Md€/an / 372 Md€ → 2.6 à 5.2 Md€/an / 154 Md€ → 1.1 à 2.2 Md€/an
-[CONSO B_E12] perte des ménages (r 3 %) κ 0/50/100 : 249 Md€ → 1.7 à 3.5 Md€/an / 139 Md€ → 1.0 à 1.9 Md€/an / 30 Md€ → 0.2 à 0.4 Md€/an
-[CONSO B_E15] perte des ménages (r 3 %) κ 0/50/100 : 311 Md€ → 2.2 à 4.3 Md€/an / 201 Md€ → 1.4 à 2.8 Md€/an / 92 Md€ → 0.6 à 1.3 Md€/an
-[CONSO B_E18] perte des ménages (r 3 %) κ 0/50/100 : 373 Md€ → 2.6 à 5.2 Md€/an / 264 Md€ → 1.8 à 3.7 Md€/an / 154 Md€ → 1.1 à 2.2 Md€/an
-[CONSO B_E9] perte des ménages (r 3 %) κ 0/50/100 : 186 Md€ → 1.3 à 2.6 Md€/an / 77 Md€ → 0.5 à 1.1 Md€/an / -32 Md€ → -0.2 à -0.5 Md€/an
-[CONSO A_E12] perte des ménages (r 3 %) κ 0/50/100 : 258 Md€ → 1.8 à 3.6 Md€/an / 149 Md€ → 1.0 à 2.1 Md€/an / 39 Md€ → 0.3 à 0.6 Md€/an
+[CONSO B_E28.53] perte des ménages (r 3 %) κ 0/50/100 : 591 Md€ → 4.1 à 8.3 Md€/an / 336 Md€ → 2.4 à 4.7 Md€/an / 81 Md€ → 0.6 à 1.1 Md€/an
+[CONSO B_E12] perte des ménages (r 3 %) κ 0/50/100 : 249 Md€ → 1.7 à 3.5 Md€/an / 121 Md€ → 0.8 à 1.7 Md€/an / -6 Md€ → -0.0 à -0.1 Md€/an
+[CONSO B_E15] perte des ménages (r 3 %) κ 0/50/100 : 311 Md€ → 2.2 à 4.3 Md€/an / 183 Md€ → 1.3 à 2.6 Md€/an / 56 Md€ → 0.4 à 0.8 Md€/an
+[CONSO B_E18] perte des ménages (r 3 %) κ 0/50/100 : 373 Md€ → 2.6 à 5.2 Md€/an / 245 Md€ → 1.7 à 3.4 Md€/an / 118 Md€ → 0.8 à 1.7 Md€/an
+[CONSO B_E9] perte des ménages (r 3 %) κ 0/50/100 : 186 Md€ → 1.3 à 2.6 Md€/an / 59 Md€ → 0.4 à 0.8 Md€/an / -68 Md€ → -0.5 à -1.0 Md€/an
+[CONSO A_E12] perte des ménages (r 3 %) κ 0/50/100 : 258 Md€ → 1.8 à 3.6 Md€/an / 131 Md€ → 0.9 à 1.8 Md€/an / 3 Md€ → 0.0 à 0.0 Md€/an

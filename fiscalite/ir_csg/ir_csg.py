@@ -120,6 +120,20 @@ PART_SAL, PART_GER, PART_ETR, PART_CHO = 823.9 / TOT_SAL, 30.7 / TOT_SAL, 33.0 /
 # Pensions : 1xS 374,4 + invalidité 9,5 = 383,9 Md€ soumis à la CSG, sur 391,5 (le reste : pensions
 # de source étrangère).
 PART_PENS = 383.9 / 391.5
+# Salaires de source étrangère imposables au barème en France (cases 1AG à 1DG, 13,3 Md€ en 2024 ; frontaliers
+# notamment) : réintégrés dans l'assiette du nouvel impôt (décision de l'auteur du 17/12/2026 ; ils étaient retirés à
+# tort avec les 19,7 Md€ des cases 1AF à 1DF, qui restent exclus). Ils paient l'impôt au barème mais ni CSG ni CRDS
+# (case 8TR : 0,16 Md€) : aucune CSG ne leur est imputée dans la charge actuelle. Montant lu dans
+# note8p/parametres.json (ir_decisions_1712), ou IRCSG_ETR (Md€) pour les tests ; répartis comme les salaires [H].
+# Pas de cotisations françaises : brut = revenu après cotisations = revenu imposable (F_ETR = F_ETR_N = 1) [H].
+try:
+    ETR_BAREME_MD = float(json.loads((RACINE / "note8p" / "parametres.json").read_text(encoding="utf-8"))
+                          ["ir_decisions_1712"]["salaires_etrangers_imposables_bareme_Md"])
+except (OSError, KeyError):
+    ETR_BAREME_MD = 0.0
+ETR_BAREME_MD = float(os.environ.get("IRCSG_ETR", ETR_BAREME_MD))
+PART_ETR_BAR = ETR_BAREME_MD / TOT_SAL
+F_ETR = F_ETR_N = 1.0
 # Passage du net imposable à l'assiette de la CSG (98,25 % du brut pour les salaires) :
 # - salaires : OpenFisca-France (cas-types 21 à 250 k€ bruts) donne brut/imposable = 1,21-1,22 et une
 #   CSG de 9,04 % du brut, soit 11,0 % de l'imposable = 9,2 % × 1,20 : facteur 1,20 ;
@@ -180,6 +194,7 @@ def distribution(npts=60, split=None, parts=None, forme="puissance", indep=None)
     x["pens_ircom"] = x.pensions_keur / 1e6
     x["sal"], x["ger"], x["cho"] = PART_SAL * x.sal_ircom, PART_GER * x.sal_ircom, PART_CHO * x.sal_ircom
     x["pens"] = PART_PENS * x.pens_ircom
+    x["etr"] = PART_ETR_BAR * x.sal_ircom     # salaires étrangers imposables au barème en France (sans CSG ni CRDS)
     x["autres"] = (x.rfr - 0.9 * (x.sal_ircom + x.pens_ircom)).clip(lower=0)
     mode = indep or os.environ.get("CAPITAL", "mixte")
     prorata = CAP_PFU_TOT * x.autres / x.autres.sum()
@@ -226,7 +241,7 @@ def distribution(npts=60, split=None, parts=None, forme="puissance", indep=None)
     x.attrs["parts"] = parts
     x["t_pens"] = x.moy.map(lambda v: taux_pension(v, parts))
     t_cho = CSG_CHO_CCSS / (F_CHO * x.cho.sum())
-    x["assiette"] = F_SAL * x.sal + F_GER * x.ger + F_CHO * x.cho + F_PENS * x.pens + F_AUT * x.ind
+    x["assiette"] = F_SAL * x.sal + F_GER * x.ger + F_CHO * x.cho + F_PENS * x.pens + F_AUT * x.ind + F_ETR * x.etr
     x["csg"] = (T_CSG_ACT * (F_SAL * x.sal + F_GER * x.ger + F_AUT * x.ind)
                 + t_cho * F_CHO * x.cho + x.t_pens * F_PENS * x.pens)
     # IR qui ne relève pas du barème, à retirer de l'« impôt net » de l'IRCOM (lequel est l'impôt total net de la DGFiP :
@@ -261,7 +276,7 @@ def distribution(npts=60, split=None, parts=None, forme="puissance", indep=None)
     x["k"] = x.assiette / x.rfr
     # part de l'assiette qui vient du travail (salaires, gérants, indépendants) : seule cette part
     # réagit au taux marginal ; les pensions et le chômage sont tenus pour fixes
-    x["part_trav"] = (F_SAL * x.sal + F_GER * x.ger + 0.7 * F_AUT * x.ind) / x.assiette                 # assiette brute (travail et pensions) par euro de RFR
+    x["part_trav"] = (F_SAL * x.sal + F_GER * x.ger + 0.7 * F_AUT * x.ind + F_ETR * x.etr) / x.assiette                 # assiette brute (travail et pensions) par euro de RFR
 
     # foyers représentatifs : densité monotone sur [a, b] ajustée à la moyenne de la tranche
     rows = []

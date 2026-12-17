@@ -13,20 +13,28 @@ crédit était supprimé ; ils sont signalés comme tels.
 \subsection{Fin du taux réduit}
 
 Les bénéfices imposés à 15~\% représentent 30,6~Md€ pour l'exercice 2025 (le relecteur lit 31). Les porter à 25~\%
-rapporterait mécaniquement $0{,}10\times 30{,}6 = 3{,}06$~Md€. Le chiffre retenu, 1,97~Md€, n'est pas ce produit
-diminué d'une décote : il vient d'une autre source, plus basse.
+rapporterait mécaniquement $0{,}10\times 30{,}6 = 3{,}06$~Md€. Le taux réduit n'est plus chiffré dans l'évaluation des
+voies et moyens (PLF 2026, tome II) : il y est classé dans la « norme » de l'impôt, donc hors dépenses fiscales. Le
+chiffre officiel le plus récent trouvé est de 2,8~Md€ « actuellement », donné oralement par le rapporteur général de
+la commission des finances de l'Assemblée (compte rendu n\textsuperscript{o}~21 du 18 octobre 2024). Décision du
+17/12 : garder la part de ce coût dans les recettes d'IS et l'appliquer aux recettes de 2025.
 
 \begin{formule}{Recette retenue pour la fin du taux réduit}
-\[ R_{15} = C_{2019}\times\frac{10}{13}\times\frac{(1+g)^{9}}{(1+g)^{4}} = 1{,}7\times 1{,}03^{5} \]
+\[ R_{15} = \underbrace{\frac{C_{2024}}{\text{IS}_{2024}}}_{\text{part des recettes}}\times\text{IS}_{2025}
+\times\underbrace{\frac{1}{1+g}}_{\text{encaissement en N+1}} \]
 \end{formule}
 \begin{termes}
-$C_{2019}$ & Coût officiel du taux réduit en 2019, quand l'écart avec le taux normal était de 13~points & 2,2~Md€ & Évaluation des voies et moyens ; non relue à la source \statut{S} \\
-$10/13$ & Passage à l'écart actuel de 10~points & $\rightarrow$ 1,7~Md€ & Calcul \\
-$g$ & Croissance nominale : de 2019 à l'exercice 2028, puis retour en euros de 2025 pour un encaissement en 2029 & 3~\% & Convention \statut{C} \\
+$C_{2024}$ & Coût du taux réduit, pour un écart de 10~points avec le taux normal & 2,8~Md€ & Rapporteur général, AN, CR n\textsuperscript{o}~21, 18/10/2024 ; chiffre oral, millésime supposé 2024 \statut{S} \\
+$\text{IS}_{2024}$ & Recettes d'IS nettes des crédits d'impôt, 2024 : $67{,}955 - 4{,}146 - 6{,}593$ & 57,216~Md€ & Insee, tableau 3.217 \statut{OBS} \\
+$\text{IS}_{2025}$ & Même grandeur en 2025 : $69{,}473 - 3{,}930 - 6{,}199$ & 59,344~Md€ & Insee, tableau 3.217 \statut{OBS} \\
+$g$ & Croissance nominale, pour ramener en euros de 2025 un impôt encaissé l'année suivant l'exercice & 3~\% & Convention \statut{C} \\
 \end{termes}
-\application{$1{,}7\times 1{,}03^{5} = 1{,}97$~Md€, soit 64~\% du produit mécanique. L'écart tient au choix de la
-source basse, qui incorpore de fait les entreprises sans bénéfice imposable et les réactions observées ; que la base
-soit de 30,6 ou de 31~Md€ ne change rien au chiffre retenu. Demi-rendement la première année (0,99 en 2029).}
+\application{$2{,}8/57{,}216 = 4{,}89$~\% ; $4{,}89~\%\times 59{,}344 = 2{,}90$~Md€ au niveau de 2025, soit 2,82 une fois
+encaissé (1,41 en 2029, demi-rendement). C'est 95~\% du produit mécanique (3,06) : la différence peut venir des
+entreprises sans bénéfice imposable et des réactions, mais elle n'est pas démontrée. Si le 2,8 valait pour 2023
+(IS net 56,456), on obtiendrait 2,94. L'ancien chiffre (1,97~Md€) partait d'un coût de 2019 (2,2~Md€ pour 13 points),
+instable parce que les recettes de 2019 étaient déprimées par le CICE : selon le dénominateur, la même méthode donnait
+1,97 ou 3,08.}
 
 \subsection{Déduction immédiate de la moitié des investissements}
 
@@ -41,7 +49,7 @@ C_t = \sum_{v\le t} c_{v,\,t-v}, \qquad C_{\infty} = \tau\, s\, b\, I_t\,\Bigl(1
 \end{formule}
 \begin{termes}
 $\tau$ & Taux de l'impôt sur les sociétés & 25~\% & Droit \\
-$s$ & Part des investissements faite par des entreprises qui paient de l'impôt (une entreprise déficitaire ne gagne rien tout de suite) & 75~\% & Hypothèse \statut{HYP} \\
+$s$ & Part des investissements faite par des entreprises qui paient de l'impôt (une entreprise déficitaire ne gagne rien tout de suite) & 75~\% & Hypothèse encadrée par deux sources, voir ci-dessous \statut{HYP} \\
 $I_v$ & Achats de l'année $v$ : équipements 84,0~Md€ en 2025, plus 40~\% des 77,5~Md€ de logiciels (ceux qui sont achetés et non produits en interne) & $+3$~\% par an & Insee, comptes nationaux \statut{OBS} ; part de 40~\% \statut{HYP} \\
 $b$ & Part déduite tout de suite & 25~\% le premier exercice, puis 50~\% & Choix \statut{C} \\
 $d_k$ & Fraction de l'achat que le droit actuel laisse déduire l'année $k$ : moyenne d'un amortissement linéaire sur 7~ans et d'un dégressif au coefficient 2,25 ; logiciels : linéaire sur 3~ans & $d_0 = 11{,}6$~\% & CGI, art. 39 A ; pondération \statut{HYP} \\
@@ -61,18 +69,28 @@ courants, soit 3,38~Md€ de 2025, encaissés avec un an de décalage. Le coût 
 \textbf{Part} & \textbf{2029} & \textbf{2030} & \textbf{2031} & \textbf{2032} & \textbf{2035} & \textbf{2040} & \textbf{Cumul} & \textbf{Solde} & \textbf{Solde} \\
 \textbf{imposable} & & & & & & & \textbf{2028-40} & \textbf{2032} & \textbf{2040} \\
 \midrule
-50~\% & $-$2,3 & $-$4,0 & $-$4,7 & $-$3,4 & $-$0,9 & $-$0,5 & $-$21,3 & +6,4 & +9,1 \\
-75~\% (central) & $-$3,4 & $-$6,0 & $-$7,0 & $-$5,0 & $-$1,3 & $-$0,7 & $-$31,9 & +4,7 & +8,9 \\
-100~\% & $-$4,5 & $-$8,0 & $-$9,3 & $-$6,7 & $-$1,8 & $-$1,0 & $-$42,5 & +3,0 & +8,6 \\
+50~\% & $-$2,3 & $-$4,0 & $-$4,7 & $-$3,4 & $-$0,9 & $-$0,5 & $-$21,3 & +4,5 & +7,2 \\
+75~\% (central) & $-$3,4 & $-$6,0 & $-$7,0 & $-$5,0 & $-$1,3 & $-$0,7 & $-$31,9 & +2,8 & +6,9 \\
+100~\% & $-$4,5 & $-$8,0 & $-$9,3 & $-$6,7 & $-$1,8 & $-$1,0 & $-$42,5 & +1,1 & +6,7 \\
 \bottomrule
 \end{tabularx}
 \par\vspace{2pt}{\raggedright\scriptsize\color{gris}Source : \texttt{sorties/is5.json}, ligne « déduction » multipliée
 par $s/0{,}75$ ; le programme n'a pas été relancé. Soldes de l'ensemble des mesures, calendrier foncier A.\par}
 \end{table}
 
-Même si toutes les entreprises étaient imposables, le solde d'ensemble resterait positif chaque année de 2028 à 2040
-(minimum +0,7~Md€ en 2031). Limite : le modèle suppose qu'une entreprise déficitaire ne coûte jamais rien. En réalité
-elle reporte sa déduction, et la revalorisation des déficits renchérit ce report ; cette interaction n'est pas chiffrée.
+Si toutes les entreprises étaient imposables, le solde d'ensemble deviendrait négatif en 2031 ($-1{,}2$~Md€), l'année
+où la déduction coûte le plus ; il redeviendrait positif dès 2032.
+
+\textbf{Ce que disent les données sur $s$.} Aucune source française ne donne directement la part de l'investissement
+faite par des entreprises imposables. Deux chiffres l'encadrent. Aux États-Unis, Cohen et Cummins (2006, Federal
+Reserve, FEDS 2006-19, tableau 4) trouvent que les sociétés ayant un revenu imposable positif réalisaient 49~\% (2002)
+et 51~\% (2003) des investissements, dans des années de récession et de bonus d'amortissement qui gonflaient les
+pertes. En France, la DGE (Théma n\textsuperscript{o}~40, 2026) trouve que 17~\% des bénéficiaires du suramortissement
+ne font pas de bénéfice une année donnée (2019-2023), soit 83~\% de bénéficiaires ; mais c'est une part en nombre
+d'entreprises, sur des entreprises qui ont choisi d'utiliser le dispositif. Le 75~\% retenu se situe entre les deux
+(décision du 17/12). Limite : le modèle suppose qu'une entreprise déficitaire ne coûte jamais rien ; en réalité elle
+reporte sa déduction, et une entreprise bénéficiaire peut ne pas absorber toute la sienne. La revalorisation des
+déficits renchérit ce report ; cette interaction n'est pas chiffrée.
 
 \subsection{Revalorisation des déficits reportables}
 
@@ -84,20 +102,20 @@ l'État jusqu'à son imputation.
 \[ C_{\text{déf}} = \tau\times D\times\bigl[(1+i)^{a} - 1\bigr] \]
 \end{formule}
 \begin{termes}
-$D$ & Déficits antérieurs imputés chaque année sur les bénéfices & 32~Md€ (35 selon DGFiP n\textsuperscript{o}~51) & Extrapolation d'un chiffre de 2010 \statut{HYP} \\
+$D$ & Déficits antérieurs imputés chaque année sur les bénéfices & 35~Md€ (décision du 17/12 ; 32 dans la version précédente) & DGFiP, \emph{Statistiques} n\textsuperscript{o}~51, repris de la note sans relecture à la source \statut{S} \\
 $a$ & Ancienneté moyenne des déficits au moment où ils sont imputés & 4~ans & Hypothèse \statut{HYP} \\
 $i$ & Taux des obligations de l'État à 10~ans, moyenne 2025 & 3,366~\% & Banque de France \statut{OBS} \\
 \end{termes}
-\application{$0{,}25\times 32\times(1{,}03366^{4}-1) = 1{,}13$~Md€ ; avec 35~Md€, 1,24. Fourchette de 0,4 (25~Md€,
-2~ans) à 2,2~Md€ (40~Md€, 6~ans). Montée en charge : 0,07 encaissé en 2030, 0,27 en 2031, 0,63 en 2032, 1,13 à partir
-de 2033, parce que seuls les déficits nés après 2028 sont revalorisés.}
+\application{$0{,}25\times 35\times(1{,}03366^{4}-1) = 1{,}24$~Md€. Fourchette de 0,4 (25~Md€, 2~ans) à 2,2~Md€
+(40~Md€, 6~ans). Montée en charge : 0,07 encaissé en 2030, 0,30 en 2031, 0,69
+en 2032, 1,24 à partir de 2033, parce que seuls les déficits nés après 2028 sont revalorisés.}
 
 \subsection{Déduction de 100~\% : coût et version cohérente}
 
 \input{tableaux/tab8}
 
-Porter la déduction à 100~\% à partir de l'exercice 2031 coûterait 14,1~Md€ en 2032 et laisserait un cumul de
-$-43{,}7$~Md€ sur 2028-2040 pour le bloc. Elle pose en outre un problème de logique : l'entreprise qui emprunte pour
+Porter la déduction à 100~\% à partir de l'exercice 2031 coûterait 14,1~Md€ en 2032 ; le bloc serait déficitaire de
+11,5~Md€ cette année-là, excédentaire de 0,6 à terme, avec un cumul de $-34{,}9$~Md€ sur 2028-2040. Elle pose en outre un problème de logique : l'entreprise qui emprunte pour
 acheter déduit à la fois le prix de la machine et les intérêts de l'emprunt, donc deux fois le même coût.
 
 \begin{table}[!htbp]\small
@@ -130,5 +148,5 @@ $I_c$ & Achats annuels de la catégorie $c$, en euros de 2025 & 84 et 31~Md€ &
 \end{termes}
 \application{À 100~\% : 1,12, 1,49 ou 1,87~Md€ selon que l'intérêt est de 3, 4 ou 5~\%, pour un coût durable de la
 déduction de 1,48~Md€. En 2040 le stock de dette n'a pas atteint son niveau de long terme : la recette est de
-1,28~Md€ et la déduction ne coûte plus que 0,2~Md€ net. Ce calcul est un ordre de grandeur, pas le chiffrage d'une
+1,28~Md€ et la déduction ne coûte plus que 0,2~Md€ net ; le bloc passe de +0,6 à environ +1,9~Md€. Ce calcul est un ordre de grandeur, pas le chiffrage d'une
 proposition : il ne dit pas comment l'administration rattacherait une dette à un investissement.}

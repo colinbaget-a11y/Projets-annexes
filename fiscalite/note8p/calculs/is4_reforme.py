@@ -395,7 +395,7 @@ for a in ANS:
 J["annuel_caisse"] = caisse
 J["annuel_caisse_notes"] = {
     "convention": "années d'encaissement ; exercices + 1 (solde et acomptes), sauf CIR (profil des créances)",
-    "is_fin_taux_reduit_prudent": "20 % en 2027, 25 % dès 2028 (exercices) ; coût officiel 2019 actualisé",
+    "is_fin_taux_reduit_prudent": "20 % en 2027, 25 % dès 2028 (exercices) ; part du coût officiel le plus récent dans les recettes d'IS, appliquée à 2025",
     f"is_deduction_50_depart_{DEP}": "coût brut ; 25 % pour l'exercice 2029, 50 % ensuite",
     "is_niches_hors_cir_statique": "mécénat, crédits culture, zonages (extinction sur 8 ans), crédit famille ; Voies et moyens PLF 2026",
     "is_niches_rendement_prudent_realisable": "idem, après réaction : facteurs 0,85 / 0,75 / 0,80 / 0,90 [H] ; LIGNE À RETENIR",

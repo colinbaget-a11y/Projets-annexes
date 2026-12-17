@@ -41,6 +41,29 @@
    "C": 20
   },
   "calendrier_central": "A",
-  "note": "Décision du 16/12/2026 : taxe nationale de 0,5 % de la valeur vénale du sol (hors constructions), suppression intégrale des DMTO immobiliers, fiscalité communale, déductibilité et report de paiement inchangés. Recette après capitalisation T = S·r·t/(r+t) (S = 6 655,9 Md€, r = 3 %). Calendriers : A = trois paliers égaux 2028-2030 (convention de chiffrage) ; B = +0,05 point et −1/10 des droits par an (2028-2037) ; C = +0,025 point et −1/20 par an (2028-2047)."
- }
+  "note": "Décision du 16/12/2026 : taxe nationale de 0,5 % de la valeur vénale du sol (hors constructions), suppression intégrale des DMTO immobiliers, fiscalité communale, déductibilité et report de paiement inchangés. Recette après capitalisation T = S·r·t/(r+t) (S = 6 655,9 Md€, r = 3 %). Calendriers : A = trois paliers égaux 2028-2030 (convention de chiffrage) ; B = +0,05 point et −1/10 des droits par an (2028-2037) ; C = +0,025 point et −1/20 par an (2028-2047).",
+  "dmto_cycle": {
+   "periode": [
+    2016,
+    2025
+   ],
+   "note": "Décision de l'auteur du 17/12/2026 : le coût de la suppression des droits de mutation n'est plus calé sur les seules ventes de 2025 (16,15 Md€) mais sur la moyenne 2016-2025 des droits en % du PIB (Insee, tableau 3.217, calculs/donnees_dmto_pib.csv), appliquée au PIB de 2025 et ramenée au taux permanent (calculs/dmto_cycle.py). 2016-2025 est la plus longue période à taux légal homogène (taux départemental de 4,5 % adopté entre mars 2014 et janvier 2016). Supprimer cette clé redonne le chiffrage aux ventes de 2025 (variante)."
+  }
+ },
+ "ir_decisions_1712": {
+  "note": "Décisions de l'auteur du 17/12/2026 sur le nouvel impôt sur le revenu, lues par ir_csg/ir_csg.py et note8p/calculs/ircsg4_modele.py. (1) L'écart inexpliqué (droit actuel simulé sans niche − impôt perçu − niches recensées) est retiré en totalité de la recette à tenir : on suppose que ce sont des avantages réels que la réforme supprime, pas une erreur du modèle. (2) Coûts des niches du PLF 2026 gardés ; fuite de 10 % sur la recette de la suppression du crédit d'impôt emploi à domicile [H : hypothèse des auteurs, sans source]. (3) Les salaires de source étrangère imposables au barème en France (cases 1AG à 1DG, 13,3 Md€, revenus 2024) entrent dans l'assiette ; les 19,7 Md€ des cases 1AF à 1DF restent exclus.",
+  "ecart_inexplique_part_retiree": 1.0,
+  "fuite_emploi_domicile_taux": 0.1,
+  "salaires_etrangers_imposables_bareme_Md": 13.3
+ },
+ "is_taux_reduit": {
+  "cout_officiel_Md": 2.8,
+  "annee": 2024,
+  "ecart_points": 10,
+  "recettes_is_annee_Md": 57.216,
+  "recettes_is_2025_Md": 59.344,
+  "note": "Décision de l'auteur du 17/12/2026 : rendement de la fin du taux réduit = (coût officiel le plus récent / recettes d'IS de la même année) × recettes d'IS de 2025, ramené à 10 points d'écart de taux. Coût : 2,8 Md€ « actuellement » selon le rapporteur général de la commission des finances de l'Assemblée nationale (compte rendu n° 21 du 18/10/2024, examen du PLF 2025), écart de 10 points (25 − 15) ; le taux réduit n'est plus une dépense fiscale chiffrée dans les Voies et moyens (tome II du PLF 2026 : « partie intégrante de la norme »). Recettes d'IS nettes des crédits d'impôt (Insee, tableau 3.217) : 67,955 − 4,146 − 6,593 = 57,216 en 2024 ; 69,473 − 3,930 − 6,199 = 59,344 en 2025. Remplace le coût de 2019 actualisé (1,7 Md€ × 1,03^n). Lu par calculs/is3_reforme.py."
+ },
+ "deficits_imputes_par_an_Md": 35.0,
+ "note_deficits": "Décision de l'auteur du 17/12/2026 : 35 Md€ de déficits antérieurs imputés par an (DGFiP, Statistiques n° 51, 2024 et 2025) au lieu de 32 (extrapolation du compte général de l'État de 2010). Âge moyen de 4 ans inchangé [H]. Lu par calculs/pal_pertes.py."
 }

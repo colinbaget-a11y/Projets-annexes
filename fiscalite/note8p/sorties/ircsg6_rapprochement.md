@@ -9,7 +9,8 @@ Version corrigée de décembre 2026 (`IRCSG_BASE=v8`). Produit par `note8p/calcu
 | Salaires soumis à la CSG (y c. heures supplémentaires exonérées et salariés des particuliers) | 823,9 | 828,5 | +4,5 | IR au barème + CSG d'activité ; dans l'impôt fusionné |
 | Rémunérations des gérants et associés (cases 1GB, 1HB) | 30,7 | 30,9 | +0,2 | idem |
 | Chômage, préretraites (« autres revenus imposables », 1AP…) | 37,0 | 37,2 | +0,2 | IR au barème ; CSG au taux effectif ; dans l'impôt fusionné |
-| Salaires de source étrangère (1AF, 1AG…) | 33,1 | exclus | | hors assiette (ni CSG française, ni IR net : crédit d'impôt) ; retirés dans la même proportion à tous les niveaux de revenu [H] |
+| Salaires de source étrangère exonérés ou ouvrant droit à un crédit égal à l'impôt français (1AF…) | 19,7 | exclus | | hors assiette (ni CSG française, ni IR net : crédit d'impôt) ; retirés dans la même proportion à tous les niveaux de revenu [H] |
+| Salaires de source étrangère imposables au barème en France (1AG à 1DG ; réintégrés, décision du 17/12/2026) | 13,3 | 13,4 | +0,0 | IR au barème, sans CSG ni CRDS françaises ; dans l'impôt fusionné ; répartis comme les salaires [H] |
 | Pensions soumises à la CSG (1AS…, invalidité 1AZ…) | 383,8 | 385,2 | +1,4 | IR au barème + CSG des pensions ; dans l'impôt fusionné |
 | Autres pensions (source étrangère, pensions alimentaires reçues, rentes) | 17,0 | exclus | | hors assiette du modèle |
 | Bénéfices des indépendants (BIC, BNC, BA) et revenus fonciers, nets | 113,9 | 113,9 | +0,0 | IR au barème + CSG ; dans l'impôt fusionné ; obtenus par solde (voir ci-dessous) |
@@ -52,11 +53,13 @@ Sources : cases des déclarations 2042 (revenus 2024) pour les salaires, gérant
 
 | | DGFiP [E] | Modèle [S] | Écart |
 |---|---:|---:|---:|
-| Impôt au barème avant réductions et crédits | 101,7 | 106,4 | +4,7 |
+| Impôt au barème avant réductions et crédits | 101,7 | 108,9 | +7,2 |
 | Réductions et crédits d'impôt | 19,6 | 17,4 | -2,3 |
-| Impôt au barème net | 82,1 | 89,1 | +7,0 |
+| Impôt au barème net | 82,1 | 91,6 | +9,5 |
 
-Lecture : le modèle simule 113,2 Md€ d'impôt sans aucune niche ; il en retire les frais réels au-delà du forfait (2,5), l'exonération des heures supplémentaires (2,2) et les demi-parts (2,0) pour obtenir l'impôt au barème, puis les réductions et crédits, dispositif par dispositif (coûts des Voies et moyens). Il **surestime l'impôt au barème net de 7,0 Md€ (9 %)**. Cet écart est entièrement dans le dixième le plus aisé (5,8 Md€). Il n'est pas compté comme une recette : le barème est calé pour que le nouvel impôt rapporte, dans le modèle, autant que le droit actuel simulé dans le modèle moins les seules niches supprimées.
+Lecture : le modèle simule 115,7 Md€ d'impôt sans aucune niche ; il en retire les frais réels au-delà du forfait (2,5), l'exonération des heures supplémentaires (2,2) et les demi-parts (2,0) pour obtenir l'impôt au barème, puis les réductions et crédits, dispositif par dispositif (coûts des Voies et moyens). Il **surestime l'impôt au barème net de 9,5 Md€ (12 %)**. Cet écart est entièrement dans le dixième le plus aisé (7,1 Md€). Depuis la décision du 17/12/2026, l'écart inexpliqué (10,1 Md€) est retiré en totalité de la recette à tenir : on suppose qu'il correspond à des avantages réels du droit actuel, que la réforme supprime, et non à une erreur du modèle [H]. La recette à tenir est donc l'impôt perçu, augmenté des avantages gardés ou non supprimables et diminué des revenus exonérés qui entrent dans l'assiette.
+
+Fuite sur l'emploi à domicile [H] : la suppression du crédit d'impôt (coût 7,03 Md€, Voies et moyens, PLF 2026) est comptée avec une fuite de 10 % (retour au travail non déclaré), soit 0,70 Md€ de recette en moins, repris sur le barème. Hypothèse des auteurs, sans source (décision du 17/12/2026).
 
 L'écart sur les réductions et crédits tient presque entièrement à la réduction pour revenus de source étrangère (3,8 Md€ en 2025, n° 53, tableau 3) : ces revenus sont hors de l'assiette du modèle, qui ne retient que la moitié de la réduction [H].
 
@@ -67,7 +70,7 @@ Causes probables de l'écart restant, non corrigées faute de données par tranc
 | Taux marginal | 0 % | 11 % | 30 % | 41 % | 45 % |
 |---|---:|---:|---:|---:|---:|
 | DGFiP, part des foyers | 31,7 % | 50,5 % | 16,6 % | 1,0 % | 0,1 % |
-| Modèle, part des foyers | 34,8 % | 45,0 % | 19,3 % | 0,8 % | 0,1 % |
+| Modèle, part des foyers | 34,4 % | 45,0 % | 19,7 % | 0,9 % | 0,1 % |
 
 Le modèle place trop de foyers à 0 % et à 30 %, pas assez à 11 % : il représente chaque tranche de revenu par quelques foyers types (personne seule, couple, avec ou sans enfant) et ignore les frais réels et les demi-parts dans ce calcul. Le total de l'impôt au barème est juste à 1 % près, sa répartition entre foyers l'est moins.
 
@@ -90,7 +93,7 @@ Le modèle place trop de foyers à 0 % et à 30 %, pas assez à 11 % : il repré
 
 **Lecture.** Le modèle ne connaît que les revenus qui figurent dans la déclaration d'impôt. Sa CSG (137,1 Md€) est inférieure de 1,9 Md€ à la CSG d'activité et de remplacement de la CCSS (138,9), alors même qu'elle comprend la CSG des loyers, que la CCSS classe avec le capital. L'écart correspond aux assiettes de CSG absentes de la déclaration (épargne salariale, contributions patronales de prévoyance, indemnités journalières, préretraites) : montants non vérifiés poste par poste. **Convention du modèle [H]** : ces assiettes paient après la réforme ce qu'elles paient aujourd'hui ; elles ne sont ni dans la recette à remplacer ni dans la recette simulée.
 
-**CSG simulée contre CSG du périmètre.** En appliquant le droit actuel à son assiette, le modèle simule 145,3 Md€ de CSG et de CRDS (actifs 114,4, retraités 30,9), pour 144,8 Md€ dans son périmètre : écart +0,5. L'ancienne version simulait 146,7 Md€, parce qu'elle appliquait aux allocations chômage les 9,7 % des salaires, alors qu'elles sont pour la plupart exonérées (0,56 Md€ de CSG pour 40 Md€ d'allocations et de préretraites, soit 1,5 % avec la CRDS). Corrigé : la réforme fait bien payer environ 3 Md€ de plus sur ces revenus, et cette hausse apparaît désormais dans les résultats au lieu d'être noyée dans l'écart inexpliqué.
+**CSG simulée contre CSG du périmètre.** En appliquant le droit actuel à son assiette, le modèle simule 145,4 Md€ de CSG et de CRDS (actifs 114,4, retraités 31,0), pour 144,8 Md€ dans son périmètre : écart +0,6. L'ancienne version simulait 146,7 Md€, parce qu'elle appliquait aux allocations chômage les 9,7 % des salaires, alors qu'elles sont pour la plupart exonérées (0,56 Md€ de CSG pour 40 Md€ d'allocations et de préretraites, soit 1,5 % avec la CRDS). Corrigé : la réforme fait bien payer environ 3 Md€ de plus sur ces revenus, et cette hausse apparaît désormais dans les résultats au lieu d'être noyée dans l'écart inexpliqué.
 
 **Prélèvement de solidarité.** Les loyers paient aujourd'hui 17,2 % de prélèvements sociaux : CSG 9,2 %, CRDS 0,5 % et prélèvement de solidarité 7,5 %. Le modèle ne fusionne que la CSG et la CRDS. **Hypothèse implicite [H]** : le prélèvement de solidarité de 7,5 % sur les loyers est maintenu à côté du nouvel impôt.
 
@@ -102,39 +105,39 @@ Le modèle place trop de foyers à 0 % et à 30 %, pas assez à 11 % : il repré
 | CSG du périmètre | 135,8 | 137,1 |
 | CRDS du périmètre | 7,6 | 7,7 |
 | Recette actuelle du périmètre | 229,9 | 226,8 |
-| Droit actuel simulé sans niche − recette actuelle | 27,1 | 31,6 |
+| Droit actuel simulé sans niche − recette actuelle | 27,1 | 34,2 |
 | dont niches supprimées | 16,8 | 16,8 |
-| dont écart inexpliqué | 2,7 | 7,5 |
-| Recette que le nouvel impôt doit dégager dans le modèle | 236,0 | 237,7 |
+| dont écart inexpliqué | 2,7 | 10,1 |
+| Recette que le nouvel impôt doit dégager dans le modèle | 236,0 | 230,8 |
 
 | Taux marginal du nouvel impôt (%) | 0 € | 19 176 € | 28 765 € | 38 353 € | 67 118 € | 163 425 € |
 |---|---:|---:|---:|---:|---:|---:|
 | Ancienne version | 1,45 | 15,45 | 22,45 | 28,71 | 36,33 | 48,00 |
-| Version corrigée | 1,42 | 15,42 | 22,42 | 28,69 | 36,31 | 48,00 |
+| Version corrigée | 0,66 | 14,66 | 21,66 | 27,93 | 35,55 | 48,00 |
 
 | € par foyer et par an (net des niches supprimées) | Ancienne version | Version corrigée |
 |---|---:|---:|
-| Tous les foyers (41,6 M) | +31 | +30 |
-| Actifs (27,6 M) | -327 | -308 |
-| Retraités (14,1 M) | +701 | +693 |
-| Actifs seuls sans enfant (13,8 M) | -459 | -441 |
-| Couples d'actifs sans enfant (3,7 M) | +269 | +202 |
-| Couples, 1 enfant (2,4 M) | +66 | +27 |
-| Couples, 2 enfants (2,2 M) | -352 | -380 |
-| Couples, 3 enfants ou plus (1,0 M) | -347 | -356 |
-| Couples à un seul revenu (avec ou sans enfant) (1,4 M) | +3004 | +3191 |
-| Parents isolés (4,4 M) | -272 | -461 |
-| Retraités seuls (10,4 M) | +465 | +453 |
-| Couples de retraités (3,7 M) | +1378 | +1366 |
-| Dixième 1 | +21 | +20 |
-| Dixième 2 | -17 | -33 |
-| Dixième 3 | -8 | -57 |
-| Dixième 4 | -152 | -203 |
-| Dixième 5 | -123 | -108 |
-| Dixième 6 | -189 | -146 |
-| Dixième 7 | -214 | -104 |
-| Dixième 8 | -303 | -192 |
-| Dixième 9 | -54 | +81 |
-| Dixième 10 | +1320 | +1018 |
+| Tous les foyers (41,6 M) | +31 | +46 |
+| Actifs (27,7 M) | -327 | -257 |
+| Retraités (13,9 M) | +701 | +647 |
+| Actifs seuls sans enfant (13,9 M) | -459 | -331 |
+| Couples d'actifs sans enfant (3,8 M) | +269 | +355 |
+| Couples, 1 enfant (2,4 M) | +66 | -80 |
+| Couples, 2 enfants (2,2 M) | -352 | -421 |
+| Couples, 3 enfants ou plus (1,0 M) | -347 | -293 |
+| Couples à un seul revenu (avec ou sans enfant) (1,4 M) | +3004 | +3405 |
+| Parents isolés (4,4 M) | -272 | -553 |
+| Retraités seuls (10,3 M) | +465 | +487 |
+| Couples de retraités (3,7 M) | +1378 | +1097 |
+| Dixième 1 | +21 | -72 |
+| Dixième 2 | -17 | -120 |
+| Dixième 3 | -8 | +26 |
+| Dixième 4 | -152 | -12 |
+| Dixième 5 | -123 | -545 |
+| Dixième 6 | -189 | -453 |
+| Dixième 7 | -214 | -576 |
+| Dixième 8 | -303 | +78 |
+| Dixième 9 | -54 | +72 |
+| Dixième 10 | +1320 | +2019 |
 
-Gain d'efficacité (jeu central) : 2,3 → 2,4 Md€ (fourchette 1,0 à 5,2).
+Gain d'efficacité (jeu central) : 2,3 → 3,0 Md€ (fourchette 1,3 à 6,5).

@@ -64,20 +64,29 @@ J["bases_2027"] = {"benefice_taux_normal": B_N, "benefice_taux_reduit": B_R, "po
 
 # =========================================================================== 1. taux réduit
 TR_STAT = 0.10 * B_R                                 # mécanique : 10 points sur la base imposée à 15 %
-TR_PRUD = sim.REDUIT[0]                              # coût officiel 2019 (2,2 Md€ pour 13 points) ramené à 10 points
+TR_PRUD = sim.REDUIT[0]                              # ancien calcul : coût officiel 2019 (2,2 Md€, 13 points) × 10/13, +3 %/an
+# Décision du 17/12/2026 (parametres.json, is_taux_reduit) : part du coût officiel le plus récent dans les recettes d'IS
+# de la même année, appliquée aux recettes d'IS de 2025, ramenée à 10 points ; portée en 2027 à +3 % par an comme les
+# autres séries (le bouclage la ramène en euros de 2025).
+_TRP = json.loads((ROOT / "note8p" / "parametres.json").read_text(encoding="utf-8")).get("is_taux_reduit")
+if _TRP:
+    TR_2025 = (_TRP["cout_officiel_Md"] / _TRP["recettes_is_annee_Md"] * _TRP["recettes_is_2025_Md"]
+               * 10 / _TRP["ecart_points"])
+    TR_PRUD = TR_2025 * (1 + G) ** 2
 CAL_TR = {2027: 0.5}                                 # 20 % en 2027 (5 points sur 10), 25 % dès 2028
 tr_prud = np.array([CAL_TR.get(a, 1.0) * TR_PRUD * CR[t] for t, a in enumerate(ANS)])
 tr_stat = np.array([CAL_TR.get(a, 1.0) * TR_STAT * CR[t] for t, a in enumerate(ANS)])
 p("")
 p(f"1. TAUX RÉDUIT (supprimé : 20 % en 2027, 25 % dès 2028) — à plein en 2027 : statique {TR_STAT:.2f} Md€ ; prudent {TR_PRUD:.2f} "
-  "(chiffre officiel 2019 actualisé). Série prudente retenue pour le bouclage.")
+  "(part du coût officiel le plus récent dans les recettes d'IS, appliquée à 2025 ; parametres.json). Série retenue pour le bouclage.")
 p("   " + " ; ".join(f"{a} {v:.2f}–{w:.2f}" for a, v, w in zip(ANS, tr_prud, tr_stat) if a in (2027, 2028, 2030, 2035, 2040)))
 NB_EQ = sim.BASE_REDUITE * 1e9 / 42_500
 cas_tr = {B: 0.10 * min(B, 42_500) for B in (10_000, 20_000, 30_000, 42_500, 60_000, 150_000)}
 p("   perte par société = 10 % du bénéfice jusqu'à 42 500 € (au plus 4 250 €/an) : " + " ; ".join(
     f"{fr(b,0)} € → +{fr(v,0)} €" for b, v in cas_tr.items()))
 p(f"   bénéficiaires : 760 000 en 2019 (CPO 2023) ; au moins {fr(NB_EQ,0)} sociétés en équivalent plafond (base 2025)")
-J["taux_reduit"] = {"statique_2027": TR_STAT, "prudent_2027": TR_PRUD, "calendrier": {"2027": "20 %", "2028+": "25 %"},
+J["taux_reduit"] = {"statique_2027": TR_STAT, "prudent_2027": TR_PRUD, "ancien_prudent_2027_cout_2019": sim.REDUIT[0],
+                    "parametres": _TRP, "calendrier": {"2027": "20 %", "2028+": "25 %"},
                     "serie_prudente": dict(zip(ANS, tr_prud.tolist())), "serie_statique": dict(zip(ANS, tr_stat.tolist())),
                     "beneficiaires_2019": 760000, "societes_equivalent_plafond": NB_EQ,
                     "perte_par_societe": cas_tr, "perte_max": 4250}
@@ -363,7 +372,7 @@ J["annuel_caisse"] = {str(a): {k: (annuel[str(a - 1)][k] if str(a - 1) in annuel
                                if k.startswith("is_")} for a in ANS}
 J["annuel_notes"] = {
     "convention": "exercices ; en caisse, solde et acomptes : environ un an plus tard (annuel_caisse = décalage d'un an)",
-    "is_fin_taux_reduit_prudent": "20 % pour l'exercice 2027, 25 % ensuite ; coût officiel 2019 actualisé (retenu au bouclage)",
+    "is_fin_taux_reduit_prudent": "20 % pour l'exercice 2027, 25 % ensuite ; part du coût officiel le plus récent dans les recettes d'IS, appliquée à 2025 (parametres.json, is_taux_reduit ; retenu au bouclage)",
     "is_fin_taux_reduit_statique": "10 points sur la base imposée à 15 % (borne haute mécanique)",
     "is_deduction_50_depart_XXXX": "coût brut, 25 % l'année de départ puis 50 % ; _permanent : coût de régime établi (repère)",
     "is_niches_noyau": "CIR recentré + mécénat + crédits culture + zonages + crédit famille, dès les exercices 2028, statique",

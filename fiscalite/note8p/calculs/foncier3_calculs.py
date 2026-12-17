@@ -40,7 +40,12 @@ with contextlib.redirect_stdout(io.StringIO()):
 
 L, c, W, NLOG = fc.L, fc.c, fc.W, fc.NLOG
 K, T, PART_CHAMP = fc.K, fc.T, fc.PART_CHAMP
-DEMI, D_FR, D_LOG_FR = fc.DEMI, fc.D_FR, fc.D_LOG_FR
+import dmto_cycle  # noqa: E402
+# Décision du 17/12/2026 : droits de mutation à leur moyenne de cycle (% du PIB, parametres.json foncier.dmto_cycle) et
+# non plus aux seules ventes de 2025 ; coefficient 1 si la clé est absente (variante « ventes de 2025 »).
+COEF_CYCLE, CYCLE_INFO = dmto_cycle.coefficient(fc.RAP_PERM)
+D_FR_2025 = fc.D_FR
+DEMI, D_FR, D_LOG_FR = fc.DEMI * COEF_CYCLE, fc.D_FR * COEF_CYCLE, fc.D_LOG_FR * COEF_CYCLE
 SOL, SOL_BATI, BATI, PRIV = fc.SOL, fc.SOL_BATI, fc.BATI, fc.PRIV
 SOL_TOT, BATI_TOT, NU_TOT = fc.SOL_TOT, fc.BATI_TOT, fc.NU_TOT
 TAU0, REC_COMM = fc.TAU0, fc.REC_COMM
@@ -238,8 +243,10 @@ J = {"conventions": "Md€ de 2025, assiettes 2025 non indexées ; années de ca
      "architectures": {"A": "base unique sol + bâti/4 pour la part communale et la part nationale",
                        "B": "part communale à double taux (sol = 4 × bâti) + taxe nationale sur le seul sol"},
      "parts_recette_nationale": PARTS, "dmto_demi": DEMI, "dmto_total": D_FR,
+     "dmto_ventes_2025": D_FR_2025, "dmto_cycle": CYCLE_INFO,
      "assiette": dict(sol=SOL_TOT, nus=NU_TOT, bati=BATI_TOT, base_A=BW_TOT)}
-p(f"[DMTO] division par deux : {DEMI:.2f} Md€ (France entière, taux permanent, ventes 2025) ; logements"
+p(f"[DMTO] total {D_FR:.2f} Md€ = {D_FR_2025:.2f} (ventes 2025) × {COEF_CYCLE:.4f} (moyenne de cycle, dmto_cycle.py)")
+p(f"[DMTO] division par deux : {DEMI:.2f} Md€ (France entière, taux permanent, moyenne de cycle) ; logements"
   f" {D_LOG_FR/2:.2f}")
 for a in ARCHIS:
     pa = PARTS[a]

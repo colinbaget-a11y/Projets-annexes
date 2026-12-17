@@ -7,16 +7,16 @@
   "recette_statique": 33.27937000000001,
   "valeur_sol_apres": 5705.034857142858,
   "baisse_valeur_sol_pct": 14.285714285714286,
-  "dmto": 16.14956244300306,
+  "dmto": 18.82420215488529,
   "deductibilite": 2.396,
-  "net_regime_permanent": 9.979611842711229,
-  "net_2040": 9.467,
+  "net_regime_permanent": 7.304972130829001,
+  "net_2040": 6.792,
   "report_2040": -0.518
  },
  "sensibilite_recette_brute": {
   "central": 28.52517428571429,
-  "droits capitalisés à moitié (κ = 0,5)": 29.678714460214508,
-  "droits capitalisés entièrement (κ = 1)": 30.832254634714722,
+  "droits capitalisés à moitié (κ = 0,5)": 29.869760153920385,
+  "droits capitalisés entièrement (κ = 1)": 31.21434602212647,
   "déductibilité capitalisée": 28.87161711504898,
   "taux de capitalisation 2,5 %": 27.732808333333338,
   "taux de capitalisation 4 %": 29.58166222222223,
@@ -274,8 +274,8 @@
  },
  "devalorisation": {
   "perte_par_point_de_terrain": 0.14285714285714288,
-  "gain_droits_capitalises": 0.04167676707229916,
-  "delta_droits": 0.0014586868475304706,
+  "gain_droits_capitalises": 0.04857914208511151,
+  "delta_droits": 0.0017002699729789027,
   "lambda_quantiles": {
    "0.1": 0.11650001259902565,
    "0.5": 0.357082736846203,
@@ -283,7 +283,7 @@
   },
   "lambda_moyen_valeur": 0.459910911654428,
   "perte_moyenne_k0": 6.570155880777543,
-  "perte_moyenne_k1": 2.4024791735476274
+  "perte_moyenne_k1": 1.712241672266393
  },
  "calendriers": {
   "A": {
@@ -291,217 +291,217 @@
     "taxe": 0.0,
     "dmto": -0.0,
     "deductibilite_report": -0.0,
-    "calendrier_ventes": -0.938,
-    "foncier_net": -0.938,
-    "solde_ensemble": -0.938,
-    "cumul": -0.938
+    "calendrier_ventes": -1.093,
+    "foncier_net": -1.093,
+    "solde_ensemble": -1.093,
+    "cumul": -1.093
    },
    "2028": {
     "taxe": 9.51,
-    "dmto": -5.383,
+    "dmto": -6.275,
     "deductibilite_report": -0.368,
     "calendrier_ventes": -0.0,
-    "foncier_net": 3.759,
-    "solde_ensemble": 2.559,
-    "cumul": 1.6210000000000002
+    "foncier_net": 2.867,
+    "solde_ensemble": 1.667,
+    "cumul": 0.5740000000000001
    },
    "2029": {
     "taxe": 19.02,
-    "dmto": -10.766,
+    "dmto": -12.549,
     "deductibilite_report": -1.5110000000000001,
     "calendrier_ventes": 0.0,
-    "foncier_net": 6.743,
-    "solde_ensemble": 3.4000000000000004,
-    "cumul": 5.021000000000001
+    "foncier_net": 4.96,
+    "solde_ensemble": 2.041000000000001,
+    "cumul": 2.615000000000001
    },
    "2030": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.63,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.751,
-    "solde_ensemble": 4.961999999999998,
-    "cumul": 9.982999999999999
+    "foncier_net": 7.076,
+    "solde_ensemble": 3.1280000000000006,
+    "cumul": 5.743000000000002
    },
    "2031": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.36,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.021,
-    "solde_ensemble": 3.0260000000000007,
-    "cumul": 13.009
+    "foncier_net": 6.346,
+    "solde_ensemble": 1.1750000000000005,
+    "cumul": 6.918000000000003
    },
    "2032": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.295,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.085,
-    "solde_ensemble": 4.704000000000001,
-    "cumul": 17.713
+    "foncier_net": 6.411,
+    "solde_ensemble": 2.8210000000000015,
+    "cumul": 9.739000000000004
    },
    "2033": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.235,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.145,
-    "solde_ensemble": 6.003,
-    "cumul": 23.716
+    "foncier_net": 6.471,
+    "solde_ensemble": 4.072,
+    "cumul": 13.811000000000003
    },
    "2034": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.1799999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.201,
-    "solde_ensemble": 7.260000000000001,
-    "cumul": 30.976000000000003
+    "foncier_net": 6.527,
+    "solde_ensemble": 5.329000000000001,
+    "cumul": 19.140000000000004
    },
    "2035": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.127,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.253,
-    "solde_ensemble": 8.06,
-    "cumul": 39.036
+    "foncier_net": 6.579,
+    "solde_ensemble": 6.130000000000001,
+    "cumul": 25.270000000000003
    },
    "2036": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.0789999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.302,
-    "solde_ensemble": 8.59,
-    "cumul": 47.626000000000005
+    "foncier_net": 6.628,
+    "solde_ensemble": 6.6579999999999995,
+    "cumul": 31.928000000000004
    },
    "2037": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.033,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.348,
-    "solde_ensemble": 8.745999999999999,
-    "cumul": 56.372
+    "foncier_net": 6.673,
+    "solde_ensemble": 6.814000000000002,
+    "cumul": 38.742000000000004
    },
    "2038": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.9909999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.39,
-    "solde_ensemble": 8.789000000000001,
-    "cumul": 65.161
+    "foncier_net": 6.715,
+    "solde_ensemble": 6.856999999999999,
+    "cumul": 45.599000000000004
    },
    "2039": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.951,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.43,
-    "solde_ensemble": 8.828,
-    "cumul": 73.989
+    "foncier_net": 6.755,
+    "solde_ensemble": 6.895999999999999,
+    "cumul": 52.495000000000005
    },
    "2040": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.9139999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.467,
-    "solde_ensemble": 8.864999999999998,
-    "cumul": 82.854
+    "foncier_net": 6.792,
+    "solde_ensemble": 6.933000000000002,
+    "cumul": 59.428000000000004
    },
    "2041": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.879,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.501,
-    "solde_ensemble": 8.898999999999997,
-    "cumul": 91.753
+    "foncier_net": 6.827,
+    "solde_ensemble": 6.967999999999998,
+    "cumul": 66.396
    },
    "2042": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.847,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.534,
-    "solde_ensemble": 8.931999999999999,
-    "cumul": 100.685
+    "foncier_net": 6.859,
+    "solde_ensemble": 7.000000000000002,
+    "cumul": 73.396
    },
    "2043": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.8169999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.564,
-    "solde_ensemble": 8.962,
-    "cumul": 109.647
+    "foncier_net": 6.889,
+    "solde_ensemble": 7.029999999999999,
+    "cumul": 80.426
    },
    "2044": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.7889999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.592,
-    "solde_ensemble": 8.989999999999998,
-    "cumul": 118.637
+    "foncier_net": 6.917,
+    "solde_ensemble": 7.058000000000002,
+    "cumul": 87.48400000000001
    },
    "2045": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.763,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.618,
-    "solde_ensemble": 9.016000000000002,
-    "cumul": 127.653
+    "foncier_net": 6.943,
+    "solde_ensemble": 7.083999999999998,
+    "cumul": 94.56800000000001
    },
    "2046": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.738,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.642,
-    "solde_ensemble": 9.04,
-    "cumul": 136.693
+    "foncier_net": 6.968,
+    "solde_ensemble": 7.109,
+    "cumul": 101.677
    },
    "2047": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.7159999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.665,
-    "solde_ensemble": 9.062999999999999,
-    "cumul": 145.756
+    "foncier_net": 6.991,
+    "solde_ensemble": 7.132,
+    "cumul": 108.80900000000001
    },
    "2048": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.694,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.686,
-    "solde_ensemble": 9.084,
-    "cumul": 154.84
+    "foncier_net": 7.012,
+    "solde_ensemble": 7.1530000000000005,
+    "cumul": 115.96200000000002
    },
    "2049": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.674,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.706,
-    "solde_ensemble": 9.104,
-    "cumul": 163.94400000000002
+    "foncier_net": 7.032,
+    "solde_ensemble": 7.173,
+    "cumul": 123.13500000000002
    },
    "2050": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.6559999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.725,
-    "solde_ensemble": 9.123000000000001,
-    "cumul": 173.067
+    "foncier_net": 7.05,
+    "solde_ensemble": 7.191000000000001,
+    "cumul": 130.32600000000002
    }
   },
   "B": {
@@ -509,217 +509,217 @@
     "taxe": 0.0,
     "dmto": -0.0,
     "deductibilite_report": -0.0,
-    "calendrier_ventes": -0.281,
-    "foncier_net": -0.281,
-    "solde_ensemble": -0.281,
-    "cumul": -0.281
+    "calendrier_ventes": -0.328,
+    "foncier_net": -0.328,
+    "solde_ensemble": -0.328,
+    "cumul": -0.328
    },
    "2028": {
     "taxe": 2.853,
-    "dmto": -1.615,
+    "dmto": -1.882,
     "deductibilite_report": -0.11,
     "calendrier_ventes": 0.0,
-    "foncier_net": 1.128,
-    "solde_ensemble": -0.07200000000000006,
-    "cumul": -0.3530000000000001
+    "foncier_net": 0.86,
+    "solde_ensemble": -0.3400000000000001,
+    "cumul": -0.6680000000000001
    },
    "2029": {
     "taxe": 5.706,
-    "dmto": -3.23,
+    "dmto": -3.765,
     "deductibilite_report": -0.45399999999999996,
     "calendrier_ventes": -0.0,
-    "foncier_net": 2.023,
-    "solde_ensemble": -1.3199999999999996,
-    "cumul": -1.6729999999999996
+    "foncier_net": 1.488,
+    "solde_ensemble": -1.4309999999999996,
+    "cumul": -2.0989999999999998
    },
    "2030": {
     "taxe": 8.559,
-    "dmto": -4.845,
+    "dmto": -5.647,
     "deductibilite_report": -0.7889999999999999,
     "calendrier_ventes": 0.0,
-    "foncier_net": 2.925,
-    "solde_ensemble": -1.8639999999999999,
-    "cumul": -3.5369999999999995
+    "foncier_net": 2.123,
+    "solde_ensemble": -1.8249999999999997,
+    "cumul": -3.9239999999999995
    },
    "2031": {
     "taxe": 11.412,
-    "dmto": -6.46,
+    "dmto": -7.53,
     "deductibilite_report": -1.119,
     "calendrier_ventes": 0.0,
-    "foncier_net": 3.834,
-    "solde_ensemble": -2.1610000000000005,
-    "cumul": -5.698
+    "foncier_net": 2.764,
+    "solde_ensemble": -2.4070000000000005,
+    "cumul": -6.3309999999999995
    },
    "2032": {
     "taxe": 14.265,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "deductibilite_report": -1.4409999999999998,
     "calendrier_ventes": 0.0,
-    "foncier_net": 4.749,
-    "solde_ensemble": 0.367999999999999,
-    "cumul": -5.330000000000002
+    "foncier_net": 3.411,
+    "solde_ensemble": -0.1790000000000005,
+    "cumul": -6.51
    },
    "2033": {
     "taxe": 17.118,
-    "dmto": -9.69,
+    "dmto": -11.295,
     "deductibilite_report": -1.76,
     "calendrier_ventes": -0.0,
-    "foncier_net": 5.669,
-    "solde_ensemble": 2.5270000000000006,
-    "cumul": -2.8030000000000013
+    "foncier_net": 4.064,
+    "solde_ensemble": 1.665,
+    "cumul": -4.845
    },
    "2034": {
     "taxe": 19.971,
-    "dmto": -11.305,
+    "dmto": -13.177,
     "deductibilite_report": -2.072,
     "calendrier_ventes": -0.0,
-    "foncier_net": 6.594,
-    "solde_ensemble": 4.653000000000001,
-    "cumul": 1.85
+    "foncier_net": 4.722,
+    "solde_ensemble": 3.5240000000000014,
+    "cumul": -1.3209999999999984
    },
    "2035": {
     "taxe": 22.824,
-    "dmto": -12.92,
+    "dmto": -15.059,
     "deductibilite_report": -2.38,
     "calendrier_ventes": 0.0,
-    "foncier_net": 7.525,
-    "solde_ensemble": 6.332000000000001,
-    "cumul": 8.182
+    "foncier_net": 5.385,
+    "solde_ensemble": 4.936000000000002,
+    "cumul": 3.6150000000000033
    },
    "2036": {
     "taxe": 25.677,
-    "dmto": -14.535,
+    "dmto": -16.942,
     "deductibilite_report": -2.683,
     "calendrier_ventes": 0.0,
-    "foncier_net": 8.459,
-    "solde_ensemble": 7.747,
-    "cumul": 15.929
+    "foncier_net": 6.052,
+    "solde_ensemble": 6.081999999999999,
+    "cumul": 9.697000000000003
    },
    "2037": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.982,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.399,
-    "solde_ensemble": 8.797,
-    "cumul": 24.726
+    "foncier_net": 6.724,
+    "solde_ensemble": 6.865,
+    "cumul": 16.562000000000005
    },
    "2038": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.167,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.214,
-    "solde_ensemble": 8.613,
-    "cumul": 33.339
+    "foncier_net": 6.539,
+    "solde_ensemble": 6.681000000000001,
+    "cumul": 23.243000000000006
    },
    "2039": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.1149999999999998,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.265,
-    "solde_ensemble": 8.663,
-    "cumul": 42.001999999999995
+    "foncier_net": 6.591,
+    "solde_ensemble": 6.732000000000001,
+    "cumul": 29.97500000000001
    },
    "2040": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.067,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.313,
-    "solde_ensemble": 8.711000000000002,
-    "cumul": 50.712999999999994
+    "foncier_net": 6.639,
+    "solde_ensemble": 6.779999999999999,
+    "cumul": 36.75500000000001
    },
    "2041": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -3.0229999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.358,
-    "solde_ensemble": 8.756,
-    "cumul": 59.468999999999994
+    "foncier_net": 6.683,
+    "solde_ensemble": 6.824,
+    "cumul": 43.57900000000001
    },
    "2042": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.981,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.4,
-    "solde_ensemble": 8.797999999999998,
-    "cumul": 68.267
+    "foncier_net": 6.725,
+    "solde_ensemble": 6.866000000000001,
+    "cumul": 50.44500000000001
    },
    "2043": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.942,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.439,
-    "solde_ensemble": 8.837,
-    "cumul": 77.104
+    "foncier_net": 6.764,
+    "solde_ensemble": 6.904999999999999,
+    "cumul": 57.35000000000001
    },
    "2044": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.905,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.475,
-    "solde_ensemble": 8.873000000000001,
-    "cumul": 85.977
+    "foncier_net": 6.801,
+    "solde_ensemble": 6.942000000000002,
+    "cumul": 64.29200000000002
    },
    "2045": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.871,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.509,
-    "solde_ensemble": 8.907,
-    "cumul": 94.884
+    "foncier_net": 6.835,
+    "solde_ensemble": 6.976000000000001,
+    "cumul": 71.26800000000001
    },
    "2046": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.84,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.541,
-    "solde_ensemble": 8.939,
-    "cumul": 103.82300000000001
+    "foncier_net": 6.866,
+    "solde_ensemble": 7.007,
+    "cumul": 78.27500000000002
    },
    "2047": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.81,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.57,
-    "solde_ensemble": 8.968,
-    "cumul": 112.79100000000001
+    "foncier_net": 6.896,
+    "solde_ensemble": 7.037000000000001,
+    "cumul": 85.31200000000003
    },
    "2048": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.783,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.598,
-    "solde_ensemble": 8.995999999999999,
-    "cumul": 121.787
+    "foncier_net": 6.923,
+    "solde_ensemble": 7.064000000000002,
+    "cumul": 92.37600000000003
    },
    "2049": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.7569999999999997,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.624,
-    "solde_ensemble": 9.022000000000002,
-    "cumul": 130.809
+    "foncier_net": 6.949,
+    "solde_ensemble": 7.089999999999998,
+    "cumul": 99.46600000000004
    },
    "2050": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.733,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.648,
-    "solde_ensemble": 9.046,
-    "cumul": 139.855
+    "foncier_net": 6.973,
+    "solde_ensemble": 7.113999999999999,
+    "cumul": 106.58000000000004
    }
   },
   "C": {
@@ -727,257 +727,258 @@
     "taxe": 0.0,
     "dmto": -0.0,
     "deductibilite_report": -0.0,
-    "calendrier_ventes": -0.141,
-    "foncier_net": -0.141,
-    "solde_ensemble": -0.141,
-    "cumul": -0.141
+    "calendrier_ventes": -0.164,
+    "foncier_net": -0.164,
+    "solde_ensemble": -0.164,
+    "cumul": -0.164
    },
    "2028": {
     "taxe": 1.427,
-    "dmto": -0.807,
+    "dmto": -0.941,
     "deductibilite_report": -0.055,
     "calendrier_ventes": 0.0,
-    "foncier_net": 0.564,
-    "solde_ensemble": -0.636,
-    "cumul": -0.777
+    "foncier_net": 0.43,
+    "solde_ensemble": -0.77,
+    "cumul": -0.934
    },
    "2029": {
     "taxe": 2.853,
-    "dmto": -1.615,
+    "dmto": -1.882,
     "deductibilite_report": -0.22699999999999998,
     "calendrier_ventes": -0.0,
-    "foncier_net": 1.011,
-    "solde_ensemble": -2.332,
+    "foncier_net": 0.744,
+    "solde_ensemble": -2.175,
     "cumul": -3.109
    },
    "2030": {
     "taxe": 4.279,
-    "dmto": -2.422,
+    "dmto": -2.824,
     "deductibilite_report": -0.395,
     "calendrier_ventes": 0.0,
-    "foncier_net": 1.463,
-    "solde_ensemble": -3.3259999999999996,
-    "cumul": -6.435
+    "foncier_net": 1.061,
+    "solde_ensemble": -2.887,
+    "cumul": -5.996
    },
    "2031": {
     "taxe": 5.706,
-    "dmto": -3.23,
+    "dmto": -3.765,
     "deductibilite_report": -0.5589999999999999,
     "calendrier_ventes": -0.0,
-    "foncier_net": 1.917,
-    "solde_ensemble": -4.078,
-    "cumul": -10.513
+    "foncier_net": 1.382,
+    "solde_ensemble": -3.789,
+    "cumul": -9.785
    },
    "2032": {
     "taxe": 7.133,
-    "dmto": -4.037,
+    "dmto": -4.706,
     "deductibilite_report": -0.721,
     "calendrier_ventes": 0.0,
-    "foncier_net": 2.374,
-    "solde_ensemble": -2.007,
-    "cumul": -12.52
+    "foncier_net": 1.706,
+    "solde_ensemble": -1.8839999999999997,
+    "cumul": -11.669
    },
    "2033": {
     "taxe": 8.559,
-    "dmto": -4.845,
+    "dmto": -5.647,
     "deductibilite_report": -0.88,
     "calendrier_ventes": 0.0,
-    "foncier_net": 2.834,
-    "solde_ensemble": -0.30800000000000016,
-    "cumul": -12.828
+    "foncier_net": 2.032,
+    "solde_ensemble": -0.3670000000000001,
+    "cumul": -12.036000000000001
    },
    "2034": {
     "taxe": 9.986,
-    "dmto": -5.652,
+    "dmto": -6.588,
     "deductibilite_report": -1.036,
     "calendrier_ventes": -0.0,
-    "foncier_net": 3.297,
-    "solde_ensemble": 1.3560000000000008,
-    "cumul": -11.471999999999998
+    "foncier_net": 2.361,
+    "solde_ensemble": 1.1630000000000007,
+    "cumul": -10.873000000000001
    },
    "2035": {
     "taxe": 11.412,
-    "dmto": -6.46,
+    "dmto": -7.53,
     "deductibilite_report": -1.19,
     "calendrier_ventes": 0.0,
-    "foncier_net": 3.762,
-    "solde_ensemble": 2.569000000000001,
-    "cumul": -8.902999999999997
+    "foncier_net": 2.692,
+    "solde_ensemble": 2.243,
+    "cumul": -8.63
    },
    "2036": {
     "taxe": 12.839,
-    "dmto": -7.267,
+    "dmto": -8.471,
     "deductibilite_report": -1.341,
     "calendrier_ventes": -0.0,
-    "foncier_net": 4.23,
-    "solde_ensemble": 3.5180000000000007,
-    "cumul": -5.384999999999996
+    "foncier_net": 3.026,
+    "solde_ensemble": 3.0559999999999996,
+    "cumul": -5.574000000000002
    },
    "2037": {
     "taxe": 14.265,
-    "dmto": -8.075,
+    "dmto": -9.412,
     "deductibilite_report": -1.491,
     "calendrier_ventes": 0.0,
-    "foncier_net": 4.699,
-    "solde_ensemble": 4.0969999999999995,
-    "cumul": -1.2879999999999967
+    "foncier_net": 3.362,
+    "solde_ensemble": 3.503,
+    "cumul": -2.0710000000000015
    },
    "2038": {
     "taxe": 15.692,
-    "dmto": -8.882,
+    "dmto": -10.353,
     "deductibilite_report": -1.639,
     "calendrier_ventes": 0.0,
-    "foncier_net": 5.171,
-    "solde_ensemble": 4.569999999999999,
-    "cumul": 3.2820000000000027
+    "foncier_net": 3.7,
+    "solde_ensemble": 3.841999999999999,
+    "cumul": 1.7709999999999977
    },
    "2039": {
     "taxe": 17.118,
-    "dmto": -9.69,
+    "dmto": -11.295,
     "deductibilite_report": -1.784,
     "calendrier_ventes": -0.0,
-    "foncier_net": 5.644,
-    "solde_ensemble": 5.042,
-    "cumul": 8.324000000000002
+    "foncier_net": 4.039,
+    "solde_ensemble": 4.18,
+    "cumul": 5.950999999999997
    },
    "2040": {
     "taxe": 18.545,
-    "dmto": -10.497,
+    "dmto": -12.236,
     "deductibilite_report": -1.928,
     "calendrier_ventes": 0.0,
-    "foncier_net": 6.119,
-    "solde_ensemble": 5.5169999999999995,
-    "cumul": 13.841000000000001
+    "foncier_net": 4.381,
+    "solde_ensemble": 4.522,
+    "cumul": 10.472999999999997
    },
    "2041": {
     "taxe": 19.971,
-    "dmto": -11.305,
+    "dmto": -13.177,
     "deductibilite_report": -2.07,
     "calendrier_ventes": -0.0,
-    "foncier_net": 6.596,
-    "solde_ensemble": 5.994,
-    "cumul": 19.835
+    "foncier_net": 4.724,
+    "solde_ensemble": 4.865,
+    "cumul": 15.337999999999997
    },
    "2042": {
     "taxe": 21.398,
-    "dmto": -12.112,
+    "dmto": -14.118,
     "deductibilite_report": -2.2110000000000003,
     "calendrier_ventes": 0.0,
-    "foncier_net": 7.074,
-    "solde_ensemble": 6.4719999999999995,
-    "cumul": 26.307000000000002
+    "foncier_net": 5.068,
+    "solde_ensemble": 5.209000000000001,
+    "cumul": 20.546999999999997
    },
    "2043": {
     "taxe": 22.824,
-    "dmto": -12.92,
+    "dmto": -15.059,
     "deductibilite_report": -2.351,
     "calendrier_ventes": 0.0,
-    "foncier_net": 7.554,
-    "solde_ensemble": 6.952,
-    "cumul": 33.259
+    "foncier_net": 5.414,
+    "solde_ensemble": 5.554999999999998,
+    "cumul": 26.101999999999997
    },
    "2044": {
     "taxe": 24.25,
-    "dmto": -13.727,
+    "dmto": -16.001,
     "deductibilite_report": -2.489,
     "calendrier_ventes": -0.0,
-    "foncier_net": 8.035,
-    "solde_ensemble": 7.433,
-    "cumul": 40.692
+    "foncier_net": 5.761,
+    "solde_ensemble": 5.901999999999999,
+    "cumul": 32.004
    },
    "2045": {
     "taxe": 25.677,
-    "dmto": -14.535,
+    "dmto": -16.942,
     "deductibilite_report": -2.625,
     "calendrier_ventes": 0.0,
-    "foncier_net": 8.517,
-    "solde_ensemble": 7.914999999999999,
-    "cumul": 48.607
+    "foncier_net": 6.11,
+    "solde_ensemble": 6.2509999999999994,
+    "cumul": 38.254999999999995
    },
    "2046": {
     "taxe": 27.104,
-    "dmto": -15.342,
+    "dmto": -17.883,
     "deductibilite_report": -2.761,
     "calendrier_ventes": -0.0,
-    "foncier_net": 9.0,
-    "solde_ensemble": 8.398,
-    "cumul": 57.004999999999995
+    "foncier_net": 6.459,
+    "solde_ensemble": 6.6,
+    "cumul": 44.855
    },
    "2047": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.896,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.485,
-    "solde_ensemble": 8.883,
-    "cumul": 65.88799999999999
+    "foncier_net": 6.81,
+    "solde_ensemble": 6.950999999999999,
+    "cumul": 51.806
    },
    "2048": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.9749999999999996,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.406,
-    "solde_ensemble": 8.803999999999998,
-    "cumul": 74.692
+    "foncier_net": 6.731,
+    "solde_ensemble": 6.872000000000002,
+    "cumul": 58.678
    },
    "2049": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.936,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.445,
-    "solde_ensemble": 8.843,
-    "cumul": 83.535
+    "foncier_net": 6.77,
+    "solde_ensemble": 6.911,
+    "cumul": 65.589
    },
    "2050": {
     "taxe": 28.53,
-    "dmto": -16.15,
+    "dmto": -18.824,
     "deductibilite_report": -2.9,
     "calendrier_ventes": 0.0,
-    "foncier_net": 9.481,
-    "solde_ensemble": 8.879000000000001,
-    "cumul": 92.414
+    "foncier_net": 6.806,
+    "solde_ensemble": 6.947000000000001,
+    "cumul": 72.536
    }
   }
  },
  "financabilite": {
   "A": {
-   "deficit_annuel_max": -0.938,
+   "deficit_annuel_max": -1.093,
    "annee_deficit_max": "2027",
-   "besoin_max": -0.938,
+   "besoin_max": -1.093,
    "annee_besoin_max": "2027",
    "annees_deficit": [
     "2027"
    ],
    "retour_cumul_positif": "2028",
-   "solde_2032": 4.704000000000001,
-   "solde_2040": 8.864999999999998,
-   "solde_2050": 9.123000000000001,
-   "cumul_2028_2050": 174.005
+   "solde_2032": 2.8210000000000015,
+   "solde_2040": 6.933000000000002,
+   "solde_2050": 7.191000000000001,
+   "cumul_2028_2050": 131.419
   },
   "B": {
-   "deficit_annuel_max": -2.1610000000000005,
+   "deficit_annuel_max": -2.4070000000000005,
    "annee_deficit_max": "2031",
-   "besoin_max": -5.698,
-   "annee_besoin_max": "2031",
+   "besoin_max": -6.51,
+   "annee_besoin_max": "2032",
    "annees_deficit": [
     "2027",
     "2028",
     "2029",
     "2030",
-    "2031"
+    "2031",
+    "2032"
    ],
-   "retour_cumul_positif": "2034",
-   "solde_2032": 0.367999999999999,
-   "solde_2040": 8.711000000000002,
-   "solde_2050": 9.046,
-   "cumul_2028_2050": 140.136
+   "retour_cumul_positif": "2035",
+   "solde_2032": -0.1790000000000005,
+   "solde_2040": 6.779999999999999,
+   "solde_2050": 7.113999999999999,
+   "cumul_2028_2050": 106.908
   },
   "C": {
-   "deficit_annuel_max": -4.078,
+   "deficit_annuel_max": -3.789,
    "annee_deficit_max": "2031",
-   "besoin_max": -12.828,
+   "besoin_max": -12.036000000000001,
    "annee_besoin_max": "2033",
    "annees_deficit": [
     "2027",
@@ -989,10 +990,10 @@
     "2033"
    ],
    "retour_cumul_positif": "2038",
-   "solde_2032": -2.007,
-   "solde_2040": 5.5169999999999995,
-   "solde_2050": 8.879000000000001,
-   "cumul_2028_2050": 92.55499999999999
+   "solde_2032": -1.8839999999999997,
+   "solde_2040": 4.522,
+   "solde_2050": 6.947000000000001,
+   "cumul_2028_2050": 72.7
   }
  }
 }

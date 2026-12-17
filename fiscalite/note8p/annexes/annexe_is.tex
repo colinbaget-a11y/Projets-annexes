@@ -1,9 +1,10 @@
-% Annexe technique du bloc IS (note8p, scénario du 16/12/2026 : taux de 25 %, déduction de 50 %, CIR hors solde). Chiffres : note8p/sorties/is3.json
+% Annexe technique du bloc IS (note8p, scénario du 16/12/2026 : taux de 25 %, déduction de 50 %, CIR hors solde ; taux réduit
+% et déficits recalés le 17/12/2026). Chiffres : note8p/sorties/is3.json
 % (note8p/calculs/is3_reforme.py), is4.json, is5.json (is5_variantes.py : série du solde) et is6.json ; figure g7 :
 % note8p/calculs/is3_figure_g7.py.
 \subsection{Impôt sur les sociétés : données, méthode et trajectoire}\label{ann:is}
 
-\paragraph{Chiffrage retenu (16/12/2026).} Le solde chiffre ce que propose la note : fin du taux réduit de 15~\%, fin
+\paragraph{Chiffrage retenu (16/12/2026, recalé le 17/12/2026).} Le solde chiffre ce que propose la note : fin du taux réduit de 15~\%, fin
 des crédits d'impôt culture, déduction immédiate de 50~\% des équipements (25~\% pour l'exercice 2028, 50~\% dès 2029)
 et des logiciels acquis (50~\% dès l'exercice 2030), revalorisation des déficits reportables. La déduction de 100~\% est
 une variante, chiffrée plus bas avec sa version cohérente. \textbf{Le crédit d'impôt recherche n'entre pas dans le
@@ -31,7 +32,8 @@ le Sénat, note de présentation « Remboursements et dégrèvements », PLF~202
 au taux normal, 30,6~Md€ au taux réduit, soit 267,2 et 31,8~Md€ en 2027 ; +3~\% par an ensuite. Un point de taux normal :
 2,99~Md€ en 2027. Investissement éligible (machines, équipements, informatique des sociétés non financières, Insee
 8.212) : 84,1~Md€ en 2025, 89,1~Md€ en 2027 ; stocks de fin 2025 : 541~Md€ (équipements), 400~Md€ (bâtiments).
-Hypothèses : 75~\% de l'investissement éligible fait par des sociétés imposables ; plan actuel moitié linéaire, moitié
+Hypothèses : 75~\% de l'investissement éligible fait par des sociétés imposables (repères au paragraphe
+« Pertes ») ; plan actuel moitié linéaire, moitié
 dégressif sur 7~ans. Années d'exercice ; en caisse, un an plus tard. Dépenses fiscales : Voies et moyens, tome~II,
 PLF~2026 (coûts 2024 réalisés, 2025 et 2026 prévus), portées à +3~\% par an.
 
@@ -48,9 +50,15 @@ donné, $\Delta Y/Y = \sum_j \sigma_j \Delta K_j/K_j$, $\sigma_j = (r+\delta_j)K
 régime établi : $(\delta_j + g)\,\Delta K_j$.
 
 \paragraph{Taux réduit.} Rendement mécanique : 3,06~Md€ pour l'exercice 2025 (10~points sur 30,6~Md€), 3,18~Md€ en
-2027. Série retenue, plus basse : coût officiel de 2019 (2,2~Md€ pour 13~points d'écart), ramené à 10~points, soit
-1,7~Md€, et actualisé à 3~\% par an ; cela donne 2,15~Md€ en 2027 et 1,97~Md€ de 2025 une fois encaissé. Ce n'est pas
-une décote appliquée au rendement mécanique mais une autre source, qui en représente 64~\%. Calendrier : taux normal
+2027. Le taux réduit n'est plus chiffré dans les Voies et moyens, qui le tiennent pour « partie intégrante de la
+norme » (tome~II, PLF~2026). Série retenue (décision des auteurs du 17/12/2026) : le coût le plus récent trouvé,
+2,8~Md€ « actuellement » pour 10~points d'écart, avancé oralement par le rapporteur général de la commission des
+finances de l'Assemblée nationale (compte rendu n°~21 du 18/10/2024, examen du PLF~2025), est rapporté aux recettes
+d'IS nettes des crédits d'impôt de 2024 (57,2~Md€, Insee, tableau 3.217), soit 4,9~\%, part appliquée aux recettes
+de 2025 (59,3~Md€) : 2,90~Md€, soit 3,08~Md€ en 2027 et 2,82~Md€ de 2025 une fois encaissé, 95~\% du rendement
+mécanique. Le chiffre n'a ni millésime ni source citée : on le suppose de 2024 (rapporté à 2023, il donnerait 2,94).
+Il remplace le coût de 2019 (2,2~Md€ pour 13~points), connu par le seul CPO de 2023 et instable selon l'assiette à laquelle
+on le rapporte. Calendrier : taux normal
 dès l'exercice 2028 ; demi-rendement encaissé en 2029, plein rendement dès 2030. Perte par société :
 $0{,}10\min(B, 42\,500)$, au plus 4\,250~€ ; 760\,000 bénéficiaires en 2019, au moins 720\,000 sociétés en équivalent
 plafond en 2025.
@@ -65,27 +73,27 @@ plafond en 2025.
 Année & taux réduit & culture & de 50~\% & revalorisés & \textbf{du bloc} & déduction & solde \\
 \midrule
 2028 & 0,00 & 0,00 & 0,00 & 0,00 & 0,00 & 0,00 & 0,00 \\
-2029 & 0,99 & 0,25 & $-$3,38 & 0,00 & $-$2,14 & $-$3,38 & $-$2,14 \\
-2030 & 1,97 & 0,50 & $-$5,99 & $-$0,07 & $-$3,59 & $-$5,99 & $-$3,59 \\
-2031 & 1,97 & 0,50 & $-$6,99 & $-$0,27 & $-$4,79 & $-$6,99 & $-$4,79 \\
-2032 & 1,97 & 0,50 & $-$5,02 & $-$0,63 & $-$3,18 & $-$14,13 & $-$12,29 \\
-2033 & 1,97 & 0,50 & $-$3,28 & $-$1,13 & $-$1,94 & $-$9,94 & $-$8,61 \\
-2034 & 1,97 & 0,50 & $-$2,08 & $-$1,13 & $-$0,74 & $-$6,68 & $-$5,34 \\
-2035 & 1,97 & 0,50 & $-$1,33 & $-$1,13 & 0,01 & $-$4,57 & $-$3,23 \\
-2036 & 1,97 & 0,50 & $-$0,85 & $-$1,13 & 0,49 & $-$3,31 & $-$1,97 \\
-2037 & 1,97 & 0,50 & $-$0,74 & $-$1,13 & 0,60 & $-$2,44 & $-$1,10 \\
-2038 & 1,97 & 0,50 & $-$0,74 & $-$1,13 & 0,60 & $-$1,70 & $-$0,36 \\
-2039 & 1,97 & 0,50 & $-$0,74 & $-$1,13 & 0,60 & $-$1,48 & $-$0,14 \\
-2040 & 1,97 & 0,50 & $-$0,74 & $-$1,13 & 0,60 & $-$1,48 & $-$0,14 \\
+2029 & 1,41 & 0,25 & $-$3,38 & 0,00 & $-$1,72 & $-$3,38 & $-$1,72 \\
+2030 & 2,82 & 0,50 & $-$5,99 & $-$0,07 & $-$2,75 & $-$5,99 & $-$2,75 \\
+2031 & 2,82 & 0,50 & $-$6,99 & $-$0,30 & $-$3,97 & $-$6,99 & $-$3,97 \\
+2032 & 2,82 & 0,50 & $-$5,02 & $-$0,69 & $-$2,39 & $-$14,13 & $-$11,50 \\
+2033 & 2,82 & 0,50 & $-$3,28 & $-$1,24 & $-$1,20 & $-$9,94 & $-$7,86 \\
+2034 & 2,82 & 0,50 & $-$2,08 & $-$1,24 & 0,00 & $-$6,68 & $-$4,60 \\
+2035 & 2,82 & 0,50 & $-$1,33 & $-$1,24 & 0,75 & $-$4,57 & $-$2,49 \\
+2036 & 2,82 & 0,50 & $-$0,85 & $-$1,24 & 1,23 & $-$3,31 & $-$1,23 \\
+2037 & 2,82 & 0,50 & $-$0,74 & $-$1,24 & 1,34 & $-$2,44 & $-$0,36 \\
+2038 & 2,82 & 0,50 & $-$0,74 & $-$1,24 & 1,34 & $-$1,70 & 0,38 \\
+2039 & 2,82 & 0,50 & $-$0,74 & $-$1,24 & 1,34 & $-$1,48 & 0,60 \\
+2040 & 2,82 & 0,50 & $-$0,74 & $-$1,24 & 1,34 & $-$1,48 & 0,60 \\
 \midrule
-Cumul 2028-2040 & & & & & $-$13,50 & & $-$43,71 \\
+Cumul 2028-2040 & & & & & $-$4,68 & & $-$34,89 \\
 \bottomrule
 \end{tabular}
 \par\vspace{3pt}\parbox{\linewidth}{\raggedright\scriptsize Impôt de l'exercice $N$ encaissé en $N+1$ ; séries en euros
-courants divisées par $1{,}03^{\,\text{année}-2025}$. Taux réduit : série prudente. Crédits culture : 0,71~Md€ $\times$ 0,75,
+courants divisées par $1{,}03^{\,\text{année}-2025}$. Taux réduit : 2,90~Md€ de 2025 par an, déduit du coût de 2,8~Md€ cité en 2024 (paragraphe précédent). Crédits culture : 0,71~Md€ $\times$ 0,75,
 moitié la première année. Déduction : équipements à 25~\% pour l'exercice 2028 et 50~\% ensuite, logiciels acquis à
 50~\% dès l'exercice 2030 ; coût brut, part imposable de 75~\%. Déficits : revalorisation au taux de l'État des déficits
-nés à partir de 2028. Variante : déduction portée à 100~\% dès l'exercice 2031. Non comptés : crédit d'impôt
+nés à partir de 2028, 35~Md€ imputés par an. Variante : déduction portée à 100~\% dès l'exercice 2031. Non comptés : crédit d'impôt
 recherche, mécénat, zonages et crédit famille (partie III du rapport) ; boîte à brevets ; fin de la contribution
 exceptionnelle et extinction du CII (droit en vigueur). Source : \texttt{note8p/calculs/is5\_variantes.py},
 \texttt{sorties/is5.json}.}
@@ -99,8 +107,9 @@ faite par des sociétés imposables : cumul 2028-2040 de $-$21,3~Md€ à 50~\%,
 Véhicules utilitaires (moitié du matériel de transport, hypothèse) : coûts multipliés par 1,25. Aucune recette de
 croissance n'est comptée.
 
-\paragraph{Revalorisation des déficits.} Coût permanent $\tau\, D\,[(1+i)^a - 1] = 0{,}25\times 32\times(1{,}03366^4-1) =
-1{,}13$~Md€ : 32~Md€ de déficits imputés par an (hypothèse ; environ 35 d'après DGFiP n°~51, soit 1,24), âge moyen de
+\paragraph{Revalorisation des déficits.} Coût permanent $\tau\, D\,[(1+i)^a - 1] = 0{,}25\times 35\times(1{,}03366^4-1) =
+1{,}24$~Md€ : 35~Md€ de déficits imputés par an (DGFiP, \emph{Statistiques} n°~51, chiffre repris sans relecture à la
+source), volume retenu par les auteurs le 17/12/2026 à la place de l'hypothèse de 32~Md€, âge moyen de
 4~ans (hypothèse), taux de l'OAT à 10~ans de 2025. Fourchette : 0,43 (25~Md€, 2~ans) à 2,20 (40~Md€, 6~ans). Seuls les
 déficits nés à partir de 2028 sont revalorisés, d'où la montée en charge du tableau.
 
@@ -158,14 +167,15 @@ déductibles immédiatement, sur option (art.~236~I, d'après le BOFiP) ; l'amor
 acquis a été supprimé en 2017. Le scénario retenu inclut les logiciels acquis (40~\% des 77,5~Md€ de FBCF en logiciels
 des SNF en 2025, hypothèse ; amortis sur 3~ans) dans la déduction de 50~\% : 2,9~Md€ la première année, 0,13~Md€
 permanent (euros de 2027), coût d'usage $-$1,1~\%. Variante à 100~\% dès l'exercice 2031 (tableau~\ref{tab:is8_annuel}) :
-la déduction coûte 14,1~Md€ en 2032 et 1,48~Md€ par an à terme, le bloc $-$12,3~Md€ en 2032 et $-$0,1 à terme, pour un
-cumul 2028-2040 de $-$43,7~Md€ contre $-$13,5. À 100~\%, l'investissement financé par emprunt est subventionné (TMEI
+la déduction coûte 14,1~Md€ en 2032 et 1,48~Md€ par an à terme ; le bloc est à $-$11,5~Md€ en 2032 et redevient
+excédentaire à terme ($+$0,6 dès 2039), pour un cumul 2028-2040 de $-$34,9~Md€ contre $-$4,7. À 100~\%, l'investissement financé par emprunt est subventionné (TMEI
 de $-$13~\% avec un tiers de dette), le prix de la machine et les intérêts de l'emprunt étant tous deux déduits. Version
 cohérente : les intérêts de la dette qui finance la part déjà déduite ne sont plus déductibles, et le TMEI est nul
 quel que soit le financement. Ordre de grandeur de la recette correspondante, $\tau\, s\, i\,\theta\, b\,(1+g)\sum_c
 I_c/(g+\delta_c)$ avec un tiers d'emprunt ($\theta$), remboursé au rythme de la dépréciation : 1,12, 1,49 ou 1,87~Md€
 par an à terme pour un intérêt de 3, 4 ou 5~\% ; 1,28~Md€ en 2040 à 4~\%, où la déduction ne coûte donc plus que
-0,2~Md€ net (\texttt{is6\_version\_coherente.py}). Ce n'est pas le chiffrage d'un dispositif : le rattachement d'une
+0,2~Md€ net (\texttt{is6\_version\_coherente.py}) et où le bloc approcherait $+$1,9~Md€ (0,60 + 1,28, addition
+non recalculée par le programme). Ce n'est pas le chiffrage d'un dispositif : le rattachement d'une
 dette à un investissement reste à définir. Non retenu : carry-back sur trois exercices à créance remboursable (1,3 à
 2,5~Md€ de trésorerie la première année, 0,25 à 0,75~Md€ permanent).
 
@@ -182,9 +192,17 @@ garde-fou dans la proposition centrale à 50~\% ; à 100~\%, la version cohéren
 
 \paragraph{Pertes.} Valeur actualisée de la déduction de 50~\% pour 100 d'achat : 1,60 pour une société imposable ;
 1,07, 0,41 et 0,09 si elle reste déficitaire 1, 3 ou 5~ans (déficits non indexés, imputés sans plafond) ; nulle au-delà
-de la durée du plan. Part de l'investissement éligible faite par des sociétés déficitaires : non mesurée (aucune source
-croisant investissement et situation fiscale) ; repère : 113~Md€ de déficits déclarés en 2022 pour 278~Md€ de bénéfices
-(DGFiP n°~51) ; l'hypothèse de 75~\% d'investissement imposable porte coûts et effets.
+de la durée du plan. Part de l'investissement éligible faite par des sociétés imposables : non mesurée en France ; repère : 113~Md€ de
+déficits déclarés en 2022 pour 278~Md€ de bénéfices (DGFiP n°~51). Deux sources la bornent, relues le 17/12/2026. Aux
+États-Unis, les C~corporations ayant un bénéfice imposable ont fait 49~\% puis 51~\% de l'investissement éligible à
+l'amortissement accéléré en 2002 et 2003 (Cohen et Cummins, 2006, FEDS 2006-19, tableau~4) ; le bénéfice y est
+mesuré après le bonus lui-même et au sortir d'une récession, ce qui tire la part vers le bas d'un montant inconnu. En
+France, 17~\% en moyenne des PME qui déclarent le suramortissement sont déficitaires en 2019-2023 (DGE, Théma n°~40,
+2026) ; c'est une part en nombre, sur des entreprises qui ne déclarent le dispositif que si elles y ont intérêt. Les
+75~\% retenus au central se situent entre ces repères (hypothèse des auteurs), et la variante à 50~\% s'appuie sur le
+premier. Le modèle ne traite pas non plus le cas d'une société bénéficiaire dont le bénéfice ne suffit pas à
+absorber toute la déduction l'année de l'achat ; cette part du coût serait reportée. L'hypothèse de 75~\% porte coûts
+et effets.
 
 \paragraph{Effets réels.} Coût d'usage des équipements : $-$2,1~\% avec la déduction de 50~\%, $-$4,2~\% avec la déduction
 intégrale, $-$0,5~\% avec un taux de 22,5~\% (qui baisse aussi de 1,6~\% celui des bâtiments). Capital supplémentaire
@@ -217,6 +235,6 @@ réduit (fuite de 16~\%), effet de trésorerie des PME, multiplicateur d'investi
 bénéfices déclarés ; aucune décote comportementale sur les niches (la boîte à brevets
 est exclue du bouclage prudent).
 
-\paragraph{Limites.} Part imposable de l'investissement et plan actuel (non mesurés) ; élasticité des bâtiments ;
-décotes de réaction (hypothèses) ; déficits imputés chaque année et leur ancienneté (hypothèses) ; charges financières nettes déduites non chiffrées ; tome~II des Voies et moyens du PLF~2027 non lu ; durées d'extinction des
+\paragraph{Limites.} Part imposable de l'investissement (non mesurée en France) et plan actuel (non mesuré) ; élasticité des bâtiments ;
+décotes de réaction (hypothèses) ; déficits imputés chaque année (35~Md€, non relus à la source) et leur ancienneté (hypothèse) ; charges financières nettes déduites non chiffrées ; tome~II des Voies et moyens du PLF~2027 non lu ; durées d'extinction des
 zonages et taux du mécénat (CGI, art.~238~bis) non revérifiés sur les textes ; issue du PLF~2027 inconnue au 18/11/2026.

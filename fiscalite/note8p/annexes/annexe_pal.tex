@@ -1,4 +1,4 @@
-% Annexe « Pour aller plus loin » (note8p, 17/11/2026). Chiffres : note8p/sorties/pal.json (note8p/calculs/pal_calculs.py,
+% Annexe « Pour aller plus loin » (note8p, 17/11/2026 ; barème, revenus irréguliers et déficits mis à jour le 17/12/2026). Chiffres : note8p/sorties/pal.json (note8p/calculs/pal_calculs.py,
 % qui appelle pal_maires.py, pal_pertes.py, pal_revenus.py, pal_bareme.py) ; figure : note8p/calculs/pal_figure.py.
 % Hors scénario budgétaire central. Statuts : [E] empirique publié, [S] simulation, [H] hypothèse, [C] choix.
 \subsection{Intéresser les maires à construire}\label{ann:pal-maires}
@@ -83,7 +83,7 @@ de pertes, 0,41 après trois (sorties/is4.json) ; avec des déficits indexés au
 le délai.
 
 \paragraph{Coût national de l'indexation [S/H].} En régime établi : $C_{\mathrm{index}} = \tau\, D\, [(1+i)^a - 1]$,
-$D$ = déficits imputés par an, $a$ = âge moyen à l'imputation (non publiés). $D = 32$~Md€, $a = 4$ : 1,1~Md€ ;
+$D$ = déficits imputés par an, $a$ = âge moyen à l'imputation (non publié). $D = 35$~Md€ (DGFiP, \emph{Statistiques} n°~51, retenu par les auteurs le 17/12/2026), $a = 4$ : 1,24~Md€ ;
 $D \in [25 ; 40]$, $a \in [2 ; 6]$ : 0,4 à 2,2~Md€. Coût nul la première année, régime atteint en quatre à six ans.
 Variantes non retenues : suppression du plafond (trésorerie de l'ordre de 1,5~Md€ à l'introduction, au bénéfice des
 seules entreprises à plus de 1~M€ de bénéfice) ; report en arrière sur trois ans remboursé (coût très cyclique,
@@ -100,8 +100,8 @@ du bénéfice sur la moyenne est taxé au taux marginal de la moyenne ; pas de f
 bénéfices littéraires, artistiques, scientifiques et sportifs (art.~100~bis ; BOI-BNC-SECT-20-10-20), étendue aux
 salaires par l'art.~84~A : non chiffrée (n°~110307).
 
-\paragraph{Mécanismes simulés [S].} Barème : taux marginal affine entre les points (0~€ ; 2,12~\%), (19\,176 ; 16,12),
-(28\,765 ; 23,12), (38\,353 ; 29,38), (67\,118 ; 37,01), (163\,425 ; 48), constant au-delà ; $T(y)=\int_0^y t(u)\,du$
+\paragraph{Mécanismes simulés [S].} Barème : taux marginal affine entre les points (0~€ ; 0,66~\%), (19\,176 ; 14,66),
+(28\,765 ; 21,66), (38\,353 ; 27,93), (67\,118 ; 35,55), (163\,425 ; 48), constant au-delà ; $T(y)=\int_0^y t(u)\,du$
 (sorties/ircsg4.json, relu à chaque calcul). Annuel : $T(y_t)$. Option pour 5 ans (quotient pluriannuel) : dans la
 $k$-ième année, paiement $k\,T(\bar y_k) - (k-1)\,T(\bar y_{k-1})$, $\bar y_k$ moyenne des $k$ premiers revenus ;
 total $5\,T(\bar y)$. Lissage glissant sur 3 ans : paiement $3\,T(m_t) - \mathrm{imp}_{t-1} - \mathrm{imp}_{t-2}$,
@@ -109,13 +109,13 @@ $m_t$ moyenne des trois derniers revenus (deux années antérieures au revenu de
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Impôt (€) & An 1 & An 2 & An 3 & An 4 & An 5 & Total & Écart / A \\\midrule
-A, 50\,000~€ par an & 9\,748 & 9\,748 & 9\,748 & 9\,748 & 9\,748 & 48\,739 & -- \\
-B (10, 20, 30, 70, 120~k€), annuel & 577 & 1\,883 & 3\,920 & 16\,766 & 36\,862 & 60\,008 & +11\,268 \\
-B, lissage glissant sur 3 ans & 577 & 1\,640 & 3\,434 & 14\,827 & 35\,790 & 56\,268 & +7\,528 \\
-B, option pour 5 ans & 577 & 1\,701 & 3\,373 & 12\,502 & 30\,586 & 48\,739 & 0 \\
-B inversé, option pour 5 ans & 36\,862 & 16\,053 & 1\,136 & $-1\,541$ & $-3\,770$ & 48\,739 & 0 \\\bottomrule
+A, 50\,000~€ par an & 9\,020 & 9\,020 & 9\,020 & 9\,020 & 9\,020 & 45\,101 & -- \\
+B (10, 20, 30, 70, 120~k€), annuel & 431 & 1\,592 & 3\,483 & 15\,747 & 35\,323 & 56\,577 & +11\,476 \\
+B, lissage glissant sur 3 ans & 431 & 1\,349 & 2\,997 & 13\,808 & 34\,049 & 52\,635 & +7\,534 \\
+B, option pour 5 ans & 431 & 1\,410 & 2\,936 & 11\,484 & 28\,840 & 45\,101 & 0 \\
+B inversé, option pour 5 ans & 35\,323 & 14\,939 & 592 & $-1\,839$ & $-3\,915$ & 45\,101 & 0 \\\bottomrule
 \end{tabular}\end{center}
-Pour mémoire, des périodes fixes de trois ans (années 1-3 puis 4-5) laissent un écart de 9\,826~€ : le résultat dépend
+Pour mémoire, des périodes fixes de trois ans (années 1-3 puis 4-5) laissent un écart de 9\,939~€ : le résultat dépend
 du calage, d'où le choix d'une période de cinq ans ou d'un mécanisme glissant.
 
 \paragraph{Architecture [C].} Option irrévocable pour cinq ans, renouvelable, sur les revenus professionnels (salaires,

@@ -44,17 +44,17 @@
 
 5. TABLE EN CAISSE (Md€ courants ; déduction départ 2029 ; + = recette)
 2027 : TR +0.00 ; déd. +0.00 ; niches prud. +0.00 (stat. +0.00) ; CIR prud. +0.00 (stat. +0.00) ; solde prudent +0.00 ; réinvesti +0.00 ; NET +0.00
-2028 : TR +1.08 ; déd. -0.00 ; niches prud. +0.00 (stat. +0.00) ; CIR prud. +0.00 (stat. +0.00) ; solde prudent +1.08 ; réinvesti -0.00 ; NET +1.08
-2029 : TR +2.22 ; déd. -0.00 ; niches prud. +1.47 (stat. +1.77) ; CIR prud. +4.22 (stat. +7.66) ; solde prudent +7.91 ; réinvesti -0.00 ; NET +7.91
-2030 : TR +2.29 ; déd. -3.92 ; niches prud. +1.88 (stat. +2.30) ; CIR prud. +4.64 (stat. +7.89) ; solde prudent +4.89 ; réinvesti -0.00 ; NET +4.89
-2031 : TR +2.35 ; déd. -7.16 ; niches prud. +2.01 (stat. +2.46) ; CIR prud. +4.98 (stat. +8.13) ; solde prudent +2.18 ; réinvesti -0.00 ; NET +2.18
-2032 : TR +2.42 ; déd. -5.71 ; niches prud. +2.15 (stat. +2.63) ; CIR prud. +6.70 (stat. +8.37) ; solde prudent +5.56 ; réinvesti -2.89 ; NET +2.67
-2033 : TR +2.50 ; déd. -4.54 ; niches prud. +2.29 (stat. +2.81) ; CIR prud. +6.90 (stat. +8.62) ; solde prudent +7.14 ; réinvesti -1.82 ; NET +5.32
-2034 : TR +2.57 ; déd. -3.56 ; niches prud. +2.44 (stat. +2.99) ; CIR prud. +7.10 (stat. +8.88) ; solde prudent +8.55 ; réinvesti -0.72 ; NET +7.83
-2035 : TR +2.65 ; déd. -2.63 ; niches prud. +2.59 (stat. +3.18) ; CIR prud. +7.32 (stat. +9.15) ; solde prudent +9.93 ; réinvesti -0.16 ; NET +9.77
-2036 : TR +2.73 ; déd. -1.67 ; niches prud. +2.76 (stat. +3.39) ; CIR prud. +7.54 (stat. +9.42) ; solde prudent +11.35 ; réinvesti -0.17 ; NET +11.18
-2037 : TR +2.81 ; déd. -1.04 ; niches prud. +2.84 (stat. +3.49) ; CIR prud. +7.76 (stat. +9.70) ; solde prudent +12.38 ; réinvesti -0.17 ; NET +12.20
-2038 : TR +2.89 ; déd. -0.91 ; niches prud. +2.93 (stat. +3.59) ; CIR prud. +8.00 (stat. +9.99) ; solde prudent +12.91 ; réinvesti -0.18 ; NET +12.73
-2039 : TR +2.98 ; déd. -0.93 ; niches prud. +3.01 (stat. +3.70) ; CIR prud. +8.23 (stat. +10.29) ; solde prudent +13.29 ; réinvesti -0.18 ; NET +13.11
-2040 : TR +3.07 ; déd. -0.96 ; niches prud. +3.10 (stat. +3.81) ; CIR prud. +8.48 (stat. +10.60) ; solde prudent +13.69 ; réinvesti -0.19 ; NET +13.51
-[RÉGIME PERMANENT, € 2027] taux réduit 2.15 + niches prudentes 2.18 + CIR prudent 5.92 − déduction 0.67 = 9.58 Md€/an ; réinvesti 0.94 ; net 8.64
+2028 : TR +1.54 ; déd. -0.00 ; niches prud. +0.00 (stat. +0.00) ; CIR prud. +0.00 (stat. +0.00) ; solde prudent +1.54 ; réinvesti -0.00 ; NET +1.54
+2029 : TR +3.17 ; déd. -0.00 ; niches prud. +1.47 (stat. +1.77) ; CIR prud. +4.22 (stat. +7.66) ; solde prudent +8.87 ; réinvesti -0.00 ; NET +8.87
+2030 : TR +3.27 ; déd. -3.92 ; niches prud. +1.88 (stat. +2.30) ; CIR prud. +4.64 (stat. +7.89) ; solde prudent +5.87 ; réinvesti -0.00 ; NET +5.87
+2031 : TR +3.37 ; déd. -7.16 ; niches prud. +2.01 (stat. +2.46) ; CIR prud. +4.98 (stat. +8.13) ; solde prudent +3.20 ; réinvesti -0.00 ; NET +3.20
+2032 : TR +3.47 ; déd. -5.71 ; niches prud. +2.15 (stat. +2.63) ; CIR prud. +6.70 (stat. +8.37) ; solde prudent +6.60 ; réinvesti -2.89 ; NET +3.71
+2033 : TR +3.57 ; déd. -4.54 ; niches prud. +2.29 (stat. +2.81) ; CIR prud. +6.90 (stat. +8.62) ; solde prudent +8.21 ; réinvesti -1.82 ; NET +6.39
+2034 : TR +3.68 ; déd. -3.56 ; niches prud. +2.44 (stat. +2.99) ; CIR prud. +7.10 (stat. +8.88) ; solde prudent +9.66 ; réinvesti -0.72 ; NET +8.94
+2035 : TR +3.79 ; déd. -2.63 ; niches prud. +2.59 (stat. +3.18) ; CIR prud. +7.32 (stat. +9.15) ; solde prudent +11.07 ; réinvesti -0.16 ; NET +10.91
+2036 : TR +3.90 ; déd. -1.67 ; niches prud. +2.76 (stat. +3.39) ; CIR prud. +7.54 (stat. +9.42) ; solde prudent +12.53 ; réinvesti -0.17 ; NET +12.36
+2037 : TR +4.02 ; déd. -1.04 ; niches prud. +2.84 (stat. +3.49) ; CIR prud. +7.76 (stat. +9.70) ; solde prudent +13.59 ; réinvesti -0.17 ; NET +13.41
+2038 : TR +4.14 ; déd. -0.91 ; niches prud. +2.93 (stat. +3.59) ; CIR prud. +8.00 (stat. +9.99) ; solde prudent +14.15 ; réinvesti -0.18 ; NET +13.98
+2039 : TR +4.26 ; déd. -0.93 ; niches prud. +3.01 (stat. +3.70) ; CIR prud. +8.23 (stat. +10.29) ; solde prudent +14.58 ; réinvesti -0.18 ; NET +14.40
+2040 : TR +4.39 ; déd. -0.96 ; niches prud. +3.10 (stat. +3.81) ; CIR prud. +8.48 (stat. +10.60) ; solde prudent +15.02 ; réinvesti -0.19 ; NET +14.83
+[RÉGIME PERMANENT, € 2027] taux réduit 3.08 + niches prudentes 2.18 + CIR prudent 5.92 − déduction 0.67 = 10.50 Md€/an ; réinvesti 0.94 ; net 9.56

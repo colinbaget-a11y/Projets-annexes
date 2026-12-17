@@ -5,8 +5,8 @@
 [CAP r = 4 %] logements des ménages (8948 Md€) : taxe foncière −4.95 % (−443 Md€) ; droits (a) 0 ; (b) +1.98 % ; (c) +3.67 % → net (a) -4.95 %, (b) -2.97 % (-266 Md€), (c) -1.29 % (-115 Md€) ; logements gagnants (b) 22 %, (c) 42 %
    net par dixième de prix (c) : +3.0 +2.0 +1.7 +0.3 -0.5 -1.1 -2.0 -2.9 -2.9 -4.0 ; (b) : +0.6 -0.1 -0.5 -1.7 -2.5 -3.1 -4.0 -4.7 -5.0 -6.4
 [H UNIFORME] gain (c) si tout le parc était revendu tous les H ans, en % de la valeur, r = 3 % : H = 10 : 19.4 % ; H = 12 : 16.1 % ; H = 15 : 12.9 % ; H = 40 : 4.8 %
-[DMTO] droits supprimés (part 1.00) : 16.15 Md€ aux ventes de 2025 ; 14.43 au niveau moyen de 2023-2024 ; 20.02 au niveau de 2022
-[ENSEMBLE] tous biens privés : taxe −951 Md€ ; droits (c) +538 ; net (c) −413 Md€ (r = 3 %) ; (c) est l'ancien cas κ = 100 %, qui est donc la borne haute, pas une hypothèse arbitraire
+[DMTO] droits supprimés (part 1.00) : 18.82 Md€ (moyenne de cycle si parametres.json foncier.dmto_cycle ; 16.15 aux ventes de 2025) ; 14.43 au niveau moyen de 2023-2024 ; 20.02 au niveau de 2022
+[ENSEMBLE] tous biens privés : taxe −951 Md€ ; droits (c) +627 ; net (c) −324 Md€ (r = 3 %) ; (c) est l'ancien cas κ = 100 %, qui est donc la borne haute, pas une hypothèse arbitraire
 [CAS] point mort (années entre deux ventes au-delà desquelles le propriétaire perd, cas c) et intervalle moyen de la commune : orleans 21 ans / 29 ans ; lyon 16 ans / 37 ans ; massy 16 ans / 39 ans ; sgdb 19 ans / 26 ans
 [POINT MORT] parc : quartiles 18 / 30 / 53 ans
 [LOYERS] 1998-2025 : prix des logements anciens ×3.01, loyers (IPC) ×1.51 ; rapport loyers/prix 2025 = 50 (1998 = 100), minimum 45 en 2022 ; OAT 10 ans 1998 4.6 %, 2007 4.3 %, 2015 0.8 %, 2020 -0.1 %, 2022 1.7 %, 2025 3.4 %

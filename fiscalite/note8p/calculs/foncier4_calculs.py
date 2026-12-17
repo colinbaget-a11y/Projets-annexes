@@ -136,9 +136,9 @@ J["gain_c_si_H_uniforme_pct"] = fausse
 
 # Ensemble des biens (logements + autres, toutes catégories de propriétaires) : flux de droits en moins / r
 dmto = J3["dmto_total"] * X                         # coût de la suppression (16,15 Md€ si X = 1)
-J["dmto_suppression"] = dict(cout=dmto, cout_ventes_2023_2024=fc.D_FR_2324 * X,
+J["dmto_suppression"] = dict(cout=dmto, cout_ventes_2025=fc.D_FR * X, cout_ventes_2023_2024=fc.D_FR_2324 * X,
                              cout_ventes_2022=fc.D_FR * fc.CYCLE[2022] / fc.CYCLE[2025] * X)
-p(f"[DMTO] droits supprimés (part {X:.2f}) : {dmto:.2f} Md€ aux ventes de 2025 ;"
+p(f"[DMTO] droits supprimés (part {X:.2f}) : {dmto:.2f} Md€ (moyenne de cycle si parametres.json foncier.dmto_cycle ; {fc.D_FR * X:.2f} aux ventes de 2025) ;"
   f" {J['dmto_suppression']['cout_ventes_2023_2024']:.2f} au niveau moyen de 2023-2024 ;"
   f" {J['dmto_suppression']['cout_ventes_2022']:.2f} au niveau de 2022")
 J["ensemble_biens"] = {f"r{int(100*r)}": dict(perte_tf=E / r, gain_c=dmto / r, net_c=(E - dmto) / r) for r in (.03, .04)}

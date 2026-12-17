@@ -410,7 +410,7 @@
    "is_solde_bloc_statique": 0.0
   },
   "2028": {
-   "is_fin_taux_reduit_prudent": 1.077,
+   "is_fin_taux_reduit_prudent": 1.541,
    "is_fin_taux_reduit_statique": 1.592,
    "is_deduction_50_depart_2029": -0.0,
    "is_niches_hors_cir_statique": 0.0,
@@ -422,12 +422,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 0.0,
    "is_reinvest_logiciels_acquis": -0.0,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 1.077,
-   "is_recette_nette_bloc_is_prudent": 1.077,
+   "is_solde_bloc_prudent_avant_reinvestissement": 1.541,
+   "is_recette_nette_bloc_is_prudent": 1.541,
    "is_solde_bloc_statique": 1.592
   },
   "2029": {
-   "is_fin_taux_reduit_prudent": 2.218,
+   "is_fin_taux_reduit_prudent": 3.173,
    "is_fin_taux_reduit_statique": 3.279,
    "is_deduction_50_depart_2029": -0.0,
    "is_niches_hors_cir_statique": 1.769,
@@ -439,12 +439,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.335,
    "is_reinvest_logiciels_acquis": -0.0,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 7.912,
-   "is_recette_nette_bloc_is_prudent": 7.912,
+   "is_solde_bloc_prudent_avant_reinvestissement": 8.867,
+   "is_recette_nette_bloc_is_prudent": 8.867,
    "is_solde_bloc_statique": 12.707
   },
   "2030": {
-   "is_fin_taux_reduit_prudent": 2.285,
+   "is_fin_taux_reduit_prudent": 3.269,
    "is_fin_taux_reduit_statique": 3.378,
    "is_deduction_50_depart_2029": -3.917,
    "is_niches_hors_cir_statique": 2.297,
@@ -456,12 +456,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.375,
    "is_reinvest_logiciels_acquis": -0.0,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 4.888,
-   "is_recette_nette_bloc_is_prudent": 4.888,
+   "is_solde_bloc_prudent_avant_reinvestissement": 5.872,
+   "is_recette_nette_bloc_is_prudent": 5.872,
    "is_solde_bloc_statique": 9.647
   },
   "2031": {
-   "is_fin_taux_reduit_prudent": 2.353,
+   "is_fin_taux_reduit_prudent": 3.367,
    "is_fin_taux_reduit_statique": 3.479,
    "is_deduction_50_depart_2029": -7.155,
    "is_niches_hors_cir_statique": 2.459,
@@ -473,12 +473,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.416,
    "is_reinvest_logiciels_acquis": -0.0,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 2.183,
-   "is_recette_nette_bloc_is_prudent": 2.183,
+   "is_solde_bloc_prudent_avant_reinvestissement": 3.197,
+   "is_recette_nette_bloc_is_prudent": 3.197,
    "is_solde_bloc_statique": 6.909
   },
   "2032": {
-   "is_fin_taux_reduit_prudent": 2.424,
+   "is_fin_taux_reduit_prudent": 3.468,
    "is_fin_taux_reduit_statique": 3.583,
    "is_deduction_50_depart_2029": -5.706,
    "is_niches_hors_cir_statique": 2.628,
@@ -490,12 +490,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.458,
    "is_reinvest_logiciels_acquis": -2.892,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 5.559,
-   "is_recette_nette_bloc_is_prudent": 2.667,
+   "is_solde_bloc_prudent_avant_reinvestissement": 6.603,
+   "is_recette_nette_bloc_is_prudent": 3.711,
    "is_solde_bloc_statique": 8.874
   },
   "2033": {
-   "is_fin_taux_reduit_prudent": 2.497,
+   "is_fin_taux_reduit_prudent": 3.572,
    "is_fin_taux_reduit_statique": 3.691,
    "is_deduction_50_depart_2029": -4.542,
    "is_niches_hors_cir_statique": 2.805,
@@ -507,12 +507,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.502,
    "is_reinvest_logiciels_acquis": -1.822,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 7.14,
-   "is_recette_nette_bloc_is_prudent": 5.318,
+   "is_solde_bloc_prudent_avant_reinvestissement": 8.215,
+   "is_recette_nette_bloc_is_prudent": 6.393,
    "is_solde_bloc_statique": 10.574
   },
   "2034": {
-   "is_fin_taux_reduit_prudent": 2.571,
+   "is_fin_taux_reduit_prudent": 3.679,
    "is_fin_taux_reduit_statique": 3.801,
    "is_deduction_50_depart_2029": -3.558,
    "is_niches_hors_cir_statique": 2.99,
@@ -524,12 +524,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.547,
    "is_reinvest_logiciels_acquis": -0.72,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 8.554,
-   "is_recette_nette_bloc_is_prudent": 7.834,
+   "is_solde_bloc_prudent_avant_reinvestissement": 9.662,
+   "is_recette_nette_bloc_is_prudent": 8.942,
    "is_solde_bloc_statique": 12.112
   },
   "2035": {
-   "is_fin_taux_reduit_prudent": 2.649,
+   "is_fin_taux_reduit_prudent": 3.789,
    "is_fin_taux_reduit_statique": 3.915,
    "is_deduction_50_depart_2029": -2.629,
    "is_niches_hors_cir_statique": 3.183,
@@ -541,12 +541,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.594,
    "is_reinvest_logiciels_acquis": -0.163,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 9.931,
-   "is_recette_nette_bloc_is_prudent": 9.768,
+   "is_solde_bloc_prudent_avant_reinvestissement": 11.071,
+   "is_recette_nette_bloc_is_prudent": 10.908,
    "is_solde_bloc_statique": 13.615
   },
   "2036": {
-   "is_fin_taux_reduit_prudent": 2.728,
+   "is_fin_taux_reduit_prudent": 3.903,
    "is_fin_taux_reduit_statique": 4.033,
    "is_deduction_50_depart_2029": -1.672,
    "is_niches_hors_cir_statique": 3.386,
@@ -558,12 +558,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.641,
    "is_reinvest_logiciels_acquis": -0.168,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 11.35,
-   "is_recette_nette_bloc_is_prudent": 11.182,
+   "is_solde_bloc_prudent_avant_reinvestissement": 12.525,
+   "is_recette_nette_bloc_is_prudent": 12.357,
    "is_solde_bloc_statique": 15.167
   },
   "2037": {
-   "is_fin_taux_reduit_prudent": 2.81,
+   "is_fin_taux_reduit_prudent": 4.02,
    "is_fin_taux_reduit_statique": 4.154,
    "is_deduction_50_depart_2029": -1.038,
    "is_niches_hors_cir_statique": 3.488,
@@ -575,12 +575,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.691,
    "is_reinvest_logiciels_acquis": -0.173,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 12.375,
-   "is_recette_nette_bloc_is_prudent": 12.202,
+   "is_solde_bloc_prudent_avant_reinvestissement": 13.585,
+   "is_recette_nette_bloc_is_prudent": 13.412,
    "is_solde_bloc_statique": 16.306
   },
   "2038": {
-   "is_fin_taux_reduit_prudent": 2.894,
+   "is_fin_taux_reduit_prudent": 4.141,
    "is_fin_taux_reduit_statique": 4.279,
    "is_deduction_50_depart_2029": -0.907,
    "is_niches_hors_cir_statique": 3.592,
@@ -592,12 +592,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.741,
    "is_reinvest_logiciels_acquis": -0.178,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 12.908,
-   "is_recette_nette_bloc_is_prudent": 12.73,
+   "is_solde_bloc_prudent_avant_reinvestissement": 14.155,
+   "is_recette_nette_bloc_is_prudent": 13.977,
    "is_solde_bloc_statique": 16.958
   },
   "2039": {
-   "is_fin_taux_reduit_prudent": 2.981,
+   "is_fin_taux_reduit_prudent": 4.265,
    "is_fin_taux_reduit_statique": 4.407,
    "is_deduction_50_depart_2029": -0.934,
    "is_niches_hors_cir_statique": 3.7,
@@ -609,12 +609,12 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.794,
    "is_reinvest_logiciels_acquis": -0.183,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 13.295,
-   "is_recette_nette_bloc_is_prudent": 13.112,
+   "is_solde_bloc_prudent_avant_reinvestissement": 14.579,
+   "is_recette_nette_bloc_is_prudent": 14.396,
    "is_solde_bloc_statique": 17.467
   },
   "2040": {
-   "is_fin_taux_reduit_prudent": 3.07,
+   "is_fin_taux_reduit_prudent": 4.393,
    "is_fin_taux_reduit_statique": 4.539,
    "is_deduction_50_depart_2029": -0.962,
    "is_niches_hors_cir_statique": 3.811,
@@ -626,14 +626,14 @@
    "memo_boite_a_brevets_statique_non_comptee": 1.847,
    "is_reinvest_logiciels_acquis": -0.189,
    "is_reinvest_deduction_75_puis_100": -0.0,
-   "is_solde_bloc_prudent_avant_reinvestissement": 13.694,
-   "is_recette_nette_bloc_is_prudent": 13.505,
+   "is_solde_bloc_prudent_avant_reinvestissement": 15.017,
+   "is_recette_nette_bloc_is_prudent": 14.828,
    "is_solde_bloc_statique": 17.99
   }
  },
  "annuel_caisse_notes": {
   "convention": "années d'encaissement ; exercices + 1 (solde et acomptes), sauf CIR (profil des créances)",
-  "is_fin_taux_reduit_prudent": "20 % en 2027, 25 % dès 2028 (exercices) ; coût officiel 2019 actualisé",
+  "is_fin_taux_reduit_prudent": "20 % en 2027, 25 % dès 2028 (exercices) ; part du coût officiel le plus récent dans les recettes d'IS, appliquée à 2025",
   "is_deduction_50_depart_2029": "coût brut ; 25 % pour l'exercice 2029, 50 % ensuite",
   "is_niches_hors_cir_statique": "mécénat, crédits culture, zonages (extinction sur 8 ans), crédit famille ; Voies et moyens PLF 2026",
   "is_niches_rendement_prudent_realisable": "idem, après réaction : facteurs 0,85 / 0,75 / 0,80 / 0,90 [H] ; LIGNE À RETENIR",
@@ -648,12 +648,12 @@
   "hors_table": "fin de la contribution exceptionnelle (−7 Md€/an vs 2026) et extinction du CII : droit en vigueur"
  },
  "marge_regime_permanent_2027_prudente": {
-  "taux_reduit": 2.153509138358948,
+  "taux_reduit": 3.0810007494407157,
   "niches_hors_cir_prudent": 2.176999416666667,
   "cir_prudent": 5.920000000000001,
   "deduction": -0.674545264430829,
-  "total": 9.575963290594785,
+  "total": 10.503454901676555,
   "reinvesti": -0.9396206588483055,
-  "net_apres_reinvestissement": 8.63634263174648
+  "net_apres_reinvestissement": 9.56383424282825
  }
 }

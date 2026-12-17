@@ -89,9 +89,10 @@ def charge(adultes, kids=0, isole=False, fl=None, frais_reels=None, deduc=None):
                 c = (0.092 + 0.005) * ACT * brut
                 ded = 0.068 * ACT * brut if fl["csg_ded"] else 0.0 * z
             else:
-                sc, tc, dc = pc
-                c = (0.092 + 0.005) * ACT * brut * (1 - sc) + tc * brut * sc
-                ded = (0.068 * ACT * brut * (1 - sc) + dc * brut * sc) if fl["csg_ded"] else 0.0 * z
+                sc, tc, dc = pc[:3]
+                se = pc[3] if len(pc) > 3 else 0.0     # part des salaires étrangers imposables en France : ni CSG ni CRDS
+                c = (0.092 + 0.005) * ACT * brut * (1 - sc - se) + tc * brut * sc
+                ded = (0.068 * ACT * brut * (1 - sc - se) + dc * brut * sc) if fl["csg_ded"] else 0.0 * z
             x = z - ded
             if deduc is not None:
                 x = x - deduc[j]
