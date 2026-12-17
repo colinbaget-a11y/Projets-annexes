@@ -1,0 +1,74 @@
+# Chiffrage simplifié de la fusion IR-CSG-CRDS-CEHR (décembre 2026)
+
+Livrable : `fiche/fiche_ir_simple.pdf`, deux pages. La première porte le raisonnement budgétaire (recette à remplacer,
+niches, équation de neutralité). La seconde porte la construction du barème : distribution, méthode, formule, courbes,
+taux, cas types et robustesse. Code couleur : bleu pour une donnée publiée, orange pour une hypothèse, une convention ou
+un choix, vert pour un calcul.
+
+## Relancer (depuis `fiscalite/`)
+
+    python3 note8p/ir_simple/ir_simple.py           # calcul, variantes -> sorties/
+    python3 note8p/ir_simple/ir_simple_fiche.py     # chiffres et tableaux de la fiche -> fiche/valeurs.tex, tab_*.tex
+    python3 note8p/ir_simple/ir_simple_figures.py   # figures -> fiche/fig_*.pdf
+    cd note8p/ir_simple/fiche && pdflatex fiche_ir_simple.tex
+
+Aucun chiffre de résultat n'est recopié à la main dans la fiche.
+
+## Données
+
+- `../../donnees/ircom_national_revenus2024.csv` : IRCOM 2024, 25 tranches de RFR.
+- `../../donnees/ir_2042_cases_revenus2024.csv` : couples, enfants, frais réels, heures supplémentaires.
+- `donnees/vm_plf2027_tome2.csv` : les 420 fiches de dépenses fiscales du tome II des *Voies et moyens* (PLF 2027),
+  extraites par `donnees/lire_vm.py` du texte du PDF (budget.gouv.fr, document 34342). Colonnes : réalisé 2025,
+  prévisions 2026 et 2027, en M€.
+- Recettes : DGFiP *Statistiques* n° 53 (IR), CCSS octobre 2026 (CSG). CRDS 7,68 et CEHR 0,60 : modèle de la note,
+  non vérifiés.
+
+## Méthode en bref
+
+On construit des foyers types tranche par tranche, actifs ou retraités, seuls ou en couple, avec ou sans enfants. On
+y calcule l'impôt d'aujourd'hui, S0, et le nouvel impôt N(b). Un facteur kappa, recette observée sur S0, recale le
+niveau. Les niches que le modèle ne voit pas entrent en euros, au coût des Voies et moyens, avec une décote de 15 %.
+L'équation de neutralité est la suivante :
+
+    kappa N(b) = R0 + C + A + Rk + d (G + D) - (1 - d) E
+
+Le barème a un taux marginal linéaire entre 0, 20, 40, 60 et 160 k€. Le taux à 0 est fixé à 2 %. Les taux à 20, 40
+et 60 k€ sont fixés pour que le taux moyen d'un salarié seul baisse d'au moins 2 points entre 1 et 3 Smic. Le taux
+du haut est le résultat de la neutralité.
+
+## Arbitrages appliqués (décisions de l'auteur, 17-19/12/2026)
+
+- Supprimés :
+  - quotient conjugal ;
+  - déduction de 10 % et frais réels, remplacés par un forfait de 500 € ;
+  - abattement de 10 % sur les pensions ;
+  - taux réduits de CSG des retraités ;
+  - CEHR, fondue dans le barème ;
+  - exonération des heures supplémentaires, de l'épargne salariale, des apprentis et stagiaires, des étudiants, des
+    impatriés et détachés, des IJ ALD, des indemnités de rupture, des titres-restaurant, du transport, des
+    chèques-vacances et des pourboires ;
+  - crédit emploi à domicile ;
+  - demi-parts vivant seul, anciens combattants et veufs.
+- Dons : réduction ramenée de 66 à 50 %.
+- Enfants : une part par enfant jusqu'au 3e, une demi-part ensuite. Le gain est plafonné à 1 807 € par demi-part. La
+  demi-part de parent isolé est gardée. Les parts vont au parent qui gagne le plus.
+- Gardés :
+  - frais de garde ;
+  - dépendance ;
+  - invalidité ;
+  - rentes AT-MP ;
+  - prestations sociales et familiales, qui restent exonérées ;
+  - épargne retraite et pension alimentaire, non simulées.
+- Immobilier : extinction, engagements tenus, gain non compté.
+- Non tranchés, gardés dans le chiffrage : outre-mer, assistants maternels, scolarité, retraite en capital, syndicats,
+  réservistes et pompiers.
+- Bloc capital, à part : livrets hors LEP et assurance-vie, par cinquièmes de 2028 à 2032 ; LEP et PEA gardés.
+
+## Limites connues
+
+- Le modèle surestime l'IR d'environ 19 %, ce qui donne kappa = 0,94. La forme de l'erreur reste : trop de foyers à
+  30 % (8,9 M contre 6,9 M).
+- La répartition des couples par tranche est l'hypothèse la plus influente. La pente 3 est rejetée par la répartition
+  des foyers par taux marginal.
+- Heures supplémentaires : le modèle trouve 3,9 Md€, les Voies et moyens 2,2 Md€ (« ordre de grandeur »).

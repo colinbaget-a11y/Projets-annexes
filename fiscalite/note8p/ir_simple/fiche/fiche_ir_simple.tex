@@ -1,0 +1,227 @@
+\documentclass[9pt,a4paper]{extarticle}
+% Chiffrage simplifié de la fusion IR-CSG-CRDS-CEHR, deux pages (décembre 2026).
+% Tous les chiffres de résultat viennent de valeurs.tex et tab_*.tex, écrits par ../ir_simple_fiche.py.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{newpxtext,newpxmath}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=1.1cm,bottom=1.0cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,array,multicol}
+\usepackage{xcolor,graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00BD}{\textonehalf}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\definecolor{dbleu}{HTML}{1F5FAD}
+\definecolor{horange}{HTML}{B85A12}
+\definecolor{cvert}{HTML}{1F7A46}
+\definecolor{titre}{HTML}{1F3A68}
+\definecolor{gris}{HTML}{555555}
+\newcommand{\D}[1]{\textcolor{dbleu}{#1}}
+\newcommand{\Hy}[1]{\textcolor{horange}{#1}}
+\newcommand{\C}[1]{\textcolor{cvert}{#1}}
+\newcommand{\Md}{\,Md€}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt,leftmargin=1em}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+\setlength{\columnsep}{1.1em}
+\newcommand{\sect}[1]{\par\vspace{2pt}{\bfseries\color{titre}#1}\par\vspace{1pt}}
+\pagestyle{empty}
+\input{valeurs.tex}
+
+\begin{document}
+{\Large\bfseries\color{titre} Un seul impôt sur les revenus : chiffrage simplifié\par}
+\vspace{1pt}
+{\small IR, CSG, CRDS et CEHR des revenus d'activité et de remplacement fusionnés en un impôt individuel à recette
+constante. Revenus de 2025, barème en euros de 2025, entrée en vigueur en 2028. Programme :
+\texttt{note8p/ir\_simple/ir\_simple.py}. Couleurs : \D{bleu, donnée publiée} ; \Hy{orange, hypothèse, convention ou
+choix} ; \C{vert, notre calcul}.\par}
+{\color{gris}\hrule height 0.3pt}\vspace{3pt}
+\colorbox{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
+\textbf{Résultat.} À recette égale, le taux marginal monte en ligne droite de \Hy{\vRzr}~\% au premier euro à
+\C{\vRvingt}~\% à 20\,000~€, \C{\vRquarante}~\% à 40\,000~€, \C{\vRsoixante}~\% à 60\,000~€ et
+\C{\textbf{\vTmax}~\%} à partir de 160\,000~€ ; un salarié seul gagne au moins 2 points de taux moyen entre 1 et 3
+Smic. Le taux du haut va de \C{\vTmaxMin} à \C{\vTmaxMax}~\% selon la distribution synthétique, de \C{\vTmaxDcinq}
+à \C{\vTmaxDvingtcinq}~\% selon la décote. Le choix d'une part entière par enfant jusqu'au troisième coûte
+\C{\vQFcout}\Md{} : avec le quotient familial actuel, un taux plat de \C{\vTmaxQFold}~\% au-dessus de
+60\,000~€ suffirait. Perdent : les salariés seuls entre \C{\vPerdants}~€ (\C{\vPerdantsSmic} Smic) et
+\C{\vPerdantsFin}~€ de revenu (au-delà, la CEHR fondue dans le taux du haut les fait gagner) et les retraités
+modestes, qui perdent le taux réduit de CSG et l'abattement de 10~\% (tableau~4).}}\vspace{2pt}
+
+\begin{multicols}{2}
+\sect{1. La recette à remplacer}
+Le périmètre est l'impôt payé aujourd'hui sur les salaires, pensions, allocations chômage, bénéfices des
+indépendants et loyers. Les dividendes, intérêts et plus-values restent au prélèvement forfaitaire et n'y entrent pas.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+ & Md€ (2025) \\\midrule
+IR au barème avant réductions et crédits & \D{\vIRbrut} \\
+\quad réductions et crédits d'impôt & \D{−\vRICI} \\
+CSG sur les revenus d'activité & \D{\vCSGact} \\
+CSG sur les retraites & \D{\vCSGret} \\
+CSG sur le chômage, l'invalidité et les IJ & \D{\vCSGcho} + \D{\vCSGinv} \\
+CRDS sur les mêmes revenus & \Hy{\vCRDS} \\
+CEHR payée sur les revenus du barème & \Hy{\vCEHR} \\\midrule
+\textbf{Recette du périmètre} $R_0$ + CEHR & \C{\textbf{\vRzeroC}} \\\bottomrule
+\end{tabular}\\[1pt]
+\parbox{\linewidth}{\footnotesize IR : DGFiP, \emph{Statistiques} n°~53 (nov. 2026), tab.~2 et 3. CSG : CCSS,
+octobre 2026, exécution 2025. CRDS et part de la CEHR (1,39\Md{} au total) : modèle de la note, non vérifiés. Avec la
+CSG du modèle de la note (\vCSGmod), on retrouve \vRzeroMod\Md{} ; la CCSS donne 1,9 de plus.}
+\end{center}
+
+\sect{2. Ce qu'on supprime, ce qu'on garde}
+Coûts réalisés en 2025, \emph{Voies et moyens} t.~II du PLF 2027 (\D{bleu}). Trois façons d'entrer dans le
+calcul : simulé directement dans le modèle (s) ; ajouté en euros d'après le coût administratif (e) ; gardé tel quel (g).
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}X@{\ }r@{\ }c@{}}\toprule
+Mesure & Md€ & \\\midrule
+\multicolumn{3}{@{}l}{\itshape Supprimé, simulé par le modèle (coût du modèle ; référence externe)}\\
+Quotient conjugal (individualisation) & \C{\vQC} & s \\
+\quad calé sur CPO 2024, fourchette 10,6--13,5 & \D{12,5} & \\
+Déduction de 10~\% et frais réels → forfait \Hy{500~€} & \C{\vForfait} & s \\
+Abattement de 10~\% sur les pensions (VM : \D{5,3}) & \C{\vAbPens} & s \\
+Heures supplémentaires (VM : \D{2,2}) & \C{\vHS} & s \\
+CSG des retraités portée à 9,2~\% (DSS : \D{11,3}) & \C{\vCSGretAl} & s \\
+\multicolumn{3}{@{}l}{\itshape Supprimé, ajouté en euros (VM)}\\
+Participation, intéressement 3,1 ; apprentis 0,7 ; titres-restaurant 0,5 ; IJ ALD 0,6 ; impatriés,
+détachés 0,5 ; étudiants 0,3 ; ruptures 0,3 ; transport, pourboires, chèques-vacances 0,5 & \D{\vEext} & e \\
+Crédit emploi à domicile & \D{\vRsupp} & e \\
+Dons : réduction ramenée de 66 à 50~\% (mêmes dons, \Hy{H}) & \C{\vDonsGain} & e \\
+Demi-parts : vivant seul 0,7 ; anciens combattants 0,5 ; veufs 0,1 & \D{\vDPsupp} & e \\
+\multicolumn{3}{@{}l}{\itshape Ajouté par choix}\\
+1 part par enfant jusqu'au 3\textsuperscript{e}, ½ ensuite (coût au barème final) & \C{−\vQFcout} & s \\
+\multicolumn{3}{@{}l}{\itshape Gardé}\\
+Garde 1,8 ; dépendance 0,3 ; invalidité 1,2 ; AT-MP 0,6 ; parents isolés 0,9 ; prestations sociales et
+familiales 2,0 ; épargne retraite, pension alimentaire (non simulées) & \D{} & g \\
+Immobilier en extinction (Pinel 1,5, Girardin 0,7, Scellier 0,2\dots) : gain non compté & \D{2,7} & g \\
+\Hy{Non tranché, gardé} : outre-mer 0,5 ; assistants maternels 0,5 ; scolarité 0,5 ; retraite en capital 0,4 ;
+syndicats 0,2 ; réservistes, pompiers 0,2 & \D{2,2} & g \\\bottomrule
+\end{tabularx}}
+
+Les livrets autres que le LEP (\D{\vLivrets}) et l'assurance-vie (\D{\vAV}, prévisions 2027) perdent leur avantage
+par cinquièmes de 2028 à 2032, dans le bloc des revenus du capital, à part ; LEP et PEA sont gardés.
+
+\sect{3. L'équation de neutralité}
+Le modèle calcule sur les mêmes foyers types l'impôt d'aujourd'hui $S_0$ et le nouvel impôt $N(b)$ pour un barème $b$.
+On cherche $b$ tel que
+\begin{equation*}
+\kappa\,N(b) = R_0 + C + A + R_k + d\,(G + D) - (1-d)\,E
+\end{equation*}
+\vspace{-2pt}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{$}l<{$}@{\ }X@{\ }r@{}}
+R_0 & IR net, CSG et CRDS du périmètre & \C{\vRzero} \\
+C & CEHR des revenus du barème, absorbée & \Hy{\vCEHR} \\
+A & avantages d'invalidité gardés, absents du modèle & \D{\vDPkept} \\
+R_k & réductions et crédits qui restent : $19{,}6 - 3{,}8 - G$ (le crédit sur revenus étrangers, \Hy{retiré
+des deux côtés}) & \C{\vRICIkept} \\
+G,\ D & gains sur réductions et crédits ; demi-parts & \C{\vGR} ;\ \D{\vDPsupp} \\
+E & revenus exonérés réintégrés, au coût administratif & \D{\vEext} \\
+d & décote sur les gains chiffrés hors modèle (5 à 25~\%) & \Hy{15~\%} \\
+\kappa & recalage : $(\vObsIR + \vObsCSG)/(\vSzeroIR + \vSzeroCSG)$ & \C{\vKappa} \\
+\end{tabularx}}\par\vspace{2pt}
+
+\textbf{Application} : $\kappa N(b) = \text{\vRzero} + \text{\vCEHR} + \text{\vDPkept} + \text{\vRICIkept} + 0{,}15 \times
+(\text{\vGR} + \text{\vDPsupp}) - 0{,}85 \times \text{\vEext} = \C{\vCible}$\Md. La décote couvre deux biais du coût administratif, qui ne
+compte ni les changements de comportement, ni la baisse des taux du nouveau barème sur ces revenus ; elle ne
+s'applique pas aux mesures simulées, calculées directement au nouveau barème. $\kappa$ corrige le niveau : le modèle
+surestime l'IR (\C{\vSzeroIR} contre \D{\vObsIR}, demi-parts réintégrées et crédit étranger retiré), surtout parce
+qu'il ignore l'épargne retraite et les pensions alimentaires et sous-estime le quotient familial ; il sous-estime
+légèrement la CSG. On suppose l'erreur proportionnelle (\Hy{H}) ; un recalage en euros fixes donne le même ordre de
+grandeur (tableau~5).
+
+\textbf{Avant restitution}, aux taux d'aujourd'hui, l'élargissement rapporte \C{\vPotBrut}\Md{} : \C{\vQC} (couples)
++ \C{\vForfait} (frais) + \C{\vAbPens} (pensions) + \C{\vHS} (heures sup.) + \C{\vCSGretAl} (CSG des retraités) +
+\D{\vPotExt} hors modèle (\C{\vPotExtDec} après décote). Ces gains, mesurés un par un, ne s'additionnent pas
+exactement. Le nouveau quotient familial en reprend \C{\vQFcout} ; le reste est rendu par le barème.
+
+\sect{4. La base : 25 tranches de l'IRCOM (figure 1)}
+Dans chaque tranche : salaires, pensions, et « autres revenus » = RFR $-$ 0,9 × (salaires + pensions). Les
+\D{99,8}\Md{} de revenus au PFU compris dans le RFR (2042) sont logés \Hy{pour moitié au prorata, pour moitié en
+haut} ; le reste des autres revenus va au barème. Revenus portés en 2025 : \Hy{+2,3~\%} activité, \Hy{+3,3~\%}
+pensions. Foyers types : \Hy{actifs ou retraités}, selon le poids des salaires et des pensions dans la tranche ;
+couples selon une \Hy{logistique du RFR}, calée sur \D{13,05}~M de couples ; conjoint le moins payé à
+$\theta$ = \C{\vTheta} des revenus, calé pour que le quotient conjugal coûte \D{12,5}\Md{} ; \D{18,0}~M
+d'enfants, dont ceux de \D{1,97}~M de parents isolés, chez les actifs, familles de 1, 2, 3, 4 enfants à
+\Hy{45, 39, 12, 4~\%} ; \Hy{dispersion de ±30~\%} dans chaque tranche. Frais réels : \Hy{\vFRexces}\Md{} de
+déduction au-delà des 10~\% (1AK + 1BK moins 10~\% du salaire moyen des déclarants). Conversions : brut $W$, net
+imposable 0,820\,$W$, revenu après cotisations $z = 0{,}887\,W$.
+
+\textbf{Contrôles.} Foyers au taux marginal de 30~\% : \C{\vTMIsim}~M contre \D{\vTMIobs} ; à 41 ou 45~\% :
+\C{\vTMIhautsim}~M contre \D{\vTMIhautobs} (DGFiP, revenus 2024). Quotient familial des enfants : \C{\vQFenf}\Md{}
+contre \D{17,1} (CPO, avec les demi-parts). Les écarts au niveau passent dans $\kappa$ ; ceux de forme restent.
+\end{multicols}
+
+\newpage
+\begin{center}
+\includegraphics[width=\linewidth]{fig_ircom.pdf}\\[-1pt]
+{\footnotesize Figure 1. IRCOM 2024, revenus de 2024, par tranche de revenu fiscal de référence (\D{DGFiP}).}
+\end{center}
+\vspace{-6pt}
+\begin{multicols}{2}
+
+
+\sect{5. Le barème}
+Un taux marginal qui monte en ligne droite entre des seuils ronds, constant au-delà du dernier ; l'impôt est l'aire
+sous la courbe. Pour une personne de revenu $y = z - 500$ :
+\begin{gather*}
+m(y) = m_i + (m_{i+1}-m_i)\,\frac{y-y_i}{y_{i+1}-y_i}\quad (y_i \le y \le y_{i+1}),\\
+T = \max\Big(p\int_0^{y/p}\! m,\ \int_0^{y}\! m \;-\; 1\,807\,h\Big)
+\end{gather*}
+avec $y_i$ = 0, 20, 40, 60, 160~k€ ; $p = 1 + h/2$ parts, $h$ = 2 demi-parts par enfant jusqu'au 3\textsuperscript{e},
+1 ensuite, plus 1 pour un parent isolé (plafond \D{4\,262}~€ pour celle-ci et la part du 1\textsuperscript{er} enfant) ;
+les enfants sont comptés chez le parent qui gagne le plus. Pensions au brut, bénéfices avant CSG.
+
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$y$ (k€) & 0 & 20 & 40 & 60 & 160 et plus \\\midrule
+$m(y)$ (\%) & \Hy{\vRzr} & \C{\vRvingt} & \C{\vRquarante} & \C{\vRsoixante} & \C{\textbf{\vTmax}} \\\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-3pt}
+Le taux au premier euro est \Hy{choisi} ; les trois suivants sont résolus pour que le taux moyen d'un salarié seul
+baisse d'au moins \Hy{2 points} entre 1 et 3 Smic (\C{\vGainMin} au minimum) ; le dernier assure la neutralité.
+\end{multicols}
+\vspace{-6pt}
+\begin{center}
+\includegraphics[width=\linewidth]{fig_taux.pdf}\\[-1pt]
+{\footnotesize Figure 2. Salarié seul sans enfant : IR + CSG + CRDS aujourd'hui (gris) et nouvel impôt (\C{vert}),
+rapportés à $z$.}
+\end{center}
+\vspace{-6pt}
+\begin{multicols}{2}
+\noindent\begin{minipage}{\linewidth}{\scriptsize Tableau 3. Salarié seul sans enfant, tous les 10\,000~€ de $z$ : taux marginal et moyen (\%), gain (€).\\[1pt]
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}rrrrrr|rrrrrr@{}}\toprule
+$z$ & $m_0$ & $m_1$ & $t_0$ & $t_1$ & gain & $z$ & $m_0$ & $m_1$ & $t_0$ & $t_1$ & gain \\\midrule
+\csname @@input\endcsname tab_grille.tex 
+\bottomrule\end{tabular}}\end{minipage}\par\vspace{3pt}
+
+\noindent\begin{minipage}{\linewidth}{\scriptsize Tableau 4. Cas types, même revenu $z$ (€ par an ; pensions au brut).\\[1pt]
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cas & $z$ & avant & après & gain \\\midrule
+\csname @@input\endcsname tab_cas.tex 
+\bottomrule\end{tabular}}\end{minipage}\par\vspace{3pt}
+
+\noindent\begin{minipage}{\linewidth}{\scriptsize Tableau 5. Robustesse : taux du haut (\%), foyers à 41--45~\% (M ; observé \D{\vTMIhautobs}), coût
+du nouveau quotient familial (Md€).\\[1pt]
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Variante & $m_{\max}$ & 41--45 & QF \\\midrule
+\csname @@input\endcsname tab_robu.tex 
+\bottomrule\end{tabular}}\end{minipage}\par\vspace{3pt}
+
+\textbf{Non vérifiés} : CRDS, part de la CEHR, surcroît des frais réels, répartition des enfants. Le modèle trouve
+\C{\vHS}\Md{} pour les heures supplémentaires, contre \D{2,2} dans les Voies et moyens (« ordre de grandeur »). La
+pente de 3, qui ne met que \C{\vTMIhautPenteTrois}~M de foyers à 41--45~\%, est rejetée. Avec un gain fixé à 1 point, même un taux plat de \C{\vTmaxGun}~\% au-dessus de 60\,000~€
+laisse \C{\vTmaxGunMarge}\Md{} de trop ; à 3 points, il faut \C{\vTmaxGtrois}~\% en haut.
+\end{multicols}
+\end{document}
