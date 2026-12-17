@@ -1,0 +1,50 @@
+\begin{enbref}
+\textbf{Objet.} Ce document explique comment chaque chiffre de la note « Taxer mieux plutôt que davantage » est
+obtenu. Pour chaque mesure, il donne la formule, la signification et la valeur de chacun de ses termes, la source de la
+donnée, l'application numérique, puis ce qui reste incertain. Il intègre les vérifications demandées par la relecture
+externe de décembre 2026.
+
+\smallskip
+\textbf{Résultat.} Les quatre mesures dégagent +4,7~Md€ en 2032 et +8,9~Md€ à terme (2040), en euros de 2025. Le
+nouvel impôt sur le revenu est neutre par construction ; la réforme foncière rapporte 9,1 puis 9,5~Md€ ; l'impôt sur
+les sociétés coûte 3,2~Md€ en 2032 puis rapporte 0,6~Md€ ; le retour du prélèvement forfaitaire unique à 30~\% coûte
+1,2~Md€.
+\end{enbref}
+
+\subsection*{Comment lire ce document}
+
+\textbf{Une méthode commune.} Chaque chiffrage part d'une recette ou d'une assiette observée, applique la règle
+nouvelle à cette même assiette, et n'ajoute que les effets qui se déduisent par le calcul (par exemple la baisse de la
+valeur du sol que provoque une taxe sur le sol). Les réactions de comportement ne sont comptées que lorsqu'elles ont
+été observées ; les autres sont signalées, dans les deux sens, à la section~\ref{sec:ouvert}.
+
+\textbf{Statut des nombres.} \statut{OBS} donnée observée dans une source publique ; \statut{S} source citée, non
+revérifiée par nous ; \statut{HYP} hypothèse des auteurs ; \statut{C} choix de politique. Un nombre sans étiquette
+est le résultat d'un calcul sur les précédents.
+
+\textbf{Conventions.} Milliards d'euros de 2025 ; années d'encaissement ; toutes les réformes démarrent en 2028 ;
+« à terme » désigne 2040 ; la référence est le droit actuel supposé inchangé, CRDS comprise.
+
+\textbf{Reproductibilité.} Chaque chiffre est produit par un programme du dossier \texttt{fiscalite/note8p/calculs}
+et enregistré dans \texttt{note8p/sorties}. Le dossier \texttt{note8p/audit/calculs\_complets} détaille chaque étape,
+ligne de code par ligne de code.
+
+\begin{table}[!htbp]\small
+\caption{Solidité des chiffrages, mesure par mesure}\label{tab:dt_solidite}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}r>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Mesure} & \textbf{À terme} & \textbf{Solidité} & \textbf{Ce qui la fonde, ce qui la fragilise} \\
+\midrule
+Taxe de 0,5~\% sur le sol & +28,5 & Solide & Assiette publiée par l'Insee, formule fermée ; dépend de la valeur du sol ($\pm 10$~\% : $\pm 2{,}9$) \\
+Suppression des droits de mutation & $-$16,1 & Solide & Recette observée ; dépend du niveau de ventes pris comme normal \\
+Déductibilité, report de paiement & $-$2,9 & Défendable & Deux parts non sourcées (sociétés bénéficiaires, bailleurs au réel) \\
+Fin du taux réduit d'IS & +2,0 & Solide & Assiette publiée par la DGFiP ; rendement retenu inférieur d'un tiers au calcul statique \\
+Déduction immédiate de 50~\% & $-$0,7 & Solide & Calcul comptable par génération d'investissement ; part des sociétés imposables supposée \\
+Déficits revalorisés & $-$1,1 & Défendable & Calcul simple ; âge moyen des déficits supposé \\
+Nouvel impôt sur le revenu & 0 & À sécuriser & Neutre par construction ; le niveau du barème dépend d'un écart non expliqué de 7,5~Md€ \\
+Retour du PFU à 30~\% & $-$1,2 & Solide & Rendement constaté de la hausse de 2026 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}{\raggedright\scriptsize\color{gris}Md€ de 2025. Appréciation des auteurs, après la relecture
+externe de décembre 2026.\par}
+\end{table}

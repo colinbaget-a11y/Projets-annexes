@@ -1,0 +1,186 @@
+\section{Fusion de l'impôt sur le revenu, de la CSG et de la CRDS}
+
+\textbf{La mesure.} Un seul impôt individuel, prélevé à la source sur le revenu après cotisations, remplace l'impôt sur
+le revenu au barème, la CSG et la CRDS sur les salaires, les pensions, les allocations de chômage, les bénéfices des
+indépendants et les loyers. Les niches, le quotient conjugal et le quotient familial disparaissent ; restent une
+franchise de 4\,700~€ par enfant et un forfait de 500~€ pour frais professionnels. Le barème est calculé pour rapporter
+exactement ce que rapportent les prélèvements remplacés : le bloc est neutre par construction, et tout l'enjeu du
+chiffrage est de savoir si la recette à tenir et l'assiette sont les bonnes.
+
+\subsection{L'assiette : ce qui entre dans la fusion}
+
+Le modèle part des déclarations de revenus de 2024 (statistiques de la DGFiP par tranche de revenu fiscal de référence
+et totaux par case de la déclaration 2042), portées en 2025 par $+2{,}3$~\% pour les revenus d'activité et $+3{,}3$~\%
+pour les revenus de remplacement.
+
+\begin{table}[!htbp]\small\setlength{\tabcolsep}{4pt}
+\caption{Passage des revenus déclarés à l'assiette du nouvel impôt (Md€)}\label{tab:dt_assiette}
+\begin{tabularx}{\linewidth}{@{}Xrrl@{}}
+\toprule
+\textbf{Catégorie} & \textbf{Revenus 2024} & \textbf{Assiette 2025} & \textbf{Dans la fusion} \\
+ & \textbf{imposables} & \textbf{après cotisations} & \\
+\midrule
+Salaires (heures supplémentaires exonérées comprises) & 828,5 & 917,0 & oui \\
+Gérants et associés & 30,9 & 34,4 & oui \\
+Pensions de retraite et d'invalidité & 385,2 & 419,8 & oui \\
+Chômage, préretraites & 37,2 & 38,4 & oui \\
+Bénéfices des indépendants (agricoles, commerciaux, non commerciaux) & 85,7 & 92,9 & oui \\
+Revenus fonciers nets & 28,3 & 30,6 & oui \\
+\midrule
+\textbf{Total fusionné} & \textbf{1\,395,6} & \textbf{1\,533,2} & \\
+\midrule
+Dividendes, intérêts, assurance-vie & 70,5 & & non (PFU) \\
+Plus-values mobilières & 26,7 & & non (PFU) \\
+Plus-values professionnelles et immobilières & 2,6 & & non \\
+Salaires de source étrangère & 33,0 & & non \\
+Autres pensions (étrangères, alimentaires, rentes) & 7,6 à 17,0 & & non \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}{\raggedright\scriptsize\color{gris}Source : DGFiP (IRCOM 2024, totaux par case de la déclaration 2042,
+\emph{Statistiques} n\textsuperscript{o}~53) ; calculs des auteurs (\texttt{audit/verif\_ircsg\_1712.md}, §~1). L'assiette
+2025 est le revenu imposable multiplié par un facteur de passage au revenu après cotisations (CSG non déductible
+réintégrée, abattement de 10~\% retiré) puis par la croissance de 2025.\par}
+\end{table}
+
+Trois défauts de cette assiette sont connus et ne sont pas corrigés.
+
+\emph{Les revenus du capital imposés au barème sur option.} Le modèle exclut tous les revenus financiers, y compris
+ceux des 2,5~millions de foyers qui ont choisi le barème plutôt que le taux forfaitaire (case 2OP). Mais l'impôt retiré
+de la recette à remplacer n'est que l'impôt \emph{hors barème} (10,25~Md€ en 2024). L'impôt au barème payé par ces
+foyers sur leurs dividendes reste donc dans la recette que le nouveau barème doit lever, alors que le revenu
+correspondant n'est pas dans son assiette : le barème est un peu trop haut. Ni le montant de ces revenus ni l'impôt
+correspondant ne sont publiés ; nous ne pouvons pas chiffrer le biais. Il se retrouve dans l'« écart inexpliqué »
+ci-dessous, dont il est une explication possible. La note ne dit pas non plus si l'option subsiste après la réforme.
+
+\emph{Les 99,8~Md€ de revenus hors barème.} Ce total (70,50 de revenus de capitaux mobiliers, 26,72 de plus-values
+mobilières, 0,95 de plus-values professionnelles, 1,67 de plus-values immobilières) est celui des revenus de 2024, non
+actualisé. Il ne définit plus l'assiette ; il ne sert qu'à répartir entre tranches l'impôt hors barème. Les 61 et
+17~Md€ cités par le relecteur sont les mêmes agrégats pour 2025 (60,9 et 17,5 dans le \emph{Statistiques}
+n\textsuperscript{o}~53), année où les distributions sont retombées ; c'est sur eux qu'est assise la section sur le
+PFU. Restent non réconciliés : 2,4 à 3,9~Md€ de plus-values mobilières sans case identifiée dans la déclaration, et un
+écart de 6,2~Md€ entre deux publications de la DGFiP pour 2024.
+
+\emph{Les salaires de source étrangère.} Sur les 33~Md€ retirés, 13,3 sont imposables au barème en France et
+devraient être dans l'assiette. Les exclure rend le barème légèrement trop haut.
+
+\subsection{La recette à tenir}
+
+\begin{formule}{Ce que le nouveau barème doit rapporter}
+\[ R^{\star} = \underbrace{R_{\text{obs}}}_{226{,}8} + \underbrace{C}_{0{,}6} + \underbrace{A_g}_{1{,}0}
+ + \underbrace{A_k}_{3{,}7} + \underbrace{U}_{7{,}5} - \underbrace{H}_{3{,}3} + \underbrace{F}_{1{,}3} = 237{,}7 \]
+\end{formule}
+\begin{termes}
+$R_{\text{obs}}$ & Prélèvements remplacés, niveau 2025 : impôt sur le revenu au barème net 82,09 ; CSG 137,07 ; CRDS 7,68 & 226,844~Md€ & Insee, DGFiP, CCSS ; reconstruction \statut{S} \\
+$C$ & Contribution exceptionnelle sur les hauts revenus, intégrée au barème & 0,597 & DGFiP \statut{OBS} \\
+$A_g$ & Avantages conservés tels quels (versés hors barème) & 1,027 & Voies et moyens, PLF 2026 \statut{S} \\
+$A_k$ & Avantages non supprimables ou en extinction, que le barème doit financer & 3,706 & Voies et moyens \statut{S} \\
+$U$ & Écart inexpliqué : ce que le modèle simule en trop par rapport à l'impôt observé, une fois toutes les niches recensées retirées & 7,517 & Résidu \statut{HYP} \\
+$H$ & Revenus exonérés absents des déclarations (épargne salariale, indemnités d'affection longue), dont la recette de suppression est supposée acquise & 3,283 & Voies et moyens \statut{S} \\
+$F$ & Financement de mesures internes : réforme du minimum vieillesse 0,212 et marge 1,045 & 1,257 & Calcul \\
+\end{termes}
+\application{$226{,}844 + 0{,}597 + 1{,}027 + 3{,}706 + 7{,}517 - 3{,}283 + 1{,}257 = 237{,}665$~Md€.}
+
+\textbf{Le raccordement avec la CSG et la CRDS officielles.} Les 144,8~Md€ de CSG et de CRDS remplacées ne sont pas un
+chiffre des comptes : c'est la CSG-CRDS recalculée sur les revenus déclarés (CSG d'activité 109,8 ; pensions 26,7 ;
+chômage 0,6 ; CRDS 7,7). Le relecteur obtient 147,1 à partir des comptes de la sécurité sociale (110,7 + 28,3 + 8,1).
+L'écart apparent est de 2,35~Md€, mais il est en réalité de 5,6 à 5,9~Md€ à périmètre égal, parce que nos 144,8
+contiennent 3,2 à 3,5~Md€ de CSG-CRDS sur les loyers que son total exclut. Ce qui manque, ce sont des assiettes de
+CSG qui ne figurent pas dans la déclaration de revenus (épargne salariale, prévoyance payée par l'employeur,
+indemnités journalières, préretraites). La convention retenue est qu'elles continuent de payer après la réforme ce
+qu'elles paient aujourd'hui : la somme correspondante reste dans les prélèvements « maintenus » et ne pèse pas sur le
+barème. Cette attribution n'a pas été contrôlée poste par poste, et le chiffre de CRDS de 8,1 du relecteur ne figure
+dans aucune de nos sources (nous n'avons que la CRDS totale, 9,27).
+
+\textbf{L'écart inexpliqué, principal point faible.} Le droit de 2025 simulé sans aucune niche donne 258,4~Md€ ;
+l'impôt observé est de 226,8. Les niches recensées expliquent 24,1~Md€ de la différence ; il reste 7,5~Md€ que rien
+n'explique. Le chiffrage les traite comme une erreur du modèle qui affecte autant le nouvel impôt que l'ancien : le
+barème doit donc « rendre » ces 7,5~Md€ pour que l'impôt réellement perçu soit le bon. Si au contraire cet écart
+correspond à des avantages réels que la réforme supprime (dont l'impôt des optants au barème), le barème publié prélève
+jusqu'à 7,5~Md€ de trop. Le barème a été recalculé dans les deux cas (un point des taux inférieurs vaut 13,1~Md€) :
+
+\begin{table}[!htbp]\small
+\caption{Sensibilité du barème au traitement de l'écart inexpliqué}\label{tab:dt_unex}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+ & \textbf{Recette} & \multicolumn{5}{c}{\textbf{Taux marginal (\%) à}} \\
+\textbf{Hypothèse} & \textbf{à tenir} & \textbf{0} & \textbf{1 Smic} & \textbf{1,5 Smic} & \textbf{2 Smic} & \textbf{3,5 Smic} \\
+\midrule
+Central : tout l'écart est une erreur du modèle & 237,7 & 1,42 & 15,42 & 22,42 & 28,69 & 36,31 \\
+La moitié de l'écart est un avantage réel & 233,9 & 1,13 & 15,13 & 22,13 & 28,40 & 36,16 \\
+Tout l'écart est un avantage réel & 230,1 & 0,85 & 14,85 & 21,85 & 28,11 & 36,02 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}{\raggedright\scriptsize\color{gris}Source : recalage du barème par la même bissection que le modèle
+(\texttt{audit/verif\_ircsg\_1712.md}, §~4). Le taux maximal reste à 48~\% par construction.\par}
+\end{table}
+
+L'incertitude est donc au plus de 0,6~point sur les taux, dans le sens d'un barème publié trop haut. Seules des données
+individuelles permettraient de trancher.
+
+\subsection{Le barème et son calage}
+
+\begin{formule}{Impôt dû par une personne}
+\[ T(z) = \int_0^{\,z - f - 4\,700\,n} m(u)\,\mathrm{d}u, \qquad
+m(u) = m_i + (m_{i+1}-m_i)\,\frac{u-s_i}{s_{i+1}-s_i} \ \text{ pour } s_i \le u \le s_{i+1} \]
+\end{formule}
+\begin{termes}
+$z$ & Revenu annuel de la personne après cotisations sociales, avant tout impôt & & \\
+$f$ & Forfait pour frais professionnels, pour les revenus d'activité & 500~€ & Choix \statut{C} \\
+$n$ & Nombre d'enfants à charge (franchise partagée entre les parents) & 4\,700~€ par enfant & Choix \statut{C} \\
+$m(u)$ & Taux marginal : il monte en ligne droite d'un point au suivant, sans palier ni saut & & \\
+$s_i$ & Points du barème : 0 ; 1 ; 1,5 ; 2 ; 3,5 Smic ; puis le seuil du taux maximal & 0 ; 19\,176 ; 28\,765 ; 38\,353 ; 67\,118 ; 163\,425~€ & Choix \statut{C} \\
+$m_i$ & Taux marginal en chacun de ces points ; 48~\% au-delà du dernier & 1,42 ; 15,42 ; 22,42 ; 28,69 ; 36,31 ; 48~\% & Calage \\
+\end{termes}
+\application{Salarié au Smic sans enfant : assiette $19\,176 - 500 = 18\,676$~€ ; taux marginal en ce point
+$1{,}42 + 14 \times 18\,676/19\,176 = 15{,}06$~\% ; impôt $18\,676 \times (1{,}42 + 15{,}06)/2~\% = 1\,539$~€, soit 8,0~\% du
+revenu. Le relecteur avait raison : le 8,4~\% de l'annexe B.10 est calculé sans le forfait de 500~€.}
+
+\begin{formule}{Calage : le déplacement $\delta$ des taux qui équilibre le bloc}
+\[ \sum_{j} w_j\, T\bigl(z_j\,;\, m_i + \omega_i\,\delta\bigr) = R^{\star}, \qquad \omega = (1,\,1,\,1,\,1,\,\tfrac12,\,0) \]
+\end{formule}
+\begin{termes}
+$j$, $w_j$ & Foyers types du modèle et nombre de foyers que chacun représente & & DGFiP, IRCOM 2024 \statut{OBS} \\
+$\delta$ & Déplacement commun des taux, cherché par dichotomie & & Calage \\
+$\omega_i$ & Poids du déplacement en chaque point : entier jusqu'à 2 Smic, moitié à 3,5 Smic, nul au sommet & & Choix \statut{C} \\
+\end{termes}
+La forme du barème est donc choisie, et son niveau est le seul résultat. Aucune réaction des comportements n'est
+supposée : le bloc est neutre à revenus inchangés.
+
+\subsection{D'où vient la baisse des taux}
+
+L'élargissement de l'assiette rapporte 95~Md€, entièrement rendus par la baisse des taux
+(tableau~\ref{tab:t2}). La décomposition est séquentielle : chaque ligne dépend de l'ordre dans lequel les mesures
+sont empilées, seul le total n'en dépend pas.
+
+\input{tableaux/tab2}
+
+Deux lignes demandaient un détail.
+
+\emph{Frais professionnels, 23,1~Md€.} Supprimer l'abattement de 10~\% sans rien mettre à la place rapporterait
+24,0~Md€ ; le forfait de 500~€ en rend 3,4 (500~€ pour 35,1~millions d'adultes, soit 17,6~Md€ de déductions) ; la fin
+de la déduction des frais réels au-delà de l'abattement actuel ajoute 2,5. Ces montants sont mesurés à l'étape où ils
+entrent dans la décomposition, donc au barème actuel individualisé et sans CSG déductible ; mesurés seuls sur le droit
+d'aujourd'hui, ils seraient plus faibles (17,9 et 2,6). Au nouveau barème, le forfait coûte 3,65~Md€.
+
+\emph{Pensions, 15,3~Md€.} Fin de l'abattement de 10~\% sur les pensions 6,0 ; fin de l'abattement des personnes âgées
+0,4 ; CSG des retraités alignée sur celle des actifs 8,9. Le modèle surestime la première : il simule 6,05~Md€ d'impôt
+là où le coût officiel est de 5,32 (5,35 selon le relecteur), soit 14~\% de trop ; la CSG simulée des retraités
+(30,9~Md€) dépasse aussi l'observée (environ 28,5).
+
+\textbf{Les niches.} Le total supprimé est chiffré avec les coûts du projet de loi de finances pour 2026. Le relecteur
+donne les réalisés de 2025 tirés du projet pour 2027 (emploi à domicile 6,88 au lieu de 7,03 ; garde d'enfants 1,79 ;
+dons 2,17) : nous n'avons pas pu les vérifier, le site du budget étant inaccessible. S'ils sont exacts, le total passe
+de 20,1 à 19,9~Md€ et les taux du barème montent de 0,015~point. Une variante prudente où 10~\% de la dépense
+d'emploi à domicile cesse d'être déclarée (0,7~Md€ de recette perdue) relève les taux de 0,05~point ; les deux
+ensemble, de 0,07~point. Ces écarts sont de second ordre devant l'écart inexpliqué.
+
+\subsection{Ce qui a été trouvé périmé}
+
+La vérification des cas-types a montré que les chiffres de la note sont à jour (Julie : 1\,608~€, 36~\%, 575~€,
+1\,108 contre 1\,035~€), à une exception corrigée : le seuil d'Antoine est de 47\,000~€ et non 47\,100. L'annexe
+technique contient en revanche des passages d'une version antérieure du barème : taux au Smic de 8,4~\% (8,0 avec le
+forfait), cas de Julie à 1\,111~€ et 30,9~\% (1\,108~€ et 31,1~\%), tableau de progressivité et trajectoire de la
+section B.11, et, dans l'annexe A, un gain d'offre de travail de 230\,000 équivalents temps plein alors que le modèle
+donne 208\,000 (86\,000 à 431\,000). La note ne cite aucun chiffre d'emploi et parle d'un gain d'efficacité « de
+l'ordre de 2~Md€ » (1,0 à 5,2) ; c'est un effet partiel sur l'offre de travail, pas un emploi effectif, et il n'entre
+pas dans le solde. Les figures de taux moyen de la note tracent le barème sans le forfait de 500~€.

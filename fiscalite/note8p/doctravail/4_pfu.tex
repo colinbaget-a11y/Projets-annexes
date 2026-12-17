@@ -1,0 +1,84 @@
+\section{Prélèvement forfaitaire unique}
+
+\textbf{La mesure.} Le prélèvement forfaitaire unique (PFU) sur les dividendes, intérêts et plus-values mobilières est
+passé de 30 à 31,4~\% en 2026, par une hausse de 1,4~point de la CSG sur ces revenus. Le scénario central le ramène à
+30~\%. Un taux de 25~\% n'est chiffré qu'en variante.
+
+\subsection{Retour à 30~\%}
+
+Le coût retenu, 1,2~Md€, est le rendement constaté de la hausse de 2026 : annuler la hausse fait perdre ce qu'elle a
+rapporté. Aucune réaction favorable des contribuables n'est comptée.
+
+\begin{formule}{Coût statique d'une baisse du taux}
+\[ C^{\text{stat}}(\tau) = (\tau_0 - \tau)\times B \]
+\end{formule}
+\begin{termes}
+$\tau_0$ & Taux actuel : 12,8~\% d'impôt sur le revenu et 18,6~\% de prélèvements sociaux & 31,4~\% & LFSS 2026 \\
+$\tau$ & Nouveau taux & 30~\% (central), 25~\% (variante) & Choix \statut{C} \\
+$B$ & Revenus soumis au taux forfaitaire, hors assurance-vie : dividendes 50,1, intérêts 10,4, plus-values 18,8 (revenus 2024), relevés de 3~\% & $79{,}6\times 1{,}03 = 82{,}0$~Md€ & DGFiP, totaux des déclarations 2042 \statut{OBS} \\
+\end{termes}
+\application{À 30~\% : $0{,}014 \times 82{,}0 = 1{,}15$~Md€, cohérent avec le rendement constaté de 1,2 à 1,3~Md€
+(Sénat, rapports sur le PLFSS 2027 ; 1,5~Md€ étaient prévus). À 25~\% : $0{,}064 \times 82{,}0 = 5{,}25$~Md€.}
+
+\textbf{Trois chiffres circulent pour le retour à 30~\%, et ils ne mesurent pas la même chose.} L'annexe technique
+(E.5) donne 0,94~Md€ : $1{,}4$~point sur 67,0~Md€, l'assiette des revenus de 2025. Le calcul ci-dessus donne 1,15~Md€ :
+il part des revenus de 2024, année gonflée par les distributions anticipées avant la contribution différentielle
+sur les hauts revenus, relevés de 3~\%. Le chiffre retenu, 1,2~Md€, n'est pas calculé : c'est le rendement constaté
+de la hausse de 2026, repris d'une source secondaire que nous n'avons pas pu relire à la source \statut{S}. Il
+correspond à une assiette implicite de 85,7~Md€, plus large que celle du taux forfaitaire, ce qui est plausible
+(la hausse de CSG touche aussi des revenus du capital imposés autrement) mais que nous ne démontrons pas. Retenir 1,2
+est le choix le plus coûteux des trois : avec 0,94, le solde gagnerait 0,26~Md€. La même différence d'assiette explique
+que l'annexe E.5 affiche 4,3 et 3,1~Md€ pour le taux de 25~\%, contre 5,25 et 3,77 ici ; les chiffres de la note sont
+ceux de ce document.
+
+
+\subsection{Variante à 25~\% : la réaction des revenus déclarés}
+
+Quand le taux baisse, les contribuables déclarent davantage de revenus du capital (plus de dividendes versés, moins de
+mise en réserve), ce qui reprend une partie du coût.
+
+\begin{formule}{Coût après réaction des contribuables}
+\[ C(\tau) = (\tau_0 - \tau)\,B \;-\; \tau\,B\,e\,\Delta, \qquad \Delta = \frac{1-\tau}{1-\tau_0} - 1 \]
+\end{formule}
+\begin{termes}
+$\Delta$ & Hausse relative de ce que le contribuable garde par euro de revenu & +9,3~\% à 25~\% ; +2,0~\% à 30~\% & Calcul \\
+$e$ & Élasticité des revenus du capital déclarés à ce taux net & 0,77 (de 0,22 à 0,96) & Lefebvre, Lehmann et Sicsic, référence à compléter \statut{S} \\
+$\tau B e \Delta$ & Impôt perçu sur le surcroît de revenus déclarés & 1,47~Md€ à 25~\% & Calcul \\
+\end{termes}
+\application{À 25~\% : $5{,}25 - 0{,}25\times 82{,}0\times 0{,}77\times 0{,}093 = 3{,}77$~Md€ (de 3,4 à 4,8 selon
+l'élasticité). Par rapport au scénario central à 30~\%, le coût supplémentaire est de 4,1~Md€ à comportements
+inchangés et de 3,0~Md€ après réaction, les deux taux étant alors calculés avec la même formule.}
+
+\input{tableaux/tab5}
+
+\textbf{Cohérence avec l'impôt sur le revenu.} Un bénéfice distribué supporte l'impôt sur les sociétés puis le PFU :
+$1 - (1-0{,}25)(1-0{,}30) = 47{,}5$~\% à 30~\%, et 43,75~\% à 25~\%, pour un taux marginal maximal de 48~\% dans le
+nouvel impôt sur le revenu (hors cotisations sociales, qui ne pèsent que sur le salaire). L'écart passe de 0,5 à
+4~points : c'est la raison pour laquelle 25~\% reste une variante.
+
+\subsection{Réserve non comptée : la fin de l'effacement des plus-values à la transmission}
+
+La note propose de ne plus effacer les plus-values latentes au moment d'une donation ou d'une succession. Cette
+recette n'entre pas dans le solde ; elle est portée pour mémoire à +0,85~Md€ en 2040. Le calcul tient en cinq lignes.
+
+\begin{formule}{Recette de la fin de l'effacement, en régime établi}
+\[ R = \Bigl[\tau_{pv}\,\lambda\,E\,b \;+\; \tau_r\,\frac{S_r}{T}\Bigr]\times(1-m)\times v \]
+\end{formule}
+\begin{termes}
+$E\,b$ & Titres transmis chaque année : stock détenu $E$ fois la part transmise $b$ & $1\,200\times 1{,}7~\% = 20{,}4$~Md€ (jeu bas) ; $1\,450\times 2{,}3~\% = 33{,}4$ (central) & Hypothèses \statut{HYP} \\
+$\lambda$ & Part de plus-value latente dans la valeur des titres transmis & 40~\% (bas) ; 55~\% (central) & Hypothèse \statut{HYP} \\
+$\tau_{pv}$ & Taux appliqué à la plus-value & 31,4~\% & Droit 2026 \\
+$\tau_r\,S_r/T$ & Plus-values en report d'imposition (apport de titres à une holding) qui s'éteignent aujourd'hui à la transmission : stock $S_r$ écoulé sur $T$ années, taxé à 30~\% & 1,09~Md€ (bas : 127~Md€ sur 35 ans) ; 1,73 (central) & Hypothèses \statut{HYP} \\
+$m$ & Correction pour l'interaction avec les droits de succession et de donation (la règle retenue impute l'impôt sur la plus-value) : 1,4 fois le taux moyen de ces droits, rapport relevé sur des cas-types en ligne directe & 21~\% (bas, droits moyens de 15~\%) ; 14~\% (central) & Hypothèse \statut{HYP} \\
+$v$ & Part des titres transmis effectivement vendue, donc imposée : $a$ l'année de la transmission, puis $h$ par an & $a = 15~\%$, $h = 2~\%$ (bas) ; 30~\% et 4~\% (central) & Hypothèses \statut{HYP} \\
+\end{termes}
+\application{Jeu bas : impôt latent $0{,}314\times 0{,}40\times 20{,}4 + 1{,}09 = 3{,}65$~Md€ ; après droits de
+mutation, $3{,}65\times 0{,}79 = 2{,}88$ ; seul un tiers des titres transmis depuis 2028 a été vendu en 2040, d'où
+0,93~Md€ cette année-là. La réserve affichée, 0,85, est ce jeu bas décalé de deux ans. Le jeu central donne 3,5~Md€
+en 2040.}
+
+Tous les paramètres sont des hypothèses : aucune source ne donne le montant des plus-values latentes transmises
+chaque année. Un double compte est possible entre les deux termes du crochet, si la plus-value latente des titres de
+holding inclut déjà celle qui est en report ; le code ne l'exclut pas. L'enjeu est borné par le second terme, soit au
+plus 0,23~Md€ sur la réserve de 2040. C'est une raison de plus de laisser cette recette hors du solde.
+

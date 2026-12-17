@@ -1,0 +1,39 @@
+\documentclass[10pt,a4paper]{article}
+% Document de travail : méthodes et chiffrages de la note « Taxer mieux plutôt que davantage » (17/12/2026).
+% Sections dans doctravail/*.tex ; tableaux communs avec la note dans tableaux/.
+\input{preambule_v3}
+\fancyfoot[L]{\small\color{gris}Taxer mieux plutôt que davantage — document de travail}
+\fancyfoot[R]{\small\color{gris}\thepage}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\normalfont\Large\bfseries\color{bleu}}{\thesection.}{0.5em}{}[{\color{brique}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+% Formule encadrée, suivie de la légende de ses termes
+\newtcolorbox{formule}[1]{colback=bleuclair,colframe=bleu,boxrule=0pt,leftrule=3pt,arc=0pt,left=8pt,right=8pt,top=3pt,
+  bottom=3pt,title={\small\bfseries #1},coltitle=bleu,colbacktitle=bleuclair,before skip=6pt,after skip=2pt}
+\newenvironment{termes}{\par\vspace{1pt}\noindent\footnotesize\renewcommand{\arraystretch}{1.12}%
+  \tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+  \textbf{Terme} & \textbf{Ce qu'il désigne} & \textbf{Valeur} & \textbf{Source} \\ \midrule}
+  {\bottomrule\endtabularx\par\vspace{5pt}}
+\newcommand{\application}[1]{\par\noindent{\small\textbf{\color{brique}Application.}\ #1\par}\vspace{3pt}}
+\newcommand{\statut}[1]{\textbf{\color{brique}[#1]}}
+
+\begin{document}
+
+{\footnotesize\color{brique}\bfseries DOCUMENT DE TRAVAIL\quad·\quad 17 DÉCEMBRE 2026\par}
+\vspace{4pt}
+{\fontsize{18}{22}\selectfont\bfseries\color{bleu}Taxer mieux plutôt que davantage\par}
+\vspace{3pt}
+{\large Méthodes et chiffrages : formules, assiettes, vérifications\par}
+\vspace{5pt}
+{\color{bleu}\hrule height 1pt}
+\vspace{6pt}
+
+\input{doctravail/0_lecture}
+\input{doctravail/1_ir}
+\input{doctravail/2_foncier}
+\input{doctravail/3_is}
+\input{doctravail/4_pfu}
+\input{doctravail/5_bouclage}
+\input{doctravail/6_ouvert}
+
+\end{document}

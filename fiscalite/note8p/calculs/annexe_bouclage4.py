@@ -31,7 +31,7 @@ t.append("\\emph{Réserve : plus-values (prudent)} & " + " & ".join(f(A[a]["rese
 t += ["\\bottomrule\\end{tabular}", "\\end{table}"]
 txt = (r"""\subsection{Un seul scénario central, des recettes prudentes}
 Règles [C] : chaque baisse n'entre en vigueur qu'avec la recette qui la finance ; les recettes
-incertaines (niches de l'IS, crédit d'impôt recherche) sont comptées à leur rendement prudent, après réaction des
+incertaines (niches de l'IS ; le crédit d'impôt recherche n'apporte rien à ce solde) sont comptées à leur rendement prudent, après réaction des
 entreprises et extinction des créances existantes ; les recettes de la fin de l'effacement des plus-values ne financent
 rien (réserve) ; les évolutions du droit en vigueur (fin de la contribution exceptionnelle sur l'IS ; extinction de la
 CRDS fin 2033) ne sont ni comptées ni utilisées. Toutes les réformes démarrent en """ + str(DEP) + r""". La fusion de l'IR et de la CSG monte en charge à recette

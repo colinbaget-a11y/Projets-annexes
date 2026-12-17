@@ -1,0 +1,214 @@
+\section{Fiscalité foncière}
+
+\textbf{La mesure.} Une taxe nationale annuelle de 0,5~\% de la valeur vénale du sol, hors constructions, remplace les
+droits de mutation à titre onéreux (DMTO) immobiliers, supprimés en totalité. La taxe foncière communale garde sa
+recette, mais passe à deux taux : le sol est taxé quatre fois plus que le bâti. La taxe nationale est déductible du
+bénéfice des entreprises et des revenus fonciers ; les propriétaires occupants modestes peuvent reporter le paiement
+de la hausse jusqu'à la vente ou la succession.
+
+\subsection{Rendement de la taxe sur le sol}
+
+Un terrain vaut ce que l'acheteur est prêt à payer pour toucher son loyer chaque année. S'il doit acquitter chaque
+année une taxe proportionnelle à la valeur du terrain, il paie le terrain moins cher : la taxe se \emph{capitalise}
+dans le prix. Le rendement se calcule donc sur la valeur après baisse, et non sur la valeur d'aujourd'hui.
+
+\begin{formule}{Valeur du sol et recette après capitalisation}
+\[ R = rS \qquad\Longrightarrow\qquad S' = \frac{R}{r+t} = S\,\frac{r}{r+t} \qquad\Longrightarrow\qquad
+T = t\,S' = S\,\frac{r\,t}{r+t} \]
+\end{formule}
+\begin{termes}
+$S$ & Valeur du sol privé avant la réforme : terrains bâtis et non bâtis des sociétés, des ménages et des associations
+(secteurs S11, S12, S14, S15), hors terres agricoles et biens publics & 6\,656~Md€, dont 6\,091 de terrains bâtis et 565
+de terrains non bâtis & Insee, comptes de patrimoine, fin 2025 (tableau 8.200) \statut{OBS} \\
+$r$ & Rendement exigé d'un terrain : taux auquel l'acheteur actualise le loyer futur & 3~\% (variantes 2,5 et 4~\%) & Hypothèse \statut{HYP} \\
+$R$ & Loyer foncier annuel, que la taxe ne modifie pas & $0{,}03 \times 6\,656 = 200$~Md€ & Déduit \\
+$t$ & Taux de la taxe nationale & 0,5~\% & Choix \statut{C} \\
+$S'$ & Valeur du sol une fois la taxe intégrée dans les prix & 5\,705~Md€, soit $-14{,}3$~\% $= t/(r+t)$ & Calcul \\
+$T$ & Recette annuelle de la taxe & 28,53~Md€ & Calcul \\
+\end{termes}
+\application{$T = 6\,656 \times 0{,}03 \times 0{,}005 / 0{,}035 = 28{,}53$~Md€. Sans capitalisation, on aurait
+$t\,S = 33{,}3$~Md€ : ignorer la baisse des prix surestimerait la recette de 4,8~Md€. Programme :
+\texttt{calculs/foncier3\_calculs.py}, lignes 58 à 61.}
+
+\textbf{Ce que la formule suppose.} La capitalisation est complète et le loyer $R$ ne réagit pas à la taxe (l'offre
+de sol est fixe). Le premier point est mesuré en France : entre 2014 et 2024, les hausses de taxe foncière se sont
+reportées presque entièrement sur les prix (IPP, rapport n\textsuperscript{o}~71, tableau 2.6). Le second est le
+résultat standard pour un facteur en offre inélastique ; il est moins sûr pour les terrains non bâtis constructibles,
+dont l'usage peut changer.
+
+\textbf{Sensibilité (tableau~\ref{tab:dt_sens}).} Deux réformes du même paquet modifient la valeur du sol, toutes deux
+dans un sens favorable à la recette. Si la suppression des droits se reporte sur les prix pour une part $\kappa$, le
+revenu net que l'acheteur tire du bien augmente de $\kappa D$ par an et la recette devient
+$T = t\,(rS + \kappa D)/(r+t)$. Si la déductibilité allège la taxe d'une part $p$ (8,4~\% en moyenne), le taux
+effectivement capitalisé est $(1-p)\,t$ et $T = t\,rS/(r + (1-p)\,t)$. Le chiffrage ne retient ni l'un ni l'autre.
+
+\begin{table}[!htbp]\small
+\caption{Sensibilité de la recette brute de la taxe sur le sol (Md€ de 2025)}\label{tab:dt_sens}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Hypothèse} & \textbf{Recette} & \textbf{Écart} \\
+\midrule
+Central & 28,5 & \\
+La moitié des droits supprimés se retrouve dans les prix ($\kappa = 0{,}5$) & 29,7 & +1,2 \\
+Tous les droits supprimés se retrouvent dans les prix ($\kappa = 1$) & 30,8 & +2,3 \\
+La déductibilité se retrouve dans les prix & 28,9 & +0,3 \\
+Rendement $r$ de 2,5~\% & 27,7 & $-$0,8 \\
+Rendement $r$ de 4~\% & 29,6 & +1,1 \\
+Valeur du sol inférieure de 10~\% & 25,7 & $-$2,9 \\
+Valeur du sol supérieure de 10~\% & 31,4 & +2,9 \\
+Terrains non bâtis exclus de l'assiette (565~Md€) & 26,1 & $-$2,4 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}{\raggedright\scriptsize\color{gris}Source : \texttt{calculs/foncier6\_calendriers.py}, section 2 ;
+dernière ligne : $6\,091 \times 0{,}03 \times 0{,}005/0{,}035$.\par}
+\end{table}
+
+\subsection{Deux vérifications sur l'assiette}
+
+\textbf{Les terrains non bâtis.} Les 565~Md€ sont le poste N2119 des comptes de patrimoine (« autres terrains et plans
+d'eau »), détenu à 80~\% par les ménages (452~Md€) et à 20~\% par les sociétés non financières (113~Md€). Les terres
+agricoles (N2112, 902~Md€) n'y sont pas : elles ne sont pas taxées. Le contenu exact de N2119 (terrains à bâtir,
+jardins, espaces naturels) n'est pas détaillé dans le fichier de l'Insee que nous utilisons ; c'est le maillon le plus
+faible de l'assiette. Sans ces terrains, la recette brute est de 26,1~Md€ au lieu de 28,5, le gain net permanent de 7,7
+au lieu de 10,0, et le solde d'ensemble de +2,4~Md€ en 2032 et +6,5 en 2040 (au lieu de +4,7 et +8,9).
+
+\textbf{La taxe communale.} Les taux communaux qui maintiennent la recette des communes sont calculés sur la valeur
+du sol \emph{après} la baisse due à la taxe nationale, et non sur la valeur d'aujourd'hui.
+
+\begin{formule}{Taux communal à recette constante}
+\[ t_c = \frac{R_c}{S' + B/k}, \qquad S' = S\,\frac{r}{r+t} \]
+\end{formule}
+\begin{termes}
+$R_c$ & Recette communale à maintenir : la taxe foncière actuelle sur les biens bâtis & 45,3~Md€ & Calcul sur les fichiers fonciers ; non rapproché des comptes des collectivités \statut{HYP} \\
+$S'$ & Valeur des terrains après capitalisation de la taxe nationale & 5\,705~Md€ & Formule ci-dessus \\
+$B$ & Valeur des bâtiments & 6\,560~Md€ & Insee \statut{OBS} \\
+$k$ & Rapport entre le taux sur le sol et le taux sur le bâti & 4 & Choix \statut{C} \\
+$t_c$ & Taux communal moyen sur le sol ; le bâti est taxé à $t_c/k$ & 0,617~\% ; 0,154~\% & Calcul \\
+\end{termes}
+\application{$45{,}3/(5\,705 + 6\,560/4) = 0{,}617$~\%. Sur les valeurs d'avant la réforme, le même calcul donnerait
+0,546~\%. Le chiffrage ne contient donc pas de perte cachée pour les communes, mais il suppose que les taux communaux
+sont fixés 13~\% plus haut que ce qu'un calcul sur les valeurs d'aujourd'hui indiquerait ; à taux figés sur les
+anciennes valeurs, les communes perdraient 5,2~Md€. Limite : les terrains nus entrent dans la base du taux communal,
+alors que la taxe actuelle sur le non-bâti qu'ils paient (environ 0,45~Md€, ordre de grandeur) n'est pas dans la
+recette à maintenir.}
+
+
+\subsection{Coût de la suppression des droits de mutation}
+
+\begin{formule}{Droits de mutation au taux permanent}
+\[ D = \underbrace{D^{\text{log}}_{2025}\times\rho}_{\text{logements}} \;+\;
+\underbrace{\bigl(D^{\text{tous}}_{2025} - D^{\text{log}}_{2025}\bigr)\times\rho}_{\text{locaux, terrains}} \]
+\end{formule}
+\begin{termes}
+$D^{\text{log}}_{2025}$ & Droits perçus en 2025 sur les ventes de logements & 13,568~Md€ & SDES, Compte du logement 2025 \statut{S} \\
+$D^{\text{tous}}_{2025}$ & Droits perçus en 2025 sur tous les biens & 16,703~Md€ & OFGL \statut{OBS} \\
+$\rho$ & Rapport entre les droits simulés au taux permanent de 5,807~\% sur les ventes de logements de 2025 (13,118~Md€) et les droits perçus (13,568). Il retire la majoration départementale temporaire (5~\% au lieu de 4,5~\%, autorisée jusqu'au 31 mars 2028), mais absorbe aussi l'erreur du modèle : ce n'est pas un rapport de taux légaux & 0,967 & Fichiers DVF, calcul \statut{HYP} pour les biens autres que les logements \\
+$D$ & Droits de 2025 au taux permanent de 5,807~\% & 16,15~Md€, dont 13,1 sur les logements & Calcul \\
+\end{termes}
+\application{Chaque point de taux représente $16{,}15/5{,}807 = 2{,}8$~Md€. Le coût de la suppression est $D$, soit
+16,15~Md€ : aucune hausse durable du nombre de ventes n'est comptée.}
+
+\textbf{Points fragiles.} (i) Le niveau des ventes de 2025 est pris comme niveau normal : avec 10~\% de ventes en
+plus ou en moins, le coût se déplace de 1,5 à 1,8~Md€ ; au niveau de 2022, il monterait d'environ 3,9~Md€. (ii) Les
+comptes nationaux donnent 17,66~Md€ de droits en 2025 contre 16,70 pour l'OFGL ; l'écart de 0,95~Md€ n'est pas
+expliqué. (iii) La Cour des comptes (finances publiques locales, juillet 2026) donne 16,1~Md€ de DMTO perçus en 2025,
+majoration comprise, selon la lecture du relecteur externe ; nous n'avons pas pu consulter ce rapport.
+
+\subsection{Déductibilité et report de paiement}
+
+\begin{formule}{Coût de la déductibilité de la taxe nationale}
+\[ C^{\text{déd}} = \underbrace{d_{\text{IS}}\times T\times s_{\text{IS}}}_{\text{entreprises}}
+\;+\; \underbrace{d_{\text{bail}}\times H_{\text{bail}}}_{\text{bailleurs}} \]
+\end{formule}
+\begin{termes}
+$s_{\text{IS}}$ & Part de la taxe payée par des sociétés soumises à l'IS (hors HLM) & 21,2~\% & Comptes de patrimoine par secteur \\
+$d_{\text{IS}}$ & Économie d'IS par euro de taxe : taux de 25~\% $\times$ environ 80~\% de sociétés bénéficiaires & 0,20 & Hypothèse, part non sourcée \statut{HYP} \\
+$H_{\text{bail}}$ & Hausse de taxe foncière des bailleurs particuliers & 4,74~Md€ & Modèle de logements \\
+$d_{\text{bail}}$ & Économie d'impôt par euro : taux marginal moyen d'environ 40~\% $\times$ environ 60~\% de bailleurs au réel & 0,25 & Hypothèse, part non sourcée \statut{HYP} \\
+\end{termes}
+\application{$C^{\text{déd}} = 0{,}20 \times 28{,}53 \times 0{,}212 + 0{,}25 \times 4{,}74 = 1{,}21 + 1{,}19 =
+2{,}40$~Md€ par an, avec un an de décalage (l'impôt d'une année est payé l'année suivante). Dix pour cent d'erreur sur
+les deux parts déplacent le coût de 0,24~Md€.}
+
+\begin{formule}{Report de paiement des propriétaires modestes}
+\[ K_a = K_{a-1} + N_a - \frac{K_{a-1}}{h}, \qquad N_a = e\times u\times H_{\text{occ}}\times f_a,
+\qquad \text{coût}_a = N_a - \frac{K_{a-1}}{h} \]
+\end{formule}
+\begin{termes}
+$K_a$ & Stock de taxe reportée à la fin de l'année $a$, en euros de 2025 & 0 en 2027 & Calcul \\
+$H_{\text{occ}}$ & Hausse de taxe foncière des propriétaires occupants & 8,84~Md€ & Modèle de logements \\
+$e$, $u$ & Part des occupants éligibles ; part des éligibles qui demandent le report & 25~\% ; 50~\% & Hypothèses \statut{HYP} \\
+$f_a$ & Part de la réforme en vigueur l'année $a$ & de 0 à 1 selon le calendrier & Choix \\
+$h$ & Durée moyenne avant remboursement (vente ou succession) & 15 ans & Hypothèse \statut{HYP} \\
+\end{termes}
+\application{Les sommes reportées portent un intérêt égal à la croissance nominale (3~\%) : en euros de 2025, le stock
+ne grossit que des nouveaux reports. Le coût est de 0,9~Md€ en 2032, 0,5 en 2040, 0,3 en 2050, et nul en régime
+permanent, quand les remboursements égalent les nouveaux reports.}
+
+\subsection{Solde de la réforme foncière}
+
+\begin{formule}{Solde annuel de la réforme foncière}
+\[ \text{Net}_a = \underbrace{T\,f_a}_{\text{taxe}} \;-\; \underbrace{D\,f_a}_{\text{droits}}
+\;-\; \underbrace{C^{\text{déd}} f_{a-1}}_{\text{déductibilité}} \;-\; \underbrace{\text{coût}_a}_{\text{report}}
+\;+\; \underbrace{V_a}_{\text{calendrier des ventes}} \]
+\end{formule}
+\begin{termes}
+$f_a$ & Part de la réforme atteinte l'année $a$ : $\min(a-2027,\,n)/n$ & $n = 3$, 10 ou 20 ans & Calendriers A, B, C \\
+$V_a$ & Ventes décalées de décembre à janvier à chaque baisse annoncée : 3~\% des ventes par point de baisse & $-0{,}9$~Md€ en 2027 (A) & Hypothèse, d'après Bérard et Trannoy (2018) \statut{HYP} \\
+\end{termes}
+\application{Calendrier rapide. En 2032 : $28{,}53 - 16{,}15 - 2{,}40 - 0{,}90 = +9{,}09$~Md€. En 2040 : $+9{,}47$.
+En régime permanent : $28{,}53 - 16{,}15 - 2{,}40 = +9{,}98$~Md€.}
+
+\input{tableaux/tab3}
+
+\textbf{Une taxe qui ne financerait que la suppression des droits} aurait un taux de 0,27~\% sans déductibilité
+(16,5~Md€) et de 0,30~\% avec (18,0~Md€). Le taux de 0,5~\% dégage donc environ 10~Md€ de marge, que la note
+n'affecte à aucune mesure.
+
+\subsection{Montée en charge progressive : la capitalisation anticipée}
+
+Quand la taxe monte par paliers annoncés, un acheteur informé paie dès aujourd'hui le terrain en fonction de tous les
+impôts futurs. La valeur de chaque année se déduit de celle de l'année suivante.
+
+\begin{formule}{Valeur du sol quand le barème futur est connu}
+\[ S_a\,(1 + r + t_a) = R + S_{a+1}, \qquad S_{\infty} = \frac{R}{r+t} \]
+\end{formule}
+\begin{termes}
+$S_a$ & Valeur du sol au début de l'année $a$ & $S_{2027}$ : valeur à l'annonce & Récurrence à rebours depuis 2120 \\
+$t_a$ & Taux de la taxe l'année $a$ & de 0 à 0,5~\% & Calendrier \\
+\end{termes}
+\application{Le propriétaire touche le loyer $R$, paie la taxe $t_a S_a$ et peut revendre $S_{a+1}$ ; l'acheteur
+exige le rendement $r$. À l'annonce, le sol perd 13,5~\% avec le calendrier rapide, 12,2~\% sur dix ans et 10,7~\% sur
+vingt ans, pour une baisse finale de 14,3~\% dans les trois cas. Même étalée sur vingt ans, la réforme se capitalise
+aux trois quarts dès son vote : l'étalement protège la trésorerie des ménages, peu leur patrimoine.}
+
+\textbf{Conséquence pour la recette.} Le chiffrage applique une règle de trois : recette de l'année $= t_a \times S'$,
+l'assiette étant prise à son niveau final. Avec la récurrence ci-dessus, l'assiette est un peu plus élevée pendant la
+transition ; la règle de trois sous-estime donc la recette, de 0,05~Md€ au plus (A), 0,11 (B) et 0,19 (C). Si le marché
+ne réagissait qu'aux hausses déjà en vigueur, l'écart atteindrait environ 1~Md€ vers 2037 dans le calendrier C. Dans
+les deux cas, la règle de trois est une borne basse.
+
+\subsection{Baisse de valeur d'un logement}
+
+\begin{formule}{Variation de la valeur d'un logement}
+\[ \frac{\Delta V}{V} = -\,\lambda\,\frac{t}{r+t} \;+\; \kappa\,\frac{\delta}{r+t} \]
+\end{formule}
+\begin{termes}
+$\lambda$ & Part du terrain dans la valeur du logement & 0,12 (1\textsuperscript{er} décile), 0,36 (médiane), 0,72 (9\textsuperscript{e} décile) ; 0,46 en moyenne pondérée & Modèle de logements, ventes DVF \\
+$\delta$ & Droits payés chaque année, rapportés à la valeur des logements des ménages & $13{,}1/8\,993 = 0{,}146$~\% & Calcul \\
+$\kappa$ & Part de la suppression des droits qui se retrouve dans les prix & de 0 à 1 & Non tranché par les études \\
+\end{termes}
+\application{La construction garde sa valeur, qui est son coût de remplacement : toute la baisse porte sur le terrain.
+Sans effet des droits sur les prix ($\kappa = 0$), un logement perd 1,7~\%, 5,1~\% ou 10,3~\% selon que le terrain
+pèse 12, 36 ou 72~\% de son prix ; 6,6~\% en moyenne, soit 591~Md€ pour les logements des ménages et 951~Md€ pour tout
+le sol privé. Si les droits se capitalisent entièrement ($\kappa = 1$), il faut ajouter 4,2~points : la perte moyenne
+tombe à 2,4~\%.}
+
+\subsection{Trois calendriers}
+
+Le calendrier rapide (trois paliers, 2028 à 2030) est une convention de chiffrage, qui montre l'architecture visée.
+Les calendriers progressif (un dixième par an, 2028 à 2037) et très progressif (un vingtième par an, 2028 à 2047)
+relèvent le taux et baissent les droits au même rythme. La réforme foncière n'est donc jamais déficitaire ; seule
+change la date à laquelle elle atteint son rendement.
+
+\input{tableaux/tab7}

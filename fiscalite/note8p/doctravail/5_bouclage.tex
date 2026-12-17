@@ -1,0 +1,44 @@
+\section{Solde d'ensemble}
+
+\begin{formule}{Solde public de l'année $a$}
+\[ \text{Solde}_a = \underbrace{0}_{\text{impôt sur le revenu}} \;+\; \text{Net}^{\text{foncier}}_a \;+\;
+\text{Net}^{\text{IS}}_a \;-\; \underbrace{1{,}2}_{\text{PFU, dès 2028}} \]
+\end{formule}
+\begin{termes}
+Impôt sur le revenu & Neutre par construction : le barème est calé pour rapporter autant que les prélèvements qu'il remplace & 0 & Section 1 \\
+$\text{Net}^{\text{foncier}}_a$ & Taxe sur le sol, droits supprimés, déductibilité, report, calendrier des ventes & +9,1 en 2032 ; +9,5 en 2040 & Section 2 \\
+$\text{Net}^{\text{IS}}_a$ & Fin du taux réduit, crédits culture, déduction immédiate de 50~\%, déficits revalorisés & $-3{,}2$ en 2032 ; $+0{,}6$ en 2040 & Section 3 \\
+\end{termes}
+\application{2032 : $0 + 9{,}09 - 3{,}18 - 1{,}20 = +4{,}7$~Md€. À terme (2040) : $0 + 9{,}47 + 0{,}60 - 1{,}20 =
++8{,}9$~Md€, soit près de 0,3~point de PIB. Programme : \texttt{calculs/bouclage4.py} ; sortie :
+\texttt{sorties/bouclage4.json}.}
+
+\textbf{Conventions.} Montants en milliards d'euros de 2025 : les séries en euros courants sont divisées par
+$1{,}03^{\,a-2025}$, la croissance nominale supposée étant de 3~\%. Années d'encaissement : l'impôt sur les sociétés
+d'un exercice est payé l'année suivante. Toutes les réformes démarrent en 2028. La référence est le droit actuel
+supposé inchangé : la CRDS, dont l'extinction est prévue en 2033 avec celle de la CADES, est comptée comme maintenue ;
+la même convention vaut pour le PFU. Après 2040, l'impôt sur les sociétés, l'impôt sur le revenu et le PFU sont
+prolongés à leur niveau de 2040 ; seul le foncier poursuit sa trajectoire jusqu'en 2050.
+
+\textbf{Ce qui n'est pas dans le solde.} Le recentrage du crédit d'impôt recherche (+5,2~Md€) et la réforme du
+mécénat, des zonages et du crédit famille sont comptés dans la partie III du rapport, pas ici. La suppression du tiers
+restant du crédit d'impôt recherche (+2,1~Md€) et la fin de l'effacement des plus-values à la transmission sont des
+variantes ou des réserves, hors solde. Les recettes supplémentaires ne financent aucune mesure nouvelle : elles
+forment une marge de sécurité.
+
+\input{tableaux/tab1}
+
+\subsection{Le solde selon le calendrier foncier}
+
+Étaler la réforme foncière ne la rend pas déficitaire, mais retarde le surplus qui finance la transition de l'impôt
+sur les sociétés et le PFU. Le tableau~\ref{tab:t9} donne, pour chaque calendrier, le déficit annuel le plus élevé, le
+besoin de financement cumulé le plus élevé et l'année où le cumul redevient positif.
+
+\input{tableaux/tab9}
+
+\graphique{g21_solde_calendriers}{Solde de l'ensemble de la réforme selon le calendrier foncier}{fig:dt_g21}
+
+\textbf{Lecture.} Sur dix ans, le solde est négatif de 2027 à 2031, de 2,2~Md€ au plus, et l'État avance au total
+5,7~Md€, remboursés en 2034. Sur vingt ans, le solde est négatif jusqu'en 2033, de 4,1~Md€ au plus ; le besoin cumulé
+atteint 12,8~Md€ en 2033 et il est résorbé en 2038. Ces montants restent modestes, de l'ordre de 0,2 à 0,4~point de
+PIB au total, mais ils ne sont pas nuls : recommander une transition longue suppose d'accepter ce portage.
