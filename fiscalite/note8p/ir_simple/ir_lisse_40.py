@@ -1,0 +1,76 @@
+"""Barème lissé à 40 % en haut : m(y) = m0 + (M - m0) / (1 + (y_demi / y)^k), m0 = 8 %, M = 40 %, k = 2.
+y_demi est calculé pour la recette. Lancer depuis `fiscalite/` : python3 note8p/ir_simple/ir_lisse_40.py
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).parent))
+import ir_simple as m                                         # noqa: E402
+import ir_lisse as L                                          # noqa: E402
+
+G = L.GRILLE
+M0, M, K = 0.08, 0.40, 2.0
+pop = L.population()
+besoin = pop["cible"] + L.ENV_ENFANTS
+
+
+def impot_de(mg):
+    cum = np.r_[0, np.cumsum((mg[1:] + mg[:-1]) / 2 * np.diff(G))]
+    return lambda y: np.interp(np.maximum(y, 0), G, cum) + mg[-1] * np.maximum(y - G[-1], 0)
+
+
+def courbe(yd, m0=M0, haut=M, k=K):
+    return m0 + (haut - m0) / (1 + (yd / np.maximum(G, 1e-9)) ** k)
+
+
+def resout(facteur=1.0, haut=M):
+    lo, hi = 1e2, 3e6
+    for _ in range(60):
+        yd = np.sqrt(lo * hi)
+        lo, hi = (lo, yd) if facteur * L.recette(pop, impot_de(courbe(yd, haut=haut))) < besoin else (yd, hi)
+    return yd
+
+
+yd = resout()
+mg = courbe(yd)
+imp = impot_de(mg)
+print(f"y_demi = {yd:.0f} € ; recette {L.recette(pop, imp):.1f} pour {besoin:.1f}")
+# test : base surestimée de 6 %, quel plafond pour garder la même demi-montée ?
+lo, hi = 0.40, 0.60
+for _ in range(40):
+    h = (lo + hi) / 2
+    lo, hi = (h, hi) if 0.94 * L.recette(pop, impot_de(courbe(yd, haut=h))) < besoin else (lo, h)
+print(f"base surestimée de 6 % : plafond {100 * h:.1f} % à y_demi inchangé")
+
+z = np.linspace(500, 250000, 2000)
+e = 50.0
+old = np.array([m.cas_old(zz / m.Z_W)[0] for zz in z])
+old_m = np.array([(m.cas_old((zz + e) / m.Z_W)[0] - m.cas_old(zz / m.Z_W)[0]) / e for zz in z])
+y = z - m.FORFAIT
+VERT, GRIS = "#1f7a46", "#8a8a8a"
+plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 8, "axes.spines.top": False,
+                     "axes.spines.right": False, "axes.grid": True, "axes.grid.axis": "y", "grid.color": "#e6e6e6",
+                     "grid.linewidth": 0.5, "legend.frameon": False, "legend.fontsize": 7})
+fig, ax = plt.subplots(1, 2, figsize=(7.1, 2.6))
+fig.subplots_adjust(wspace=0.22, left=0.06, right=0.99, top=0.88, bottom=0.17)
+for a, (o, n, t) in zip(ax, ((old_m, np.interp(y, G, mg), "Taux marginal (%)"),
+                             (old / z, imp(y) / z, "Taux moyen (%)"))):
+    a.plot(z / 1000, 100 * o, color=GRIS, lw=1.3, label="aujourd'hui (IR + CSG + CRDS, taux réels)")
+    a.plot(z / 1000, 100 * n, color=VERT, lw=1.8, label="nouvel impôt : 8 % au premier euro, 40 % en haut")
+    a.set_title(t, fontsize=8, loc="left")
+    a.set_xlim(0, 250)
+    a.set_ylim(0, 60)
+    a.set_xlabel("revenu après cotisations, salarié seul sans enfant (k€)", fontsize=7)
+    for s in (1, 2, 3):
+        a.axvline(s * m.SMIC_Z / 1000, color=GRIS, lw=0.5, ls=":")
+ax[0].legend(loc="upper left", bbox_to_anchor=(0.0, 1.02))
+fig.savefig(Path(__file__).parent / "fiche" / "fig_lisse_40.png", dpi=220)
+for s in (1, 1.5, 2, 3, 5, 8, 12):
+    zz = s * m.SMIC_Z
+    o = m.cas_old(zz / m.Z_W)[0]
+    print(f"{s} Smic : {100 * o / zz:.1f} % -> {100 * imp(zz - 500) / zz:.1f} % ({o - imp(zz - 500):+.0f} €)")
