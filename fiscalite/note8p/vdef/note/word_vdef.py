@@ -16,7 +16,7 @@ for j,page in enumerate(open('note.txt').read().strip().split('\n@\n')):
  for i,t in enumerate(page.splitlines()):
   if t=='TABLE':
    tab=d.add_table(rows=0,cols=4)
-   for k,line in enumerate(['Transition foncière|2029|2032|2040','Trois ans|−4,2|+6,1|+8,5','Dix ans|−7,7|+3,1|+8,3','Vingt ans|−8,5|+1,4|+6,0']):
+   for k,line in enumerate(['Transition foncière|2029|2032|2040','Trois ans|−5,8|+4,6|+6,9','Dix ans|−9,2|+1,6|+6,8','Vingt ans|−10,0|−0,1|+4,5']):
     for l,(cell,v) in enumerate(zip(tab.add_row().cells,line.split('|'))):
      sh=OxmlElement('w:shd');sh.set(qn('w:fill'),g if not k else ['E3F0ED','F3F7F6'][k%2]);cell._tc.get_or_add_tcPr().append(sh);p=cell.paragraphs[0];p.alignment=2 if l else 0;p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(4);font(p.add_run(v),9,not k,'FFFFFF' if not k else n)
    font(d.add_paragraph().add_run('Solde annuel des quatre réformes, toutes administrations publiques, en milliards d’euros de 2025. Calculs des auteurs.'),8,False,g);continue

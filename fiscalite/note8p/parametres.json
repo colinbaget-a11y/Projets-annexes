@@ -86,5 +86,10 @@
   "taux_texte_493": 35.8,
   "annee_depart": 2028,
   "source": "PLF 2027 : contribution exceptionnelle sur les bénéfices des grandes entreprises, 5 Md€ aux taux de 15,7 et 31,4 % (Gouvernement) ; texte du 49.3 : 17,9 et 35,8 % (Legifiscal, non vérifié sur le texte définitif) ; rendement porté proportionnellement à 5,7 Md€ de 2027 [H]"
+ },
+ "csb_is": {
+  "rendement_Md": 1.519,
+  "annee_depart": 2028,
+  "source": "Contribution sociale sur les bénéfices (3,3 % de l'IS au-delà de 763 000 €, CGI art. 235 ter ZC) : 1 519 M€ en 2024 (Voies et moyens, tome I, PLF 2026, p. 21) ; comptes nationaux : 1,15 Md€ en 2025 (Insee, tableau 3.217). Valeur haute retenue [C]."
  }
 }

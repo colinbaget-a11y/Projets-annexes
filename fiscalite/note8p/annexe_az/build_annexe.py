@@ -47,7 +47,7 @@ def vm(c, k="p2027"):
 
 ANS = ["2027", "2028", "2029", "2030", "2031", "2032", "2035", "2040"]
 IS_CLES = ("is_net_prudent", "is_revalorisation_deficits", "cir_tiers_restant", "is_outre_mer",
-           "is_niches_sectorielles", "is_boite_brevets", "is_deduction_des_2028", "is_fin_surtaxe")
+           "is_niches_sectorielles", "is_boite_brevets", "is_deduction_des_2028", "is_fin_surtaxe", "is_fin_csb")
 
 
 def tab(entetes, lignes, align=None):
@@ -381,8 +381,10 @@ groupes, créée pour 2025 et reconduite en 2026 puis en 2027, n'est pas recondu
 texte adopté retient 17,9 et 35,8 % (30,30 et 34,78 %), non vérifié sur le texte définitif. On porte le rendement au
 prorata, $5{{,}}0 \\times 35{{,}}8/31{{,}}4 = 5{{,}}7$ Md€ de 2027 [H], soit **{f(-B['2032']['is_fin_surtaxe'],2)} Md€ de 2025** par an dès 2028 (elle
 est payée par acompte en décembre). En droit, elle s'éteint d'elle-même fin 2027 : mesurée contre le droit en vigueur,
-sa fin ne coûte rien ; on la compte parce que les recettes de 2027 la contiennent. La contribution sociale de 3,3 %
-n'est pas touchée. Les sociétés déduisent tout de suite la moitié du prix de leurs équipements et de
+sa fin ne coûte rien ; on la compte parce que les recettes de 2027 la contiennent. La contribution sociale sur les
+bénéfices (3,3 % de l'impôt au-delà de 763 000 €, qui porte le taux des grandes sociétés à 25,8 %) est supprimée elle
+aussi : 1,52 Md€ en 2024 (Voies et moyens, PLF 2026) [D] ; les comptes nationaux donnent 1,15 Md€ en 2025 ; on retient la
+valeur haute [C], soit **{f(-B['2032']['is_fin_csb'],2)} Md€** par an dès 2028. Les sociétés déduisent tout de suite la moitié du prix de leurs équipements et de
 leurs logiciels achetés, dès l'exercice 2028 ; l'autre moitié suit l'amortissement habituel. Les pertes reportées
 sont revalorisées chaque année au taux d'emprunt de l'État. En contrepartie disparaissent le taux réduit de 15 % des
 petites sociétés, le crédit d'impôt recherche, la boîte à brevets, les crédits culture, les niches de l'outre-mer et
@@ -521,6 +523,7 @@ rows = [("Déduction immédiate de la moitié", lambda a: I5["deduction"][a] + B
         ("Autres crédits sectoriels", lambda a: B[a]["is_niches_sectorielles"]),
         ("Boîte à brevets", lambda a: B[a]["is_boite_brevets"]),
         ("Fin de la contribution exceptionnelle", lambda a: B[a]["is_fin_surtaxe"]),
+        ("Fin de la contribution sociale de 3,3 %", lambda a: B[a]["is_fin_csb"]),
         ("**Total**", lambda a: sum(B[a][k] for k in IS_CLES))]
 w(tab([""] + ANS[1:], [[lib] + [f(fn(a), 2, True) for a in ANS[1:]] for lib, fn in rows]))
 w(f"""
@@ -626,8 +629,8 @@ w(tab([""] + ANS, [[lib] + [f(fn(a), 2, True) for a in ANS] for lib, fn in blocs
 cal = B5["calendriers"]
 w(f"""
 Le foncier monte en trois marches de 2028 à 2030 ; en 2027, des acheteurs attendent la fin des droits. La déduction
-immédiate coûte surtout en 2029 : c'est l'année faible du chiffrage ({f(B['2029']['solde'],1,True)} Md€). La fin de la contribution exceptionnelle
-retire {f(-B['2032']['is_fin_surtaxe'],1)} Md€ chaque année à partir de 2028 : sans elle, le solde serait de {f(B['2032']['solde']-B['2032']['is_fin_surtaxe'],1,True)} Md€ en 2032.
+immédiate coûte surtout en 2029 : c'est l'année faible du chiffrage ({f(B['2029']['solde'],1,True)} Md€). Le retour à 25 % pour tous
+(fin de la contribution exceptionnelle et de la contribution sociale) retire {f(-B['2032']['is_fin_surtaxe']-B['2032']['is_fin_csb'],1)} Md€ chaque année à partir de 2028 : sans lui, le solde serait de {f(B['2032']['solde']-B['2032']['is_fin_surtaxe']-B['2032']['is_fin_csb'],1,True)} Md€ en 2032.
 
 **Calendriers fonciers [C].** Solde du calendrier B (dix paliers) : {f(cal['B']['annuel']['2029']['solde'],2,True)} en 2029,
 {f(cal['B']['annuel']['2032']['solde'],2,True)} en 2032, {f(cal['B']['annuel']['2040']['solde'],2,True)} en 2040 ; calendrier C (vingt paliers) :

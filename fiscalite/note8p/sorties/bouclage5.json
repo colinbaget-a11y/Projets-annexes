@@ -16,6 +16,7 @@
    "is_boite_brevets": 0.0,
    "is_deduction_des_2028": 0.0,
    "is_fin_surtaxe": 0.0,
+   "is_fin_csb": 0.0,
    "solde": -1.093
   },
   "2028": {
@@ -34,7 +35,8 @@
    "is_boite_brevets": 0.0,
    "is_deduction_des_2028": 0.0,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": -0.2730970616223585
+   "is_fin_csb": -1.519,
+   "solde": -1.7920970616223584
   },
   "2029": {
    "foncier_taxe_sol": 19.02,
@@ -52,7 +54,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": -5.730430825242719,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": -4.246027886865076
+   "is_fin_csb": -1.519,
+   "solde": -5.765027886865076
   },
   "2030": {
    "foncier_taxe_sol": 28.53,
@@ -70,7 +73,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": -0.67246748885717,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 2.179935449520472
+   "is_fin_csb": -1.519,
+   "solde": 0.6609354495204722
   },
   "2031": {
    "foncier_taxe_sol": 28.53,
@@ -88,7 +92,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 2.386880624946224,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 3.3142835633238663
+   "is_fin_csb": -1.519,
+   "solde": 1.7952835633238662
   },
   "2032": {
    "foncier_taxe_sol": 28.53,
@@ -106,7 +111,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 1.784075064822606,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 6.1310780032002485
+   "is_fin_csb": -1.519,
+   "solde": 4.612078003200248
   },
   "2033": {
    "foncier_taxe_sol": 28.53,
@@ -124,7 +130,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.8214194740327114,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 6.419422412410352
+   "is_fin_csb": -1.519,
+   "solde": 4.900422412410353
   },
   "2034": {
    "foncier_taxe_sol": 28.53,
@@ -142,7 +149,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.37966850504713556,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 7.234671443424777
+   "is_fin_csb": -1.519,
+   "solde": 5.715671443424778
   },
   "2035": {
    "foncier_taxe_sol": 28.53,
@@ -160,7 +168,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.3686101990748889,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 8.02461313745253
+   "is_fin_csb": -1.519,
+   "solde": 6.505613137452531
   },
   "2036": {
    "foncier_taxe_sol": 28.53,
@@ -178,7 +187,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.11101067357539718,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 8.295013611953038
+   "is_fin_csb": -1.519,
+   "solde": 6.776013611953038
   },
   "2037": {
    "foncier_taxe_sol": 28.53,
@@ -196,7 +206,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.0,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 8.340002938377642
+   "is_fin_csb": -1.519,
+   "solde": 6.821002938377643
   },
   "2038": {
    "foncier_taxe_sol": 28.53,
@@ -214,7 +225,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.0,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 8.383002938377642
+   "is_fin_csb": -1.519,
+   "solde": 6.864002938377641
   },
   "2039": {
    "foncier_taxe_sol": 28.53,
@@ -232,7 +244,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.0,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 8.42200293837764
+   "is_fin_csb": -1.519,
+   "solde": 6.90300293837764
   },
   "2040": {
    "foncier_taxe_sol": 28.53,
@@ -250,7 +263,8 @@
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.0,
    "is_fin_surtaxe": -5.3733970616223585,
-   "solde": 8.459002938377642
+   "is_fin_csb": -1.519,
+   "solde": 6.940002938377643
   }
  },
  "calendriers": {
@@ -272,6 +286,7 @@
      "is_boite_brevets": 0.0,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": 0.0,
+     "is_fin_csb": 0.0,
      "solde": -1.093
     },
     "2028": {
@@ -290,7 +305,8 @@
      "is_boite_brevets": 0.0,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -0.2730970616223585
+     "is_fin_csb": -1.519,
+     "solde": -1.7920970616223584
     },
     "2029": {
      "foncier_taxe_sol": 19.02,
@@ -308,7 +324,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": -5.730430825242719,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -4.246027886865076
+     "is_fin_csb": -1.519,
+     "solde": -5.765027886865076
     },
     "2030": {
      "foncier_taxe_sol": 28.53,
@@ -326,7 +343,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": -0.67246748885717,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 2.179935449520472
+     "is_fin_csb": -1.519,
+     "solde": 0.6609354495204722
     },
     "2031": {
      "foncier_taxe_sol": 28.53,
@@ -344,7 +362,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 2.386880624946224,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 3.3142835633238663
+     "is_fin_csb": -1.519,
+     "solde": 1.7952835633238662
     },
     "2032": {
      "foncier_taxe_sol": 28.53,
@@ -362,7 +381,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 1.784075064822606,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 6.1310780032002485
+     "is_fin_csb": -1.519,
+     "solde": 4.612078003200248
     },
     "2033": {
      "foncier_taxe_sol": 28.53,
@@ -380,7 +400,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.8214194740327114,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 6.419422412410352
+     "is_fin_csb": -1.519,
+     "solde": 4.900422412410353
     },
     "2034": {
      "foncier_taxe_sol": 28.53,
@@ -398,7 +419,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.37966850504713556,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 7.234671443424777
+     "is_fin_csb": -1.519,
+     "solde": 5.715671443424778
     },
     "2035": {
      "foncier_taxe_sol": 28.53,
@@ -416,7 +438,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.3686101990748889,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.02461313745253
+     "is_fin_csb": -1.519,
+     "solde": 6.505613137452531
     },
     "2036": {
      "foncier_taxe_sol": 28.53,
@@ -434,7 +457,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.11101067357539718,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.295013611953038
+     "is_fin_csb": -1.519,
+     "solde": 6.776013611953038
     },
     "2037": {
      "foncier_taxe_sol": 28.53,
@@ -452,7 +476,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.340002938377642
+     "is_fin_csb": -1.519,
+     "solde": 6.821002938377643
     },
     "2038": {
      "foncier_taxe_sol": 28.53,
@@ -470,7 +495,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.383002938377642
+     "is_fin_csb": -1.519,
+     "solde": 6.864002938377641
     },
     "2039": {
      "foncier_taxe_sol": 28.53,
@@ -488,7 +514,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.42200293837764
+     "is_fin_csb": -1.519,
+     "solde": 6.90300293837764
     },
     "2040": {
      "foncier_taxe_sol": 28.53,
@@ -506,7 +533,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.459002938377642
+     "is_fin_csb": -1.519,
+     "solde": 6.940002938377643
     },
     "2041": {
      "foncier_taxe_sol": 28.53,
@@ -524,7 +552,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.494002938377639
+     "is_fin_csb": -1.519,
+     "solde": 6.9750029383776395
     },
     "2042": {
      "foncier_taxe_sol": 28.53,
@@ -542,7 +571,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.526002938377642
+     "is_fin_csb": -1.519,
+     "solde": 7.007002938377643
     },
     "2043": {
      "foncier_taxe_sol": 28.53,
@@ -560,7 +590,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.55600293837764
+     "is_fin_csb": -1.519,
+     "solde": 7.037002938377641
     },
     "2044": {
      "foncier_taxe_sol": 28.53,
@@ -578,7 +609,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.584002938377642
+     "is_fin_csb": -1.519,
+     "solde": 7.065002938377643
     },
     "2045": {
      "foncier_taxe_sol": 28.53,
@@ -596,7 +628,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.610002938377638
+     "is_fin_csb": -1.519,
+     "solde": 7.091002938377639
     },
     "2046": {
      "foncier_taxe_sol": 28.53,
@@ -614,7 +647,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.63500293837764
+     "is_fin_csb": -1.519,
+     "solde": 7.116002938377641
     },
     "2047": {
      "foncier_taxe_sol": 28.53,
@@ -632,7 +666,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.65800293837764
+     "is_fin_csb": -1.519,
+     "solde": 7.139002938377641
     },
     "2048": {
      "foncier_taxe_sol": 28.53,
@@ -650,7 +685,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.679002938377641
+     "is_fin_csb": -1.519,
+     "solde": 7.160002938377642
     },
     "2049": {
      "foncier_taxe_sol": 28.53,
@@ -668,7 +704,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.69900293837764
+     "is_fin_csb": -1.519,
+     "solde": 7.180002938377641
     },
     "2050": {
      "foncier_taxe_sol": 28.53,
@@ -686,34 +723,35 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.717002938377641
+     "is_fin_csb": -1.519,
+     "solde": 7.198002938377642
     }
    },
    "cumul": {
     "2027": -1.093,
-    "2028": -1.3660970616223584,
-    "2029": -5.612124948487435,
-    "2030": -3.432189498966963,
-    "2031": -0.1179059356430967,
-    "2032": 6.013172067557152,
-    "2033": 12.432594479967504,
-    "2034": 19.667265923392282,
-    "2035": 27.691879060844812,
-    "2036": 35.98689267279785,
-    "2037": 44.326895611175495,
-    "2038": 52.70989854955314,
-    "2039": 61.131901487930776,
-    "2040": 69.59090442630841,
-    "2041": 78.08490736468605,
-    "2042": 86.61091030306369,
-    "2043": 95.16691324144134,
-    "2044": 103.75091617981897,
-    "2045": 112.3609191181966,
-    "2046": 120.99592205657424,
-    "2047": 129.6539249949519,
-    "2048": 138.33292793332953,
-    "2049": 147.03193087170717,
-    "2050": 155.74893381008482
+    "2028": -2.8850970616223583,
+    "2029": -8.650124948487434,
+    "2030": -7.989189498966962,
+    "2031": -6.193905935643095,
+    "2032": -1.581827932442847,
+    "2033": 3.318594479967506,
+    "2034": 9.034265923392283,
+    "2035": 15.539879060844815,
+    "2036": 22.31589267279785,
+    "2037": 29.136895611175493,
+    "2038": 36.000898549553135,
+    "2039": 42.903901487930774,
+    "2040": 49.84390442630842,
+    "2041": 56.81890736468606,
+    "2042": 63.82591030306371,
+    "2043": 70.86291324144135,
+    "2044": 77.927916179819,
+    "2045": 85.01891911819664,
+    "2046": 92.13492205657428,
+    "2047": 99.27392499495193,
+    "2048": 106.43392793332957,
+    "2049": 113.61393087170721,
+    "2050": 120.81193381008485
    },
    "foncier_net": {
     "2027": -1.093,
@@ -741,16 +779,16 @@
     "2049": 7.032,
     "2050": 7.050000000000001
    },
-   "deficit_annuel_max": -4.246027886865076,
+   "deficit_annuel_max": -5.765027886865076,
    "annee_deficit_max": "2029",
-   "besoin_financement_cumule_max": -5.612124948487435,
+   "besoin_financement_cumule_max": -8.650124948487434,
    "annee_besoin_max": "2029",
    "annees_deficit": [
     "2027",
     "2028",
     "2029"
    ],
-   "cumul_2028_2050": 156.8419338100848
+   "cumul_2028_2050": 121.90493381008483
   },
   "B": {
    "annuel": {
@@ -770,6 +808,7 @@
      "is_boite_brevets": 0.0,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": 0.0,
+     "is_fin_csb": 0.0,
      "solde": -0.328
     },
     "2028": {
@@ -788,7 +827,8 @@
      "is_boite_brevets": 0.0,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -2.280097061622359
+     "is_fin_csb": -1.519,
+     "solde": -3.7990970616223585
     },
     "2029": {
      "foncier_taxe_sol": 5.706,
@@ -806,7 +846,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": -5.730430825242719,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -7.718027886865077
+     "is_fin_csb": -1.519,
+     "solde": -9.237027886865077
     },
     "2030": {
      "foncier_taxe_sol": 8.559,
@@ -824,7 +865,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": -0.67246748885717,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -2.7730645504795284
+     "is_fin_csb": -1.519,
+     "solde": -4.2920645504795285
     },
     "2031": {
      "foncier_taxe_sol": 11.412,
@@ -842,7 +884,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 2.386880624946224,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -0.2677164366761346
+     "is_fin_csb": -1.519,
+     "solde": -1.7867164366761346
     },
     "2032": {
      "foncier_taxe_sol": 14.265,
@@ -860,7 +903,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 1.784075064822606,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 3.1310780032002468
+     "is_fin_csb": -1.519,
+     "solde": 1.6120780032002466
     },
     "2033": {
      "foncier_taxe_sol": 17.118,
@@ -878,7 +922,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.8214194740327114,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 4.012422412410352
+     "is_fin_csb": -1.519,
+     "solde": 2.493422412410353
     },
     "2034": {
      "foncier_taxe_sol": 19.971,
@@ -896,7 +941,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.37966850504713556,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 5.429671443424778
+     "is_fin_csb": -1.519,
+     "solde": 3.910671443424778
     },
     "2035": {
      "foncier_taxe_sol": 22.824,
@@ -914,7 +960,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.3686101990748889,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 6.830613137452532
+     "is_fin_csb": -1.519,
+     "solde": 5.3116131374525315
     },
     "2036": {
      "foncier_taxe_sol": 25.677,
@@ -932,7 +979,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.11101067357539718,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 7.719013611953038
+     "is_fin_csb": -1.519,
+     "solde": 6.200013611953038
     },
     "2037": {
      "foncier_taxe_sol": 28.53,
@@ -950,7 +998,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.39100293837764
+     "is_fin_csb": -1.519,
+     "solde": 6.8720029383776415
     },
     "2038": {
      "foncier_taxe_sol": 28.53,
@@ -968,7 +1017,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.207002938377643
+     "is_fin_csb": -1.519,
+     "solde": 6.688002938377642
     },
     "2039": {
      "foncier_taxe_sol": 28.53,
@@ -986,7 +1036,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.258002938377642
+     "is_fin_csb": -1.519,
+     "solde": 6.739002938377642
     },
     "2040": {
      "foncier_taxe_sol": 28.53,
@@ -1004,7 +1055,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.30600293837764
+     "is_fin_csb": -1.519,
+     "solde": 6.787002938377641
     },
     "2041": {
      "foncier_taxe_sol": 28.53,
@@ -1022,7 +1074,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.35000293837764
+     "is_fin_csb": -1.519,
+     "solde": 6.831002938377641
     },
     "2042": {
      "foncier_taxe_sol": 28.53,
@@ -1040,7 +1093,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.392002938377642
+     "is_fin_csb": -1.519,
+     "solde": 6.873002938377643
     },
     "2043": {
      "foncier_taxe_sol": 28.53,
@@ -1058,7 +1112,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.43100293837764
+     "is_fin_csb": -1.519,
+     "solde": 6.912002938377641
     },
     "2044": {
      "foncier_taxe_sol": 28.53,
@@ -1076,7 +1131,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.468002938377643
+     "is_fin_csb": -1.519,
+     "solde": 6.949002938377643
     },
     "2045": {
      "foncier_taxe_sol": 28.53,
@@ -1094,7 +1150,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.502002938377641
+     "is_fin_csb": -1.519,
+     "solde": 6.983002938377642
     },
     "2046": {
      "foncier_taxe_sol": 28.53,
@@ -1112,7 +1169,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.53300293837764
+     "is_fin_csb": -1.519,
+     "solde": 7.014002938377641
     },
     "2047": {
      "foncier_taxe_sol": 28.53,
@@ -1130,7 +1188,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.563002938377641
+     "is_fin_csb": -1.519,
+     "solde": 7.044002938377642
     },
     "2048": {
      "foncier_taxe_sol": 28.53,
@@ -1148,7 +1207,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.590002938377642
+     "is_fin_csb": -1.519,
+     "solde": 7.071002938377643
     },
     "2049": {
      "foncier_taxe_sol": 28.53,
@@ -1166,7 +1226,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.616002938377639
+     "is_fin_csb": -1.519,
+     "solde": 7.097002938377639
     },
     "2050": {
      "foncier_taxe_sol": 28.53,
@@ -1184,34 +1245,35 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.64000293837764
+     "is_fin_csb": -1.519,
+     "solde": 7.12100293837764
     }
    },
    "cumul": {
     "2027": -0.328,
-    "2028": -2.6080970616223587,
-    "2029": -10.326124948487436,
-    "2030": -13.099189498966965,
-    "2031": -13.3669059356431,
-    "2032": -10.235827932442852,
-    "2033": -6.2234055200325,
-    "2034": -0.7937340766077225,
-    "2035": 6.036879060844809,
-    "2036": 13.755892672797847,
-    "2037": 22.146895611175488,
-    "2038": 30.35389854955313,
-    "2039": 38.61190148793077,
-    "2040": 46.91790442630841,
-    "2041": 55.26790736468605,
-    "2042": 63.6599103030637,
-    "2043": 72.09091324144134,
-    "2044": 80.55891617981898,
-    "2045": 89.06091911819662,
-    "2046": 97.59392205657426,
-    "2047": 106.1569249949519,
-    "2048": 114.74692793332953,
-    "2049": 123.36293087170716,
-    "2050": 132.0029338100848
+    "2028": -4.127097061622359,
+    "2029": -13.364124948487436,
+    "2030": -17.656189498966967,
+    "2031": -19.4429059356431,
+    "2032": -17.830827932442855,
+    "2033": -15.337405520032501,
+    "2034": -11.426734076607723,
+    "2035": -6.115120939155191,
+    "2036": 0.08489267279784674,
+    "2037": 6.956895611175488,
+    "2038": 13.64489854955313,
+    "2039": 20.38390148793077,
+    "2040": 27.17090442630841,
+    "2041": 34.001907364686055,
+    "2042": 40.8749103030637,
+    "2043": 47.78691324144134,
+    "2044": 54.735916179818986,
+    "2045": 61.71891911819663,
+    "2046": 68.73292205657427,
+    "2047": 75.77692499495191,
+    "2048": 82.84792793332956,
+    "2049": 89.9449308717072,
+    "2050": 97.06593381008484
    },
    "foncier_net": {
     "2027": -0.328,
@@ -1239,9 +1301,9 @@
     "2049": 6.948999999999998,
     "2050": 6.972999999999999
    },
-   "deficit_annuel_max": -7.718027886865077,
+   "deficit_annuel_max": -9.237027886865077,
    "annee_deficit_max": "2029",
-   "besoin_financement_cumule_max": -13.3669059356431,
+   "besoin_financement_cumule_max": -19.4429059356431,
    "annee_besoin_max": "2031",
    "annees_deficit": [
     "2027",
@@ -1250,7 +1312,7 @@
     "2030",
     "2031"
    ],
-   "cumul_2028_2050": 132.33093381008482
+   "cumul_2028_2050": 97.39393381008483
   },
   "C": {
    "annuel": {
@@ -1270,6 +1332,7 @@
      "is_boite_brevets": 0.0,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": 0.0,
+     "is_fin_csb": 0.0,
      "solde": -0.164
     },
     "2028": {
@@ -1288,7 +1351,8 @@
      "is_boite_brevets": 0.0,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -2.7100970616223585
+     "is_fin_csb": -1.519,
+     "solde": -4.229097061622358
     },
     "2029": {
      "foncier_taxe_sol": 2.853,
@@ -1306,7 +1370,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": -5.730430825242719,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -8.462027886865076
+     "is_fin_csb": -1.519,
+     "solde": -9.981027886865077
     },
     "2030": {
      "foncier_taxe_sol": 4.279,
@@ -1324,7 +1389,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": -0.67246748885717,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -3.8350645504795287
+     "is_fin_csb": -1.519,
+     "solde": -5.354064550479528
     },
     "2031": {
      "foncier_taxe_sol": 5.706,
@@ -1342,7 +1408,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 2.386880624946224,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": -1.6497164366761343
+     "is_fin_csb": -1.519,
+     "solde": -3.1687164366761342
     },
     "2032": {
      "foncier_taxe_sol": 7.133,
@@ -1360,7 +1427,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 1.784075064822606,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 1.4260780032002476
+     "is_fin_csb": -1.519,
+     "solde": -0.09292199679975244
     },
     "2033": {
      "foncier_taxe_sol": 8.559,
@@ -1378,7 +1446,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.8214194740327114,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 1.9804224124103524
+     "is_fin_csb": -1.519,
+     "solde": 0.46142241241035253
     },
     "2034": {
      "foncier_taxe_sol": 9.986,
@@ -1396,7 +1465,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.37966850504713556,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 3.0686714434247775
+     "is_fin_csb": -1.519,
+     "solde": 1.5496714434247774
     },
     "2035": {
      "foncier_taxe_sol": 11.412,
@@ -1414,7 +1484,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.3686101990748889,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 4.13761313745253
+     "is_fin_csb": -1.519,
+     "solde": 2.61861313745253
     },
     "2036": {
      "foncier_taxe_sol": 12.839,
@@ -1432,7 +1503,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.11101067357539718,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 4.693013611953038
+     "is_fin_csb": -1.519,
+     "solde": 3.174013611953038
     },
     "2037": {
      "foncier_taxe_sol": 14.265,
@@ -1450,7 +1522,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 5.029002938377642
+     "is_fin_csb": -1.519,
+     "solde": 3.5100029383776414
     },
     "2038": {
      "foncier_taxe_sol": 15.692,
@@ -1468,7 +1541,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 5.36800293837764
+     "is_fin_csb": -1.519,
+     "solde": 3.8490029383776405
     },
     "2039": {
      "foncier_taxe_sol": 17.118,
@@ -1486,7 +1560,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 5.706002938377641
+     "is_fin_csb": -1.519,
+     "solde": 4.187002938377641
     },
     "2040": {
      "foncier_taxe_sol": 18.545,
@@ -1504,7 +1579,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 6.048002938377642
+     "is_fin_csb": -1.519,
+     "solde": 4.529002938377642
     },
     "2041": {
      "foncier_taxe_sol": 19.971,
@@ -1522,7 +1598,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 6.391002938377642
+     "is_fin_csb": -1.519,
+     "solde": 4.8720029383776415
     },
     "2042": {
      "foncier_taxe_sol": 21.398,
@@ -1540,7 +1617,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 6.735002938377643
+     "is_fin_csb": -1.519,
+     "solde": 5.216002938377643
     },
     "2043": {
      "foncier_taxe_sol": 22.824,
@@ -1558,7 +1636,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 7.081002938377639
+     "is_fin_csb": -1.519,
+     "solde": 5.562002938377639
     },
     "2044": {
      "foncier_taxe_sol": 24.25,
@@ -1576,7 +1655,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 7.428002938377641
+     "is_fin_csb": -1.519,
+     "solde": 5.909002938377641
     },
     "2045": {
      "foncier_taxe_sol": 25.677,
@@ -1594,7 +1674,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 7.777002938377641
+     "is_fin_csb": -1.519,
+     "solde": 6.258002938377641
     },
     "2046": {
      "foncier_taxe_sol": 27.104,
@@ -1612,7 +1693,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.12600293837764
+     "is_fin_csb": -1.519,
+     "solde": 6.607002938377641
     },
     "2047": {
      "foncier_taxe_sol": 28.53,
@@ -1630,7 +1712,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.47700293837764
+     "is_fin_csb": -1.519,
+     "solde": 6.95800293837764
     },
     "2048": {
      "foncier_taxe_sol": 28.53,
@@ -1648,7 +1731,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.398002938377642
+     "is_fin_csb": -1.519,
+     "solde": 6.879002938377643
     },
     "2049": {
      "foncier_taxe_sol": 28.53,
@@ -1666,7 +1750,8 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.43700293837764
+     "is_fin_csb": -1.519,
+     "solde": 6.918002938377641
     },
     "2050": {
      "foncier_taxe_sol": 28.53,
@@ -1684,34 +1769,35 @@
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
      "is_fin_surtaxe": -5.3733970616223585,
-     "solde": 8.473002938377642
+     "is_fin_csb": -1.519,
+     "solde": 6.954002938377642
     }
    },
    "cumul": {
     "2027": -0.164,
-    "2028": -2.8740970616223587,
-    "2029": -11.336124948487434,
-    "2030": -15.171189498966964,
-    "2031": -16.820905935643097,
-    "2032": -15.39482793244285,
-    "2033": -13.414405520032497,
-    "2034": -10.34573407660772,
-    "2035": -6.208120939155189,
-    "2036": -1.5151073272021511,
-    "2037": 3.5138956111754904,
-    "2038": 8.881898549553132,
-    "2039": 14.587901487930772,
-    "2040": 20.635904426308414,
-    "2041": 27.026907364686057,
-    "2042": 33.7619103030637,
-    "2043": 40.84291324144134,
-    "2044": 48.270916179818975,
-    "2045": 56.04791911819662,
-    "2046": 64.17392205657426,
-    "2047": 72.6509249949519,
-    "2048": 81.04892793332954,
-    "2049": 89.48593087170718,
-    "2050": 97.95893381008483
+    "2028": -4.393097061622358,
+    "2029": -14.374124948487434,
+    "2030": -19.728189498966962,
+    "2031": -22.896905935643098,
+    "2032": -22.98982793244285,
+    "2033": -22.528405520032496,
+    "2034": -20.97873407660772,
+    "2035": -18.360120939155188,
+    "2036": -15.18610732720215,
+    "2037": -11.676104388824509,
+    "2038": -7.827101450446868,
+    "2039": -3.640098512069227,
+    "2040": 0.8889044263084145,
+    "2041": 5.760907364686056,
+    "2042": 10.976910303063699,
+    "2043": 16.53891324144134,
+    "2044": 22.44791617981898,
+    "2045": 28.70591911819662,
+    "2046": 35.31292205657426,
+    "2047": 42.2709249949519,
+    "2048": 49.14992793332954,
+    "2049": 56.06793087170718,
+    "2050": 63.021933810084825
    },
    "foncier_net": {
     "2027": -0.164,
@@ -1739,18 +1825,19 @@
     "2049": 6.77,
     "2050": 6.806000000000001
    },
-   "deficit_annuel_max": -8.462027886865076,
+   "deficit_annuel_max": -9.981027886865077,
    "annee_deficit_max": "2029",
-   "besoin_financement_cumule_max": -16.820905935643097,
-   "annee_besoin_max": "2031",
+   "besoin_financement_cumule_max": -22.98982793244285,
+   "annee_besoin_max": "2032",
    "annees_deficit": [
     "2027",
     "2028",
     "2029",
     "2030",
-    "2031"
+    "2031",
+    "2032"
    ],
-   "cumul_2028_2050": 98.12293381008482
+   "cumul_2028_2050": 63.185933810084826
   }
  },
  "notes": "Bouclage v5 (orientations du 18/12/2026, soir : PFU à assiette large rendu par une baisse du taux ; niches d'IS\nrestantes). Diffère de bouclage4.py par trois lignes : « pfu_assiette_large » (pfu5.json) remplace « pfu_30 »,\n« assurance_vie » et « livrets_epargne_logement » ; « is_niches_sectorielles » (is7.json, nouvelles suppressions,\n« is_boite_brevets » et « is_deduction_des_2028 » (is8.json, décision du 18/12 au soir),\nmoitié en 2029, en entier dès 2030, comme les crédits culture) ; la réserve des plus-values à la succession suit le\nnouveau taux du PFU (proportionnellement). Le reste est identique à bouclage4.py :\n\nBouclage v4 : solde public de l'ensemble des mesures, années de caisse, Md€ de 2025.\n\nEntrées : foncier3.json (scénario central `parametres.json:scenario_foncier`, taxe nationale de 0,5 % sur le sol et\nsuppression des droits de mutation ; `calendriers` A, B, C), is5.json (taux réduit, crédits culture, déduction\nimmédiate, revalorisation des déficits ; doublons de la partie III retirés), ircsg4.json (`annuel_final` : fusion à\nrecette constante), pfu_options.json (PFU ramené à 30 %), pfu3.json (fin de l'effacement des plus-values : réserve non\ncomptée), parametres.json:niches_1812 (niches supprimées en plus le 18/12/2026 : cotisations des heures\nsupplémentaires, tiers restant du CIR, niches outre-mer de l'IS, assurance-vie, livrets réglementés). Après 2040, l'impôt sur les sociétés, l'impôt sur le revenu et le PFU sont en régime permanent : on prolonge\nleurs valeurs de 2040 (montants constants en euros de 2025) ; le foncier suit sa propre trajectoire jusqu'en 2050.\nSorties : sorties/bouclage5.json (« annuel » : scénario central 2027-2040 ; « calendriers » : A, B, C, 2027-2050, avec\nsolde cumulé, déficit annuel maximal et besoin de financement cumulé maximal) et bouclage4.txt.\n"

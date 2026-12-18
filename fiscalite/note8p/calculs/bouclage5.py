@@ -86,7 +86,9 @@ def ligne_annee(y, f):
              "is_deduction_des_2028": K25 * IS8["surcout_50"][yc],
              # retour à 25 % pour tous : la contribution exceptionnelle des grands groupes (2025-2027) n'est pas reconduite.
              # Rendement 2027 (5 Md€ au PLF, porté aux taux du texte adopté) exprimé en euros de l'année de référence.
-             "is_fin_surtaxe": (-SURTAXE if int(y) >= _ST["annee_depart"] else 0.0)}
+             "is_fin_surtaxe": (-SURTAXE if int(y) >= _ST["annee_depart"] else 0.0),
+             # 25 % pour tous : fin de la contribution sociale sur les bénéfices (3,3 % de l'IS des grandes sociétés)
+             "is_fin_csb": (-_P["csb_is"]["rendement_Md"] if int(y) >= _P["csb_is"]["annee_depart"] else 0.0)}
     ligne["solde"] = sum(v for k, v in ligne.items() if k not in ("reserve_plus_values",))
     return ligne
 

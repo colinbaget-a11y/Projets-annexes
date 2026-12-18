@@ -1,6 +1,6 @@
 # Mise à jour du 18/12/2026 : l'impôt sur les sociétés revient à 25 % pour tous
 
-À prendre en compte dans toute rédaction de la partie III. Cette note remplace ce que disaient les versions précédentes (« le taux reste à 25 % », solde de 11,5 Md€ en 2032).
+À prendre en compte dans toute rédaction de la partie III. Cette note remplace ce que disaient les versions précédentes (« le taux reste à 25 % », solde de 11,5 Md€ en 2032). Version 2 : la contribution sociale de 3,3 % est supprimée elle aussi.
 
 ## Le fait
 
@@ -23,11 +23,11 @@ Non vérifié : les taux de 2027 du texte définitif. Le texte adopté par 49.3 
 Un seul taux de 25 % pour toutes les sociétés :
 - le taux réduit de 15 % est supprimé (déjà dans le chiffrage : +2,8 Md€) ;
 - la contribution exceptionnelle n'est pas reconduite en 2028 (nouveau : −5,4 Md€ par an) ;
-- la contribution sociale de 3,3 % n'est pas touchée (non décidé, non chiffré).
+- la contribution sociale sur les bénéfices (3,3 % de l'impôt au-delà de 763 000 €, grandes sociétés) est supprimée elle aussi (nouveau : −1,5 Md€ par an).
 
 ## Le chiffrage
 
-Coût retenu : 5,0 Md€ × 35,8 / 31,4 = 5,7 Md€ de 2027 (hypothèse : rendement proportionnel au taux), soit 5,4 Md€ de 2025, chaque année à partir de 2028. En droit, la contribution s'éteint seule fin 2027 ; on la compte quand même, parce que les recettes de 2027 la contiennent et qu'elle a été reconduite trois fois.
+Coût retenu : 5,0 Md€ × 35,8 / 31,4 = 5,7 Md€ de 2027 (hypothèse : rendement proportionnel au taux), soit 5,4 Md€ de 2025, chaque année à partir de 2028. Contribution sociale : 1,52 Md€ en 2024 (Voies et moyens, PLF 2026) ; 1,15 Md€ en 2025 dans les comptes nationaux ; valeur haute retenue. Total du retour à 25 % : −6,9 Md€ par an. En droit, la contribution s'éteint seule fin 2027 ; on la compte quand même, parce que les recettes de 2027 la contiennent et qu'elle a été reconduite trois fois.
 
 Nouveau bouclage (Md€ de 2025, + = recette) :
 
@@ -35,16 +35,17 @@ Nouveau bouclage (Md€ de 2025, + = recette) :
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Revenus (heures supplémentaires) | 0,0 | +1,9 | +1,9 | +1,9 | +1,9 | +1,9 | +1,9 | +1,9 |
 | Foncier | −1,1 | +2,9 | +5,0 | +7,1 | +6,3 | +6,4 | +6,6 | +6,8 |
-| Impôt sur les sociétés | 0,0 | −5,0 | −11,1 | −6,9 | −5,0 | −2,3 | −0,6 | −0,4 |
+| Impôt sur les sociétés | 0,0 | −6,6 | −12,7 | −8,4 | −6,5 | −3,8 | −2,1 | −1,9 |
 | dont fin de la contribution exceptionnelle | 0,0 | −5,4 | −5,4 | −5,4 | −5,4 | −5,4 | −5,4 | −5,4 |
+| dont fin de la contribution sociale de 3,3 % | 0,0 | −1,5 | −1,5 | −1,5 | −1,5 | −1,5 | −1,5 | −1,5 |
 | Épargne | 0,0 | 0,0 | +0,1 | +0,1 | +0,1 | +0,1 | +0,1 | +0,1 |
-| **Solde** | **−1,1** | **−0,3** | **−4,2** | **+2,2** | **+3,3** | **+6,1** | **+8,0** | **+8,5** |
+| **Solde** | **−1,1** | **−1,8** | **−5,8** | **+0,7** | **+1,8** | **+4,6** | **+6,5** | **+6,9** |
 
 Ce qui change dans le discours :
-- la marge de long terme est de 6,1 Md€ en 2032 et 8,5 Md€ à terme (et non 11,5 et 13,8) ;
-- les trois premières années sont déficitaires ; 2029 est à −4,2 Md€ (et non +1,1) ;
-- si la transition foncière s'étale sur dix ou vingt ans : −7,7 ou −8,5 Md€ en 2029, déficit jusqu'en 2031, solde de 3,1 ou 1,4 Md€ en 2032 ;
-- le bloc « sociétés » ne rapporte plus : il coûte 2,3 Md€ en 2032 et 0,4 Md€ à terme. Les niches supprimées financent presque exactement le retour à 25 %, la déduction immédiate et la revalorisation des pertes.
+- la marge de long terme est de 4,6 Md€ en 2032 et 6,9 Md€ à terme (et non 11,5 et 13,8) ;
+- les trois premières années sont déficitaires ; 2029 est à −5,8 Md€ (et non +1,1) ;
+- si la transition foncière s'étale sur dix ou vingt ans : −9,2 ou −10,0 Md€ en 2029, déficit jusqu'en 2031, solde de 1,6 ou −0,1 Md€ en 2032 ;
+- le bloc « sociétés » ne rapporte plus : il coûte 3,8 Md€ en 2032 et 1,9 Md€ à terme. Les niches supprimées ne financent pas tout à fait le retour à 25 %, la déduction immédiate et la revalorisation des pertes.
 
 ## L'argument
 
