@@ -290,4 +290,14 @@ ok("avec CEHR 3 %", 55.1, (45 + 3) * 0.82 / 0.887 + 9.7 * 0.9825 / 0.887, 0.06)
 ok("avec CEHR 4 %", 56.0, (45 + 4) * 0.82 / 0.887 + 9.7 * 0.9825 / 0.887, 0.06)
 ok("somme naïve 45 + 9,7 + 4", 58.7, 45 + 9.7 + 4)
 
+# note vdef : graphiques 1 et 2 (lissage seul contre réforme), vdef/note/fig_note_taux.json
+FN = json.loads((Path(__file__).resolve().parents[1] / "vdef/note/fig_note_taux.json").read_text())
+P40, P100 = FN["points"]["40000"], FN["points"]["100000"]
+ok("lissage seul : recette brute = barème actuel sur l'assiette élargie", IR["recette_bareme_actuel"], FN["cible_lissage"], 0.01)
+ok("note : lissage seul, taux marginal à 40 000 €", 31, P40["marginal"][1], 0.5)
+ok("note : lissage seul, taux marginal à 100 000 €", 45, P100["marginal"][1], 0.5)
+ok("note : réforme, taux marginal à 40 000 €", 23, P40["marginal"][2], 0.5)
+ok("note : réforme, taux marginal à 100 000 €", 40, P100["marginal"][2], 0.5)
+ok("note : taux moyen à 40 000 €, aujourd'hui", 18.5, P40["moyen"][0], 0.05)
+ok("note : taux moyen à 40 000 €, réforme", 13.5, P40["moyen"][2], 0.05)
 print(f"\n{n} vérifications passées.")

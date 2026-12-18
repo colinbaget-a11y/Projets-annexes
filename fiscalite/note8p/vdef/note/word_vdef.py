@@ -11,6 +11,8 @@ def txt(t):return re.sub(r' (?=[%?!]|[0-9]{3}\b)',' ',t)
 font(s.header.paragraphs[0].add_run('FONDATION ROBERT DE SORBON      /      FISCALITÉ                                      VERSION DÉFINITIVE'),8,True,g)
 p=s.footer.paragraphs[0];font(p.add_run('DÉCEMBRE 2026      /      LES PROPOSITIONS                                                                     SORBON     •     '),8,True,g)
 x=OxmlElement('w:fldSimple');x.set(qn('w:instr'),'PAGE');p._p.append(x)
+FIG={'marginal':('Graphique 1. Taux prélevé sur un euro de plus','Salarié seul sans enfant ; impôt sur le revenu, CSG, CRDS et contribution sur les hauts revenus, en % d’un euro de revenu supplémentaire après cotisations sociales. Lissage seul : même forme que le barème retenu (8 % au premier euro, 50 % en haut), niches et quotients conservés, recette inchangée (la valeur des niches est supposée ne pas dépendre du barème). Réforme retenue : la plupart des niches supprimées, même recette. Droit 2025. Calculs des auteurs.'),
+ 'moyen':('Graphique 2. Part du revenu payée en impôt','Même champ et mêmes barèmes que le graphique 1 : impôt sur le revenu, CSG, CRDS et contribution sur les hauts revenus, divisés par le revenu après cotisations sociales. Calculs des auteurs.')}
 for j,page in enumerate(open('note.txt').read().strip().split('\n@\n')):
  for i,t in enumerate(page.splitlines()):
   if t=='TABLE':
@@ -19,6 +21,11 @@ for j,page in enumerate(open('note.txt').read().strip().split('\n@\n')):
     for l,(cell,v) in enumerate(zip(tab.add_row().cells,line.split('|'))):
      sh=OxmlElement('w:shd');sh.set(qn('w:fill'),g if not k else ['E3F0ED','F3F7F6'][k%2]);cell._tc.get_or_add_tcPr().append(sh);p=cell.paragraphs[0];p.alignment=2 if l else 0;p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(4);font(p.add_run(v),9,not k,'FFFFFF' if not k else n)
    font(d.add_paragraph().add_run('Solde annuel des quatre réformes, toutes administrations publiques, en milliards d’euros de 2025. Calculs des auteurs.'),8,False,g);continue
+  if t.startswith('FIGURE '):
+   k=t.split()[1];ti,no=FIG[k]
+   q=d.add_paragraph();q.paragraph_format.space_after=Pt(2);q.paragraph_format.keep_with_next=True;font(q.add_run(ti),10,True,n)
+   q=d.add_paragraph();q.paragraph_format.space_after=Pt(0);q.paragraph_format.keep_with_next=True;q.add_run().add_picture(f'fig_taux_{k}.png',width=Mm(166))
+   q=d.add_paragraph();q.paragraph_format.space_after=Pt(10);font(q.add_run(no),8,False,g);continue
   p=d.add_paragraph();a=p.paragraph_format;a.space_after=Pt(8);a.line_spacing=Pt(15.4)
   if i==0 or t.startswith('#'):
    p.style='Heading 1' if not i else 'Heading 2';a.page_break_before=bool(j and not i);a.space_before=Pt(0 if not i else 5);a.line_spacing=Pt(29 if not i else 19);font(p.add_run(t.lstrip('#')),20 if not i else 14,True,n if not i else g)

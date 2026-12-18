@@ -157,6 +157,13 @@ tranche à 45 % (à partir d'environ 212 000 €), 55,1 % avec la contribution 
 (à partir d'environ 285 000 €), 56,0 % avec la contribution à 4 % (au-delà d'environ 556 000 €). La réforme
 les ramène à 48-50 %.
 
+**Lissage seul, pour comparaison (graphiques 1 et 2 de la note) [K].** Même forme de barème (8 % au premier euro,
+50 % en haut), mais niches et quotients conservés : le barème doit alors rapporter autant que les taux actuels sur
+l'assiette élargie, 309,9 Md€, la valeur des niches étant supposée ne pas dépendre du barème. On trouve
+$y_{1/2}$ = 36 275 € au lieu de 54 105 €. À 40 000 € de revenu après cotisations, le taux marginal
+est de 35,7 % aujourd'hui, 30,8 % avec le lissage seul et 22,6 % avec la réforme ; à 100 000 €,
+35,7, 45,1 et 40,4 %. Programme : `vdef/note/fig_note_taux.py`.
+
 Le taux moyen d'un salarié seul baisse à tous les niveaux : de 10,7 à 9,3 % au Smic, de 17,7 à 13,2 % à 2 Smic,
 de 23,7 à 17,5 % à 3 Smic, de 28,5 à 24,7 % à 5 Smic, de 39,3 à 36,7 % à 12 Smic. La courbe dépasse le taux marginal actuel de
 4,9 points au plus entre 76 000 et 101 000 € de revenu après cotisations, juste avant l'entrée dans la tranche à 41 % ; de 2,3 points au plus entre 15 000 et 20 000 €, juste avant la tranche à 30 % ; de moins d'un point entre 148 000 et 157 000 €, juste avant que la déduction de 10 % soit plafonnée.

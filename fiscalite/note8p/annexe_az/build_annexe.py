@@ -24,6 +24,7 @@ FO = F3["annuel_par_scenario"]["B_E28.53"]
 IRF = J("ir_simple/sorties/ir_lisse_final.json")
 IRB = J("ir_simple/sorties/ir_simple.json")["budget"]
 NR = J("ir_simple/sorties/note_report.json")
+FN = J("vdef/note/fig_note_taux.json")
 PAL = J("sorties/pal.json")["pertes"]["national"]["indexation_cout_regime_Md"]
 PAR = J("parametres.json")
 VM = {r["code"]: r for r in csv.DictReader(open(N8 / "ir_simple/donnees/vm_plf2027_tome2.csv", encoding="utf-8"))}
@@ -237,6 +238,13 @@ supplémentaire est imposé, auquel s'ajoutent 10,7 % de CSG et de CRDS : $45 \\
 tranche à 45 % (à partir d'environ 212 000 €), {f(100*TX['300000']['auj'])} % avec la contribution sur les hauts revenus à 3 %
 (à partir d'environ 285 000 €), {f(100*TX['600000']['auj'])} % avec la contribution à 4 % (au-delà d'environ 556 000 €). La réforme
 les ramène à {f(100*TX['220000']['nouveau'],0)}-{f(100*TX['600000']['nouveau'],0)} %.
+
+**Lissage seul, pour comparaison (graphiques 1 et 2 de la note) [K].** Même forme de barème (8 % au premier euro,
+50 % en haut), mais niches et quotients conservés : le barème doit alors rapporter autant que les taux actuels sur
+l'assiette élargie, {f(FN['cible_lissage'])} Md€, la valeur des niches étant supposée ne pas dépendre du barème. On trouve
+$y_{{1/2}}$ = {f(FN['y_demi_lissage'],0)} € au lieu de {f(FN['y_demi_reforme'],0)} €. À 40 000 € de revenu après cotisations, le taux marginal
+est de {f(FN['points']['40000']['marginal'][0])} % aujourd'hui, {f(FN['points']['40000']['marginal'][1])} % avec le lissage seul et {f(FN['points']['40000']['marginal'][2])} % avec la réforme ; à 100 000 €,
+{f(FN['points']['100000']['marginal'][0])}, {f(FN['points']['100000']['marginal'][1])} et {f(FN['points']['100000']['marginal'][2])} %. Programme : `vdef/note/fig_note_taux.py`.
 
 Le taux moyen d'un salarié seul baisse à tous les niveaux : de {moy('1','avant')} à {moy('1','apres')} % au Smic, de {moy('2','avant')} à {moy('2','apres')} % à 2 Smic,
 de {moy('3','avant')} à {moy('3','apres')} % à 3 Smic, de {moy('5','avant')} à {moy('5','apres')} % à 5 Smic, de {moy('12','avant')} à {moy('12','apres')} % à 12 Smic. La courbe dépasse le taux marginal actuel de
