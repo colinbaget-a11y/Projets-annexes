@@ -1,66 +1,65 @@
-\fiche{Un seul impôt sur les revenus}{L'impôt sur le revenu, la CSG et la CRDS sont fusionnés en un impôt individuel,
-prélevé à la source, sans niches ni quotients. Le barème est calculé pour rapporter autant qu'aujourd'hui : la réforme
-ne change pas la recette, elle change qui paie et ce qu'on garde d'un euro gagné en plus.}
+\fiche{Un seul impôt sur les revenus}{L'impôt sur le revenu, la CSG, la CRDS et la contribution sur les hauts revenus
+sont fusionnés en un impôt individuel, prélevé à la source, sans quotients et presque sans niches. La recette totale ne
+change pas : ce que rapporte la fin des niches est entièrement rendu en baissant les taux. Le taux monte sans aucune
+marche, de 8~\% au premier euro vers 48~\% tout en haut.}
 
 \etape{Ce qu'il faut rapporter}
 \begin{equation}
-R^{\star} = R_{\text{obs}} + C + A + U + L + F - H .
+R^{\star} = R_{\text{obs}} + A - H , \qquad B = R^{\star} + F .
 \end{equation}
 \begin{ou}
-R_{\text{obs}} & ce que rapportent aujourd'hui l'IR (82,1), la CSG (137,1) et la CRDS (7,7) sur les salaires, pensions, chômage, revenus des indépendants et loyers & 226,84\Md \\
-C & contribution exceptionnelle sur les hauts revenus, intégrée au barème & 0,60\Md \\
-A & avantages gardés ou qu'on ne peut pas supprimer d'un coup (invalidité, engagements en cours) & 4,73\Md \\
-U & impôt simulé en trop par rapport à l'impôt perçu, traité comme une erreur du modèle (point 4) & 10,14\Md \\
-L & recette perdue si 10~\% de l'emploi à domicile cesse d'être déclaré (hypothèse) & 0,70\Md \\
-F & petite marge et réforme du minimum vieillesse & 1,25\Md \\
-H & niches absentes du modèle (épargne salariale, titres-restaurant\dots) dont la suppression rapportera & 4,70\Md \\
+R_{\text{obs}} & ce que rapportent aujourd'hui l'IR (82,1), la CSG (138,9) et la CRDS (7,7) sur les salaires, pensions, chômage, bénéfices des indépendants et loyers (recettes constatées) & 228,7\Md \\
+A & ce que le barème doit rapporter en plus pour payer les avantages gardés (garde d'enfants, dons, invalidité\dots : 9,6) et remplacer la contribution sur les hauts revenus (0,6) & 10,2\Md \\
+H & niches supprimées dont le revenu n'est pas dans nos données (épargne salariale, titres-restaurant\dots), comptées avec 15~\% de prudence & 4,3\Md \\
+F & somme rendue aux familles : le coût du quotient familial d'aujourd'hui (CPO ; 16,6 selon l'Insee) & 17,1\Md \\
 \end{ou}
-\appli{$R^{\star} = 226{,}84 + 0{,}60 + 4{,}73 + 10{,}14 + 0{,}70 + 1{,}25 - 4{,}70 = \mathbf{239{,}56}$\Md. Les dividendes, intérêts et
-plus-values restent au prélèvement forfaitaire (fiche 4).}
+\appli{$R^{\star} = 228{,}7 + 10{,}2 - 4{,}3 = \mathbf{234{,}7}$\Md{} (arrondis). Avant l'abattement pour enfants, le barème
+doit rapporter $B = 234{,}7 + 17{,}1 = \mathbf{251{,}8}$\Md. Le capital reste au prélèvement forfaitaire (fiche 4).}
 
-\etape{Élargir l'assiette, puis rendre tout en baissant les taux}
-À taux inchangés, la suppression des niches et des quotients rapporterait 112\Md{} de plus ; ils sont entièrement rendus
-en baissant les taux.
-\begin{center}\small\begin{tabular}{@{}lr@{\hspace{2.5em}}lr@{}}\toprule
-Fin des niches (réductions, crédits\dots) & +20,6 & Fin des quotients conjugal et familial & +28,4 \\
-Pensions imposées comme les salaires & +15,2 & Franchise de 4\,700~€ par enfant & $-$13,9 \\
-Forfait de 500~€ au lieu de l'abattement de 10~\% & +23,5 & Fuite, minimum vieillesse, divers & $-$1,5 \\
-Fin de la CSG déductible & +24,2 & \textbf{Baisse des taux} & $\mathbf{-96{,}5}$ \\
-\bottomrule\end{tabular}\end{center}
+\etape{Une assiette plus large permet des taux plus bas}
+Fin du quotient conjugal, de la déduction de 10~\% des salariés (forfait de 500~€ à la place), de l'abattement et de
+la CSG réduite des retraités, de l'exonération des heures supplémentaires et d'une trentaine de niches. Les taux
+d'aujourd'hui appliqués à cette assiette élargie rapporteraient 309\Md{} au lieu des 251,8 nécessaires : les taux
+peuvent baisser en moyenne de $1 - 251{,}8/309 = \mathbf{18~\%}$. Les taux d'aujourd'hui sont comptés en taux réels :
+un salarié « à 30~\% » ne paie pas 30 + 9,7 = 40~\% sur un euro de plus, car l'IR ne taxe que 83~\% de son revenu
+(déduction de 10~\%, CSG en partie déductible) ; son taux réel est $30\times0{,}83 + 10{,}7 = 35{,}7$~\%.
 
-\etape{Le barème : un taux qui monte en ligne droite}
-Plus de tranches à sauts : le taux sur l'euro supplémentaire monte régulièrement entre six points, et l'impôt est la
-somme de ces taux sur chaque euro (l'aire sous la courbe) :
+\etape{Le barème : une courbe, trois nombres choisis, un nombre calculé}
 \begin{equation}
-m(y) = m_i + (m_{i+1}-m_i)\,\frac{y-y_i}{y_{i+1}-y_i}\ \ \text{pour } y_i \le y \le y_{i+1},
-\qquad T(z) = \int_0^{\,z - f - 4\,700\,n} m(y)\,dy .
+m(y) = m_0 + \frac{M - m_0}{1 + (y_{1/2}/y)^{2}}, \qquad
+T(y) = \int_0^{y} m = m_0\,y + (M-m_0)\Bigl[\,y - y_{1/2}\arctan\frac{y}{y_{1/2}}\Bigr].
 \end{equation}
 \begin{ou}
-z & revenu annuel de la personne après cotisations sociales & \\
-f,\ n & forfait pour frais professionnels ; nombre d'enfants à charge & 500~€ \\
-y_i,\ m_i & points du barème et taux en ces points (tableau ci-dessous) & \\
+y & revenu annuel de la personne après cotisations, moins 500~€ de frais, moins l'abattement pour enfants & \\
+m(y),\ T(y) & taux sur l'euro supplémentaire ; impôt dû & \\
+m_0,\ M & taux au premier euro et taux vers lequel la courbe tend (choisis) & 8~\% ; 48~\% \\
+y_{1/2} & revenu où le taux est à mi-chemin entre $m_0$ et $M$ : le seul nombre calculé & 51\,490~€ \\
 \end{ou}
-\begin{center}\small\begin{tabular}{@{}lcccccc@{}}\toprule
-$y_i$ (€ par an) & 0 & 19\,176 & 28\,765 & 38\,353 & 67\,118 & 163\,425 et plus \\
-$m_i$ & 1,29~\% & 15,29~\% & 22,29~\% & 28,56~\% & 36,18~\% & 48~\% \\
+\begin{center}\small\begin{tabular}{@{}lcccccccc@{}}\toprule
+Revenu $y$ (k€ par an) & 10 & 20 & 30 & 40 & 60 & 100 & 160 & 300 \\ \midrule
+Taux marginal réel aujourd'hui (salarié seul) & 10,7 & 10,7 & 24,0 & 35,7 & 35,7 & 35,7 & 48,6 & 52,3 \\
+Nouveau taux marginal $m(y)$ & 9,5 & 13,2 & 18,1 & 23,1 & 31,0 & 39,6 & 44,2 & 46,9 \\
 \bottomrule\end{tabular}\end{center}
-\appli{Salarié au Smic sans enfant : assiette $19\,176 - 500 = 18\,676$~€ ; taux en ce point
-$1{,}29 + 14\times18\,676/19\,176 = 14{,}92$~\% ; le taux monte en ligne droite, donc
-$T = 18\,676\times(1{,}29+14{,}92)/2~\% \approx \mathbf{1\,515}$~€, soit 7,9~\% du revenu, contre 2\,061~€ (10,7~\%) aujourd'hui.}
+\appli{Smic, sans enfant : $y = 18\,679$~€ ;
+$T = 0{,}08\times18\,679 + 0{,}40\times(18\,679 - 51\,490\arctan 0{,}363) = 1\,494 + 304 \approx \mathbf{1\,800}$~€
+(9,4~\% du revenu), contre 2\,061~€ (10,7~\%) aujourd'hui. À 3~Smic : 17,6~\% contre 23,7~\%.}
 
-\etape{Comment on trouve les taux, et le point fragile}
-La forme du barème est choisie ; seul son niveau est calculé. On applique le barème aux 41~millions de foyers
-déclarants, découpés en individus, et on décale ensemble les taux du bas d'une même quantité $\delta$ jusqu'à ce que
-\begin{equation}
-\textstyle\sum_j w_j\,T_j(m + \delta) = R^{\star},
-\end{equation}
-où $w_j$ est le nombre de foyers que représente le cas $j$. Un point sur les taux du bas vaut environ 13\Md.
-Le point fragile : appliqué aux revenus déclarés, le droit actuel donne 10\Md{} de plus que l'impôt perçu, même
-toutes niches connues retirées. Nous le traitons comme une erreur du modèle, qui gonfle autant le nouvel impôt simulé
-(terme $U$) ; si c'étaient des avantages réels que la réforme supprime, les taux du bas pourraient baisser d'environ
-\textbf{0,8~point}. Le contre-calcul de ChatGPT (autres foyers, mêmes masses) donne 1,7~\%, et 1,0 à 1,5~\% recalé sur
-des définitions comparables : notre premier taux, \textbf{1,29~\%}, est au milieu de cette fourchette.
-Seules les données individuelles de la DGFiP permettraient de trancher.
+\etape{Comment on trouve $y_{1/2}$, et les enfants}
+On découpe les 41~millions de foyers de l'IRCOM en 54,7~millions d'adultes (1\,499\Md{} de revenus), on applique la
+courbe à chacun, et on déplace $y_{1/2}$ jusqu'à ce que la somme des impôts vaille $B$. Puis chaque enfant ouvre un abattement $a$ sur le revenu du
+parent le mieux payé, tel que l'ensemble coûte exactement $F$ : $a = \mathbf{5\,060}$~€, soit de 480~€ d'impôt en moins
+par enfant en bas du barème à 2\,430~€ tout en haut.
 
-\sources{Sources : DGFiP, IRCOM 2024 et \emph{Statistiques} n\textsuperscript{o}~53 ; Insee ; Commission des comptes de
-la sécurité sociale ; Voies et moyens, PLF 2026 et 2027. Montants en Md€ de 2025. Le barème est neutre par construction.}
+\fragile{
+\item \textbf{La répartition des revenus entre adultes.} L'IRCOM donne des foyers, pas des personnes : le partage des
+couples est une hypothèse. Le total des revenus est recoupé par la CSG à 2~\% près. Si la base était surestimée de
+6~\%, il faudrait 53~\% en haut au lieu de 48 pour la même courbe.
+\item \textbf{La courbe dépasse le taux actuel à deux endroits}, de 4~points au plus : entre 15\,000 et 20\,700~€ et
+entre 80\,000 et 101\,600~€, juste avant deux marches du barème actuel. Une courbe sans marche doit commencer à monter avant.
+\item \textbf{Qui paie.} Un salarié seul gagne à tous les niveaux ; couples à revenus inégaux, retraités et
+utilisateurs des niches financent la baisse. Repère : Landais, Piketty et Saez (2011) proposaient 10~\% du brut à
+2\,000~€ par mois et 13~\% à 5\,000~€ ; notre courbe donne 8,6 et 14,8~\% (leur impôt inclut le capital).}
+
+\sources{Sources : DGFiP, IRCOM 2024 et \emph{Statistiques} n\textsuperscript{o}~53 ; Commission des comptes de la
+sécurité sociale, oct.~2026 ; Voies et moyens, PLF 2027 ; CPO, rapport particulier n\textsuperscript{o}~2 (2024) ; André et
+Sireyjol, Insee G2019/10. Calcul : \texttt{note8p/ir\_simple/ir\_lisse\_final.py}. Md€ de 2025.}

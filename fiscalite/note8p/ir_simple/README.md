@@ -84,3 +84,14 @@ familial actuel, 71,2 % avec une part par enfant jusqu'au 3e.
 - La répartition des couples par tranche est l'hypothèse la plus influente. La pente 3 est rejetée par la répartition
   des foyers par taux marginal.
 - Heures supplémentaires : le modèle trouve 3,9 Md€, les Voies et moyens 2,2 Md€ (« ordre de grandeur »).
+
+## Version retenue le 18/12/2026 : barème lissé, calcul direct
+
+`ir_lisse_final.py` remplace le barème à nœuds ci-dessus. Trois ingrédients : la distribution des revenus individuels
+(IRCOM, foyers découpés en adultes), la recette à trouver (comptes publiés, 234,7 Md€, plus 17,1 Md€ rendus aux
+familles) et une courbe sans marche, m(y) = m0 + (M − m0) / (1 + (y½/y)²), avec m0 = 8 %, M = 48 % et y½ = 51 490 €
+calculé. Abattement par enfant : 5 060 €. Pas de simulation du droit actuel ni de coefficient de recalage.
+`ir_lisse.py` porte les fonctions communes ; `ir_lisse_choix.py`, `ir_simple_distrib.py` et `ir_simple_schema.py`
+produisent les graphiques de discussion. La fiche pédagogique à jour est `../fiches/fiche_ir.tex` (fiche 1 de
+`../fiches/fiches.pdf`). La fiche deux pages `fiche/fiche_ir_simple.pdf` décrit encore l'ancien barème à nœuds, et la
+note (`../note.tex`) et ses annexes n'ont pas encore été mises à jour.
