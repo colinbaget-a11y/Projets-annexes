@@ -64,7 +64,7 @@
      "Md": -0.685
     },
     {
-     "libelle": "Fin du tiers restant du crédit d'impôt recherche",
+     "libelle": "Fin du crédit d'impôt recherche (dernier tiers)",
      "Md": 2.08
     },
     {
@@ -86,14 +86,14 @@
      "Md": 0.584
     },
     {
-     "libelle": "Fin des exonérations des livrets et de l'épargne logement",
-     "Md": 1.127
+     "libelle": "Fin des exonérations des livrets (hors LEP) et de l'épargne logement",
+     "Md": 1.039
     }
    ],
-   "sous_total": 0.511
+   "sous_total": 0.42299999999999993
   }
  ],
- "solde": 9.141799999999991,
+ "solde": 9.05379999999999,
  "annee": 2032,
  "unite": "Md€ de 2025"
 }

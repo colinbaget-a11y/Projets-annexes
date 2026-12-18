@@ -42,12 +42,16 @@ Les recettes en plus ne financent aucune mesure nouvelle : elles forment une mar
 | Écart inexpliqué de l'IR (10,14) | traité comme une erreur du modèle, qui touche autant l'ancien impôt que le nouveau : réintégré dans la recette à tenir (logique du 16/12) | recette à tenir 239,6 ; premier taux 1,29 % (au lieu de 0,66 %), cohérent avec le contre-calcul de l'audit (1,0-1,5 %) |
 | Titres-restaurant, transport, chèques-vacances ; apprentis | supprimés, dans le bloc IR (le barème baisse d'autant) | 0,88 + 0,53 = 1,41 (PLF 2026) |
 | Heures supplémentaires : cotisations salariales | exonération supprimée ; dans le solde | 2,351 (CCSS oct. 2026) × 0,8 = +1,88 ; part patronale non retenue |
-| Tiers restant du CIR | supprimé à partir de 2032 ; dans le solde | 2,6 × 0,8 = +2,08 |
+| Crédit d'impôt recherche | supprimé en entier : deux tiers comptés en partie III (+5,2), dernier tiers ici, compté à partir de 2032 | 2,6 × 0,8 = +2,08 |
 | Niches outre-mer de l'IS | supprimées ; moitié en 2028 | +0,65 (210325, 320136, 210322) |
-| Livrets réglementés et épargne logement | au PFU | +1,13 (VM PLF 2027, prévision 2027) |
-| Assurance-vie | au PFU | +0,58 (VM, réalisé 2025, « ordre de grandeur ») |
+| Livrets réglementés et épargne logement | au PFU, hors LEP (gardé, comme le PEA), par cinquièmes de 2028 à 2032 | +1,04 en 2032 (VM PLF 2027, prévision 2027) |
+| Assurance-vie | au PFU, par cinquièmes de 2028 à 2032 | +0,58 en 2032 (VM, réalisé 2025, « ordre de grandeur ») |
 | Micro-régimes, LMNP | à supprimer, mais aucun coût officiel trouvé | non comptés |
 | Boîte à brevets, Pinel, invalidité, PEA, terres agricoles, tonnage | gardés | — |
+
+> **Document à lire en premier : `fiches/fiches.pdf`, « Le chiffrage en cinq pages ».** Une page pour l'ensemble, puis une
+> page par réforme (revenu, foncier, sociétés, épargne) : ce qui change, le calcul, le résultat, ce qui peut le faire
+> bouger. Chaque chiffre y est recalculé par `fiches/verif_fiches.py`. Solde : +9,1 Md€ en 2032, +13,2 à terme.
 
 > **Remplacé le 18/12 au soir.** Le barème à six points ci-dessous et la cascade du modèle de foyers ne sont plus
 > ceux de la note. Barème retenu : taux marginal m(y) = 8 % + 40 % / (1 + (51 490 / y)²), impôt individuel, abattement de

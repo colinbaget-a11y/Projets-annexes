@@ -27,7 +27,7 @@ t.append("Revalorisation des déficits reportables & " + " & ".join(f(A[a]["is_r
 t.append("Baisse supplémentaire de l'impôt sur le travail & " + " & ".join(f(A[a]["ir_financement_externe"]) for a in ans) + " \\\\")
 t.append("Prélèvement forfaitaire unique ramené à 30~\\% & " + " & ".join(f(A[a]["pfu_30"]) for a in ans) + " \\\\")
 for lab3, k3 in (("Heures supplémentaires : cotisations salariales (net)", "heures_sup_cotisations"),
-                 ("Tiers restant du crédit d'impôt recherche", "cir_tiers_restant"), ("Niches outre-mer de l'IS", "is_outre_mer"),
+                 ("Crédit d'impôt recherche (dernier tiers)", "cir_tiers_restant"), ("Niches outre-mer de l'IS", "is_outre_mer"),
                  ("Assurance-vie", "assurance_vie"), ("Livrets réglementés et épargne logement", "livrets_epargne_logement")):
     t.append(lab3 + " & " + " & ".join(f(A[a][k3]) for a in ans) + " \\\\")       # niches supprimées en plus le 18/12/2026
 t.append("\\textbf{Solde} & " + " & ".join("\\textbf{" + f(A[a]["solde"]) + "}" for a in ans) + " \\\\")
@@ -45,8 +45,8 @@ nationale sur le sol par tiers en """ + f"{DEP}-{DEP + 2}" + r""", droits de mut
 l'exercice """ + str(DEP) + r""", de 50~\% ensuite, logiciels acquis inclus dès """ + str(DEP + 2) + r""" (IS encaissé l'année suivante) ; le passage à 100~\% est
 chiffré en variante dans la note. Prélèvement forfaitaire unique ramené à 30~\% à partir de """ + str(DEP) + r""". Niches supprimées en plus le 18/12/2026, à partir de """ + str(DEP) + r"""
 (coûts statiques des Voies et moyens du PLF 2027 et de la CCSS d'octobre 2026) : exonération des cotisations salariales sur
-les heures supplémentaires, nette de l'effet sur le nouvel impôt ; tiers restant du crédit d'impôt recherche, dès 2032 ;
-niches outre-mer de l'IS ; assurance-vie ; livrets réglementés et épargne logement. Montants en Md€ de 2025 (séries d'IS
+les heures supplémentaires, nette de l'effet sur le nouvel impôt ; dernier tiers du crédit d'impôt recherche, dès 2032 ;
+niches outre-mer de l'IS ; assurance-vie et livrets réglementés hors livret d'épargne populaire, par cinquièmes de 2028 à 2032. Montants en Md€ de 2025 (séries d'IS
 déflatées de 3~\% par an). Le solde est négatif en """ + " et ".join(a for a in ans if A[a]["solde"] < -0.049) + r""", au plus bas
 de """ + f(min(A[a]["solde"] for a in ans)) + r"""~Md€, et de """ + f(A["2040"]["solde"]) + r"""~Md€ à terme (programme
 \texttt{calculs/bouclage4.py}).

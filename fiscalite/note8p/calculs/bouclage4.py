@@ -39,6 +39,11 @@ Y50 = [str(a) for a in range(2027, 2051)]
 cap = lambda y: y if int(y) <= 2040 else "2040"          # régime permanent de l'IS, de l'IR et du PFU après 2040
 
 
+def _part_epargne(y):
+    """Part de l'avantage des livrets et de l'assurance-vie déjà supprimée : 1/5 en 2028, ..., 5/5 à partir de 2032."""
+    return min(1.0, max(0.0, (int(y) - _A18 + 1) / _N18.get("epargne_extinction_annees", 1)))
+
+
 def ligne_annee(y, f):
     """Une année de caisse ; f = trajectoire foncière de l'année (foncier3.json)."""
     yc = cap(y)
@@ -57,8 +62,9 @@ def ligne_annee(y, f):
              "cir_tiers_restant": (_N18["cir_tiers_restant_Md"] * _N18["cir_tiers_restant_decote"]
                                    if int(y) >= _N18["cir_tiers_restant_annee"] else 0.0),   # 7,8 → 2,6 Md€ après la partie III, décote de 20 %
              "is_outre_mer": K25 * _N18["outre_mer_is_Md"] * (0.5 if int(y) == _A18 else (1.0 if int(y) > _A18 else 0.0)),
-             "assurance_vie": K25 * _N18["assurance_vie_Md"] if int(y) >= _A18 else 0.0,
-             "livrets_epargne_logement": K25 * _N18["livrets_epargne_logement_Md"] if int(y) >= _A18 else 0.0}
+             # livrets (hors LEP, gardé) et assurance-vie : avantage éteint par cinquièmes de 2028 à 2032
+             "assurance_vie": K25 * _N18["assurance_vie_Md"] * _part_epargne(y),
+             "livrets_epargne_logement": K25 * _N18["livrets_epargne_logement_Md"] * _part_epargne(y)}
     ligne["solde"] = sum(v for k, v in ligne.items() if k not in ("reserve_plus_values",))
     return ligne
 

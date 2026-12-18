@@ -1,69 +1,61 @@
-\fiche{Taxer le sol plutôt que les ventes}{Une taxe nationale de 0,5~\% de la valeur des terrains finance la suppression
-des droits de mutation (DMTO). La taxe foncière communale garde sa recette mais taxe un peu plus le sol que le
-bâti. Gain net pour les finances publiques : environ 6,5\Md{} par an.}
+\fiche{Taxer le sol plutôt que les ventes}{Une taxe nationale de 0,5~\% de la valeur des terrains remplace les droits de
+mutation, ces « frais de notaire » qui taxent ceux qui déménagent. Gain net pour les finances publiques : 6,4\Md{} en
+2032, 6,8\Md{} à terme.}
 
-\etape{Ce que vaut le sol, et pourquoi la taxe le fait baisser}
-Un terrain vaut la somme des loyers qu'il rapportera, chacun ramené à aujourd'hui au rendement exigé $r$. Avec la taxe,
-le propriétaire paie en plus chaque année $t$ fois cette valeur : tout se passe comme si l'acheteur exigeait $r+t$. Le
-loyer ne change pas, le prix baisse, et la taxe porte sur le prix réduit :
-\begin{equation}
-S = \sum_{n=1}^{\infty} \frac{L}{(1+r)^{n}} = \frac{L}{r}, \qquad
-S' = \frac{L}{r+t} = S\,\frac{r}{r+t}, \qquad T = t\,S' .
-\end{equation}
-\begin{ou}
-S & valeur du sol avant la réforme (entreprises, ménages, associations ; hors terres agricoles et terrains publics) & 6\,656\Md{} \\
-L & loyer annuel que rapporte le sol, inchangé par la taxe & $0{,}03\times 6\,656 = 200$\Md{} \\
-r & rendement annuel exigé par un acheteur de terrain & 3~\% \\
-t & taux de la taxe nationale & 0,5~\% \\
-S' & valeur du sol une fois la taxe intégrée dans les prix & 5\,705\Md{} ($-14{,}3$~\%) \\
-T & recette annuelle de la taxe & 28,5\Md{} \\
-\end{ou}
-\appli{$S' = 200/(0{,}03+0{,}005) = 5\,705$ ; $T = 0{,}005\times 5\,705 = \mathbf{28{,}5}$\Md{} (33,3 sur la valeur
-d'avant la baisse : on surestimerait la recette).}
+\change{\textbf{Créée} : une taxe nationale annuelle de 0,5~\% de la valeur du sol, constructions exclues (terres agricoles
+et terrains publics exonérés), en trois marches de 2028 à 2030. \textbf{Supprimés} au même rythme : les droits de mutation
+sur les ventes immobilières (5,8~\% du prix). \textbf{Taxe foncière des communes} : même recette, mais assise sur la
+valeur de marché, le sol étant taxé quatre fois plus que le bâti (0,62~\% et 0,15~\% en moyenne). \textbf{Report de
+paiement} jusqu'à la vente pour les propriétaires occupants modestes.}
 
-\etape{Ce que coûte la suppression des droits}
-Les ventes varient beaucoup d'une année à l'autre : on retient le poids moyen des droits dans le PIB sur 2016-2025,
-appliqué à l'économie de 2025 :
-\begin{equation}
-\text{Coût} = \bar D = D_{2025}\times\frac{\bar m}{m_{2025}} .
-\end{equation}
-\begin{ou}
-D_{2025} & droits de 2025, au taux normal de 5,8~\% (sans la majoration temporaire) & 16,15\Md{} \\
-\bar m & poids moyen des droits dans le PIB, 2016-2025 & 0,665~\% \\
-m_{2025} & même poids en 2025 & 0,571~\% \\
-\end{ou}
-\appli{$\bar D = 16{,}15\times 0{,}665/0{,}571 = \mathbf{18{,}8}$\Md. Sur un achat de
-300\,000~€, l'acheteur ne paie plus les 17\,400~€ de droits.}
+\etape{Ce que rapporte la taxe : 28,5\Md, parce qu'elle fait baisser le prix du sol}
+Un terrain vaut ce que valent ses loyers futurs : celui qui l'achète exige un rendement $r$ et paie donc $S = L/r$ pour
+un loyer annuel $L$. La taxe prend chaque année $t$ fois la valeur. L'acheteur, qui veut toujours $r$ après taxe, ne
+paie plus que
+\[ S' = \frac{L}{r+t} = S\,\frac{r}{r+t}, \qquad\text{et la taxe rapporte}\qquad T = t\,S' . \]
+Le sol privé vaut $S = 6\,656$\Md{} (comptes de patrimoine de l'Insee, 2025). Avec $r = 3$~\% et $t = 0{,}5$~\% :
+$S' = 6\,656\times 3/3{,}5 = 5\,705$\Md, soit $-14{,}3$~\%, et $T = 0{,}005\times5\,705 = \mathbf{28{,}5}$\Md. Calculer la
+taxe sur la valeur d'avant la baisse donnerait 33,3\Md{} : ce serait surestimer la recette de 4,8\Md.
 
-\etape{Deux coûts annexes}
-La taxe est déductible du bénéfice des sociétés et des loyers déclarés :\vspace{-3pt}
-\begin{equation}
-C_{\text{déd}} = \tau\,\pi\,\sigma\,T \;+\; \tau_m\,\pi_m\,\beta\,T .
-\end{equation}
-\begin{ou}
-\tau,\ \pi,\ \sigma & taux d'IS ; part des sociétés bénéficiaires ; part de la taxe payée par les sociétés & 25~\% ; 80~\% ; 21~\% \\
-\tau_m,\ \pi_m,\ \beta & taux marginal moyen des bailleurs ; part au régime réel ; part de la taxe payée par les bailleurs & 40~\% ; 60~\% ; 17~\% \\
-\end{ou}
-\appli{$C_{\text{déd}} = 1{,}2 + 1{,}2 = \mathbf{2{,}4}$\Md. S'y ajoute le report de paiement des propriétaires
-occupants modestes : l'État avance l'argent jusqu'à la vente, coût net $R_a$ de \textbf{0,9}\Md{} en 2032.}
+\etape{Ce que coûte la fin des droits de mutation : 18,8\Md}
+Les ventes varient beaucoup d'une année à l'autre. On retient le poids moyen des droits dans le PIB sur dix ans (0,665~\%
+de 2016 à 2025), plutôt que celui de 2025 (0,571~\%), année basse. Les droits de 2025 au taux normal valent 16,15\Md{} ;
+en année moyenne ils vaudraient $16{,}15\times0{,}665/0{,}571 = \mathbf{18{,}8}$\Md.
+
+\etape{Deux coûts annexes : 3,3\Md{} en 2032}
+\textbf{La taxe est une charge déductible} : elle réduit le bénéfice imposable des sociétés et les loyers imposables des
+bailleurs. L'État reperd 20~\% de la part payée par les sociétés (21~\% de la taxe) et 25~\% de celle payée par les bailleurs
+(17~\%), soit $1{,}2 + 1{,}2 = 2{,}4$\Md. \textbf{Le report de paiement} : l'État attend la vente pour encaisser la taxe
+d'une partie des propriétaires modestes ; il lui manque 0,9\Md{} en 2032, 0,5 en 2040, de moins en moins ensuite, à mesure
+que les sommes reportées sont remboursées.
 
 \etape{Le résultat}
-\vspace{-4pt}\begin{equation}
-\text{Gain net}_a = T - \bar D - C_{\text{déd}} - R_a = 28{,}5 - 18{,}8 - 2{,}4 - 0{,}9 = \mathbf{+6{,}4}\Md{} \ \text{en 2032.}
-\end{equation}
-Puis +6,8 en 2040. En trois marches : +2,9 (2028), +5,0, +7,1 (2030) ; $-1{,}1$ en 2027 (achats retardés).
+\vspace{-5pt}
+\[ 28{,}5 - 18{,}8 - 2{,}4 - 0{,}9 = \mathbf{+6{,}4}\Md \text{ en 2032},\qquad 28{,}5 - 18{,}8 - 2{,}4 - 0{,}5 = \mathbf{+6{,}8}\Md \text{ en 2040.} \]
+\begin{center}\small\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+ & 2027 & 2028 & 2029 & 2030 & 2031 & 2032 & 2040 \\ \midrule
+Taxe sur le sol & 0,0 & +9,5 & +19,0 & +28,5 & +28,5 & +28,5 & +28,5 \\
+Droits de mutation & 0,0 & $-$6,3 & $-$12,5 & $-$18,8 & $-$18,8 & $-$18,8 & $-$18,8 \\
+Déductibilité, report, achats retardés & $-$1,1 & $-$0,4 & $-$1,5 & $-$2,6 & $-$3,4 & $-$3,3 & $-$2,9 \\ \midrule
+\textbf{Gain net} & $\mathbf{-1{,}1}$ & $\mathbf{+2{,}9}$ & $\mathbf{+5{,}0}$ & $\mathbf{+7{,}1}$ & $\mathbf{+6{,}3}$ & $\mathbf{+6{,}4}$ & $\mathbf{+6{,}8}$ \\
+\bottomrule\end{tabular}\end{center}
+En 2027, des acheteurs attendent la baisse des droits : l'État perd 1,1\Md{} de ventes reportées à 2028.
 
-\etape{La taxe des communes : même recette, autre répartition}
-Taux sur le bâti $b = R_c/(B + k\,S')$ et sur le sol $s = k\,b$, avec $R_c$ la recette à garder (45,3\Md), $B$ la valeur
-du bâti (6\,560\Md) et $k = 1{,}2$ : $b = 0{,}34$~\%, $s = 0{,}41$~\%.
+\rubrique{Pour un ménage}
+La taxe coûte en moyenne 550~€ par logement et par an (380~€ pour le logement médian), davantage là où le sol est
+cher. En échange, l'acheteur d'un logement de 300\,000~€ ne paie plus 17\,400~€ de droits. Un logement perd 14,3~\% de la
+valeur de son terrain, soit 5~\% de son prix pour le logement médian, dont le terrain pèse 36~\% du prix.
 
 \fragile{
-\item \textbf{La période des droits.} Sur les ventes de 2025 seules : coût 16,2\Md, gain 9,1. 2016-2025 est la décennie la
-plus haute de la série : le chiffre retenu est prudent.
-\item \textbf{La valeur du sol.} 10~\% d'erreur sur $S$ changent $T$ de 2,9\Md{} ; sans les terrains non bâtis
-(565\Md, contenu mal connu), $T = 26{,}1$.
-\item \textbf{Le calendrier.} Étalée sur dix ans : +3,4\Md{} en 2032 au lieu de +6,4 ; sur vingt ans, +1,7.
-Non compté : moins de droits de succession et d'IFI quand le sol vaut moins.}
+\item \textbf{La valeur du sol.} Une erreur de 10~\% déplace la recette de 2,9\Md. Sans les terrains non bâtis
+(565\Md, contenu mal connu), elle tombe à 26,1\Md.
+\item \textbf{Le rendement exigé $r$.} À 2,5~\%, la taxe rapporte 27,7\Md{} ; à 4~\%, 29,6\Md.
+\item \textbf{L'année de référence des droits.} Sur les ventes de 2025, la suppression coûte 16,2\Md{} et le gain net
+monte à 9,1\Md. La décennie 2016-2025 est haute : le chiffre retenu est prudent.
+\item \textbf{Le calendrier.} En dix ans au lieu de trois : +3,4\Md{} en 2032 ; en vingt ans : +1,7\Md.
+\item \textbf{Non compté} : moins de droits de succession et d'impôt sur la fortune immobilière quand le sol vaut moins
+(défavorable) ; davantage de ventes quand les droits disparaissent (favorable).}
 
-\sources{Sources : Insee, patrimoine 2025 (8.200), comptes nationaux (3.217) ; OFGL ; fichiers fonciers. $\sigma$, $\beta$ et
-reports : modèle foncier (\texttt{sorties/foncier6.md}). Md€ de 2025, par année d'encaissement.}
+\sources{Sources : Insee, comptes de patrimoine 2025 et comptes nationaux (tableau 3.217) ; DGFiP, valeurs foncières des
+ventes ; OFGL. Parts des sociétés et des bailleurs, report de paiement : modèle foncier (annexe C de la note,
+\texttt{note8p/sorties/foncier6.md}). Montants en Md€ de 2025, par année d'encaissement.}

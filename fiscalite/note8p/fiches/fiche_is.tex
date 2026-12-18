@@ -1,70 +1,66 @@
-\fiche{Déduire tout de suite la moitié des investissements}{L'impôt sur les sociétés reste à 25~\%. Le taux réduit de
-15~\% et les crédits d'impôt culture disparaissent ; en échange, les sociétés déduisent tout de suite la moitié de leurs
-achats de machines et de logiciels, et leurs pertes reportées sont revalorisées ; le reste du crédit d'impôt recherche
-et les niches outre-mer disparaissent. Coût maximal 3,3\Md{} (2031) ; 4,1\Md{} de recette à terme.}
+\fiche{Sociétés : déduire tout de suite la moitié des investissements, supprimer les niches}{L'impôt sur les sociétés
+reste à 25~\%. Les sociétés déduisent tout de suite la moitié de leurs achats de machines et de logiciels. En
+contrepartie disparaissent le taux réduit de 15~\%, les crédits d'impôt culture, les niches outre-mer et le crédit
+d'impôt recherche. Le bloc coûte jusqu'à 3,3\Md{} en 2031, puis rapporte 4,1\Md{} par an.}
 
-\etape{La déduction immédiate, pour une machine}
-Aujourd'hui une machine est déduite du bénéfice par morceaux, sur sept ans environ. Avec la réforme, une part $b$ est
-déduite tout de suite et le reste suit l'ancien plan. L'impôt économisé la première année est :
-\begin{equation}
-\Delta_0 = \tau\,\bigl[\,b + (1-b)\,d_0 - d_0\,\bigr]\,I = \tau\,b\,(1-d_0)\,I .
-\end{equation}
-\begin{ou}
-I & prix de la machine & 100~€ \\
-\tau & taux de l'impôt sur les sociétés & 25~\% \\
-b & part déduite tout de suite & 50~\% \\
-d_0 & part de la machine que le plan actuel déduit la première année & 11,6~\% \\
-\end{ou}
-\appli{$\Delta_0 = 0{,}25\times0{,}50\times(1-0{,}116)\times100 = \mathbf{11}$~€. Les morceaux suivants sont deux fois plus
-petits : l'État ne fait pas de cadeau, il \emph{avance} la déduction.}
+\change{\textbf{En faveur de l'investissement} : la moitié du prix des équipements et des logiciels achetés est déduite du
+bénéfice l'année de l'achat (un quart pour l'exercice 2028, logiciels à partir de 2030) ; les pertes reportées sont
+revalorisées chaque année au taux d'emprunt de l'État. \textbf{Supprimés} : le taux réduit de 15~\% des petites sociétés ;
+les crédits d'impôt cinéma, audiovisuel, jeux vidéo et spectacle ; les crédits et l'abattement propres à l'outre-mer ;
+\textbf{le crédit d'impôt recherche, en entier}.}
 
-\etape{Pour toute l'économie}
-On additionne, chaque année, le coût des achats de l'année et les morceaux d'amortissement qui ne sont plus déduits
-sur les achats passés :
-\begin{equation}
-C_t = \tau\,s\,\Bigl[\,b_t\,I_t\,(1-d_0) \;-\; \sum_{k\ge 1} b_{t-k}\,I_{t-k}\,d_k\Bigr] .
-\end{equation}
-\begin{ou}
-I_t & achats de l'année : 84\Md{} d'équipements et 31\Md{} de logiciels achetés (40~\% de 77,5) en 2025, +3~\% par an & 115\Md \\
-s & part de ces achats faite par des sociétés qui paient l'impôt (une société en perte ne gagne rien tout de suite) & 75~\% \\
-b_t & part déduite tout de suite : 25~\% en 2028, puis 50~\% ; logiciels à partir de 2030 & 25 puis 50~\% \\
-d_k & part déduite l'année $k$ dans le plan actuel & $\textstyle\sum_k d_k = 1$ \\
-\end{ou}
-\appli{Premier exercice (2028, équipements au quart) : $0{,}25\times0{,}75\times0{,}25\times84\times0{,}884\approx\mathbf{3{,}4}$\Md,
-payés en 2029. Le coût culmine à \textbf{7,0}\Md{} en 2031, puis redescend : 5,0 en 2032, 0,7 à terme (l'avance grossit
-avec l'investissement).}
+\etape{La déduction immédiate est une avance, pas un cadeau}
+Une machine de 100~€ est aujourd'hui déduite du bénéfice par morceaux, sur sept ans environ : 11,6~€ la première année.
+Avec la réforme, 50~€ sont déduits tout de suite et les 50 autres suivent l'ancien plan. La première année, la société
+déduit donc $50 + 5{,}8 - 11{,}6 = 44{,}2$~€ de plus et paie $0{,}25\times44{,}2 = 11$~€ d'impôt en moins. Les années
+suivantes elle déduit moitié moins qu'avant : au total l'État récupère les 11~€, mais plus tard.
 
-\etape{Ce qui finance la déduction}
-\begin{equation}
-R_{15} = \frac{C_{15}}{\text{IS}_{2024}}\times \text{IS}_{2025}, \qquad
-C_{\text{pertes}} = \tau\,P\,\bigl[(1+i)^{a}-1\bigr] .
-\end{equation}
-\begin{ou}
-C_{15} & coût actuel du taux réduit de 15~\%, selon le rapporteur général du budget (AN, oct. 2024) & 2,8\Md \\
-\text{IS}_{2024},\ \text{IS}_{2025} & recettes d'IS nettes des crédits d'impôt & 57,2 et 59,3\Md \\
-P & pertes antérieures déduites chaque année des bénéfices & 35\Md \\
-i,\ a & taux d'emprunt de l'État ; années d'attente moyennes avant déduction & 3,4~\% ; 4~ans \\
-\end{ou}
-\appli{$R_{15} = 2{,}8/57{,}2\times59{,}3 = 2{,}9$, soit \textbf{+2,8}\Md{} une fois encaissé ; fin des crédits culture
-\textbf{+0,5} ; revalorisation des pertes $C_{\text{pertes}} = 0{,}25\times35\times(1{,}034^{4}-1) = \mathbf{1{,}2}$\Md.}
+\etape{Ce que cela coûte à l'État : beaucoup au début, presque rien ensuite}
+Les entreprises achètent 115\Md{} d'équipements (84) et de logiciels (31) par an. On suppose que 75~\% de ces achats sont
+faits par des sociétés qui paient l'impôt : une société en perte ne gagne rien tout de suite. Premier exercice (2028, un
+quart des équipements) : $0{,}25\times0{,}75\times0{,}25\times84\times(1-0{,}116) \approx \mathbf{3{,}4}$\Md, payés en
+2029. Le coût culmine à \textbf{7,0}\Md{} en 2031. Ensuite chaque année ajoute une nouvelle avance mais récupère celles
+des années passées : le coût retombe à 5,0\Md{} en 2032 et 0,7\Md{} à terme, ce qui reste tenant à la seule croissance de
+l'investissement.
+
+\etape{Les pertes revalorisées : 1,2\Md}
+Une société qui perd 100 ne reçoit rien ; elle déduira ces 100 de ses bénéfices futurs, pour leur montant d'origine. Si
+elle redevient bénéficiaire quatre ans plus tard, l'économie d'impôt a perdu de sa valeur. On revalorise donc les pertes
+reportées au taux d'emprunt de l'État (3,37~\% en 2025). Les sociétés déduisent chaque année 35\Md{} de pertes anciennes, vieilles
+de quatre ans en moyenne (hypothèse) : $0{,}25\times35\times(1{,}0337^{4}-1) = \mathbf{1{,}2}$\Md.
+
+\etape{Ce qui finance : les niches supprimées}
+\begin{itemize}\small
+\item \textbf{Taux réduit de 15~\%} : 2,8\Md{} (coût cité par le rapporteur général du budget en 2024, rapporté aux
+recettes de 2025). \textbf{Crédits culture} : 0,5\Md{} après une décote de 25~\%. \textbf{Outre-mer} : 0,65\Md.
+\item \textbf{Crédit d'impôt recherche} : il coûte 7,8\Md{} (2024) et il est supprimé en entier. La partie~III du rapport
+en retire déjà les deux tiers et compte ce gain chez elle (5,2\Md). On ne compte ici que le dernier tiers, avec une décote
+de 20~\% : $2{,}6\times0{,}8 = \mathbf{2{,}1}$\Md. Il n'est compté qu'à partir de 2032 : une créance de crédit recherche
+s'impute sur l'impôt des trois années suivantes, puis le reste est remboursé, si bien que les créances nées avant 2028
+coûtent encore jusqu'en 2031.
+\end{itemize}
 
 \etape{Le résultat (Md€ par an ; l'impôt d'un exercice est payé l'année suivante)}
-\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
- & 2029 & 2030 & 2031 & 2032 & 2035 & À terme \\ \midrule
-Fin du taux réduit et des crédits culture & +1,7 & +3,3 & +3,3 & +3,3 & +3,3 & +3,3 \\
-Déduction immédiate de la moitié & $-$3,4 & $-$6,0 & $-$7,0 & $-$5,0 & $-$1,3 & $-$0,7 \\
-Pertes revalorisées & 0,0 & $-$0,1 & $-$0,3 & $-$0,7 & $-$1,2 & $-$1,2 \\
-Tiers du CIR (2032), outre-mer & +0,6 & +0,6 & +0,6 & +2,7 & +2,7 & +2,7 \\ \midrule
-\textbf{Total} & $\mathbf{-1{,}1}$ & $\mathbf{-2{,}1}$ & $\mathbf{-3{,}3}$ & $\mathbf{+0{,}3}$ & $\mathbf{+3{,}5}$ & $\mathbf{+4{,}1}$ \\
+\begin{center}\small\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+ & 2028 & 2029 & 2030 & 2031 & 2032 & 2035 & À terme \\ \midrule
+Déduction immédiate de la moitié & 0,0 & $-$3,4 & $-$6,0 & $-$7,0 & $-$5,0 & $-$1,3 & $-$0,7 \\
+Pertes revalorisées & 0,0 & 0,0 & $-$0,1 & $-$0,3 & $-$0,7 & $-$1,2 & $-$1,2 \\
+Fin du taux réduit et des crédits culture & 0,0 & +1,7 & +3,3 & +3,3 & +3,3 & +3,3 & +3,3 \\
+Fin du crédit d'impôt recherche (dernier tiers) & 0,0 & 0,0 & 0,0 & 0,0 & +2,1 & +2,1 & +2,1 \\
+Fin des niches outre-mer & +0,3 & +0,6 & +0,6 & +0,6 & +0,6 & +0,6 & +0,6 \\ \midrule
+\textbf{Total} & $\mathbf{+0{,}3}$ & $\mathbf{-1{,}1}$ & $\mathbf{-2{,}1}$ & $\mathbf{-3{,}3}$ & $\mathbf{+0{,}3}$ & $\mathbf{+3{,}5}$ & $\mathbf{+4{,}1}$ \\
 \bottomrule\end{tabular}\end{center}
 
 \fragile{
-\item \textbf{La part imposable $s$} n'est mesurée nulle part : environ 50~\% aux États-Unis en 2002-2003, 83~\% des
-utilisateurs français du suramortissement sont bénéficiaires (part en nombre). À $s=100$~\%, le coût de 2031 passe à
-9,3\Md.
-\item \textbf{$C_{15}$} est un chiffre donné oralement, sans année ni source précise.
-\item \textbf{$P$ et $a$} : de 25 à 40\Md{} et de 2 à 6~ans, la revalorisation coûte de 0,4 à 2,2\Md.}
+\item \textbf{La part de 75~\%} n'est mesurée nulle part (environ 50~\% aux États-Unis en 2002-2003 ; en France, 83~\% des
+utilisateurs du suramortissement étaient bénéficiaires). À 100~\%, le coût de 2031 passe de 7,0 à 9,3\Md.
+\item \textbf{Le crédit d'impôt recherche.} La décote de 20~\% est une hypothèse. La perte de recherche n'est pas dans le
+solde : dans les PME, un euro de crédit produit 0,9 à 1,5~euro de recherche ; aucun effet n'est établi pour les
+grandes entreprises.
+\item \textbf{Le coût du taux réduit} (2,8\Md) est un chiffre donné oralement, sans année ni source précise.
+\item \textbf{Les pertes} : avec 25 à 40\Md{} déduits par an et 2 à 6~ans d'attente, la revalorisation coûte de 0,4 à 2,2\Md.}
 
 \sources{Sources : Insee, comptes nationaux (tableaux 8.212 et 3.217) ; Assemblée nationale, commission des finances,
-CR n\textsuperscript{o}~21 du 18/10/2024 ; DGFiP, \emph{Statistiques} n\textsuperscript{o}~51 ; Cohen et Cummins
-(2006) ; DGE, \emph{Théma} n\textsuperscript{o}~40 ; Voies et moyens, PLF~2026 (outre-mer). Md€ de 2025.}
+18/10/2024 ; DGFiP, \emph{Statistiques} n\textsuperscript{o}~51 ; Voies et moyens, PLF 2026 et 2027 ; rapport sur les
+aides aux entreprises annexé au PLF 2027 ; CNEPI (2021) et Bozio, Cottet et Py (2019) pour la recherche ; Cohen et Cummins
+(2006) ; DGE, \emph{Théma} n\textsuperscript{o}~40. Annexe D de la note. Md€ de 2025.}

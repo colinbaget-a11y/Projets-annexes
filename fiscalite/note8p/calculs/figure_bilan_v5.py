@@ -85,13 +85,13 @@ def blocs(an):
             ("Fin des crédits d'impôt culture", K25 * IS5["culture"][str(an)]),
             ("Déduction immédiate des investissements", K25 * IS5["deduction"][str(an)]),
             ("Revalorisation des déficits reportables", K25 * IS5["deficits"][str(an)]),
-            ("Fin du tiers restant du crédit d'impôt recherche", BA[str(an)]["cir_tiers_restant"]),
+            ("Fin du crédit d'impôt recherche (dernier tiers)", BA[str(an)]["cir_tiers_restant"]),
             ("Fin des niches outre-mer", BA[str(an)]["is_outre_mer"]),
         ]),
         ("Épargne", [
             ("Prélèvement forfaitaire unique : retour de 31,4 % à 30 %", BA[str(an)]["pfu_30"]),
             ("Fin des avantages de l'assurance-vie", BA[str(an)]["assurance_vie"]),
-            ("Fin des exonérations des livrets et de l'épargne logement", BA[str(an)]["livrets_epargne_logement"]),
+            ("Fin des exonérations des livrets (hors LEP) et de l'épargne logement", BA[str(an)]["livrets_epargne_logement"]),
         ]),
     ]
 
@@ -189,7 +189,7 @@ sauver(fig, "figure_bilan",
        " coûte cher parce que l'État rembourse aussi les amortissements des investissements passés ("+TRANS33+") ; une fois cette transition passée,"
        " vers 2040, la marge de l'ensemble atteint environ "+M40+" Md€. Livrets et assurance-vie : Voies et moyens du PLF 2027 ; heures supplémentaires : Commission des comptes de la sécurité sociale, octobre 2026, net de 20 % d'impôt sur le revenu. Prélèvement forfaitaire unique ramené à 30 % : annulation de la hausse de 1,4 point de CSG sur les revenus du capital de 2026, dont le rendement prévu est de 1,2 à 1,3 Md€ (Commission des comptes de la sécurité sociale, Sénat). Hachures : option non retenue, non comptée dans le solde (coût supplémentaire par rapport au retour à 30 %, les deux après réaction des"
        " contribuables ; entre parenthèses, le solde qui en résulterait). Comptés dans la partie III du rapport et retirés ici :"
-       " recentrage du crédit d'impôt recherche, mécénat, zonages et crédit famille (mesure 2), fin de l'effacement des plus-values à la transmission (mesure 3).")
+       " deux premiers tiers du crédit d'impôt recherche, mécénat, zonages et crédit famille (mesure 2), fin de l'effacement des plus-values à la transmission (mesure 3).")
 out = dict(blocs=[dict(titre=t, items=[dict(libelle=l, Md=v) for l, v in it], sous_total=sum(v for _, v in it))
                   for t, it in BLOCS], solde=solde, annee=ANNEE, unite="Md€ de 2025")
 (S / "bilan_v5.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

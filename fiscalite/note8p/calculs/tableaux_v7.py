@@ -83,7 +83,7 @@ R.append(r"\textbf{3. Impôt sur les sociétés} & \textbf{" + f(is_) + "} & \\t
 R.append(r"\textbf{4. Épargne} & & & \textbf{" + f(s32["pfu"], 1) + "} & \\textbf{" + f(scr["pfu"], 1) + r"} \\")
 R.append(r"\quad Prélèvement forfaitaire unique ramené de 31,4 à 30~\% & & & " + f(E32["pfu"], 1) + " & " + f(EC["pfu"], 1) + r" \\")
 R.append(r"\quad Fin des avantages de l'assurance-vie & & & " + f(E32["av"], 1) + " & " + f(EC["av"], 1) + r" \\")
-R.append(r"\quad Fin des exonérations des livrets réglementés et de l'épargne logement & & & " + f(E32["livrets"], 1) + " & " + f(EC["livrets"], 1) + r" \\")
+R.append(r"\quad Fin des exonérations des livrets réglementés (hors livret d'épargne populaire) et de l'épargne logement & & & " + f(E32["livrets"], 1) + " & " + f(EC["livrets"], 1) + r" \\")
 R.append(r"\midrule \textbf{Total} & \textbf{" + f(rec_tot) + "} & \\textbf{" + f(apr_tot) + "} & \\textbf{" + f(sum(s32.values()), 1) + "} & \\textbf{" + f(sum(scr.values()), 1) + r"} \\")
 
 
@@ -160,18 +160,18 @@ R4 = [("Fin du taux réduit de 15 % des petites entreprises", IS32["taux_reduit"
       ("Fin des crédits d'impôt culture (cinéma, jeux vidéo, spectacle)", IS32["culture"], ISC["culture"], "DED"),
       ("Déduction immédiate des investissements (exercices : 25 % en 2028, 50 % dès 2029, logiciels en 2030)", IS32["deduction"], ISC["deduction"], "DED"),
       ("Revalorisation des déficits reportables au taux de l'État", IS32["pertes"], ISC["pertes"], "HYP"),
-      ("Suppression du tiers restant du crédit d'impôt recherche (dès 2032)", IS32["cir"], ISC["cir"], "HYP"),
+      ("Suppression du crédit d'impôt recherche : dernier tiers, compté dès 2032", IS32["cir"], ISC["cir"], "HYP"),
       ("Fin des niches outre-mer (crédits d'investissement et de logement social, abattement)", IS32["outre_mer"], ISC["outre_mer"], "DED")]
 R4 = [f"{a} & {f(x, True)} & {f(y, True)} & {s} \\\\" for a, x, y, s in R4] + [
     r"\midrule \textbf{Solde public} & \textbf{" + f(sum(IS32.values()), True) + "} & \\textbf{" + f(sum(ISC.values()), True) + r"} & \\",
-    r"\midrule \emph{Pour mémoire, compté en partie III : recentrage du crédit d'impôt recherche} & \emph{+5,2} & \emph{+5,2} & \\",
+    r"\midrule \emph{Pour mémoire, compté en partie III : les deux premiers tiers du crédit d'impôt recherche} & \emph{+5,2} & \emph{+5,2} & \\",
     r"\emph{Pour mémoire, compté en partie III : mécénat, zonages, crédit famille} & & & \\"]
 table("tab4", "Composantes de la réforme de l'impôt sur les sociétés (Md€ de 2025)",
       r"\textbf{Composante} & \textbf{2032} & \textbf{À terme} & \textbf{Statut}", "Xrrc", R4,
       "Source : Insee (recettes 2025) ; DGFiP, \\emph{Statistiques} n\\textsuperscript{o}~51 ; Évaluation des voies et moyens"
       " (PLF 2026) ; calculs des auteurs. Rendements après une décote de 10 à 25~\\% pour la réaction des entreprises."
       " La déduction immédiate coûte davantage en 2032 qu'à terme parce que l'État rembourse encore les amortissements des"
-      " investissements passés. Crédit d'impôt recherche : 2,6 Md€ après le recentrage de la partie III, décote de 20~\\%."
+      " investissements passés. Crédit d'impôt recherche : supprimé en entier ; la partie III en compte 5,2 Md€, les 2,6 restants sont comptés ici avec une décote de 20~\\%."
       " Outre-mer : Voies et moyens (PLF 2027), réalisé 2025, moitié la première année.", "tab:t4")
 
 R5 = []

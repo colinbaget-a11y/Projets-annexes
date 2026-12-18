@@ -69,6 +69,7 @@ du haut est le résultat de la neutralité.
 - Non tranchés, gardés dans le chiffrage : outre-mer, assistants maternels, scolarité, retraite en capital, syndicats,
   réservistes et pompiers.
 - Bloc capital, à part : livrets hors LEP et assurance-vie, par cinquièmes de 2028 à 2032 ; LEP et PEA gardés.
+  Reporté dans le bouclage (`../calculs/bouclage4.py`, `../parametres.json`) le 18/12.
 
 ## Résultat central
 
@@ -92,8 +93,8 @@ familial actuel, 71,2 % avec une part par enfant jusqu'au 3e.
 familles) et une courbe sans marche, m(y) = m0 + (M − m0) / (1 + (y½/y)²), avec m0 = 8 %, M = 48 % et y½ = 51 490 €
 calculé. Abattement par enfant : 5 060 €. Pas de simulation du droit actuel ni de coefficient de recalage.
 `ir_lisse.py` porte les fonctions communes ; `ir_lisse_choix.py`, `ir_simple_distrib.py` et `ir_simple_schema.py`
-produisent les graphiques de discussion. La fiche pédagogique à jour est `../fiches/fiche_ir.tex` (fiche 1 de
-`../fiches/fiches.pdf`). `note_report.py` reporte ce barème dans la note : exemples chiffrés, tableaux 2 et 6, figures g2 et g14, et les
+produisent les graphiques de discussion. L'explication à jour est la page 2 de `../fiches/fiches.pdf` (« Le chiffrage en cinq pages », source
+`../fiches/fiche_ir.tex`, chiffres recalculés par `../fiches/verif_fiches.py`). `note_report.py` reporte ce barème dans la note : exemples chiffrés, tableaux 2 et 6, figures g2 et g14, et les
 trois lignes du bloc « impôt sur le revenu » de la figure de bilan (`../calculs/figure_bilan_v5.py`). La note
 (`../note.tex`), l'annexe B (`../annexes/annexe_ircsg.tex`) et l'exemple des revenus irréguliers (annexe G) sont à jour.
 Restent sur l'ancien barème à nœuds : la fiche deux pages `fiche/fiche_ir_simple.pdf` et son script
