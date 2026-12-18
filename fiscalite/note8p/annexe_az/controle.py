@@ -49,12 +49,14 @@ ok(TX["300000"]["auj"] > 0.55 and TX["600000"]["auj"] > 0.555, "taux actuel en h
 ok(abs(45 * 0.924 + 10.7 - 100 * TX["220000"]["auj"]) < 0.1, "45 x 0,924 + 10,7")
 ok(abs(1 - (100 * TX["220000"]["auj"] - 100 * TX["20000"]["auj"]) / 45 - 0.076) < 0.001, "part sortie de l'assiette : 7,6 %")
 present(fr(100 * TX["300000"]["auj"], 1))
-ok("52,3 | 46,9" not in md, "ancienne valeur 52,3 à 300 000 €")
+ok("52,3 | 46,9" not in md and "48 %" not in md, "ancienne valeur 52,3 à 300 000 €")
 # exemple Smic
 import math
 y = 19179 - 500
-T = 0.08 * y + 0.40 * (y - 51490 * math.atan(y / 51490))
-ok(abs(T - 1800) < 10, f"Smic : {T:.0f}")
+yd = IRF["y_demi"]
+T = 0.08 * y + (IRF["haut"] - 0.08) * (y - yd * math.atan(y / yd))
+ok(abs(T - 1785) < 2, f"Smic : {T:.0f}")
+ok("1\\,785" in md, "exemple Smic dans le texte")
 ok(abs(25 + 75 * 0.27 - 45.25) < 1e-9 and abs(25 + 75 * 0.314 - 48.55) < 1e-9, "imposition d'un bénéfice distribué")
 present("45,3 %")
 ok(abs(2.35 * 0.8 - B["2032"]["heures_sup_cotisations"]) < 0.01, "heures supplémentaires")

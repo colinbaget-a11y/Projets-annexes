@@ -209,20 +209,20 @@ taux marginal et l'impôt valent
 
 $$m(y) = m_0 + \\frac{{M-m_0}}{{1+(y_{{1/2}}/y)^2}}, \\qquad T(y) = m_0\\,y + (M-m_0)\\left[y - y_{{1/2}}\\arctan\\frac{{y}}{{y_{{1/2}}}}\\right]$$
 
-avec $m_0$ = 8 % au premier euro et $M$ = 48 % vers lequel la courbe tend [C]. L'exposant 2 fixe la forme : la courbe
+avec $m_0$ = 8 % au premier euro et $M$ = 50 % vers lequel la courbe tend [C]. L'exposant 2 fixe la forme : la courbe
 part à plat, monte le plus vite vers 30 000 € et s'aplatit en haut. Le taux ne saute nulle part.
 
 **Calibrage [K].** $y_{{1/2}}$, le revenu où le taux est à mi-chemin (28 %), est le seul nombre calculé : on additionne
 les impôts de tous les adultes, pondérés, et on ajuste $y_{{1/2}}$ jusqu'à obtenir {f(besoin)} Md€ (recherche par
-dichotomie). Résultat : $y_{{1/2}}$ = **{f(IRF['y_demi'],0)} €**, arrondi à 51 490 €. Puis l'abattement par enfant, imputé sur
+dichotomie). Résultat : $y_{{1/2}}$ = **{f(IRF['y_demi'],0)} €**. Puis l'abattement par enfant, imputé sur
 le revenu du parent le mieux payé (le reliquat sur l'autre), est relevé jusqu'à ce que le produit descende à
 {f(cible)} Md€ : **{f(IRF['abattement'],0)} €**, arrondi à 5 060 €. Chaque millier d'euros d'abattement en plus coûte
 {f(NR['cout_par_millier'])} Md€. L'abattement vaut {f(NR['enfant_bas'],0)} € d'impôt par enfant en bas du barème (8 % ×
-5 060) et {f(NR['enfant_haut'],0)} € tout en haut (48 % × 5 060) ; le quotient familial actuel est plafonné à 1 807 € par
+5 060) et {f(NR['enfant_haut'],0)} € tout en haut (50 % × 5 060) ; le quotient familial actuel est plafonné à 1 807 € par
 demi-part.
 
 **Exemple [K].** Salarié au Smic sans enfant : revenu après cotisations 19 179 €, $y$ = 18 679 € ;
-$T = 0{{,}}08 \\times 18\\,679 + 0{{,}}40 \\times (18\\,679 - 51\\,490 \\times \\arctan 0{{,}}363) \\approx 1\\,494 + 304 \\approx 1\\,800$ €,
+$T = 0{{,}}08 \\times 18\\,679 + 0{{,}}42 \\times (18\\,679 - 54\\,105 \\times \\arctan 0{{,}}345) \\approx 1\\,494 + 291 \\approx 1\\,785$ €,
 contre {f(SAL['1']['avant'],0)} € aujourd'hui.
 
 Taux marginal d'un salarié seul sans enfant (%), revenu après cotisations en milliers d'euros [K] :
@@ -239,9 +239,9 @@ tranche à 45 % (à partir d'environ 212 000 €), {f(100*TX['300000']['auj'])} 
 les ramène à {f(100*TX['220000']['nouveau'],0)}-{f(100*TX['600000']['nouveau'],0)} %.
 
 Le taux moyen d'un salarié seul baisse à tous les niveaux : de {moy('1','avant')} à {moy('1','apres')} % au Smic, de {moy('2','avant')} à {moy('2','apres')} % à 2 Smic,
-de {moy('3','avant')} à {moy('3','apres')} % à 3 Smic, de {moy('5','avant')} à {moy('5','apres')} % à 5 Smic, de {moy('12','avant')} à {moy('12','apres')} % à 12 Smic. La courbe dépasse le taux marginal actuel à deux endroits, de
-{f(NR['exces_max'])} points au plus : entre 15 100 et 20 700 € et entre 80 000 et 101 600 € de revenu après cotisations, juste avant l'entrée dans les tranches à 30 et 41 %.
-Le sommet de 48 % est voisin de l'imposition totale d'un bénéfice distribué après réforme : 25 % d'impôt sur les
+de {moy('3','avant')} à {moy('3','apres')} % à 3 Smic, de {moy('5','avant')} à {moy('5','apres')} % à 5 Smic, de {moy('12','avant')} à {moy('12','apres')} % à 12 Smic. La courbe dépasse le taux marginal actuel de
+{f(NR['exces_max'])} points au plus entre 76 000 et 101 000 € de revenu après cotisations, juste avant l'entrée dans la tranche à 41 % ; de 2,3 points au plus entre 15 000 et 20 000 €, juste avant la tranche à 30 % ; de moins d'un point entre 148 000 et 157 000 €, juste avant que la déduction de 10 % soit plafonnée.
+Le sommet de 50 % est un peu au-dessus de l'imposition totale d'un bénéfice distribué après réforme : 25 % d'impôt sur les
 sociétés puis 27 % de prélèvement forfaitaire sur les 75 restants, soit $25 + 75 \\times 0{{,}}27 = 45{{,}}3$ % (48,3 %
 avec la contribution sur les hauts revenus de 4 %).
 
@@ -281,7 +281,7 @@ d'impôt sur le revenu de ces heures (2,21 Md€) est, elle, simulée dans le ba
 Le calcul donne la recette et le barème, pas la distribution des gains et des pertes : un salarié seul sans niche
 gagne à tous les niveaux ; la baisse est financée par les couples aux revenus inégaux, les retraités et les
 utilisateurs des niches supprimées, dont l'effort net n'est pas chiffré. Si les revenus étaient surestimés de 6 %, il
-faudrait 53 % en haut au lieu de 48 % pour la même recette. Les taux marginaux cumulés avec la prime d'activité et les
+faudrait 55 % en haut au lieu de 50 % pour la même recette. Les taux marginaux cumulés avec la prime d'activité et les
 aides au logement ne sont pas calculés. Le lissage optionnel sur cinq ans des revenus professionnels n'est pas chiffré.
 """)
 

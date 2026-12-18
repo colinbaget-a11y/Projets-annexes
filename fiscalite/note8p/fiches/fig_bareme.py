@@ -29,8 +29,8 @@ ax.text(5000, 60, "Aujourd'hui (taux réel d'un salarié seul, en gris)", color=
 ax.text(160000, 49.8, "tranche à 41 %,\ndéduction de 10 % plafonnée", color=ENCRE2, fontsize=6.5, va="bottom", ha="center")
 ax.text(250000, 53.5, "45 %", color=ENCRE2, fontsize=6.5, va="bottom", ha="center")
 ax.text(345000, 56.3, "45 % + contribution\nsur les hauts revenus", color=ENCRE2, fontsize=6.5, va="bottom", ha="center")
-ax.text(300000, 43.2, "Réforme", color=PROP, fontsize=7.5, va="bottom", fontweight="bold")
-ax.annotate("au-dessus d'aujourd'hui,\nde 4 points au plus", xy=(90000, 37.3), xytext=(55000, 47), color=HAUSSE,
+ax.text(300000, 44.0, "Réforme", color=PROP, fontsize=7.5, va="bottom", fontweight="bold")
+ax.annotate("au-dessus d'aujourd'hui,\nde 5 points au plus", xy=(90000, 37.3), xytext=(55000, 47), color=HAUSSE,
             fontsize=7, ha="center", arrowprops=dict(arrowstyle="-", color=HAUSSE, lw=0.6))
 for k in (1, 3, 5):
     x = k * m.SMIC_Z - m.FORFAIT

@@ -15,7 +15,7 @@ import ir_simple as m                                         # noqa: E402
 import ir_lisse as L                                          # noqa: E402
 
 G = L.GRILLE
-M0, M, K = 0.08, 0.48, 2.0
+M0, M, K = 0.08, 0.50, 2.0
 pop = L.population()
 besoin = pop["cible"] + L.ENV_ENFANTS
 
@@ -63,7 +63,7 @@ fig.subplots_adjust(wspace=0.22, left=0.06, right=0.99, top=0.88, bottom=0.17)
 for a, (o, n, t) in zip(ax, ((old_m, np.interp(y, G, mg), "Taux marginal (%)"),
                              (old / z, imp(y) / z, "Taux moyen (%)"))):
     a.plot(z / 1000, 100 * o, color=GRIS, lw=1.3, label="aujourd'hui (IR + CSG + CRDS, taux réels)")
-    a.plot(z / 1000, 100 * n, color=VERT, lw=1.8, label="nouvel impôt : 8 % au premier euro, 48 % en haut")
+    a.plot(z / 1000, 100 * n, color=VERT, lw=1.8, label="nouvel impôt : 8 % au premier euro, 50 % en haut")
     a.set_title(t, fontsize=8, loc="left")
     a.set_xlim(0, 250)
     a.set_ylim(0, 60)

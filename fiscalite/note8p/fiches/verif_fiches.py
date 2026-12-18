@@ -72,21 +72,22 @@ ok("CSG et CRDS en % du revenu après cotisations", 10.7, 100 * 0.097 * m.AB_CSG
 ok("part du revenu taxée par l'impôt sur le revenu (%)", 83, 100 * 0.9 * m.NI_W / m.Z_W, 0.5)
 ok("heures supplémentaires : 2,35 x 0,8", 2.35 * 0.8, B["2032"]["heures_sup_cotisations"], 0.01)
 yd, ab = IR["y_demi"], IR["abattement"]
-T = lambda y: 0.08 * y + 0.40 * (y - yd * math.atan(y / yd))  # noqa: E731
-mg = lambda y: 0.08 + 0.40 / (1 + (yd / y) ** 2)              # noqa: E731
-ok("y_demi (€)", 51490, yd, 5)
+T = lambda y: 0.08 * y + (IR["haut"] - 0.08) * (y - yd * math.atan(y / yd))  # noqa: E731
+mg = lambda y: 0.08 + (IR["haut"] - 0.08) / (1 + (yd / y) ** 2)             # noqa: E731
+ok("sommet du barème (%)", 50, 100 * IR["haut"])
+ok("y_demi (€)", 54105, yd, 1)
 ok("abattement par enfant (€)", 5060, ab, 5)
-ok("impôt au Smic (€)", 1800, T(m.SMIC_Z - 500), 5)
+ok("impôt au Smic (€)", 1785, T(m.SMIC_Z - 500), 5)
 ok("impôt actuel au Smic (€)", 2061, float(m.cas_old(m.SMIC_W)[0]), 1)
-for k, v in ((1, 13), (2, 22), (3, 30), (5, 39)):
+for k, v in ((1, 12.5), (2, 22), (3, 30), (5, 40)):
     ok(f"taux marginal à {k} Smic (%)", v, 100 * mg(k * m.SMIC_Z - 500), 0.5)
 z3 = 3 * m.SMIC_Z
-ok("3 Smic : impôt / revenu, réforme (%)", 17.6, 100 * T(z3 - 500) / z3)
+ok("3 Smic : impôt / revenu, réforme (%)", 17.5, 100 * T(z3 - 500) / z3)
 ok("3 Smic : impôt / revenu, aujourd'hui (%)", 23.7, 100 * float(m.cas_old(3 * m.SMIC_W)[0]) / z3)
 ok("enfant, bas du barème (€)", 400, 0.08 * ab, 6)
-ok("enfant, haut du barème (€)", 2430, 0.48 * ab, 6)
-ok("dépassement maximal du taux actuel (points)", 4, NR["exces_max"], 0.1)
-ok("sommet si les revenus sont surestimés de 6 % (%)", 53, 100 * IR["plafond_base_moins_6"], 0.5)
+ok("enfant, haut du barème (€)", 2530, IR["haut"] * ab, 6)
+ok("dépassement maximal du taux actuel (points)", 5, NR["exces_max"], 0.1)
+ok("sommet si les revenus sont surestimés de 6 % (%)", 55, 100 * IR["plafond_base_moins_6"], 0.5)
 
 print("Page 3 : foncier")
 S, r, t = 6655.9, 0.03, 0.005
@@ -270,11 +271,11 @@ ok("groupe A", 6.6, BU["E_ext"]); ok("0,85 x A", 5.6, 0.85 * BU["E_ext"]); ok("g
 ok("correction nette", -4.3, -0.85 * BU["E_ext"] + 0.15 * gB)
 ok("sans perte : écart de cible", 2.3, (BU["E_ext"] - 0.85 * BU["E_ext"]) + 0.15 * gB)
 ok("perte 30 % : écart de cible", 2.3, (0.85 - 0.70) * BU["E_ext"] + 0.15 * gB)
-for y, a_, n_ in ((10000, 10.7, 9.5), (20000, 10.7, 13.2), (30000, 24.0, 18.1), (40000, 35.7, 23.1), (60000, 35.7, 31.0), (100000, 35.7, 39.6), (220000, 52.3, 45.9), (300000, 55.1, 46.9), (600000, 56.0, 47.7)):
+for y, a_, n_ in ((10000, 10.7, 9.4), (20000, 10.7, 13.0), (30000, 24.0, 17.9), (40000, 35.7, 22.8), (60000, 35.7, 31.2), (100000, 35.7, 40.5), (220000, 52.3, 47.6), (300000, 55.1, 48.7), (600000, 56.0, 49.7)):
     ok(f"taux marginal aujourd'hui {y}", a_, 100 * IR["taux"][str(y)]["auj"]); ok(f"taux marginal réforme {y}", n_, 100 * IR["taux"][str(y)]["nouveau"])
 ok("parent seul : base après abattement (abattement arrondi à 5 060)", 14940, 20000 - ab, 2)
-ok("parent seul : baisse d'impôt", 614, T(20000) - T(20000 - ab), 1)
-ok("note : 13 % au Smic", 13, 100 * mg(m.SMIC_Z - 500), 0.5)
+ok("parent seul : baisse d'impôt", 606, T(20000) - T(20000 - ab), 1)
+ok("note : 12 % au Smic", 12, 100 * mg(m.SMIC_Z - 500), 0.5)
 ok("foncier : sol sous bâti", 6091, S - 565, 1)
 ok("foncier : terrain de 100 000 €", 86000, 3000 / 0.035, 300)
 ok("foncier : commune, base pondérée", 500, 200 + 4 * 75, 0); ok("foncier : taux bâti (%)", 0.2, 100 / 500, 0.001)

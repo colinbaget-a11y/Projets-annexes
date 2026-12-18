@@ -127,20 +127,20 @@ taux marginal et l'impôt valent
 
 $$m(y) = m_0 + \frac{M-m_0}{1+(y_{1/2}/y)^2}, \qquad T(y) = m_0\,y + (M-m_0)\left[y - y_{1/2}\arctan\frac{y}{y_{1/2}}\right]$$
 
-avec $m_0$ = 8 % au premier euro et $M$ = 48 % vers lequel la courbe tend [C]. L'exposant 2 fixe la forme : la courbe
+avec $m_0$ = 8 % au premier euro et $M$ = 50 % vers lequel la courbe tend [C]. L'exposant 2 fixe la forme : la courbe
 part à plat, monte le plus vite vers 30 000 € et s'aplatit en haut. Le taux ne saute nulle part.
 
 **Calibrage [K].** $y_{1/2}$, le revenu où le taux est à mi-chemin (28 %), est le seul nombre calculé : on additionne
 les impôts de tous les adultes, pondérés, et on ajuste $y_{1/2}$ jusqu'à obtenir 251,8 Md€ (recherche par
-dichotomie). Résultat : $y_{1/2}$ = **51 489 €**, arrondi à 51 490 €. Puis l'abattement par enfant, imputé sur
+dichotomie). Résultat : $y_{1/2}$ = **54 105 €**. Puis l'abattement par enfant, imputé sur
 le revenu du parent le mieux payé (le reliquat sur l'autre), est relevé jusqu'à ce que le produit descende à
-234,7 Md€ : **5 058 €**, arrondi à 5 060 €. Chaque millier d'euros d'abattement en plus coûte
+234,7 Md€ : **5 059 €**, arrondi à 5 060 €. Chaque millier d'euros d'abattement en plus coûte
 2,9 Md€. L'abattement vaut 405 € d'impôt par enfant en bas du barème (8 % ×
-5 060) et 2 428 € tout en haut (48 % × 5 060) ; le quotient familial actuel est plafonné à 1 807 € par
+5 060) et 2 529 € tout en haut (50 % × 5 060) ; le quotient familial actuel est plafonné à 1 807 € par
 demi-part.
 
 **Exemple [K].** Salarié au Smic sans enfant : revenu après cotisations 19 179 €, $y$ = 18 679 € ;
-$T = 0{,}08 \times 18\,679 + 0{,}40 \times (18\,679 - 51\,490 \times \arctan 0{,}363) \approx 1\,494 + 304 \approx 1\,800$ €,
+$T = 0{,}08 \times 18\,679 + 0{,}42 \times (18\,679 - 54\,105 \times \arctan 0{,}345) \approx 1\,494 + 291 \approx 1\,785$ €,
 contre 2 061 € aujourd'hui.
 
 Taux marginal d'un salarié seul sans enfant (%), revenu après cotisations en milliers d'euros [K] :
@@ -148,19 +148,19 @@ Taux marginal d'un salarié seul sans enfant (%), revenu après cotisations en m
 |  | 10 | 20 | 30 | 40 | 60 | 100 | 160 | 220 | 300 | 600 |
 | ---------------------------------------------- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Aujourd’hui (IR, CSG, CRDS, contribution hauts revenus) | 10,7 | 10,7 | 24,0 | 35,7 | 35,7 | 35,7 | 48,6 | 52,3 | 55,1 | 56,0 |
-| Nouvel impôt | 9,5 | 13,2 | 18,1 | 23,1 | 31,0 | 39,6 | 44,2 | 45,9 | 46,9 | 47,7 |
+| Nouvel impôt | 9,4 | 13,0 | 17,9 | 22,8 | 31,2 | 40,5 | 45,7 | 47,6 | 48,7 | 49,7 |
 
 En haut de l'échelle, le taux actuel se lit ainsi, par euro de revenu après cotisations : la déduction de 10 % est
 plafonnée, seule la CSG déductible (6,8 points, soit 7,6 % de ce revenu) sort de l'assiette, donc 92,4 % de l'euro
 supplémentaire est imposé, auquel s'ajoutent 10,7 % de CSG et de CRDS : $45 \times 0{,}924 + 10{,}7 \approx 52{,}3$ % dans la
 tranche à 45 % (à partir d'environ 212 000 €), 55,1 % avec la contribution sur les hauts revenus à 3 %
 (à partir d'environ 285 000 €), 56,0 % avec la contribution à 4 % (au-delà d'environ 556 000 €). La réforme
-les ramène à 46-48 %.
+les ramène à 48-50 %.
 
-Le taux moyen d'un salarié seul baisse à tous les niveaux : de 10,7 à 9,4 % au Smic, de 17,7 à 13,3 % à 2 Smic,
-de 23,7 à 17,6 % à 3 Smic, de 28,5 à 24,6 % à 5 Smic, de 39,3 à 35,8 % à 12 Smic. La courbe dépasse le taux marginal actuel à deux endroits, de
-4,1 points au plus : entre 15 100 et 20 700 € et entre 80 000 et 101 600 € de revenu après cotisations, juste avant l'entrée dans les tranches à 30 et 41 %.
-Le sommet de 48 % est voisin de l'imposition totale d'un bénéfice distribué après réforme : 25 % d'impôt sur les
+Le taux moyen d'un salarié seul baisse à tous les niveaux : de 10,7 à 9,3 % au Smic, de 17,7 à 13,2 % à 2 Smic,
+de 23,7 à 17,5 % à 3 Smic, de 28,5 à 24,7 % à 5 Smic, de 39,3 à 36,7 % à 12 Smic. La courbe dépasse le taux marginal actuel de
+4,9 points au plus entre 76 000 et 101 000 € de revenu après cotisations, juste avant l'entrée dans la tranche à 41 % ; de 2,3 points au plus entre 15 000 et 20 000 €, juste avant la tranche à 30 % ; de moins d'un point entre 148 000 et 157 000 €, juste avant que la déduction de 10 % soit plafonnée.
+Le sommet de 50 % est un peu au-dessus de l'imposition totale d'un bénéfice distribué après réforme : 25 % d'impôt sur les
 sociétés puis 27 % de prélèvement forfaitaire sur les 75 restants, soit $25 + 75 \times 0{,}27 = 45{,}3$ % (48,3 %
 avec la contribution sur les hauts revenus de 4 %).
 
@@ -255,7 +255,7 @@ d'impôt sur le revenu de ces heures (2,21 Md€) est, elle, simulée dans le ba
 Le calcul donne la recette et le barème, pas la distribution des gains et des pertes : un salarié seul sans niche
 gagne à tous les niveaux ; la baisse est financée par les couples aux revenus inégaux, les retraités et les
 utilisateurs des niches supprimées, dont l'effort net n'est pas chiffré. Si les revenus étaient surestimés de 6 %, il
-faudrait 53 % en haut au lieu de 48 % pour la même recette. Les taux marginaux cumulés avec la prime d'activité et les
+faudrait 55 % en haut au lieu de 50 % pour la même recette. Les taux marginaux cumulés avec la prime d'activité et les
 aides au logement ne sont pas calculés. Le lissage optionnel sur cinq ans des revenus professionnels n'est pas chiffré.
 
 # 2. Foncier : une taxe sur le sol à la place des droits de mutation
