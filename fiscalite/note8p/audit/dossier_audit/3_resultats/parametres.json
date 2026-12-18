@@ -75,7 +75,9 @@
   "cir_tiers_restant_annee": 2032,
   "outre_mer_is_Md": 0.649,
   "assurance_vie_Md": 0.584,
-  "livrets_epargne_logement_Md": 1.127,
+  "livrets_epargne_logement_Md": 1.039,
+  "epargne_extinction_annees": 5,
+  "note_epargne": "Arbitrage postérieur au 18/12 : le LEP (140105, 0,088) et le PEA sont gardés ; les autres livrets (140101 à 140104, 140106 : 1,039 en 2027) et l'assurance-vie perdent leur avantage par cinquièmes de 2028 à 2032.",
   "annee_depart": 2028
  }
 }

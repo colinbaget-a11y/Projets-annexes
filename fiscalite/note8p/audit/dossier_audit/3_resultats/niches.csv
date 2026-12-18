@@ -1,0 +1,60 @@
+code,libelle,traitement,r2025,p2027,fiabilite
+120146,Heures supplémentaires (IR),S,2.212,2.273,Ordre de grandeur
+120108,"Participation, intéressement, abondement",E,3.077,3.077,Ordre de grandeur
+120109,Apprentis et stagiaires,E,0.696,0.717,Bonne
+120132,Salaires des étudiants,E,0.338,0.358,Ordre de grandeur
+120131,Impatriés,E,0.444,0.347,Très bonne
+120124,Salariés détachés à l'étranger,E,0.069,0.0,Ordre de grandeur
+120204,Indemnités journalières ALD,E,0.535,0.295,Ordre de grandeur
+190212,IJ ALD des indépendants,E,0.043,0.024,Ordre de grandeur
+120138,Indemnités de rupture (lissage par le quotient),E,0.338,0.888,Ordre de grandeur
+120111,Titres-restaurant,E,0.496,0.528,Bonne
+120113,Transport domicile-travail,E,0.227,0.243,Bonne
+120112,Chèques-vacances,E,0.088,0.088,Bonne
+120148,Pourboires,E,0.2,0.2,Ordre de grandeur
+110246,Emploi à domicile,R,6.879,7.117,Très bonne
+110102,Demi-part des personnes vivant seules,D,0.738,0.772,Très bonne
+110103,Demi-part des anciens combattants,D,0.495,0.476,Très bonne
+110107,Quotient conjugal des veufs avec enfants,D,0.123,0.122,Très bonne
+110201,Dons (66 % ramené à 50 %),M,2.171,2.249,Très bonne
+120401,Abattement de 10 % sur les pensions,S,5.347,4.715,Très bonne
+110110,Demi-part des parents isolés,S,0.927,0.914,Très bonne
+110203,Garde des jeunes enfants,K,1.791,1.767,Très bonne
+110213,"Dépendance, hébergement",K,0.306,0.332,Très bonne
+110104,Demi-part des invalides,K,0.596,0.652,Très bonne
+110109,Part des enfants invalides,K,0.191,0.209,Très bonne
+100201,Abattement âgés ou invalides modestes,K,0.429,0.466,Très bonne
+120117,Rentes AT-MP,K,0.565,0.242,Ordre de grandeur
+120126,Pensions militaires d'invalidité,K,0.087,0.077,Ordre de grandeur
+110223,Prestation compensatoire,K,0.051,0.049,Très bonne
+130201,Travaux des bailleurs (frais réels),K,2.09,2.29,Bonne
+110261,"Pinel, Duflot",X,1.493,1.199,Très bonne
+110252,Scellier,X,0.222,0.167,Très bonne
+110224,Girardin productif,X,0.741,0.8,Très bonne
+110211,Frais de comptabilité (CGA),X,0.146,0.0,Très bonne
+130302,"Déficits fonciers (Malraux, MH)",X,0.064,0.07,Bonne
+130215,Cosse,X,0.047,0.045,Bonne
+110302,Réduction outre-mer (30 à 40 %),A,0.462,0.462,Très bonne
+120501,Assistants maternels,A,0.464,0.464,Ordre de grandeur
+120508,"Retraite en capital (7,5 %)",A,0.405,0.448,Très bonne
+110215,"Scolarité, secondaire",A,0.226,0.229,Très bonne
+110242,"Scolarité, supérieur",A,0.225,0.228,Très bonne
+110202,Cotisations syndicales,A,0.155,0.158,Très bonne
+120127,Réservistes,A,0.113,0.11,Ordre de grandeur
+120123,Sapeurs-pompiers volontaires,A,0.084,0.084,Bonne
+120134,Aide de l'employeur aux services à la personne,A,0.043,0.043,Ordre de grandeur
+120202,"Prestations familiales, AAH",P,1.577,1.598,Bonne
+120203,"Minima, prime d'activité",P,0.131,0.131,Ordre de grandeur
+120205,APA,P,0.139,0.139,Bonne
+120206,PCH,P,0.102,0.12,Ordre de grandeur
+120201,Aides au logement,P,0.06,0.062,Ordre de grandeur
+140102,Livret A,C,1.045,0.584,Bonne
+140103,Livret bleu,C,0.085,0.045,Bonne
+140104,LDDS,C,0.427,0.243,Bonne
+140106,Livret jeune,C,0.012,0.009,Bonne
+140101,Épargne logement,C,0.331,0.158,Bonne
+140119,Assurance-vie,C,0.584,0.574,Ordre de grandeur
+140105,LEP (maintenu),C,0.149,0.088,Bonne
+140117,PEA (maintenu),C,0.488,0.0,Ordre de grandeur
+140123,PEP,C,0.147,0.122,Ordre de grandeur
+140109,Épargne salariale (revenus),C,0.698,0.698,Ordre de grandeur

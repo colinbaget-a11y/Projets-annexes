@@ -1,0 +1,15 @@
+Adultes : 54.7 millions ; enfants : 18.0 millions
+Assiette : 1499 Md€
+Taux d'aujourd'hui sur l'assiette élargie : 309.3 Md€, soit 20.6 % des revenus
+Recette nécessaire avant abattement : 251.8 Md€, soit 16.8 % -> taux plus bas de 18.6 % en moyenne
+y_demi = 51490 €  (recette 251.8 Md€)
+Abattement par enfant = 5059 €  (recette finale 234.7 Md€ pour 234.7)
+  y =   10000 € : nouveau  9.5 %   aujourd'hui 10.7 %
+  y =   20000 € : nouveau 13.2 %   aujourd'hui 10.7 %
+  y =   30000 € : nouveau 18.1 %   aujourd'hui 24.0 %
+  y =   40000 € : nouveau 23.1 %   aujourd'hui 35.7 %
+  y =   60000 € : nouveau 31.0 %   aujourd'hui 35.7 %
+  y =  100000 € : nouveau 39.6 %   aujourd'hui 35.7 %
+  y =  160000 € : nouveau 44.2 %   aujourd'hui 48.6 %
+  y =  300000 € : nouveau 46.9 %   aujourd'hui 52.3 %
+Écart maximal au-dessus du taux d'aujourd'hui : 4.1 points, vers y = 101098 €

@@ -28,9 +28,9 @@
    "heures_sup_cotisations": 1.8808,
    "cir_tiers_restant": 0.0,
    "is_outre_mer": 0.3245,
-   "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 5.5833
+   "assurance_vie": 0.1168,
+   "livrets_epargne_logement": 0.20779999999999998,
+   "solde": 4.1969
   },
   "2029": {
    "foncier_taxe_sol": 19.02,
@@ -44,9 +44,9 @@
    "heures_sup_cotisations": 1.8808,
    "cir_tiers_restant": 0.0,
    "is_outre_mer": 0.649,
-   "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 6.2818000000000005
+   "assurance_vie": 0.2336,
+   "livrets_epargne_logement": 0.41559999999999997,
+   "solde": 5.220000000000001
   },
   "2030": {
    "foncier_taxe_sol": 28.53,
@@ -60,9 +60,9 @@
    "heures_sup_cotisations": 1.8808,
    "cir_tiers_restant": 0.0,
    "is_outre_mer": 0.649,
-   "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 7.3688
+   "assurance_vie": 0.3504,
+   "livrets_epargne_logement": 0.6234,
+   "solde": 6.631600000000001
   },
   "2031": {
    "foncier_taxe_sol": 28.53,
@@ -76,9 +76,9 @@
    "heures_sup_cotisations": 1.8808,
    "cir_tiers_restant": 0.0,
    "is_outre_mer": 0.649,
-   "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 5.415800000000001
+   "assurance_vie": 0.4672,
+   "livrets_epargne_logement": 0.8311999999999999,
+   "solde": 5.0032000000000005
   },
   "2032": {
    "foncier_taxe_sol": 28.53,
@@ -93,8 +93,8 @@
    "cir_tiers_restant": 2.08,
    "is_outre_mer": 0.649,
    "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 9.141800000000002
+   "livrets_epargne_logement": 1.039,
+   "solde": 9.0538
   },
   "2033": {
    "foncier_taxe_sol": 28.53,
@@ -109,8 +109,8 @@
    "cir_tiers_restant": 2.08,
    "is_outre_mer": 0.649,
    "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 10.3928
+   "livrets_epargne_logement": 1.039,
+   "solde": 10.3048
   },
   "2034": {
    "foncier_taxe_sol": 28.53,
@@ -125,8 +125,8 @@
    "cir_tiers_restant": 2.08,
    "is_outre_mer": 0.649,
    "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 11.6498
+   "livrets_epargne_logement": 1.039,
+   "solde": 11.561800000000002
   },
   "2035": {
    "foncier_taxe_sol": 28.53,
@@ -141,8 +141,8 @@
    "cir_tiers_restant": 2.08,
    "is_outre_mer": 0.649,
    "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 12.450800000000001
+   "livrets_epargne_logement": 1.039,
+   "solde": 12.3628
   },
   "2036": {
    "foncier_taxe_sol": 28.53,
@@ -157,8 +157,8 @@
    "cir_tiers_restant": 2.08,
    "is_outre_mer": 0.649,
    "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 12.9788
+   "livrets_epargne_logement": 1.039,
+   "solde": 12.8908
   },
   "2037": {
    "foncier_taxe_sol": 28.53,
@@ -173,8 +173,8 @@
    "cir_tiers_restant": 2.08,
    "is_outre_mer": 0.649,
    "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 13.134800000000002
+   "livrets_epargne_logement": 1.039,
+   "solde": 13.046800000000001
   },
   "2038": {
    "foncier_taxe_sol": 28.53,
@@ -189,8 +189,8 @@
    "cir_tiers_restant": 2.08,
    "is_outre_mer": 0.649,
    "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 13.1778
+   "livrets_epargne_logement": 1.039,
+   "solde": 13.0898
   },
   "2039": {
    "foncier_taxe_sol": 28.53,
@@ -205,8 +205,8 @@
    "cir_tiers_restant": 2.08,
    "is_outre_mer": 0.649,
    "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 13.2168
+   "livrets_epargne_logement": 1.039,
+   "solde": 13.128799999999998
   },
   "2040": {
    "foncier_taxe_sol": 28.53,
@@ -221,8 +221,8 @@
    "cir_tiers_restant": 2.08,
    "is_outre_mer": 0.649,
    "assurance_vie": 0.584,
-   "livrets_epargne_logement": 1.127,
-   "solde": 13.253800000000002
+   "livrets_epargne_logement": 1.039,
+   "solde": 13.1658
   }
  },
  "calendriers": {
@@ -256,9 +256,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.3245,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 5.5833
+     "assurance_vie": 0.1168,
+     "livrets_epargne_logement": 0.20779999999999998,
+     "solde": 4.1969
     },
     "2029": {
      "foncier_taxe_sol": 19.02,
@@ -272,9 +272,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.649,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 6.2818000000000005
+     "assurance_vie": 0.2336,
+     "livrets_epargne_logement": 0.41559999999999997,
+     "solde": 5.220000000000001
     },
     "2030": {
      "foncier_taxe_sol": 28.53,
@@ -288,9 +288,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.649,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 7.3688
+     "assurance_vie": 0.3504,
+     "livrets_epargne_logement": 0.6234,
+     "solde": 6.631600000000001
     },
     "2031": {
      "foncier_taxe_sol": 28.53,
@@ -304,9 +304,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.649,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 5.415800000000001
+     "assurance_vie": 0.4672,
+     "livrets_epargne_logement": 0.8311999999999999,
+     "solde": 5.0032000000000005
     },
     "2032": {
      "foncier_taxe_sol": 28.53,
@@ -321,8 +321,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 9.141800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 9.0538
     },
     "2033": {
      "foncier_taxe_sol": 28.53,
@@ -337,8 +337,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 10.3928
+     "livrets_epargne_logement": 1.039,
+     "solde": 10.3048
     },
     "2034": {
      "foncier_taxe_sol": 28.53,
@@ -353,8 +353,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 11.6498
+     "livrets_epargne_logement": 1.039,
+     "solde": 11.561800000000002
     },
     "2035": {
      "foncier_taxe_sol": 28.53,
@@ -369,8 +369,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 12.450800000000001
+     "livrets_epargne_logement": 1.039,
+     "solde": 12.3628
     },
     "2036": {
      "foncier_taxe_sol": 28.53,
@@ -385,8 +385,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 12.9788
+     "livrets_epargne_logement": 1.039,
+     "solde": 12.8908
     },
     "2037": {
      "foncier_taxe_sol": 28.53,
@@ -401,8 +401,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.134800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.046800000000001
     },
     "2038": {
      "foncier_taxe_sol": 28.53,
@@ -417,8 +417,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.1778
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.0898
     },
     "2039": {
      "foncier_taxe_sol": 28.53,
@@ -433,8 +433,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.2168
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.128799999999998
     },
     "2040": {
      "foncier_taxe_sol": 28.53,
@@ -449,8 +449,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.253800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.1658
     },
     "2041": {
      "foncier_taxe_sol": 28.53,
@@ -465,8 +465,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.288799999999998
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.200799999999997
     },
     "2042": {
      "foncier_taxe_sol": 28.53,
@@ -481,8 +481,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.320800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.232800000000001
     },
     "2043": {
      "foncier_taxe_sol": 28.53,
@@ -497,8 +497,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.3508
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.262799999999999
     },
     "2044": {
      "foncier_taxe_sol": 28.53,
@@ -513,8 +513,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.378800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.2908
     },
     "2045": {
      "foncier_taxe_sol": 28.53,
@@ -529,8 +529,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.404799999999998
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.316799999999997
     },
     "2046": {
      "foncier_taxe_sol": 28.53,
@@ -545,8 +545,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.4298
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.3418
     },
     "2047": {
      "foncier_taxe_sol": 28.53,
@@ -561,8 +561,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.4528
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.364799999999999
     },
     "2048": {
      "foncier_taxe_sol": 28.53,
@@ -577,8 +577,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.4738
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.3858
     },
     "2049": {
      "foncier_taxe_sol": 28.53,
@@ -593,8 +593,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.4938
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.4058
     },
     "2050": {
      "foncier_taxe_sol": 28.53,
@@ -609,35 +609,35 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.511800000000001
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.4238
     }
    },
    "cumul": {
     "2027": -1.093,
-    "2028": 4.4903,
-    "2029": 10.772100000000002,
-    "2030": 18.140900000000002,
-    "2031": 23.556700000000003,
-    "2032": 32.6985,
-    "2033": 43.091300000000004,
-    "2034": 54.7411,
-    "2035": 67.1919,
-    "2036": 80.17070000000001,
-    "2037": 93.30550000000001,
-    "2038": 106.48330000000001,
-    "2039": 119.70010000000002,
-    "2040": 132.95390000000003,
-    "2041": 146.24270000000004,
-    "2042": 159.56350000000003,
-    "2043": 172.91430000000003,
-    "2044": 186.29310000000004,
-    "2045": 199.69790000000003,
-    "2046": 213.12770000000003,
-    "2047": 226.58050000000003,
-    "2048": 240.05430000000004,
-    "2049": 253.54810000000003,
-    "2050": 267.0599
+    "2028": 3.1039000000000003,
+    "2029": 8.323900000000002,
+    "2030": 14.955500000000002,
+    "2031": 19.958700000000004,
+    "2032": 29.012500000000003,
+    "2033": 39.3173,
+    "2034": 50.87910000000001,
+    "2035": 63.24190000000001,
+    "2036": 76.13270000000001,
+    "2037": 89.17950000000002,
+    "2038": 102.26930000000002,
+    "2039": 115.39810000000001,
+    "2040": 128.56390000000002,
+    "2041": 141.7647,
+    "2042": 154.9975,
+    "2043": 168.2603,
+    "2044": 181.5511,
+    "2045": 194.8679,
+    "2046": 208.2097,
+    "2047": 221.5745,
+    "2048": 234.9603,
+    "2049": 248.3661,
+    "2050": 261.7899
    },
    "foncier_net": {
     "2027": -1.093,
@@ -672,7 +672,7 @@
    "annees_deficit": [
     "2027"
    ],
-   "cumul_2028_2050": 268.1529
+   "cumul_2028_2050": 262.8829
   },
   "B": {
    "annuel": {
@@ -704,9 +704,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.3245,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 3.5763
+     "assurance_vie": 0.1168,
+     "livrets_epargne_logement": 0.20779999999999998,
+     "solde": 2.1898999999999997
     },
     "2029": {
      "foncier_taxe_sol": 5.706,
@@ -720,9 +720,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.649,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 2.8098000000000005
+     "assurance_vie": 0.2336,
+     "livrets_epargne_logement": 0.41559999999999997,
+     "solde": 1.7480000000000004
     },
     "2030": {
      "foncier_taxe_sol": 8.559,
@@ -736,9 +736,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.649,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 2.4158000000000004
+     "assurance_vie": 0.3504,
+     "livrets_epargne_logement": 0.6234,
+     "solde": 1.6786000000000003
     },
     "2031": {
      "foncier_taxe_sol": 11.412,
@@ -752,9 +752,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.649,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 1.8337999999999997
+     "assurance_vie": 0.4672,
+     "livrets_epargne_logement": 0.8311999999999999,
+     "solde": 1.4211999999999998
     },
     "2032": {
      "foncier_taxe_sol": 14.265,
@@ -769,8 +769,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 6.1418
+     "livrets_epargne_logement": 1.039,
+     "solde": 6.0538
     },
     "2033": {
      "foncier_taxe_sol": 17.118,
@@ -785,8 +785,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 7.9858
+     "livrets_epargne_logement": 1.039,
+     "solde": 7.8978
     },
     "2034": {
      "foncier_taxe_sol": 19.971,
@@ -801,8 +801,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 9.844800000000001
+     "livrets_epargne_logement": 1.039,
+     "solde": 9.756800000000002
     },
     "2035": {
      "foncier_taxe_sol": 22.824,
@@ -817,8 +817,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 11.256800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 11.168800000000001
     },
     "2036": {
      "foncier_taxe_sol": 25.677,
@@ -833,8 +833,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 12.4028
+     "livrets_epargne_logement": 1.039,
+     "solde": 12.3148
     },
     "2037": {
      "foncier_taxe_sol": 28.53,
@@ -849,8 +849,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.1858
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.0978
     },
     "2038": {
      "foncier_taxe_sol": 28.53,
@@ -865,8 +865,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.001800000000001
+     "livrets_epargne_logement": 1.039,
+     "solde": 12.913800000000002
     },
     "2039": {
      "foncier_taxe_sol": 28.53,
@@ -881,8 +881,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.052800000000001
+     "livrets_epargne_logement": 1.039,
+     "solde": 12.9648
     },
     "2040": {
      "foncier_taxe_sol": 28.53,
@@ -897,8 +897,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.1008
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.012799999999999
     },
     "2041": {
      "foncier_taxe_sol": 28.53,
@@ -913,8 +913,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.1448
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.056799999999999
     },
     "2042": {
      "foncier_taxe_sol": 28.53,
@@ -929,8 +929,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.186800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.0988
     },
     "2043": {
      "foncier_taxe_sol": 28.53,
@@ -945,8 +945,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.2258
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.137799999999999
     },
     "2044": {
      "foncier_taxe_sol": 28.53,
@@ -961,8 +961,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.262800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.174800000000001
     },
     "2045": {
      "foncier_taxe_sol": 28.53,
@@ -977,8 +977,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.296800000000001
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.2088
     },
     "2046": {
      "foncier_taxe_sol": 28.53,
@@ -993,8 +993,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.3278
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.239799999999999
     },
     "2047": {
      "foncier_taxe_sol": 28.53,
@@ -1009,8 +1009,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.357800000000001
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.2698
     },
     "2048": {
      "foncier_taxe_sol": 28.53,
@@ -1025,8 +1025,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.384800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.296800000000001
     },
     "2049": {
      "foncier_taxe_sol": 28.53,
@@ -1041,8 +1041,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.410799999999998
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.322799999999997
     },
     "2050": {
      "foncier_taxe_sol": 28.53,
@@ -1057,35 +1057,35 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.4348
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.346799999999998
     }
    },
    "cumul": {
     "2027": -0.328,
-    "2028": 3.2483,
-    "2029": 6.0581000000000005,
-    "2030": 8.4739,
-    "2031": 10.3077,
-    "2032": 16.4495,
-    "2033": 24.4353,
-    "2034": 34.280100000000004,
-    "2035": 45.5369,
-    "2036": 57.9397,
-    "2037": 71.1255,
-    "2038": 84.1273,
-    "2039": 97.18010000000001,
-    "2040": 110.2809,
-    "2041": 123.4257,
-    "2042": 136.6125,
-    "2043": 149.8383,
-    "2044": 163.1011,
-    "2045": 176.3979,
-    "2046": 189.7257,
-    "2047": 203.0835,
-    "2048": 216.4683,
-    "2049": 229.8791,
-    "2050": 243.3139
+    "2028": 1.8618999999999997,
+    "2029": 3.6099,
+    "2030": 5.288500000000001,
+    "2031": 6.709700000000001,
+    "2032": 12.7635,
+    "2033": 20.6613,
+    "2034": 30.418100000000003,
+    "2035": 41.5869,
+    "2036": 53.9017,
+    "2037": 66.9995,
+    "2038": 79.91329999999999,
+    "2039": 92.87809999999999,
+    "2040": 105.89089999999999,
+    "2041": 118.94769999999998,
+    "2042": 132.04649999999998,
+    "2043": 145.18429999999998,
+    "2044": 158.35909999999998,
+    "2045": 171.56789999999998,
+    "2046": 184.80769999999998,
+    "2047": 198.0775,
+    "2048": 211.37429999999998,
+    "2049": 224.69709999999998,
+    "2050": 238.04389999999998
    },
    "foncier_net": {
     "2027": -0.328,
@@ -1120,7 +1120,7 @@
    "annees_deficit": [
     "2027"
    ],
-   "cumul_2028_2050": 243.64190000000002
+   "cumul_2028_2050": 238.3719
   },
   "C": {
    "annuel": {
@@ -1152,9 +1152,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.3245,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 3.1463
+     "assurance_vie": 0.1168,
+     "livrets_epargne_logement": 0.20779999999999998,
+     "solde": 1.7599
     },
     "2029": {
      "foncier_taxe_sol": 2.853,
@@ -1168,9 +1168,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.649,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 2.0658000000000003
+     "assurance_vie": 0.2336,
+     "livrets_epargne_logement": 0.41559999999999997,
+     "solde": 1.0040000000000002
     },
     "2030": {
      "foncier_taxe_sol": 4.279,
@@ -1184,9 +1184,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.649,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 1.3538000000000001
+     "assurance_vie": 0.3504,
+     "livrets_epargne_logement": 0.6234,
+     "solde": 0.6166
     },
     "2031": {
      "foncier_taxe_sol": 5.706,
@@ -1200,9 +1200,9 @@
      "heures_sup_cotisations": 1.8808,
      "cir_tiers_restant": 0.0,
      "is_outre_mer": 0.649,
-     "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 0.45180000000000003
+     "assurance_vie": 0.4672,
+     "livrets_epargne_logement": 0.8311999999999999,
+     "solde": 0.03920000000000001
     },
     "2032": {
      "foncier_taxe_sol": 7.133,
@@ -1217,8 +1217,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 4.436800000000001
+     "livrets_epargne_logement": 1.039,
+     "solde": 4.348800000000001
     },
     "2033": {
      "foncier_taxe_sol": 8.559,
@@ -1233,8 +1233,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 5.9538
+     "livrets_epargne_logement": 1.039,
+     "solde": 5.8658
     },
     "2034": {
      "foncier_taxe_sol": 9.986,
@@ -1249,8 +1249,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 7.4838000000000005
+     "livrets_epargne_logement": 1.039,
+     "solde": 7.3958
     },
     "2035": {
      "foncier_taxe_sol": 11.412,
@@ -1265,8 +1265,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 8.5638
+     "livrets_epargne_logement": 1.039,
+     "solde": 8.4758
     },
     "2036": {
      "foncier_taxe_sol": 12.839,
@@ -1281,8 +1281,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 9.3768
+     "livrets_epargne_logement": 1.039,
+     "solde": 9.2888
     },
     "2037": {
      "foncier_taxe_sol": 14.265,
@@ -1297,8 +1297,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 9.8238
+     "livrets_epargne_logement": 1.039,
+     "solde": 9.7358
     },
     "2038": {
      "foncier_taxe_sol": 15.692,
@@ -1313,8 +1313,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 10.162799999999999
+     "livrets_epargne_logement": 1.039,
+     "solde": 10.0748
     },
     "2039": {
      "foncier_taxe_sol": 17.118,
@@ -1329,8 +1329,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 10.5008
+     "livrets_epargne_logement": 1.039,
+     "solde": 10.412799999999999
     },
     "2040": {
      "foncier_taxe_sol": 18.545,
@@ -1345,8 +1345,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 10.8428
+     "livrets_epargne_logement": 1.039,
+     "solde": 10.7548
     },
     "2041": {
      "foncier_taxe_sol": 19.971,
@@ -1361,8 +1361,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 11.1858
+     "livrets_epargne_logement": 1.039,
+     "solde": 11.0978
     },
     "2042": {
      "foncier_taxe_sol": 21.398,
@@ -1377,8 +1377,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 11.529800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 11.4418
     },
     "2043": {
      "foncier_taxe_sol": 22.824,
@@ -1393,8 +1393,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 11.875799999999998
+     "livrets_epargne_logement": 1.039,
+     "solde": 11.787799999999997
     },
     "2044": {
      "foncier_taxe_sol": 24.25,
@@ -1409,8 +1409,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 12.2228
+     "livrets_epargne_logement": 1.039,
+     "solde": 12.134799999999998
     },
     "2045": {
      "foncier_taxe_sol": 25.677,
@@ -1425,8 +1425,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 12.5718
+     "livrets_epargne_logement": 1.039,
+     "solde": 12.483799999999999
     },
     "2046": {
      "foncier_taxe_sol": 27.104,
@@ -1441,8 +1441,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 12.9208
+     "livrets_epargne_logement": 1.039,
+     "solde": 12.832799999999999
     },
     "2047": {
      "foncier_taxe_sol": 28.53,
@@ -1457,8 +1457,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.271799999999999
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.183799999999998
     },
     "2048": {
      "foncier_taxe_sol": 28.53,
@@ -1473,8 +1473,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.192800000000002
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.104800000000001
     },
     "2049": {
      "foncier_taxe_sol": 28.53,
@@ -1489,8 +1489,8 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.2318
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.143799999999999
     },
     "2050": {
      "foncier_taxe_sol": 28.53,
@@ -1505,35 +1505,35 @@
      "cir_tiers_restant": 2.08,
      "is_outre_mer": 0.649,
      "assurance_vie": 0.584,
-     "livrets_epargne_logement": 1.127,
-     "solde": 13.267800000000001
+     "livrets_epargne_logement": 1.039,
+     "solde": 13.1798
     }
    },
    "cumul": {
     "2027": -0.164,
-    "2028": 2.9823,
-    "2029": 5.0481,
-    "2030": 6.4018999999999995,
-    "2031": 6.8537,
-    "2032": 11.290500000000002,
-    "2033": 17.244300000000003,
-    "2034": 24.728100000000005,
-    "2035": 33.291900000000005,
-    "2036": 42.6687,
-    "2037": 52.4925,
-    "2038": 62.6553,
-    "2039": 73.1561,
-    "2040": 83.99889999999999,
-    "2041": 95.18469999999999,
-    "2042": 106.71449999999999,
-    "2043": 118.59029999999998,
-    "2044": 130.8131,
-    "2045": 143.3849,
-    "2046": 156.3057,
-    "2047": 169.5775,
-    "2048": 182.7703,
-    "2049": 196.00209999999998,
-    "2050": 209.26989999999998
+    "2028": 1.5959,
+    "2029": 2.5999000000000003,
+    "2030": 3.2165000000000004,
+    "2031": 3.2557000000000005,
+    "2032": 7.604500000000002,
+    "2033": 13.470300000000002,
+    "2034": 20.866100000000003,
+    "2035": 29.341900000000003,
+    "2036": 38.630700000000004,
+    "2037": 48.3665,
+    "2038": 58.4413,
+    "2039": 68.8541,
+    "2040": 79.6089,
+    "2041": 90.70670000000001,
+    "2042": 102.14850000000001,
+    "2043": 113.93630000000002,
+    "2044": 126.07110000000002,
+    "2045": 138.5549,
+    "2046": 151.3877,
+    "2047": 164.5715,
+    "2048": 177.6763,
+    "2049": 190.8201,
+    "2050": 203.9999
    },
    "foncier_net": {
     "2027": -0.164,
@@ -1568,7 +1568,7 @@
    "annees_deficit": [
     "2027"
    ],
-   "cumul_2028_2050": 209.4339
+   "cumul_2028_2050": 204.16389999999998
   }
  },
  "notes": "Bouclage v4 : solde public de l'ensemble des mesures, années de caisse, Md€ de 2025.\n\nEntrées : foncier3.json (scénario central `parametres.json:scenario_foncier`, taxe nationale de 0,5 % sur le sol et\nsuppression des droits de mutation ; `calendriers` A, B, C), is5.json (taux réduit, crédits culture, déduction\nimmédiate, revalorisation des déficits ; doublons de la partie III retirés), ircsg4.json (`annuel_final` : fusion à\nrecette constante), pfu_options.json (PFU ramené à 30 %), pfu3.json (fin de l'effacement des plus-values : réserve non\ncomptée), parametres.json:niches_1812 (niches supprimées en plus le 18/12/2026 : cotisations des heures\nsupplémentaires, tiers restant du CIR, niches outre-mer de l'IS, assurance-vie, livrets réglementés). Après 2040, l'impôt sur les sociétés, l'impôt sur le revenu et le PFU sont en régime permanent : on prolonge\nleurs valeurs de 2040 (montants constants en euros de 2025) ; le foncier suit sa propre trajectoire jusqu'en 2050.\nSorties : sorties/bouclage4.json (« annuel » : scénario central 2027-2040 ; « calendriers » : A, B, C, 2027-2050, avec\nsolde cumulé, déficit annuel maximal et besoin de financement cumulé maximal) et bouclage4.txt.\n"
