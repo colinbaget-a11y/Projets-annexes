@@ -38,6 +38,8 @@ G, AREF = _P["croissance_nominale"], _P["annee_reference"]
 D = lambda y: (1 + G) ** (int(y) - AREF)
 K25 = (1 + G) ** (AREF - 2025)          # niveaux 2025 (foncier, impôt sur le revenu, pertes) portés en euros de l'année de référence
 _N18 = _P["niches_1812"]
+_ST = _P["surtaxe_is"]
+SURTAXE = _ST["rendement_2027_plf_Md"] * _ST["taux_texte_493"] / _ST["taux_plf"] / (1 + G) ** (2027 - AREF)
 # CIR : coût des Voies et moyens du PLF 2027 (dépense 200302, prévision 2027 : 7,382 Md€ ; réalisé 2025 : 7,273),
 # moins les 5,2 Md€ comptés en partie III. Remplace l'ancien 7,8 - 5,2 = 2,6 (contrôle du 18/12/2026).
 import csv as _csv
@@ -81,7 +83,10 @@ def ligne_annee(y, f):
              "is_outre_mer": K25 * _N18["outre_mer_is_Md"] * (0.5 if int(y) == _A18 else (1.0 if int(y) > _A18 else 0.0)),
              "is_niches_sectorielles": K25 * NICHES_IS7 * (0.5 if int(y) == 2029 else (1.0 if int(y) >= 2030 else 0.0)),
              "is_boite_brevets": K25 * IS8["brevets"][yc],
-             "is_deduction_des_2028": K25 * IS8["surcout_50"][yc]}
+             "is_deduction_des_2028": K25 * IS8["surcout_50"][yc],
+             # retour à 25 % pour tous : la contribution exceptionnelle des grands groupes (2025-2027) n'est pas reconduite.
+             # Rendement 2027 (5 Md€ au PLF, porté aux taux du texte adopté) exprimé en euros de l'année de référence.
+             "is_fin_surtaxe": (-SURTAXE if int(y) >= _ST["annee_depart"] else 0.0)}
     ligne["solde"] = sum(v for k, v in ligne.items() if k not in ("reserve_plus_values",))
     return ligne
 

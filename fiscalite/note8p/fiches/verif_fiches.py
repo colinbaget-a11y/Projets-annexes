@@ -34,15 +34,15 @@ def ok(nom, main, modele, tol=0.051):
 
 print("Page 1 : l'ensemble")
 IS_CLES = ("is_net_prudent", "is_revalorisation_deficits", "cir_tiers_restant", "is_outre_mer", "is_niches_sectorielles",
-           "is_boite_brevets", "is_deduction_des_2028")
+           "is_boite_brevets", "is_deduction_des_2028", "is_fin_surtaxe")
 bloc = lambda a, BB=None: (lambda X: dict(                     # noqa: E731
     hs=X["heures_sup_cotisations"] + X["ir_financement_externe"],
     fon=X["foncier_taxe_sol"] + X["foncier_dmto"] + X["foncier_autres"],
     is_=sum(X[k] for k in IS_CLES), ep=X["pfu_assiette_large"], solde=X["solde"]))((BB or B)[a])
 DOC = {  # année : (impôt sur le revenu et heures sup., foncier, sociétés, épargne, solde) tels qu'écrits page 1
-    "2027": (0.0, -1.1, 0.0, 0.0, -1.1), "2028": (1.9, 2.9, 0.3, 0.0, 5.1), "2029": (1.9, 5.0, -5.8, 0.1, 1.1),
-    "2030": (1.9, 7.1, -1.5, 0.1, 7.6), "2031": (1.9, 6.3, 0.4, 0.1, 8.7), "2032": (1.9, 6.4, 3.1, 0.1, 11.5),
-    "2035": (1.9, 6.6, 4.8, 0.1, 13.4), "2040": (1.9, 6.8, 5.0, 0.1, 13.8)}
+    "2027": (0.0, -1.1, 0.0, 0.0, -1.1), "2028": (1.9, 2.9, -5.0, 0.0, -0.3), "2029": (1.9, 5.0, -11.1, 0.1, -4.2),
+    "2030": (1.9, 7.1, -6.9, 0.1, 2.2), "2031": (1.9, 6.3, -5.0, 0.1, 3.3), "2032": (1.9, 6.4, -2.3, 0.1, 6.1),
+    "2035": (1.9, 6.6, -0.6, 0.1, 8.0), "2040": (1.9, 6.8, -0.4, 0.1, 8.5)}
 for a, v in DOC.items():
     b = bloc(a)
     for nom, x, y in zip(("revenu", "foncier", "sociétés", "épargne", "solde"), v, (b["hs"], b["fon"], b["is_"], b["ep"], b["solde"])):
@@ -54,9 +54,13 @@ for a, v in (("2032", -3.2), ("2040", -0.7)):
 ok("outre-mer et autres crédits sectoriels", 1.2, B["2032"]["is_outre_mer"] + B["2032"]["is_niches_sectorielles"])
 ok("épargne : recettes nouvelles", 4.9, P5["resultats"]["lep_garde"]["recette"])
 ok("épargne : baisse du taux à 27 %", 4.8, P5["resultats"]["lep_garde"]["recette"] - P5["marge_taux_retenu"])
-ok("solde de 2029 si 100 % des achats sont imposables", -1.9,
+ok("fin de la contribution exceptionnelle", -5.4, B["2032"]["is_fin_surtaxe"])
+ok("contribution exceptionnelle : 5 Md€ portés aux taux adoptés", 5.7, 5.0 * 35.8 / 31.4)
+ok("contribution exceptionnelle en euros de 2025", 5.4, 5.0 * 35.8 / 31.4 / 1.03 ** 2)
+ok("solde 2032 sans compter la contribution", 11.5, B["2032"]["solde"] - B["2032"]["is_fin_surtaxe"])
+ok("solde de 2029 si 100 % des achats sont imposables", -7.3,
    B["2029"]["solde"] + I8["deduction_50_des_2028"]["2029"] / 0.75 * 0.25, 0.051)
-for cal, (v32, v29) in (("B", (8.5, -2.3)), ("C", (6.8, -3.1))):
+for cal, (v32, v29) in (("B", (3.1, -7.7)), ("C", (1.4, -8.5))):
     ok(f"calendrier {cal} : solde 2032", v32, B5["calendriers"][cal]["annuel"]["2032"]["solde"])
     ok(f"calendrier {cal} : solde 2029", v29, B5["calendriers"][cal]["annuel"]["2029"]["solde"])
 
@@ -160,7 +164,7 @@ ok("inventaire : taxe au tonnage", 0.32, I7["taxe_tonnage"]["p2027"], 0.005)
 ok("inventaire : hors champ", 3.6, I7["totaux"]["L"] + I7["totaux"]["S"], 0.07)
 ok("inventaire : éteintes", 0.7, I7["totaux"]["E"])
 ok("inventaire : à arbitrer = brevets + tonnage", I7["totaux"]["X"], I7["boite_brevets"]["statique"] + I7["taxe_tonnage"]["p2027"], 0.001)
-for a, v in (("2028", 0.3), ("2029", -5.8), ("2030", -1.5), ("2031", 0.4), ("2032", 3.1), ("2035", 4.8), ("2040", 5.0)):
+for a, v in (("2028", -5.0), ("2029", -11.1), ("2030", -6.9), ("2031", -5.0), ("2032", -2.3), ("2035", -0.6), ("2040", -0.4)):
     ok(f"total sociétés {a}", v, bloc(a)["is_"], 0.051)
     ok(f"ligne déduction du tableau {a}", -round(-I8["deduction_50_des_2028"][a], 1),
        IS5["deduction"][a] + B[a]["is_deduction_des_2028"], 0.051)

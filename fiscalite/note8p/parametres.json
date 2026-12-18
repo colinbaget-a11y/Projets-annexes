@@ -79,5 +79,12 @@
   "epargne_extinction_annees": 5,
   "note_epargne": "Arbitrage postérieur au 18/12 : le LEP (140105, 0,088) et le PEA sont gardés ; les autres livrets (140101 à 140104, 140106 : 1,039 en 2027) et l'assurance-vie perdent leur avantage par cinquièmes de 2028 à 2032.",
   "annee_depart": 2028
+ },
+ "surtaxe_is": {
+  "rendement_2027_plf_Md": 5.0,
+  "taux_plf": 31.4,
+  "taux_texte_493": 35.8,
+  "annee_depart": 2028,
+  "source": "PLF 2027 : contribution exceptionnelle sur les bénéfices des grandes entreprises, 5 Md€ aux taux de 15,7 et 31,4 % (Gouvernement) ; texte du 49.3 : 17,9 et 35,8 % (Legifiscal, non vérifié sur le texte définitif) ; rendement porté proportionnellement à 5,7 Md€ de 2027 [H]"
  }
 }

@@ -1,7 +1,7 @@
 ---
 title: "Troisième partie — Quel système fiscal pour la France ?"
 subtitle: "Plan complet, blocs de Colin rédigés, emplacements des blocs de Corentin"
-date: "18 décembre 2026 — document de travail (v3)"
+date: "18 décembre 2026 — document de travail (v3, IS à 25 % pour tous intégré)"
 lang: fr
 ---
 
@@ -130,7 +130,19 @@ Nous ne savons pas dire combien de ménages perdront, ni combien. Toute personne
 
 Une entreprise se développe en investissant avant de gagner : elle achète la machine, puis attend les bénéfices. L'impôt sur les sociétés la traite aujourd'hui comme si l'ordre était inverse.
 
-*Nous ne proposons pas de baisser le taux de l'impôt sur les sociétés.* Ramené de 33,3 % en 2016 à 25 % en 2022, il est aujourd'hui proche de la moyenne de l'OCDE (24,2 % en 2025), un peu au-dessus de celle de l'Union européenne (21,8 %), hors contribution exceptionnelle sur les plus grandes entreprises [à vérifier sur la base OCDE]. Ce n'est plus là que se situe le problème. Il est dans la manière dont l'impôt traite le temps.
+*L'impôt sur les sociétés n'est plus à 25 % pour tout le monde, et nous proposons qu'il le redevienne.* Le taux normal est de 25 % depuis 2022. Mais une petite société paie 15 % sur ses 42 500 premiers euros de bénéfice, et depuis 2025 une contribution dite exceptionnelle s'ajoute pour les plus grands groupes. Elle a été créée pour un an, reconduite en 2026, puis de nouveau pour 2027.
+
+| Société | Taux sur le bénéfice |
+|---|---:|
+| Petite société, jusqu'à 42 500 € de bénéfice | 15 % |
+| Cas général | 25 % |
+| Avec la contribution sociale de 3,3 % (grandes sociétés) | 25,8 % |
+| Chiffre d'affaires de 1,5 à 3 Md€, 2027 | 30,3 % |
+| Chiffre d'affaires d'au moins 3 Md€, 2027 | 34,8 % |
+
+*Taux de 2027 selon le texte adopté par 49.3 (contribution de 17,9 et 35,8 % de l'impôt) [à vérifier sur le texte définitif]. En 2026 : 31,0 et 36,1 %.*
+
+L'impôt est donc devenu progressif, non selon le bénéfice mais selon le chiffre d'affaires : un grand groupe peu rentable paie la contribution, une société moyenne très rentable ne la paie pas. Et son taux se décide chaque automne. Nous proposons un seul taux de 25 %, ce qui suppose de supprimer le taux réduit en bas et de ne pas reconduire la contribution en haut. La première mesure rapporte 2,8 milliards. La seconde en coûte 5,4 par an : le Gouvernement attend 5 milliards de la contribution en 2027 aux taux de son projet, soit 5,7 aux taux adoptés, ou 5,4 en euros de 2025. En droit, elle s'éteint d'elle-même fin 2027. Nous la comptons parce que les recettes de 2027 la contiennent et qu'après trois reconductions personne ne la croit provisoire. Nous n'avons rien contre les petites sociétés, on l'a dit ; nous n'avons rien non plus contre les grandes. À 25 %, le taux français est proche de la moyenne de l'OCDE (24,2 % en 2025) et un peu au-dessus de celle de l'Union européenne (21,8 %) [à vérifier sur la base OCDE]. Le reste du problème est dans la manière dont l'impôt traite le temps.
 
 Une entreprise qui achète une machine de 100 000 euros n'en déduit pas le prix de son bénéfice l'année de l'achat. Elle le déduit par morceaux, sur la durée de vie de la machine : 11 600 euros la première année dans notre exemple. Le total déduit finit par être le même, mais elle a payé plus tôt un impôt qu'on lui rend plus tard, et elle a dû emprunter la différence. Une entreprise qui perd 100 euros et ne redevient bénéficiaire que quatre ans plus tard déduit alors 100 euros qui en valent moins. À profit total égal, l'entreprise qui investit beaucoup, ou dont les résultats sont irréguliers, paie donc davantage que celle qui encaisse régulièrement des profits sans investir.
 
@@ -144,9 +156,9 @@ Les crédits d'impôt sectoriels appellent une autre remarque. Chacun suppose de
 
 Le crédit d'impôt recherche pose une question plus sérieuse. Il ne faut pas confondre la dépense que l'administration qualifie de recherche avec l'innovation : la première peut être inutile, la seconde ne passe pas toujours par un laboratoire. Mais l'argument de fond est sérieux : la recherche profite aussi aux entreprises qui ne l'ont pas financée, ce qui justifie une aide publique. Nous proposons d'en débattre comme d'une dépense, avec son propre budget et sa propre évaluation, non comme d'une exception à l'impôt. L'évaluation de la CNEPI (2021) invite à la nuance : elle trouve des effets positifs pour les PME et pas d'effet significatif pour les entreprises de taille intermédiaire [à vérifier sur le texte de l'avis, y compris pour les grandes entreprises, qui reçoivent l'essentiel du crédit]. Une aide recentrée, votée en dépense, serait compatible avec notre proposition.
 
-Le bloc coûte 5,8 milliards en 2029, année où la déduction immédiate pèse le plus (9,1 milliards), puis rapporte 3,1 milliards en 2032 et 5 milliards par an à terme. Les perdants sont identifiables : les petites sociétés bénéficiaires, qui paieront jusqu'à 4 250 euros de plus chacune, et les entreprises qui vivent du crédit d'impôt recherche ou des crédits culturels.
+Fin de la contribution comprise, le bloc coûte 11,1 milliards en 2029, année où la déduction immédiate pèse le plus (9,1 milliards), puis 2,3 milliards en 2032 et 0,4 milliard par an à terme : les niches supprimées financent presque exactement le retour à 25 %, la déduction immédiate et la revalorisation des pertes. Les perdants sont identifiables : les petites sociétés bénéficiaires, qui paieront jusqu'à 4 250 euros de plus chacune, et les entreprises qui vivent du crédit d'impôt recherche ou des crédits culturels.
 
-> **Pour Corentin.** (1) « Zéro aide contre zéro impôt de production » relève de la même règle : un impôt sur la production frappe l'entreprise même quand elle ne gagne rien. Nous ne l'avons pas chiffré ; chaque milliard d'impôts de production supprimé rend environ 0,19 milliard d'impôt sur les sociétés, à compter une seule fois. (2) Prise de risque : la revalorisation des pertes est l'argument central. Attention, le crédit d'impôt recherche disparaît en entier, dont 5,2 milliards déjà comptés en partie III. (3) L'IS progressif n'est pas retenu : nous supprimons au contraire le taux réduit.
+> **Pour Corentin.** (1) « Zéro aide contre zéro impôt de production » relève de la même règle : un impôt sur la production frappe l'entreprise même quand elle ne gagne rien. Nous ne l'avons pas chiffré ; chaque milliard d'impôts de production supprimé rend environ 0,19 milliard d'impôt sur les sociétés, à compter une seule fois. (2) Prise de risque : la revalorisation des pertes est l'argument central. Attention, le crédit d'impôt recherche disparaît en entier, dont 5,2 milliards déjà comptés en partie III. (3) L'IS progressif existe déjà, par le taux réduit en bas et la contribution exceptionnelle en haut. Nous proposons l'inverse : 25 % pour tous. La fin de la contribution (5,4 milliards par an) est comptée dans notre solde : à ne pas recompter, et à ne pas utiliser ailleurs comme recette.
 
 ## 1.5 Se constituer un patrimoine, le transmettre, prendre des risques
 
@@ -236,11 +248,24 @@ La baisse de valeur touche aussi les garanties des banques. En moyenne, elle res
 >
 > **Ce que le texte peut reprendre.** Nos blocs sont déjà construits en paquets : l'impôt sur le revenu et l'épargne rendent en baisse de taux tout ce que rapporte l'assiette élargie, année par année. Le bloc 2.5 ci-dessous donne nos chiffres de calendrier.
 >
-> **À coordonner avec nos chiffrages.** (1) Compenser les perdants : nous n'avons prévu aucune compensation autre que le report de la taxe sur le sol. Toute compensation nouvelle se prend sur la marge (11,5 milliards en 2032), que nous proposons de ne pas gager. (2) L'année 2029 est notre point bas (+1,1 milliard) : le calendrier commun ne doit pas y loger une autre mesure coûteuse. (3) Les départements perdent 18,8 milliards de droits de mutation : la compensation est à écrire ici.
+> **À coordonner avec nos chiffrages.** (1) Compenser les perdants : nous n'avons prévu aucune compensation autre que le report de la taxe sur le sol. Toute compensation nouvelle se prend sur la marge (6,1 milliards en 2032), que nous proposons de ne pas gager. (2) Nos quatre réformes sont déficitaires en 2028 (−0,3 milliard) et en 2029 (−4,2), à cause de la déduction immédiate et de la fin de la contribution exceptionnelle : le calendrier commun doit placer avant ou pendant ces années ce qui se finance de soi-même. (3) Les départements perdent 18,8 milliards de droits de mutation : la compensation est à écrire ici.
 
 ### 2.5 Ce que nos quatre réformes coûtent, et à qui *(Colin — rédigé)*
 
-Hors impôt sur le revenu et épargne, refaits à recettes constantes, les quatre réformes dégagent environ 11,5 milliards en 2032 et 14 milliards par an à terme. Nous proposons de ne gager aucune dépense ni aucune baisse d'impôt sur cette marge. Elle couvre les erreurs d'un chiffrage qui ne compte aucune réaction favorable (plus de travail, plus de ventes, plus d'investissement) et qui applique des décotes de 15 à 50 % aux recettes les plus incertaines. L'année 2029 est la plus délicate : la déduction immédiate coûte 9,1 milliards et le solde n'est que de 1,1 milliard. Il devient négatif si la transition foncière s'étale sur dix ou vingt ans au lieu de trois.
+L'impôt sur le revenu et l'épargne sont refaits à recettes constantes. Le foncier rapporte, l'impôt sur les sociétés coûte, surtout au début. Au total, les quatre réformes dégagent 6,1 milliards en 2032 et 8,5 milliards par an à terme.
+
+| Md€ de 2025 | 2028 | 2029 | 2030 | 2031 | 2032 | 2035 | 2040 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Revenus (heures supplémentaires) | +1,9 | +1,9 | +1,9 | +1,9 | +1,9 | +1,9 | +1,9 |
+| Foncier | +2,9 | +5,0 | +7,1 | +6,3 | +6,4 | +6,6 | +6,8 |
+| Impôt sur les sociétés | −5,0 | −11,1 | −6,9 | −5,0 | −2,3 | −0,6 | −0,4 |
+| *dont fin de la contribution exceptionnelle* | *−5,4* | *−5,4* | *−5,4* | *−5,4* | *−5,4* | *−5,4* | *−5,4* |
+| Épargne (prélèvement à 27 %) | 0,0 | +0,1 | +0,1 | +0,1 | +0,1 | +0,1 | +0,1 |
+| **Solde** | **−0,3** | **−4,2** | **+2,2** | **+3,3** | **+6,1** | **+8,0** | **+8,5** |
+
+*Le bouclage est calculé avec un prélèvement forfaitaire à 27 %, livrets compris. À 30 % sans les livrets, le solde gagne 0,2 milliard ; à 28 % avec les livrets, 1,1 milliard.*
+
+Les trois premières années sont déficitaires (−1,1 milliard en 2027, quand des acheteurs attendent la fin des droits de mutation, puis −0,3 et −4,2). Si la transition foncière s'étale sur dix ou vingt ans au lieu de trois, le déficit atteint 7,7 ou 8,5 milliards en 2029 et dure jusqu'en 2031. Nous proposons de ne gager aucune dépense ni aucune baisse d'impôt sur la marge de long terme. Elle couvre les erreurs d'un chiffrage qui ne compte aucune réaction favorable (plus de travail, plus de ventes, plus d'investissement) et qui applique des décotes de 15 à 50 % aux recettes les plus incertaines. Elle ne couvre pas le creux des premières années, qu'il faudra financer.
 
 La réforme fait des perdants, et nous n'avons pas pu tous les compter : les gros utilisateurs de niches, les couples à un seul revenu, les retraités, les contribuables entre 76 000 et 101 000 euros, les petites sociétés bénéficiaires, les entreprises qui vivent du crédit d'impôt recherche, les propriétaires récents et, si les livrets entrent dans le droit commun, leurs épargnants. Nous savons ce que gagne un salarié qui n'utilise aucune niche ; nous ignorons combien de ménages gagnent encore une fois comptés les deux conjoints, les enfants, l'emploi à domicile et la valeur de leur terrain. Cette vérification devrait précéder toute mise en œuvre.
 
@@ -254,7 +279,7 @@ Plusieurs choix relèvent du débat politique plus que du calcul, et nous les pr
 | TVA sociale : quel prélèvement baisser ? | Cotisations patronales, ou prélèvements salariés (CSG, vieillesse) | Corentin ; si c'est la CSG, notre barème est à recalculer |
 | Transmission | Exposer sans trancher, ou en faire un axe | Corentin |
 | Impôts de production | C3S et CVAE, ou C3S, CVAE et CFE | Corentin ; non chiffré par nous |
-| Impôt sur les sociétés | Assiette seule, ou barème progressif | Nous proposons : taux unique de 25 %, fin du taux réduit, déduction immédiate de la moitié des investissements |
+| Impôt sur les sociétés | Assiette seule, ou barème progressif | Il est déjà progressif (15 %, 25 %, puis 30 et 35 % pour les grands groupes). Nous proposons 25 % pour tous : fin du taux réduit (+2,8 Md€), fin de la contribution exceptionnelle (−5,4 Md€, comptée dans le solde), déduction immédiate de la moitié des investissements |
 | Plus-values | Neutralité entre supports, ou allègement pour le risque | Nous proposons la neutralité : même prélèvement que le reste de l'épargne |
 | Prélèvement forfaitaire | Le plan disait 30 % | 30 % sans toucher aux livrets ; 28 % si les livrets entrent dans le droit commun. Sort des livrets : ouvert |
 | Taux maximal sur les revenus | — (nouveau) | 50 % après cotisations : choix politique à valider |

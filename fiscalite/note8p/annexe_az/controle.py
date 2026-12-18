@@ -91,7 +91,7 @@ present("**26,87 %**")
 for a, v in B.items():
     s = sum(x for k, x in v.items() if k not in ("solde", "reserve_plus_values") and isinstance(x, (int, float)))
     ok(abs(s - v["solde"]) < 0.01, f"solde {a} : {s:.3f} contre {v['solde']:.3f}")
-present("+11,50")
-present("+13,83")
+present("+6,13")
+present("+8,46")
 
 print(f"{n} vérifications passées")
