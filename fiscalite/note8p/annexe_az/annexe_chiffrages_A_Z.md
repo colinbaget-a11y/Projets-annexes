@@ -157,7 +157,7 @@ tranche à 45 % (à partir d'environ 212 000 €), 55,1 % avec la contribution 
 (à partir d'environ 285 000 €), 56,0 % avec la contribution à 4 % (au-delà d'environ 556 000 €). La réforme
 les ramène à 48-50 %.
 
-**Lissage seul, pour comparaison (graphiques 1 et 2 de la note) [K].** Même forme de barème (8 % au premier euro,
+**Lissage seul, pour comparaison (graphique de la note sur l'impôt sur le revenu) [K].** Même forme de barème (8 % au premier euro,
 50 % en haut), mais niches et quotients conservés : le barème doit alors rapporter autant que les taux actuels sur
 l'assiette élargie, 309,9 Md€, la valeur des niches étant supposée ne pas dépendre du barème. On trouve
 $y_{1/2}$ = 36 275 € au lieu de 54 105 €. À 40 000 € de revenu après cotisations, le taux marginal
