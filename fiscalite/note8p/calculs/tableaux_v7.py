@@ -67,7 +67,7 @@ R.append(r"\textbf{1. Nouvel impôt sur le revenu} & \textbf{" + f(ir + csg + cr
 # Scission (audit du 16/12/2026) : seule la part assise sur les revenus imposés au barème est remplacée par le nouvel
 # impôt ; le reste (revenus financiers, revenus absents des déclarations, contributions sur les hauts revenus) est maintenu.
 _RP = L("ircsg6_rapprochement.json")
-fus = _RP["ir"]["modele_2025"] + _RP["csg"]["modele_2025"]["csg"] + _RP["csg"]["modele_2025"]["crds"]
+fus = 228.7   # recettes constatées que le nouvel impôt remplace : IR net 82,1 + CSG 138,9 + CRDS 7,7 (ir_simple.py)
 R.append(r"\quad Impôt sur le revenu, net des crédits d'impôt & " + f(ir) + r" & & & \\")
 R.append(r"\quad CSG & " + f(csg) + r" & & & \\")
 R.append(r"\quad CRDS & " + f(crds) + r" & & & \\")
@@ -169,7 +169,7 @@ R4 = [f"{a} & {f(x, True)} & {f(y, True)} & {s} \\\\" for a, x, y, s in R4] + [
 table("tab4", "Composantes de la réforme de l'impôt sur les sociétés (Md€ de 2025)",
       r"\textbf{Composante} & \textbf{2032} & \textbf{À terme} & \textbf{Statut}", "Xrrc", R4,
       "Source : Insee (recettes 2025) ; DGFiP, \\emph{Statistiques} n\\textsuperscript{o}~51 ; Évaluation des voies et moyens"
-      " (PLF 2026) ; calculs des auteurs. Rendements après une décote de 10 à 25~\\% pour la réaction des entreprises."
+      " (PLF 2026) ; calculs des auteurs. Crédits culture après une décote de 25~\\% pour la réaction des entreprises."
       " La déduction immédiate coûte davantage en 2032 qu'à terme parce que l'État rembourse encore les amortissements des"
       " investissements passés. Crédit d'impôt recherche : supprimé en entier ; la partie III en compte 5,2 Md€, les 2,6 restants sont comptés ici avec une décote de 20~\\%."
       " Outre-mer : Voies et moyens (PLF 2027), réalisé 2025, moitié la première année.", "tab:t4")

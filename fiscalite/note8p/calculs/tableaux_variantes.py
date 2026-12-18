@@ -89,6 +89,7 @@ table("tab8", "Réforme de l'impôt sur les sociétés selon le taux de déducti
       "Xrrrrrrr", R,
       "Source : DGFiP, \\emph{Statistiques} n\\textsuperscript{o}~51 ; Insee ; Évaluation des voies et moyens (PLF 2026) ;"
       " calculs des auteurs. Années d'encaissement, réforme votée pour les exercices 2028 et suivants. Déduction : 25~\\%"
-      " la première année, 50~\\% la deuxième, puis 50 ou 100~\\% ; logiciels acquis inclus. Le recentrage du crédit"
-      " d'impôt recherche, compté en partie III, n'est pas repris.", "tab:t8")
+      " la première année, 50~\\% la deuxième, puis 50 ou 100~\\% ; logiciels acquis inclus. La suppression du crédit"
+      " d'impôt recherche (deux tiers comptés en partie III ; dernier tiers, +2,1~Md€ dès 2032) et celle des niches"
+      " outre-mer (+0,65~Md€) ne sont pas reprises dans ce tableau.", "tab:t8")
 print("tab6, tab7_variantes_dmto, tab8 écrits")

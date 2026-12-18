@@ -3,8 +3,8 @@ un seul impôt, payé par chaque personne et prélevé à la source, presque san
 ce que rapporte la fin des niches est rendu en baisse de taux. Le taux monte sans aucune marche, de 8~\% au premier
 euro vers 48~\% tout en haut.}
 
-\change{Un impôt individuel remplace l'impôt sur le revenu, la CSG, la CRDS et la contribution sur les hauts revenus,
-sur les salaires, pensions, allocations de chômage, bénéfices des indépendants et loyers. \textbf{Supprimés} : quotient
+\change{Un impôt individuel remplace l'impôt sur le revenu, la CSG, la CRDS et, pour ces revenus, la contribution sur les hauts
+revenus. Il porte sur les salaires, pensions, allocations de chômage, bénéfices des indépendants et loyers. \textbf{Supprimés} : quotient
 conjugal ; quotient familial, remplacé par un abattement de 5\,060~€ par enfant ; déduction de 10~\% des salariés,
 remplacée par un forfait de 500~€ ; abattement de 10~\% et CSG réduite des retraités ; exonération des heures
 supplémentaires ; une trentaine de niches. \textbf{Gardés} : garde d'enfants, dons (réduction ramenée à 50~\%), épargne
@@ -12,18 +12,17 @@ retraite, pensions alimentaires, handicap et dépendance ; les prestations socia
 
 \etape{Ce que l'impôt doit rapporter : 252\Md}
 Les trois prélèvements rapportent aujourd'hui 228,7\Md{} sur ces revenus (impôt sur le revenu 82,1, CSG 138,9, CRDS 7,7).
-Le barème doit en plus payer les avantages gardés et remplacer la contribution sur les hauts revenus (+10,2) ; la fin de
-niches portant sur des revenus absents de nos données lui apporte 4,3. Recette à tenir : $228{,}7 + 10{,}2 - 4{,}3 =
-234{,}7$\Md. S'y ajoutent les 17,1\Md{} que coûte le quotient familial, rendus aux familles en abattement : avant
-abattement, le barème doit rapporter $\mathbf{251{,}8}$\Md.
+Le barème doit en plus payer les avantages gardés et la contribution sur les hauts revenus (+10,2), moins ce que rapporte
+la fin de niches sur des revenus absents de nos données ($-$4,3) : 234,7\Md. S'y ajoutent les 17,1\Md{} du quotient
+familial, rendus aux familles en abattement : avant abattement, le barème doit rapporter $\mathbf{251{,}8}$\Md.
 
 \etape{Pourquoi les taux peuvent baisser : la même recette sur une assiette plus large}
 Sans niches ni quotients, l'impôt porte sur 1\,499\Md{} de revenus, ceux de 54,7~millions d'adultes. Les taux
 d'aujourd'hui appliqués à cette assiette rapporteraient 309\Md, soit 20,6~\% des revenus. Il n'en faut que 251,8, soit
 16,8~\% : \textbf{les taux baissent de 19~\% en moyenne}. Les taux d'aujourd'hui sont comptés pour ce qu'ils prélèvent
-vraiment. Un salarié « dans la tranche à 30~\% » ne perd pas 30 + 9,7 = 40~\% d'un euro de plus : l'impôt sur le revenu
-ne taxe que 83~\% de son revenu (déduction de 10~\%, CSG en partie déductible). Il perd $30\times0{,}83 + 10{,}7 =
-35{,}7$~\%.
+vraiment sur un euro de revenu après cotisations, l'unité de tout le calcul. Pour un salarié « dans la tranche à
+30~\% » : la CSG et la CRDS (9,7~\% de 98,25~\% du brut) en prennent 10,7~\% ; l'impôt sur le revenu n'en taxe que
+83~\% (déduction de 10~\%, CSG en partie déductible). Il perd $30\times0{,}83 + 10{,}7 = 35{,}7$~\%, et non 40.
 
 \etape{Le barème : trois nombres choisis, un seul calculé}
 \vspace{-6pt}
@@ -32,28 +31,30 @@ T(y) = m_0\,y + (M-m_0)\Bigl[\,y - y_{1/2}\arctan\frac{y}{y_{1/2}}\Bigr]. \]
 $y$ est le revenu annuel après cotisations, moins 500~€, moins l'abattement pour enfants ; $m(y)$ est le taux prélevé
 sur un euro de plus. On choisit le taux de départ $m_0 = 8$~\%, le taux limite $M = 48$~\% et la forme de la courbe. On
 calcule $y_{1/2}$, le revenu où le taux est à mi-chemin (28~\%), pour que la somme des impôts des 54,7~millions d'adultes
-fasse 251,8\Md{} : $y_{1/2} = \mathbf{51\,490}$~€. Le sommet à 48~\% aligne le travail sur le capital : un bénéfice
-paie 25~\% dans la société, puis 30~\% chez l'actionnaire, soit 47,5~\% (page 5).
+fasse 251,8\Md{} : $y_{1/2} = \mathbf{51\,490}$~€. Le sommet à 48~\% est voisin de ce que paie un bénéfice
+distribué : 25~\% dans la société, puis 30~\% chez l'actionnaire, soit 47,5~\% (page 5).
 
-\begin{center}\vspace{-4pt}\includegraphics[width=0.70\linewidth]{fig_bareme.pdf}\end{center}
+\begin{center}\vspace{-4pt}\includegraphics[width=0.60\linewidth]{fig_bareme.pdf}\end{center}
 \vspace{-8pt}
 Au Smic, sans enfant : impôt de \textbf{1\,800}~€ contre 2\,061~€ aujourd'hui. À 3~Smic, il passe de 23,7 à 17,6~\% du
-revenu. Un salarié seul paie de 9 à 25~\% d'impôt en moins selon son revenu.
+revenu.
 
 \etape{Les enfants}
 Chaque enfant ouvre un abattement sur le revenu du parent le mieux payé, fixé pour coûter exactement 17,1\Md{} :
 \textbf{5\,060}~€. Il réduit l'impôt de 400~€ par enfant en bas du barème et de 2\,430~€ tout en haut ; le quotient familial
 d'aujourd'hui est plafonné à 1\,807~€ par demi-part.
 
+\etape{Les heures supplémentaires : +1,9\Md, seule recette nette de cette page}
+La fin de leur exonération de cotisations salariales rapporte 2,35\Md{} de cotisations ; le revenu imposable baisse
+d'autant et l'impôt en reperd 20~\% (taux marginal moyen supposé) : $2{,}35\times0{,}8 = \mathbf{1{,}9}$\Md.
+
 \fragile{
 \item \textbf{Les revenus sont connus par foyer, pas par personne.} Le partage entre conjoints est une hypothèse ; le
 total est recoupé par la CSG à 2~\% près. Si les revenus étaient surestimés de 6~\%, il faudrait 53~\% en haut au lieu de 48.
 \item \textbf{La courbe dépasse le taux actuel à deux endroits}, de 4~points au plus (figure) : vers 15\,000-20\,000~€ et
-80\,000-100\,000~€, juste avant deux marches du barème actuel. Une courbe sans marche monte avant.
-\item \textbf{Qui paie la baisse} n'est pas chiffré : les retraités (16,6\Md{} d'avantages supprimés, avant baisse des
-taux), les couples à revenus inégaux (le quotient conjugal coûte 12,5\Md) et les utilisateurs des niches.}
+80\,000-100\,000~€, juste avant deux marches du barème actuel.
+\item \textbf{Qui paie la baisse} n'est pas chiffré (page~1) : retraités, couples à revenus inégaux, utilisateurs des niches.}
 
 \sources{Sources : DGFiP, revenus déclarés en 2024 par tranche (IRCOM) et \emph{Statistiques} n\textsuperscript{o}~53 ;
 Commission des comptes de la sécurité sociale, oct.~2026 ; Voies et moyens, PLF 2027 ; Conseil des prélèvements
-obligatoires, 2024. Repère : Landais, Piketty et Saez (2011) proposaient, d'après un entretien de T.~Piketty, 10~\% du brut à
-2\,000~€ par mois et 13~\% à 5\,000~€, capital compris ; notre courbe donne 8,6 et 14,8~\%. Annexe B de la note.}
+obligatoires, 2024. Annexe B de la note.}

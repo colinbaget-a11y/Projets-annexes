@@ -54,6 +54,9 @@ ok("taux moyen aujourd'hui sur l'assiette élargie (%)", 20.6, 100 * IR["recette
 ok("taux moyen nécessaire (%)", 16.8, 100 * IR["besoin"] / IR["base"])
 ok("baisse moyenne des taux (%)", 19, 100 * (1 - IR["besoin"] / IR["recette_bareme_actuel"]), 0.5)
 ok("taux réel de la tranche à 30 % (%)", 35.7, 30 * 0.9 * m.NI_W / m.Z_W + 100 * 0.097 * m.AB_CSG / m.Z_W)
+ok("CSG et CRDS en % du revenu après cotisations", 10.7, 100 * 0.097 * m.AB_CSG / m.Z_W)
+ok("part du revenu taxée par l'impôt sur le revenu (%)", 83, 100 * 0.9 * m.NI_W / m.Z_W, 0.5)
+ok("heures supplémentaires : 2,35 x 0,8", 2.35 * 0.8, B["2032"]["heures_sup_cotisations"], 0.01)
 yd, ab = IR["y_demi"], IR["abattement"]
 T = lambda y: 0.08 * y + 0.40 * (y - yd * math.atan(y / yd))  # noqa: E731
 mg = lambda y: 0.08 + 0.40 / (1 + (yd / y) ** 2)              # noqa: E731
@@ -92,7 +95,9 @@ ok("taux communal sur le sol (%)", 0.62, 400 * 45.3 / (6560 + 4 * 5705), 0.005)
 
 print("Page 4 : impôt sur les sociétés")
 ok("une machine : impôt avancé (€)", 11, 0.25 * (50 + 5.8 - 11.6), 0.1)
-ok("premier exercice, à la main", 3.4, 0.25 * 0.75 * 0.25 * 84 * (1 - 0.116) / 1.03, 0.06)
+ok("premier exercice, à la main", 3.5, 0.25 * 0.75 * 0.25 * 84 * (1 - 0.116))
+ok("premier exercice, en euros de 2025", 3.4, 0.25 * 0.75 * 0.25 * 84 * (1 - 0.116) / 1.03, 0.06)
+ok("première annuité actuelle (€) : moitié linéaire, moitié dégressif, sept ans, achat à mi-année", 11.6, 0.5 * (100 / 7 / 2) + 0.5 * (100 * 2.25 / 7 / 2), 0.06)
 ok("premier exercice, modèle", 3.4, -IS5["deduction"]["2029"])
 ok("pic de 2031", 7.0, -IS5["deduction"]["2031"])
 ok("pic de 2031 si 100 % des achats sont imposables", 9.3, -IS5["deduction"]["2031"] / 0.75)
@@ -104,6 +109,10 @@ ok("crédit d'impôt recherche : 2,6 x 0,8", 2.6 * 0.8, B["2032"]["cir_tiers_res
 ok("crédit d'impôt recherche : 7,8 - 5,2", 7.8 - 5.2, P["niches_1812"]["cir_tiers_restant_Md"], 0.001)
 ok("crédit d'impôt recherche avant 2032", 0.0, B["2031"]["cir_tiers_restant"], 0.001)
 ok("outre-mer", 0.65, B["2032"]["is_outre_mer"], 0.005)
+ok("outre-mer, moitié en 2028", 0.65 / 2, B["2028"]["is_outre_mer"], 0.005)
+ok("crédit d'impôt recherche sur le coût exécuté de 2025", 1.7, (7.3 - 5.2) * 0.8)
+ok("taux réduit, calcul direct : 10 points sur 30,6 Md€", 3.1, 0.10 * 30.6)
+ok("pertes revalorisées : plein effet en 2033", B["2033"]["is_revalorisation_deficits"], B["2040"]["is_revalorisation_deficits"], 0.02)
 for a, v in (("2028", 0.3), ("2029", -1.1), ("2030", -2.1), ("2031", -3.3), ("2032", 0.3), ("2035", 3.5), ("2040", 4.1)):
     ok(f"total sociétés {a}", v, bloc(a)["is_"], 0.051)
 
@@ -111,6 +120,7 @@ print("Page 5 : épargne")
 ok("total prélevé aujourd'hui (€)", 48.6, 25 + 75 * 0.314)
 ok("total prélevé, réforme (€)", 47.5, 25 + 75 * 0.30)
 ok("total prélevé à 25 % (€)", 43.8, 25 + 75 * 0.25)
+ok("total avec la contribution sur les hauts revenus à 3 et 4 % (€)", 50, 25 + 75 * 0.335, 0.5)
 ok("baisse à 30 % : 0,014 x 82", 0.014 * 82, PFU["30"]["statique"], 0.01)
 ok("baisse à 30 %, retenu", 1.2, -B["2032"]["pfu_30"], 0.001)
 ok("livrets hors LEP", 1.04, B["2032"]["livrets_epargne_logement"], 0.005)

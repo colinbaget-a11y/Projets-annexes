@@ -24,7 +24,6 @@ for lab, k in L:
         for lab2, ks in isl:
             t.append(lab2 + " & " + " & ".join(f(IS5[ks][a]) for a in ans) + " \\\\")
 t.append("Revalorisation des déficits reportables & " + " & ".join(f(A[a]["is_revalorisation_deficits"]) for a in ans) + " \\\\")
-t.append("Baisse supplémentaire de l'impôt sur le travail & " + " & ".join(f(A[a]["ir_financement_externe"]) for a in ans) + " \\\\")
 t.append("Prélèvement forfaitaire unique ramené à 30~\\% & " + " & ".join(f(A[a]["pfu_30"]) for a in ans) + " \\\\")
 for lab3, k3 in (("Heures supplémentaires : cotisations salariales (net)", "heures_sup_cotisations"),
                  ("Crédit d'impôt recherche (dernier tiers)", "cir_tiers_restant"), ("Niches outre-mer de l'IS", "is_outre_mer"),
@@ -39,8 +38,8 @@ incertaines (niches de l'IS, dont le tiers du crédit d'impôt recherche que la 
 entreprises ; les recettes de la fin de l'effacement des plus-values ne financent
 rien (réserve) ; les évolutions du droit en vigueur (fin de la contribution exceptionnelle sur l'IS ; extinction de la
 CRDS fin 2033) ne sont ni comptées ni utilisées. Toutes les réformes démarrent en """ + str(DEP) + r""". La fusion de l'IR et de la CSG monte en charge à recette
-constante chaque année (les niches supprimées financent la baisse du barème au rythme de leur extinction) ; la ligne
-« baisse supplémentaire » est le financement externe qu'elle reçoit, minimum vieillesse corrigé compris, et net du coût de la revalorisation des déficits reportables de l'impôt sur les sociétés, qu'il finance. Taxe
+constante chaque année (les niches supprimées financent la baisse du barème au rythme de leur extinction) : elle ne
+reçoit aucun financement des autres blocs, et le solde n'est affecté à rien. Taxe
 nationale sur le sol par tiers en """ + f"{DEP}-{DEP + 2}" + r""", droits de mutation baissés au même rythme. Déduction immédiate de 25~\% pour
 l'exercice """ + str(DEP) + r""", de 50~\% ensuite, logiciels acquis inclus dès """ + str(DEP + 2) + r""" (IS encaissé l'année suivante) ; le passage à 100~\% est
 chiffré en variante dans la note. Prélèvement forfaitaire unique ramené à 30~\% à partir de """ + str(DEP) + r""". Niches supprimées en plus le 18/12/2026, à partir de """ + str(DEP) + r"""

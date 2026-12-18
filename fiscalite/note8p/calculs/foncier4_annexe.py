@@ -283,10 +283,10 @@ Taxe sur le sol seule & -- & {f(-perte_men, 0, True)} & {f(-C3['perte_tf_pct'], 
 (Insee, fin 2025). Calcul logement par logement avec la rotation de sa commune et de son type ; Md€ France entière.
 Logements gagnants : dont la valeur nette monte. Pour l'ensemble des biens privés, (c) donne
 {f(-K['ensemble_biens']['r3']['net_c'], 0, True)}~Md€ (taxe $-${f(K['ensemble_biens']['r3']['perte_tf'])}, droits
-+{f(K['ensemble_biens']['r3']['gain_c'])}). Les droits sont actualisés ici au taux $r$ ; la note les actualise à
-$r + t$, parce que la hausse de valeur due à leur disparition est elle-même soumise à la taxe de
-{f(100 * SC['taux_sol'], 1)}~\% : (c) y donne {f(100 * (C3['c']['gain_md'] * 0.03 / (0.03 + SC['taux_sol']) - C3['perte_tf_md']) / K['valeur_logements_menages'], 1, True)}~\%
-au lieu de {f(100 * (C3['c']['gain_md'] - C3['perte_tf_md']) / K['valeur_logements_menages'], 1, True)}~\%.\par}}
++{f(K['ensemble_biens']['r3']['gain_c'])}). Les droits sont ici ceux des ventes de 2025 (13,1~Md€ sur les logements), actualisés au taux $r$. La note
+part de leur niveau moyen de 2016-2025 (15,3~Md€) et l'actualise à $r + t$, parce que la hausse de valeur due à leur
+disparition est elle-même soumise à la taxe de {f(100 * SC['taux_sol'], 1)}~\% : les deux écarts se compensent (15,3/0,035 = 13,1/0,03 = 437~Md€)
+et (c) donne {f(100 * (C3['c']['gain_md'] - C3['perte_tf_md']) / K['valeur_logements_menages'], 1, True)}~\% dans les deux cas.\par}}
 \end{{table}}
 
 Lecture. La suppression des droits compense en moyenne {f(comp_b)}~\% de la perte due à la taxe dans le cas (b) et
