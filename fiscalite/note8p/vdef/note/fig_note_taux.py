@@ -58,23 +58,22 @@ courbes = {
     "moyen": (100 * auj_t / z, 100 * imp_l(y) / z, 100 * imp_r(y) / z),
 }
 smics = [k * m.SMIC_Z for k in (1, 2, 3, 5)]
-fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.35), sharey=True)
-fig.subplots_adjust(wspace=0.12)
-for ax, (nom, (a, l, r)), titre in zip(axs, courbes.items(), ("Taux sur un euro de plus", "Part du revenu payée")):
-    ax.plot(z / 1000, a, color=AUJ, lw=1.3, label="Aujourd'hui")
-    ax.plot(z / 1000, l, color=NAIF, lw=1.7, label="Lissage seul")
-    ax.plot(z / 1000, r, color=PROP, lw=1.9, label="Réforme")
+for (nom, (a, l, r)), titre in zip(courbes.items(), ("Taux sur un euro de plus", "Part du revenu payée")):
+    fig, ax = plt.subplots(figsize=(3.05, 2.3))
+    ax.plot(z / 1000, a, color=AUJ, lw=1.2, label="Aujourd'hui")
+    ax.plot(z / 1000, l, color=NAIF, lw=1.6, label="Lissage seul")
+    ax.plot(z / 1000, r, color=PROP, lw=1.8, label="Réforme")
     ax.set_title(titre, loc="left", fontsize=8, fontweight="bold")
     ax.set_xlim(0, 300)
     ax.set_ylim(0, 58)
     ax.set_xticks([0, 100, 200, 300])
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _fr(v) + " %"))
+    ax.set_xlabel("Revenu annuel après cotisations (k€)", fontsize=7)
+    ax.legend(loc="lower right", handlelength=1.4, fontsize=7)
     axes(ax)
-fig.supxlabel("Revenu annuel après cotisations, en milliers d'euros", fontsize=7.5, y=-0.06)
-axs[1].legend(loc="lower right", handlelength=1.5)
-fig.savefig(ICI / "fig_taux.png", dpi=220)
-fig.savefig(ICI / "fig_taux.pdf")
-plt.close(fig)
+    fig.savefig(ICI / f"fig_taux_{nom}.png", dpi=220)
+    fig.savefig(ICI / f"fig_taux_{nom}.pdf")
+    plt.close(fig)
 
 pts = (10e3, 19179.0, 30e3, 40e3, 60e3, 100e3, 200e3, 300e3)
 out = dict(cible_lissage=cible, y_demi_lissage=yd_l, y_demi_reforme=YD,

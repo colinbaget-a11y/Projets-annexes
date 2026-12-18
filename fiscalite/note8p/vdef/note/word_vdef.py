@@ -23,7 +23,9 @@ for j,page in enumerate(open('note.txt').read().strip().split('\n@\n')):
   if t.startswith('FIGURE '):
    k=t.split()[1];ti,no=FIG[k]
    q=d.add_paragraph();q.paragraph_format.space_after=Pt(2);q.paragraph_format.keep_with_next=True;font(q.add_run(ti),10,True,n)
-   q=d.add_paragraph();q.paragraph_format.space_after=Pt(0);q.paragraph_format.keep_with_next=True;q.add_run().add_picture(f'fig_{k}.png',width=Mm(160))
+   tb=d.add_table(rows=1,cols=2)
+   for c,im in zip(tb.rows[0].cells,('fig_taux_marginal.png','fig_taux_moyen.png')):
+    c.width=Mm(83);q=c.paragraphs[0];q.paragraph_format.space_after=Pt(0);q.add_run().add_picture(im,width=Mm(76))
    q=d.add_paragraph();q.paragraph_format.space_after=Pt(10);font(q.add_run(no),8,False,g);continue
   p=d.add_paragraph();a=p.paragraph_format;a.space_after=Pt(8);a.line_spacing=Pt(15.4)
   if i==0 or t.startswith('#'):
