@@ -64,7 +64,7 @@ print("Page 2 : impôt sur le revenu")
 ok("recette à tenir 228,7 + 10,2 - 4,3", 228.7 + 10.2 - 4.3, IR["cible"], 0.15)
 ok("barème avant abattement", 251.8, IR["besoin"])
 ok("+ 17,1 du quotient familial", IR["cible"] + 17.1, IR["besoin"], 0.001)
-ok("taux moyen aujourd'hui sur l'assiette élargie (%)", 20.6, 100 * IR["recette_bareme_actuel"] / IR["base"])
+ok("taux moyen aujourd'hui sur l'assiette élargie (%)", 20.7, 100 * IR["recette_bareme_actuel"] / IR["base"])
 ok("taux moyen nécessaire (%)", 16.8, 100 * IR["besoin"] / IR["base"])
 ok("baisse moyenne des taux (%)", 19, 100 * (1 - IR["besoin"] / IR["recette_bareme_actuel"]), 0.5)
 ok("taux réel de la tranche à 30 % (%)", 35.7, 30 * 0.9 * m.NI_W / m.Z_W + 100 * 0.097 * m.AB_CSG / m.Z_W)
@@ -218,8 +218,8 @@ print("Récapitulatif (recap.pdf)")
 import pandas as pd
 NI = pd.read_csv(N / "ir_simple/sorties/niches.csv", dtype={"code": str}).set_index("code")
 vm = lambda c, k="r2025": int(VM[c][k]) / 1000                 # noqa: E731
-ok("IR : dérogations nettes 309,3 - 251,8", 57.5, IR["recette_bareme_actuel"] - IR["besoin"], 0.06)
-ok("IR : taux actuels sur l'assiette élargie", 309.3, IR["recette_bareme_actuel"])
+ok("IR : dérogations nettes 309,9 - 251,8", 58.1, IR["recette_bareme_actuel"] - IR["besoin"], 0.06)
+ok("IR : taux actuels sur l'assiette élargie", 309.9, IR["recette_bareme_actuel"])
 ok("IR : assiette (Md€)", 1499, IR["base"], 0.6)
 for c, v in (("120401", 5.35), ("120146", 2.21), ("110110", 0.93), ("110246", 6.88), ("120108", 3.08)):
     ok(f"IR : {c}", v, NI.loc[c, "r2025"], 0.0051)
@@ -270,7 +270,7 @@ ok("groupe A", 6.6, BU["E_ext"]); ok("0,85 x A", 5.6, 0.85 * BU["E_ext"]); ok("g
 ok("correction nette", -4.3, -0.85 * BU["E_ext"] + 0.15 * gB)
 ok("sans perte : écart de cible", 2.3, (BU["E_ext"] - 0.85 * BU["E_ext"]) + 0.15 * gB)
 ok("perte 30 % : écart de cible", 2.3, (0.85 - 0.70) * BU["E_ext"] + 0.15 * gB)
-for y, a_, n_ in ((10000, 10.7, 9.5), (20000, 10.7, 13.2), (30000, 24.0, 18.1), (40000, 35.7, 23.1), (60000, 35.7, 31.0), (100000, 35.7, 39.6), (300000, 52.3, 46.9)):
+for y, a_, n_ in ((10000, 10.7, 9.5), (20000, 10.7, 13.2), (30000, 24.0, 18.1), (40000, 35.7, 23.1), (60000, 35.7, 31.0), (100000, 35.7, 39.6), (220000, 52.3, 45.9), (300000, 55.1, 46.9), (600000, 56.0, 47.7)):
     ok(f"taux marginal aujourd'hui {y}", a_, 100 * IR["taux"][str(y)]["auj"]); ok(f"taux marginal réforme {y}", n_, 100 * IR["taux"][str(y)]["nouveau"])
 ok("parent seul : base après abattement (abattement arrondi à 5 060)", 14940, 20000 - ab, 2)
 ok("parent seul : baisse d'impôt", 614, T(20000) - T(20000 - ab), 1)
@@ -283,4 +283,10 @@ ok("IS : logiciels achetés", 31, 0.40 * 77.5, 0.06); ok("IS : déduction 2033",
 ok("IS : seconde machine (€)", 7.5, 10 - 2.5, 0.001)
 ok("note : 11 050 € sur 100 000 €", 11050, 0.25 * (50000 + 5800 - 11600), 1)
 ok("note : droits sur 350 000 €", 20325, 350000 * 0.05807, 5)
+# taux marginal actuel en haut, à la main (par euro de revenu après cotisations)
+ok("tranche à 45 % : 45 x 0,92 + 10,7", 52.3, 45 * 0.82 / 0.887 + 9.7 * 0.9825 / 0.887, 0.06)
+ok("avec CEHR 3 %", 55.1, (45 + 3) * 0.82 / 0.887 + 9.7 * 0.9825 / 0.887, 0.06)
+ok("avec CEHR 4 %", 56.0, (45 + 4) * 0.82 / 0.887 + 9.7 * 0.9825 / 0.887, 0.06)
+ok("somme naïve 45 + 9,7 + 4", 58.7, 45 + 9.7 + 4)
+
 print(f"\n{n} vérifications passées.")

@@ -16,26 +16,30 @@ from matplotlib.ticker import FuncFormatter                   # noqa: E402
 
 J = json.loads((ICI.parent / "ir_simple/sorties/ir_lisse_final.json").read_text())
 YD, M0, M = J["y_demi"], J["m0"], J["haut"]
-y = np.linspace(200, 200000, 2000)                            # revenu après cotisations et forfait de 500 €
+y = np.linspace(200, 400000, 4000)                            # revenu après cotisations et forfait de 500 €
 z = y + m.FORFAIT
 auj = np.array([(m.cas_old((v + 50) / m.Z_W)[0] - m.cas_old((v - 50) / m.Z_W)[0]) / 100 for v in z])
 new = M0 + (M - M0) / (1 + (YD / y) ** 2)
 
-fig, ax = plt.subplots(figsize=(6.3, 2.25))
+fig, ax = plt.subplots(figsize=(6.3, 2.3))
 ax.fill_between(y, 100 * auj, 100 * new, where=new > auj, color=HAUSSE, alpha=0.25, lw=0)
 ax.plot(y, 100 * auj, color=AUJ, lw=1.4)
 ax.plot(y, 100 * new, color=PROP, lw=2.0)
-ax.text(120000, 33.3, "Aujourd'hui (taux réel d'un salarié seul)", color=ENCRE2, fontsize=7.5, va="top")
-ax.text(131000, 44.8, "Réforme", color=PROP, fontsize=7.5, va="bottom", fontweight="bold")
-ax.annotate("au-dessus d'aujourd'hui,\nde 4 points au plus", xy=(90000, 37.3), xytext=(52000, 44.5), color=HAUSSE,
+ax.text(5000, 60, "Aujourd'hui (taux réel d'un salarié seul, en gris)", color=ENCRE2, fontsize=7.5, va="bottom")
+ax.text(160000, 49.8, "tranche à 41 %,\ndéduction de 10 % plafonnée", color=ENCRE2, fontsize=6.5, va="bottom", ha="center")
+ax.text(250000, 53.5, "45 %", color=ENCRE2, fontsize=6.5, va="bottom", ha="center")
+ax.text(345000, 56.3, "45 % + contribution\nsur les hauts revenus", color=ENCRE2, fontsize=6.5, va="bottom", ha="center")
+ax.text(300000, 43.2, "Réforme", color=PROP, fontsize=7.5, va="bottom", fontweight="bold")
+ax.annotate("au-dessus d'aujourd'hui,\nde 4 points au plus", xy=(90000, 37.3), xytext=(55000, 47), color=HAUSSE,
             fontsize=7, ha="center", arrowprops=dict(arrowstyle="-", color=HAUSSE, lw=0.6))
-for k in (1, 2, 3, 5):
+for k in (1, 3, 5):
     x = k * m.SMIC_Z - m.FORFAIT
     v = 100 * (M0 + (M - M0) / (1 + (YD / x) ** 2))
     ax.plot([x], [v], "o", color=PROP, ms=3.5, mec="white", mew=0.6, zorder=5)
-    ax.text(x + 2500, v - 1.6, f"{k} Smic : {_fr(v, 0)} %", color=PROP, fontsize=7, va="top")
-ax.set_xlim(0, 200000)
-ax.set_ylim(0, 56)
+    dx, dy = (6000, -4.5) if k == 5 else (2500, -1.6)
+    ax.text(x + dx, v + dy, f"{k} Smic : {_fr(v, 0)} %", color=PROP, fontsize=7, va="top")
+ax.set_xlim(0, 400000)
+ax.set_ylim(0, 64)
 ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _fr(v / 1000) + " k€"))
 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _fr(v) + " %"))
 ax.set_xlabel("Revenu annuel de la personne, après cotisations sociales")

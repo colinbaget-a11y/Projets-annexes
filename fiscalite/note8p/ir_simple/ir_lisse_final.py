@@ -48,7 +48,8 @@ for _ in range(40):
     lo, hi = (h, hi) if 0.94 * L.recette(pop, impot_de(courbe(yd, haut=h))) < besoin else (lo, h)
 print(f"base surestimée de 6 % : plafond {100 * h:.1f} % à y_demi inchangé")
 
-z = np.linspace(500, 250000, 2000)
+# grille jusqu'à 3 M€ : au-delà de 250 000 €, la tranche à 45 % et la contribution sur les hauts revenus
+z = np.r_[np.linspace(500, 250000, 2000), np.linspace(251000, 3e6, 2750)]
 e = 50.0
 old = np.array([m.cas_old(zz / m.Z_W)[0] for zz in z])
 old_m = np.array([(m.cas_old((zz + e) / m.Z_W)[0] - m.cas_old(zz / m.Z_W)[0]) / e for zz in z])
@@ -71,7 +72,7 @@ for a, (o, n, t) in zip(ax, ((old_m, np.interp(y, G, mg), "Taux marginal (%)"),
         a.axvline(s * m.SMIC_Z / 1000, color=GRIS, lw=0.5, ls=":")
 ax[0].legend(loc="upper left", bbox_to_anchor=(0.0, 1.02))
 fig.savefig(Path(__file__).parent / "fiche" / "fig_lisse_final.png", dpi=220)
-for v in (10e3, 20e3, 30e3, 40e3, 60e3, 100e3, 160e3, 300e3):
+for v in (10e3, 20e3, 30e3, 40e3, 60e3, 100e3, 160e3, 220e3, 300e3, 600e3):
     print(f"y = {v:7.0f} : marginal {100 * np.interp(v, G, mg):.1f} %  aujourd'hui {100 * np.interp(v + 500, z, old_m):.1f} %")
 d = np.interp(y, G, mg) - old_m
 print(f"excès max {100 * d.max():.1f} pts, zone z = {z[d > 0.002].min():.0f} à {z[d > 0.002].max():.0f} €")
@@ -93,7 +94,7 @@ r_auj = L.recette(pop, impot_de(np.interp(G, y, old_m)))
 out = dict(m0=M0, haut=M, k=K, y_demi=yd, abattement=abat, besoin=besoin, cible=pop["cible"], env=L.ENV_ENFANTS,
            base=base, recette_bareme_actuel=r_auj, plafond_base_moins_6=h,
            taux={int(v): dict(nouveau=float(np.interp(v, G, mg)), auj=float(np.interp(v + 500, z, old_m)))
-                 for v in (10e3, 20e3, 30e3, 40e3, 60e3, 100e3, 160e3, 300e3)},
+                 for v in (10e3, 20e3, 30e3, 40e3, 60e3, 100e3, 160e3, 220e3, 300e3, 600e3)},
            salarie={str(s): dict(z=s * m.SMIC_Z, avant=float(m.cas_old(s * m.SMIC_Z / m.Z_W)[0]),
                                  apres=float(imp(s * m.SMIC_Z - 500))) for s in (1, 1.5, 2, 3, 5, 8, 12)})
 (Path(__file__).parent / "sorties" / "ir_lisse_final.json").write_text(json.dumps(out, indent=1))
