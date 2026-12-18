@@ -49,7 +49,13 @@ Les recettes en plus ne financent aucune mesure nouvelle : elles forment une mar
 | Micro-régimes, LMNP | à supprimer, mais aucun coût officiel trouvé | non comptés |
 | Boîte à brevets, Pinel, invalidité, PEA, terres agricoles, tonnage | gardés | — |
 
-Barème : 1,29 / 15,29 / 22,29 / 28,56 / 36,18 / 48 % aux points 0 / 19 176 / 28 765 / 38 353 / 67 118 / 163 425 €.
+> **Remplacé le 18/12 au soir.** Le barème à six points ci-dessous et la cascade du modèle de foyers ne sont plus
+> ceux de la note. Barème retenu : taux marginal m(y) = 8 % + 40 % / (1 + (51 490 / y)²), impôt individuel, abattement de
+> 5 060 € par enfant à la place des deux quotients, calcul direct sans simulation des ménages. Tout est expliqué pas à pas
+> dans `fiches/fiches.pdf` (fiche 1) et dans l'annexe B ; script : `ir_simple/ir_lisse_final.py` et `note_report.py`.
+> Smic seul : 1 800 € d'impôt (9,4 %) contre 2 061 € (10,7 %).
+
+Ancien barème : 1,29 / 15,29 / 22,29 / 28,56 / 36,18 / 48 % aux points 0 / 19 176 / 28 765 / 38 353 / 67 118 / 163 425 €.
 Smic seul : 1 515 € d'impôt (7,9 %) contre 2 061 € (10,7 %). Détail : `audit/niches_supplementaires_1812.md`.
 
 Chiffres clés (Md€ de 2025) :

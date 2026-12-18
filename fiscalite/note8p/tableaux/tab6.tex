@@ -1,18 +1,19 @@
 \begin{table}[!htbp]\small\setlength{\tabcolsep}{4pt}
-\caption{Variantes du nouvel impôt sur le revenu, à recettes constantes (Md€ de 2025)}\label{tab:t6}
-\begin{tabularx}{\linewidth}{@{}ccc rrX@{}}
+\caption{Variantes du barème, à recettes constantes}\label{tab:t6}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
 \toprule
-\textbf{Franchise par enfant} & \textbf{Forfait de 500 €} & \textbf{Quotient familial} & \textbf{Coût} & \textbf{Barème (points)} & \textbf{Taux aux 4 premiers seuils (\%)} \\
+& \textbf{Premier} & \textbf{Sommet} & \textbf{Mi-hauteur} & \textbf{Abattement} & \textbf{Taux marginal à} \\
+\textbf{Variante} & \textbf{taux (\%)} & \textbf{(\%)} & \textbf{(€)} & \textbf{par enfant (€)} & \textbf{1 / 2 / 3 / 5 Smic (\%)} \\
 \midrule
-\textbf{oui} & \textbf{oui} & \textbf{non} & \textbf{0,0} & \textbf{+0,00} & \textbf{15,3 / 22,3 / 28,6 / 36,2} \\
-oui & oui & oui & +13,1 & +0,99 & 16,3 / 23,3 / 29,5 / 36,7 \\
-oui & non & non & $-$3,7 & $-$0,27 & 15,0 / 22,0 / 28,3 / 36,0 \\
-oui & non & oui & +9,7 & +0,72 & 16,0 / 23,0 / 29,3 / 36,5 \\
-non & oui & non & $-$16,6 & $-$1,19 & 14,1 / 21,1 / 27,4 / 35,6 \\
-non & oui & oui & +1,9 & +0,13 & 15,4 / 22,4 / 28,7 / 36,2 \\
-non & non & non & $-$20,5 & $-$1,45 & 13,8 / 20,8 / 27,1 / 35,5 \\
-non & non & oui & $-$1,7 & $-$0,12 & 15,2 / 22,2 / 28,4 / 36,1 \\
+\textbf{Barème retenu} & \textbf{8} & \textbf{48} & \textbf{51\,500} & \textbf{5\,060} & \textbf{12,7 / 22,0 / 30,0 / 39,0} \\
+Sommet à 45~\% & 8 & 45 & 47\,500 & 5\,060 & 13,0 / 22,4 / 29,9 / 37,7 \\
+Sommet à 50~\% & 8 & 50 & 54\,100 & 5\,060 & 12,5 / 21,8 / 30,1 / 39,8 \\
+Premier taux à 5~\% & 5 & 48 & 40\,600 & 4\,800 & 12,5 / 25,0 / 33,6 / 41,4 \\
+Premier taux à 10~\% & 10 & 48 & 63\,100 & 5\,250 & 13,1 / 20,1 / 27,1 / 36,4 \\
+Sans abattement par enfant & 8 & 48 & 59\,100 & -- & 11,6 / 19,6 / 27,3 / 36,9 \\
+Enveloppe des enfants : 16,6~Md€ (Insee) & 8 & 48 & 51\,700 & 4\,900 & 12,6 / 22,0 / 30,0 / 38,9 \\
+Revenus surestimés de 6~\% & 8 & 48 & 45\,600 & 5\,020 & 13,7 / 24,3 / 32,4 / 40,6 \\
 \bottomrule
 \end{tabularx}
-\par\vspace{2pt}{\raggedright\scriptsize\color{gris}Source : calculs des auteurs (modèle de foyers calé sur les déclarations de 2024). En gras : scénario central (franchise de 4700 € par enfant). Coût : ce que la variante coûte (+) ou rapporte ($-$) au barème central, à comportements inchangés. Barème : points ajoutés (+) ou retirés ($-$) aux taux jusqu'à 2 Smic (moitié à 3,5 Smic) pour garder la recette ; le taux maximal de 48~\% ne bouge pas. Seuils : 1, 1,5, 2 et 3,5 Smic. Quotient familial : une demi-part par enfant chez le parent qui gagne le plus, avantage plafonné comme aujourd'hui, sans quotient conjugal.\par}
+\par\vspace{2pt}{\raggedright\scriptsize\color{gris}Source : calculs des auteurs (\texttt{ir\_simple/note\_report.py}). Dans chaque variante, le revenu de mi-hauteur est recalculé pour que le barème rapporte la même recette, puis l'abattement pour que les familles reçoivent la même enveloppe. Revenu de mi-hauteur : revenu auquel le taux marginal est à mi-chemin entre le premier taux et le sommet ; plus il est bas, plus les taux montent tôt. Taux marginaux d'un salarié seul sans enfant. Dernière ligne : si les revenus imposables étaient inférieurs de 6~\% à notre estimation.\par}
 \end{table}

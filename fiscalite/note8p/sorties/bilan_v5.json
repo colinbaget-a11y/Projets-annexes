@@ -4,87 +4,23 @@
    "titre": "Nouvel impôt sur le revenu",
    "items": [
     {
-     "libelle": "Niches : crédit pour l'emploi à domicile",
-     "Md": 7.029
+     "libelle": "Assiette élargie, aux taux réels d'aujourd'hui",
+     "Md": 74.65825737220541
     },
     {
-     "libelle": "Niches : intéressement et participation exonérés",
-     "Md": 2.457
-    },
-    {
-     "libelle": "Niches : heures supplémentaires exonérées",
-     "Md": 2.212
-    },
-    {
-     "libelle": "Niches : réduction pour dons",
-     "Md": 2.204
-    },
-    {
-     "libelle": "Niches : crédit pour la garde des jeunes enfants",
-     "Md": 1.799
-    },
-    {
-     "libelle": "Niches : demi-parts dérogatoires",
-     "Md": 1.274
-    },
-    {
-     "libelle": "Niches : titres-restaurant, transport, chèques-vacances, apprentis",
-     "Md": 1.415
-    },
-    {
-     "libelle": "Niches : autres (scolarité, outre-mer, indemnités…)",
-     "Md": 2.240399999999995
-    },
-    {
-     "libelle": "Emploi à domicile : fuite de 10 % de la recette [H]",
-     "Md": -0.7029000000000001
-    },
-    {
-     "libelle": "Retraités : fin de l'abattement de 10 % sur les pensions",
-     "Md": 5.987115568983706
-    },
-    {
-     "libelle": "Retraités : CSG alignée sur celle des actifs",
-     "Md": 8.793066344816372
-    },
-    {
-     "libelle": "Retraités : fin de l'abattement des personnes âgées",
-     "Md": 0.419
-    },
-    {
-     "libelle": "Salariés : forfait de 500 € au lieu de l'abattement de 10 %",
-     "Md": 23.54461212445378
-    },
-    {
-     "libelle": "Fin de la CSG déductible",
-     "Md": 24.182833512463553
-    },
-    {
-     "libelle": "Impôt individuel : fin du quotient conjugal",
-     "Md": 13.350420153886963
-    },
-    {
-     "libelle": "Fin du quotient familial",
-     "Md": 15.011299652094843
-    },
-    {
-     "libelle": "Franchise de 4 700 € par enfant",
-     "Md": -13.905743394626816
+     "libelle": "Abattement de 5 060 € par enfant",
+     "Md": -17.1
     },
     {
      "libelle": "Baisse des taux (nouveau barème)",
-     "Md": -96.51751949819975
-    },
-    {
-     "libelle": "Minimum vieillesse ; contribution sur les hauts revenus",
-     "Md": -0.7993760409831838
+     "Md": -57.55825737220542
     },
     {
      "libelle": "Heures supplémentaires : fin de l'exonération de cotisations salariales",
      "Md": 1.8808
     }
    ],
-   "sous_total": 1.8740084228894678
+   "sous_total": 1.880799999999993
   },
   {
    "titre": "Fiscalité foncière",
@@ -157,7 +93,7 @@
    "sous_total": 0.511
   }
  ],
- "solde": 9.135008422889465,
+ "solde": 9.141799999999991,
  "annee": 2032,
  "unite": "Md€ de 2025"
 }

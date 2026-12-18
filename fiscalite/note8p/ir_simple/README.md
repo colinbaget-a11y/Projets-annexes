@@ -93,5 +93,10 @@ familles) et une courbe sans marche, m(y) = m0 + (M − m0) / (1 + (y½/y)²), a
 calculé. Abattement par enfant : 5 060 €. Pas de simulation du droit actuel ni de coefficient de recalage.
 `ir_lisse.py` porte les fonctions communes ; `ir_lisse_choix.py`, `ir_simple_distrib.py` et `ir_simple_schema.py`
 produisent les graphiques de discussion. La fiche pédagogique à jour est `../fiches/fiche_ir.tex` (fiche 1 de
-`../fiches/fiches.pdf`). La fiche deux pages `fiche/fiche_ir_simple.pdf` décrit encore l'ancien barème à nœuds, et la
-note (`../note.tex`) et ses annexes n'ont pas encore été mises à jour.
+`../fiches/fiches.pdf`). `note_report.py` reporte ce barème dans la note : exemples chiffrés, tableaux 2 et 6, figures g2 et g14, et les
+trois lignes du bloc « impôt sur le revenu » de la figure de bilan (`../calculs/figure_bilan_v5.py`). La note
+(`../note.tex`), l'annexe B (`../annexes/annexe_ircsg.tex`) et l'exemple des revenus irréguliers (annexe G) sont à jour.
+Restent sur l'ancien barème à nœuds : la fiche deux pages `fiche/fiche_ir_simple.pdf` et son script
+`ir_simple_fiche.py` (qui ne tourne plus), `../note.docx` et `../document_travail.tex`.
+Non recalculés pour le barème retenu, et dits comme tels dans la note : effort net des retraités, perte des couples
+à un seul revenu, gain d'efficacité, taux marginaux cumulés avec le retrait des prestations.

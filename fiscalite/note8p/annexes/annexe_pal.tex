@@ -100,22 +100,20 @@ du bénéfice sur la moyenne est taxé au taux marginal de la moyenne ; pas de f
 bénéfices littéraires, artistiques, scientifiques et sportifs (art.~100~bis ; BOI-BNC-SECT-20-10-20), étendue aux
 salaires par l'art.~84~A : non chiffrée (n°~110307).
 
-\paragraph{Mécanismes simulés [S].} Barème : taux marginal affine entre les points (0~€ ; 1,29~\%), (19\,176 ; 15,29),
-(28\,765 ; 22,29), (38\,353 ; 28,56), (67\,118 ; 36,18), (163\,425 ; 48), constant au-delà ; $T(y)=\int_0^y t(u)\,du$
-(sorties/ircsg4.json, relu à chaque calcul). Annuel : $T(y_t)$. Option pour 5 ans (quotient pluriannuel) : dans la
+\paragraph{Mécanismes simulés [S].} Barème retenu (annexe~\ref{ann:ircsg}) : taux marginal $m(y) = 8~\% + 40~\% / (1 + (51\,490/y)^2)$ ; $T(y)=\int_0^y m(u)\,du$. Annuel : $T(y_t)$. Option pour 5 ans (quotient pluriannuel) : dans la
 $k$-ième année, paiement $k\,T(\bar y_k) - (k-1)\,T(\bar y_{k-1})$, $\bar y_k$ moyenne des $k$ premiers revenus ;
 total $5\,T(\bar y)$. Lissage glissant sur 3 ans : paiement $3\,T(m_t) - \mathrm{imp}_{t-1} - \mathrm{imp}_{t-2}$,
 $m_t$ moyenne des trois derniers revenus (deux années antérieures au revenu de la première).
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Impôt (€) & An 1 & An 2 & An 3 & An 4 & An 5 & Total & Écart / A \\\midrule
-A, 50\,000~€ par an & 9\,335 & 9\,335 & 9\,335 & 9\,335 & 9\,335 & 46\,677 & -- \\
-B (10, 20, 30, 70, 120~k€), annuel & 494 & 1\,719 & 3\,672 & 16\,188 & 35\,988 & 58\,061 & +11\,384 \\
-B, lissage glissant sur 3 ans & 494 & 1\,475 & 3\,186 & 14\,250 & 34\,801 & 54\,206 & +7\,529 \\
-B, option pour 5 ans & 494 & 1\,536 & 3\,125 & 11\,925 & 29\,596 & 46\,677 & 0 \\
-B inversé, option pour 5 ans & 35\,988 & 15\,421 & 829 & $-1\,709$ & $-3\,851$ & 46\,677 & 0 \\\bottomrule
+A, 50\,000~€ par an & 8\,126 & 8\,126 & 8\,126 & 8\,126 & 8\,126 & 40\,632 & -- \\
+B (10, 20, 30, 70, 120~k€), annuel & 849 & 1\,969 & 3\,535 & 14\,310 & 33\,596 & 54\,259 & +13\,627 \\
+B, lissage glissant sur 3 ans & 849 & 1\,846 & 3\,214 & 11\,732 & 31\,422 & 49\,063 & +8\,431 \\
+B, option pour 5 ans & 849 & 1\,874 & 3\,185 & 10\,106 & 24\,617 & 40\,632 & 0 \\
+B inversé, option pour 5 ans & 33\,596 & 13\,359 & $-587$ & $-2\,148$ & $-3\,588$ & 40\,632 & 0 \\\bottomrule
 \end{tabular}\end{center}
-Pour mémoire, des périodes fixes de trois ans (années 1-3 puis 4-5) laissent un écart de 9\,887~€ : le résultat dépend
+Pour mémoire, des périodes fixes de trois ans (années 1-3 puis 4-5) laissent un écart de 12\,232~€ : le résultat dépend
 du calage, d'où le choix d'une période de cinq ans ou d'un mécanisme glissant.
 
 \paragraph{Architecture [C].} Option irrévocable pour cinq ans, renouvelable, sur les revenus professionnels (salaires,

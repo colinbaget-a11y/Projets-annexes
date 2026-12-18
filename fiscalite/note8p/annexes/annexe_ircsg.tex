@@ -1,186 +1,71 @@
-% Annexe du bloc IR-CSG-CRDS, scénario v6 corrigé (décembre 2026) : base rapprochée de la DGFiP et de la CCSS, bénéfices et loyers calés sur les totaux publiés, concubins séparés (16/12/2026) ; fuite sur l'emploi à domicile [H] et salaires étrangers réintégrés (17/12/2026) ; écart inexpliqué gardé dans la recette à tenir comme erreur du modèle, titres-restaurant, transport, chèques-vacances et apprentis supprimés (18/12/2026). Chiffres : note8p/sorties/ircsg4.json et ircsg4_calculs.txt,
-% produits par note8p/calculs/ircsg4_modele.py, ircsg4_openfisca.py (python3.13), ircsg4_cas.py et ircsg4_figures.py.
-% Les scripts v3 (ircsg3_*.py) sont réutilisés sans modification.
+% Annexe du nouvel impôt sur le revenu, barème lissé retenu le 18/12/2026 (8 % au premier euro, 48 % au sommet).
+% Chiffres : note8p/ir_simple/sorties/ir_lisse_final.json et note_report.json, produits par ir_lisse_final.py et
+% note_report.py. L'ancienne annexe (barème à six points, cascade du modèle de foyers) est dans l'historique git.
 
-\subsection{Le barème : une formule en six nombres}
+\subsection{Le barème : une courbe, trois nombres choisis, un nombre calculé}
 
-Le nouvel impôt frappe le revenu après cotisations sociales de chaque adulte (salaire brut moins cotisations salariales, pension brute, allocations chômage, bénéfices et revenus fonciers nets de cotisations), diminué d'un forfait de 500~€ par salarié pour frais professionnels, des versements d'épargne retraite dans les plafonds actuels et, pour le parent qui le choisit, d'une franchise de 4\,700~€ par enfant. Le barème est défini par le \emph{taux marginal} en six points :
+Le nouvel impôt frappe le revenu après cotisations sociales de chaque adulte (salaire brut moins cotisations salariales, pension brute, allocations chômage, bénéfices et revenus fonciers nets de cotisations), diminué d'un forfait de 500~€ par salarié pour frais professionnels, des versements d'épargne retraite dans les plafonds actuels et, pour le parent qui gagne le plus, d'un abattement de 5\,060~€ par enfant. Sur ce revenu $y$, le taux marginal et l'impôt valent
 \[
-\begin{array}{l|cccccc}
-\text{revenu } z_k \text{ (€)} & 0 & 19\,200 & 28\,800 & 38\,400 & 67\,100 & 163\,400\\
-\text{repère} & \text{1\textsuperscript{er} euro} & 1~\text{Smic} & 1{,}5~\text{Smic} & 2~\text{Smic} & 3{,}5~\text{Smic} & \text{plafond}\\ \hline
-\text{taux marginal } t_k & 1{,}29~\% & 15{,}29~\% & 22{,}29~\% & 28{,}56~\% & 36{,}18~\% & 48~\%
-\end{array}
+m(y) = m_0 + \frac{M - m_0}{1 + (y_{1/2}/y)^{2}}, \qquad
+T(y) = \int_0^{y} m = m_0\,y + (M-m_0)\Bigl[\,y - y_{1/2}\arctan\frac{y}{y_{1/2}}\Bigr],
 \]
-Entre deux points, le taux marginal monte en ligne droite ; au-delà de 163\,400~€, il reste à 48~\%. L'impôt est l'aire sous cette courbe : sur chaque segment, $T(z)=T(z_k)+t_k\,(z-z_k)+\tfrac12\,\frac{t_{k+1}-t_k}{z_{k+1}-z_k}\,(z-z_k)^2$. 1~Smic 2025 = 21\,622~€ brut = 19\,176~€ après cotisations (OpenFisca). C'est la logique du tarif allemand (\S~32a EStG). Le barème est calibré pour que la fusion soit à recette constante, compte tenu du rendement des niches réellement supprimables (section~\ref{ann:ircsg_residu}) et du remplacement du forfait de 10~\% et des frais réels par un forfait de 500~€ (section~\ref{ann:ircsg_frais}). La refonte est neutre pour les finances publiques (aucun financement externe, décision du 17/11/2026) ; elle récupère seulement 1,0~Md€ d'avantages qui s'éteignent avant 2032 en droit actuel (Girardin) ou que le modèle surestimait (abattement des personnes âgées), et corrige l'interaction avec le minimum vieillesse (section~\ref{ann:ircsg_aspa}). L'écart inexpliqué de 10,1~Md€ entre le droit actuel simulé et l'impôt perçu est traité, depuis la décision du 18/12/2026 qui remplace celle du 17/12, comme une erreur du modèle qui touche autant le nouvel impôt que l'ancien : il reste dans la recette à tenir (section~\ref{ann:ircsg_residu}). S'il correspondait au contraire à des avantages réels que la réforme supprime, les taux pourraient baisser d'environ 0,8 point. La suppression du crédit emploi à domicile perd 10~\% de sa recette (0,7~Md€) [H], que le barème compense. Reculer le point où le taux atteint 48~\% aurait mieux réduit l'écart de taux moyen entre le Smic et 200\,000~€, mais au profit presque exclusif du dixième le plus aisé : écarté (tableau~\ref{tab:ircsg4_prog}).
+avec $m_0 = 8~\%$ le taux au premier euro [C], $M = 48~\%$ le taux vers lequel la courbe tend [C] et $y_{1/2} = 51\,490$~€ le revenu où le taux est à mi-chemin entre les deux, seul nombre calculé [S]. L'exposant 2 fixe la forme [C] : la courbe part à plat, monte le plus vite vers 30\,000~€ et s'aplatit en haut. Le taux marginal ne saute nulle part, ce qui supprime les marches du barème actuel sans créer de seuil. Le sommet de 48~\% est voisin de l'imposition d'un bénéfice distribué (25~\% d'impôt sur les sociétés puis 30~\% de prélèvement forfaitaire : 47,5~\%), ce qui limite l'intérêt de transformer un salaire en dividende.
 
-\subsection{La base du modèle face aux sources}\label{ann:ircsg_rapprochement}
+Exemple, salarié au Smic sans enfant : $y = 19\,179 - 500 = 18\,679$~€ ; $T = 0{,}08 \times 18\,679 + 0{,}40 \times (18\,679 - 51\,490 \arctan 0{,}363) = 1\,494 + 304 \approx 1\,800$~€, soit 9,4~\% de son revenu, contre 2\,061~€ (10,7~\%) aujourd'hui.
 
-Le modèle part des 25 tranches de revenu fiscal de référence de l'IRCOM 2024 (nombre de foyers, revenu, salaires, pensions, impôt net) et des totaux par case des déclarations 2042. Les revenus imposés au prélèvement forfaitaire unique ou à d'autres taux proportionnels (99,8~Md€ : capitaux mobiliers, plus-values) restent hors du nouvel impôt ; tous les autres revenus imposés au barème y entrent, loyers compris. Rapprochement avec les sources (revenus 2025, Md€ ; détail : \texttt{note8p/sorties/ircsg6\_rapprochement.md}) :
-\begin{center}\small\begin{tabular}{lrrl}\hline & Source & Modèle & Source \\ \hline
-IR au barème avant réductions et crédits & 101,7 & 108,9 & DGFiP, Statistiques n$^\circ$~53 \\
-IR au barème net des réductions et crédits & 82,1 & 91,6 & id. \\
-Bénéfices des indépendants et loyers, nets & 113,9 & 113,9 & id., tableau 1 (calés) \\
-CSG et CRDS des revenus du périmètre & 144,8 & 145,4 & CCSS oct. 2026 ; modèle \\
-Foyers à 0 / 11 / 30~\% de taux marginal (\%, revenus 2024) & 32 / 51 / 17 & 34 / 45 / 20 & DGFiP \\ \hline\end{tabular}\end{center}
-Le modèle surestime l'impôt de 7~\% avant réductions et crédits et de 12~\% après. Une fois retirés les avantages qu'il ne représente pas, il reste un écart inexpliqué de 10,1~Md€ (dont 7,1 au dixième le plus aisé). Les auteurs ont décidé le 18/12/2026 de le traiter comme une erreur du modèle, qui pèse autant sur le nouvel impôt que sur l'ancien : il reste dans la recette à tenir (la décision du 17/12, qui le retirait, est abandonnée). Un contre-calcul indépendant, sur d'autres foyers reconstitués à partir des mêmes statistiques, conduit à un premier taux compris entre 1,0 et 1,5~\%, contre 1,29~\% retenu. Si l'écart venait au contraire d'avantages réels que la réforme supprime, les taux pourraient baisser d'environ 0,8 point. Limites connues : le modèle représente chaque tranche par quelques foyers types, ce qui place trop de foyers à 0~\% et 30~\% de taux marginal et surimpose le 9\textsuperscript{e} dixième ; les bénéfices des indépendants et les loyers sont calés sur les totaux publiés (113,9~Md€, dont 21,8 chez les foyers non imposés), mais leur répartition par tranche de revenu n'est pas publiée et reste une hypothèse [H], et ils sont rattachés aux foyers d'actifs ; les revenus financiers sont répartis par une convention dont la concentration (86~\% au dixième le plus aisé) est proche de celle de l'impôt hors barème (90~\%) ; les enfants des couples non mariés sont rattachés à des déclarants seuls (57~\% des couples mariés ou pacsés n'ont personne à charge, DGFiP Analyses n$^\circ$~8) ; parmi les salaires de source étrangère, les 13,3~Md€ imposables au barème en France (cases 1AG à 1DG) sont réintégrés depuis le 17/12/2026 (décision des auteurs), répartis comme les salaires [H], sans CSG ni CRDS, et les 19,7~Md€ restants restent exclus ; les foyers types placent trop de retraités au taux plein de CSG (31,0~Md€ simulés contre environ 28,5 observés), si bien que l'effort demandé aux retraités est probablement sous-estimé d'environ 1~Md€. Le gain d'efficacité est donc plutôt un majorant.
+\subsection{Les taux d'aujourd'hui, en taux réels}
 
-\subsection{Ce que coûtent vraiment les réductions et crédits d'impôt}
+Les taux affichés du barème actuel ne s'ajoutent pas à ceux de la CSG. L'impôt sur le revenu d'un salarié ne porte que sur 83~\% de son revenu après cotisations, parce que la déduction de 10~\% pour frais et la part déductible de la CSG en sortent : la tranche à 30~\% prélève $30 \times 0{,}9 \times 0{,}820/0{,}887 = 25{,}0$~\% d'un euro de revenu après cotisations, à quoi s'ajoutent la CSG et la CRDS, 9,7~\% de 98,25~\% du brut, soit 10,7~\% du revenu après cotisations. Le taux réel de cette tranche est donc 35,7~\%, et non 40. C'est à ces taux réels que la courbe est comparée (tableau~\ref{tab:b_taux}).
 
-\paragraph{Sources.} Conseil des prélèvements obligatoires, \emph{L'impôt sur le revenu, ses réductions et crédits d'impôt depuis 2017}, septembre 2026 (étude demandée par la commission des finances de l'Assemblée nationale ; données POTE 2024) ; DGFiP Statistiques n°~41, novembre 2025 (revenus 2024) ; Voies et moyens, tome~II, PLF~2026 (coût 2025). Le tome~II du PLF~2027 n'a pas pu être consulté.
-
-\paragraph{Chiffres clés (revenus 2024).} 12,8~millions de foyers, soit 30,9~\% des foyers, ont vu leur impôt diminuer par une réduction ou un crédit, de 1\,520~€ en moyenne (DGFiP) ; 19,5~Md€ au total, dont 3,8~Md€ de réduction pour revenus de source étrangère, qui élimine une double imposition. Hors ce dispositif, le CPO retient 15~Md€ (réductions 6,1 ; crédits 8,9). 14,3~millions de foyers (34~\%) remplissent au moins une case ; pour les deux tiers des 12,5~millions de bénéficiaires effectifs, l'avantage est inférieur à 1\,000~€ ; il dépasse 100\,000~€ pour environ 200 foyers. 45~\% des crédits (4~Md€) vont à des foyers non imposés, dont 2~Md€ versés par restitution : les crédits garde d'enfants et emploi à domicile sont remboursables. Répartition par groupe de revenu fiscal par part (CPO, tableau~15) : les réductions vont pour 22~\% aux foyers du 41\textsuperscript{e} au 80\textsuperscript{e} centile et pour 59~\% au dixième le plus aisé ; les crédits pour 19~\% aux 40~\% les plus modestes et pour 33~\% au dixième le plus aisé. Les réductions et crédits renforcent un peu la concentration de l'impôt (le dixième le plus aisé paie 70,7~\% de l'impôt avant, 74,3~\% après).
-
-\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
-\caption{Tableau de travail par dispositif (coût 2025, Md€)}\label{tab:ircsg4_disp}
-\begin{tabular}{p{4.6cm}rrp{0.7cm}p{1.2cm}rr}\hline
-Dispositif & Coût & Bénéf. & Classe & Modèle & Part supp. & Recette \\ \hline
-Crédit emploi à domicile & 7{,}03 & 5{,}1~M & V/X & résidu & 100~\% & 7{,}03 \\
-Crédit garde (enfants de moins de 6 ans) & 1{,}80 & 1{,}9~M & R/V & résidu & 100~\% & 1{,}80 \\
-Dons & 2{,}20 & 4{,}9~M & X & résidu & 100~\% & 2{,}20 \\
-Pinel, Duflot, Scellier (engagements en cours) & 1{,}66 & 0{,}39~M & V & résidu & 0 & 0 \\
-Girardin (outre-mer) & 0{,}89 & 59\,000 & V & résidu & 100~\% & 0{,}89 \\
-Réduction DOM (30--40~\%) & 0{,}43 & 0{,}6~M & V & résidu & 100~\% & 0{,}43 \\
-Frais de scolarité & 0{,}45 & 2{,}6~M & V & résidu & 100~\% & 0{,}45 \\
-PME, FCPI, FIP, SOFICA, JEI & 0{,}16 & 0{,}05~M & V & résidu & 100~\% & 0{,}16 \\
-Cotisations syndicales, prestation compensatoire, divers & 0{,}50 & & V/R & résidu & 75~\% & 0{,}37 \\
-Dépendance en établissement & 0{,}31 & 0{,}24~M & G & résidu & 0 & 0 \\
-Revenus de source étrangère & 3{,}83 & 0{,}49~M & N/S & résidu (moitié) & 0 & 0 \\
-Heures supplémentaires & 2{,}21 & $\approx$\,10~M & V & résidu & 100~\% & 2{,}21 \\
-Demi-parts (vivant seul ayant élevé un enfant, anciens combattants, veufs) & 1{,}27 & 2{,}3~M & V & résidu & 100~\% & 1{,}27 \\
-Demi-parts des invalides & 0{,}71 & 1{,}8~M & G & résidu & 0 & 0 \\
-Épargne salariale (intéressement, participation, PPV) & 2{,}89 & & V & hors & 85~\% & 2{,}46 \\
-Indemnités journalières exonérées & 0{,}64 & & V & hors & 100~\% & 0{,}64 \\
-Impatriés, détachés & 0{,}76 & 87\,000 & V/S & hors & 25~\% & 0{,}19 \\
-Titres-restaurant, transport, chèques-vacances & 0{,}88 & & V & hors & 100~\% & 0{,}88 \\
-Apprentis, gratifications des stagiaires & 0{,}53 & 1{,}3~M & V & hors & 100~\% & 0{,}53 \\
-Salaires des jeunes de moins de 26 ans & 0{,}31 & & H & --- & 0 & 0 \\
-Abattement de 10~\% des pensions ; personnes âgées & 5{,}74 & 15~M & V & étape & 100~\% & (pensions) \\
-Travaux fonciers ; prestations exonérées ; indépendants & 5{,}36 & & R/H & --- & 0 & 0 \\ \hline
-\textbf{Recette des niches supprimées} & & & & & & \textbf{21{,}5} \\ \hline
-\end{tabular}
-\par\footnotesize Coût : Voies et moyens PLF~2026 (2025) ; bénéficiaires : CPO et DGFiP (2024). Classe : V vraie niche ; R mesure du revenu (coût d'obtention) ; X externalité ; N neutralisation d'une double imposition ; S non supprimable (conventions) ; G gardé (invalidité, dépendance) ; H hors de l'assiette sociale. Modèle : « résidu » = l'avantage est dans l'écart entre le droit simulé sans niche et l'impôt observé ; « hors » = le revenu exonéré n'est pas dans l'assiette du modèle (sa taxation s'ajoute) ; « étape » = traité dans l'alignement des pensions. Recette statique, régime de croisière, avant réaction. Pinel : le droit actuel éteint déjà ces réductions d'ici 2036 ; les engagements sont honorés, donc aucune recette par rapport au droit actuel. Girardin, PME : reports des réductions acquises (recette à 60, 80, 90 puis 100~\% [H]). Épargne salariale : 15~\% supposés se reporter vers l'épargne retraite déductible [H]. Emploi à domicile : recette brute ; la fuite de 10~\% [H] (0,7~Md€) est comptée dans la recette à tenir (section~\ref{ann:ircsg_residu}). Titres-restaurant, transport, chèques-vacances (0,555 + 0,239 + 0,088) et apprentis : supprimés par décision du 18/12/2026 ; exonérations de la part employeur des titres et de la paie des apprentis, que le modèle ne contient pas, d'où une recette ajoutée au coût des Voies et moyens, statique.
+\begin{table}[!htbp]\small\setlength{\tabcolsep}{4pt}
+\caption{Taux marginal d'un salarié seul sans enfant, aujourd'hui et demain (\%)}\label{tab:b_taux}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrrrr@{}}
+\toprule
+\textbf{Revenu $y$ (milliers d'euros par an)} & \textbf{10} & \textbf{20} & \textbf{30} & \textbf{40} & \textbf{60} & \textbf{100} & \textbf{160} & \textbf{300} \\
+\midrule
+Aujourd'hui (impôt sur le revenu, CSG, CRDS, contribution sur les hauts revenus) & 10,7 & 10,7 & 24,0 & 35,7 & 35,7 & 35,7 & 48,6 & 52,3 \\
+Nouvel impôt & 9,5 & 13,2 & 18,1 & 23,1 & 31,0 & 39,6 & 44,2 & 46,9 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}{\raggedright\scriptsize\color{gris}Source : barème des revenus 2025 ; calculs des auteurs (\texttt{ir\_simple/ir\_lisse\_final.py}).\par}
 \end{table}
 
-\paragraph{Remplacement éventuel par une dépense.} Les crédits garde et emploi à domicile sont remboursables aux non-imposables ; les supprimer frappe aussi des ménages modestes (59~\% des dépenses d'emploi à domicile des 40~\% les plus modestes concernent l'aide aux personnes âgées ou handicapées et la garde d'enfants, CPO). Un soutien par le complément de libre choix du mode de garde, les crèches ou l'APA reste possible ; il serait une dépense nouvelle, qui n'est pas financée dans ce bloc.
+La courbe dépasse le taux actuel à deux endroits, de 4,1~points au plus : entre 15\,100 et 20\,700~€ et entre 80\,000 et 101\,600~€ de revenu après cotisations, juste avant l'entrée dans la tranche à 30~\% et dans celle à 41~\%. Le taux moyen d'un salarié seul baisse à tous les niveaux : de 10,7 à 9,4~\% au Smic, de 17,7 à 13,3~\% à 2~Smic, de 23,7 à 17,6~\% à 3~Smic, de 28,5 à 24,6~\% à 5~Smic et de 39,3 à 35,8~\% à 12~Smic.
 
-\subsection{Du résidu de 34,2~Md€ à une recette par dispositif}\label{ann:ircsg_residu}
+\subsection{La recette à trouver}
 
-\paragraph{Le résidu n'est pas une recette.} L'écart entre le droit 2025 simulé sans niche sur les foyers du modèle et l'impôt observé (34,2~Md€) mêle des objets différents. Il est décomposé point par point du modèle (tableau~\ref{tab:ircsg4_res}) : frais réels au-delà du forfait (modèle de frais de la section~\ref{ann:ircsg_frais}) ; niches supprimées, réparties selon les données du CPO (coût de chaque dispositif par groupe de revenu fiscal par part, appliqué aux quantiles de revenu du modèle [H], et partage entre moins et plus de 65~ans déduit des fiches par âge) ; avantages gardés ; avantages non supprimables ou déjà en extinction ; écart inexpliqué.
+Le barème doit rapporter $R^{\star} = R_{\text{obs}} + A - H$, avec :
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $R_{\text{obs}} = 228{,}7$~Md€ [E] : recettes constatées de l'impôt sur le revenu au barème, net des réductions et crédits (82,1 ; DGFiP, \emph{Statistiques} n\textsuperscript{o}~53), de la CSG (138,9 ; Commission des comptes de la sécurité sociale) et de la CRDS (7,7) sur les salaires, pensions, allocations chômage, bénéfices des indépendants et loyers ;
+\item $A = 10{,}2$~Md€ : ce que le barème doit rapporter en plus pour financer les avantages conservés (réductions et crédits maintenus, dont la garde des jeunes enfants et les dons à 50~\% : 8,4 ; demi-parts et abattement d'invalidité : 1,2) et absorber la contribution sur les hauts revenus (0,6) ;
+\item $H = 4{,}3$~Md€ [H] : les exonérations supprimées font entrer dans l'assiette des revenus absents des données (épargne salariale, titres-restaurant, apprentis, indemnités…), dont le coût publié est de 6,6~Md€ ; par prudence, 85~\% seulement sont comptés, soit 5,6. La même prudence s'applique au gain tiré des réductions, crédits et demi-parts supprimés (8,8~Md€), compté à 85~\% : 1,3~Md€ s'ajoutent donc à la recette à trouver.
+\end{itemize}
+D'où $R^{\star} = 234{,}7$~Md€. S'y ajoute l'enveloppe rendue aux familles, $F = 17{,}1$~Md€ [E], le gain que le quotient familial procure aux foyers avec enfants (Conseil des prélèvements obligatoires, rapport particulier n\textsuperscript{o}~2, 2024, revenus de 2023 ; 16,6~Md€ selon André et Sireyjol, Insee, G2019/10, législation de 2017). Avant abattement, le barème doit donc rapporter $B = 251{,}8$~Md€.
 
-\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Décomposition du résidu (Md€ 2025)}\label{tab:ircsg4_res}
-\begin{tabular}{lrrrrr}\hline
- & Total & Actifs & Retraités & D1--D5 & D10 \\ \hline
-Résidu (droit simulé sans niche $-$ impôt observé) & 34{,}2 & 24{,}0 & 10{,}3 & 4{,}1 & 17{,}8 \\
-\quad Frais réels au-delà du forfait (supprimés) & 2{,}5 & 2{,}5 & 0 & 0{,}5 & 0{,}7 \\
-\quad Niches supprimées (données CPO, DGFiP, VM) & 16{,}8 & 10{,}4 & 6{,}4 & 3{,}0 & 6{,}9 \\
-\quad Invalidité, dépendance (gardées) & 1{,}0 & 0{,}5 & 0{,}5 & 0{,}1 & 0{,}3 \\
-\quad Source étrangère (moitié), engagements Pinel, divers & 3{,}7 & 3{,}0 & 0{,}7 & 0{,}1 & 2{,}9 \\
-\quad Écart inexpliqué (erreur du modèle, gardé dans la recette à tenir) & 10{,}1 & 7{,}6 & 2{,}6 & 0{,}5 & 7{,}1 \\ \hline
-Niches hors modèle (épargne salariale, IJ, impatriés, titres-restaurant, apprentis) & 4{,}7 & 4{,}7 & 0 & 0{,}7 & 1{,}9 \\ \hline
-\end{tabular}
-\par\footnotesize D10 : dixième de foyers le plus aisé (revenu fiscal du foyer, quantiles du modèle).
-\end{table}
+\subsection{La base : des foyers aux adultes}
 
-\paragraph{Le haut de la distribution.} Le modèle place 52~\% du résidu au dixième le plus aisé. Les niches supprimées n'y vont qu'à 41~\% (6,9 sur 16,8~Md€), proportion proche des données : 44~\% des réductions et crédits hors double imposition vont au dixième le plus aisé (CPO), 54~\% avec la réduction pour revenus étrangers (DGFiP). Le surplus du haut vient d'avantages non supprimables (revenus étrangers, 89~\% au dixième supérieur) et de l'écart inexpliqué (à 70~\% au dixième supérieur), qui peut venir d'avantages non recensés autant que de la représentation des très hauts revenus (revenus de source étrangère en partie hors assiette, un foyer moyen par tranche ; section~\ref{ann:ircsg_rapprochement}). Dans les déciles 5 à 7, l'écart inexpliqué est négatif ($-$2,6~Md€) : le modèle y sous-estime légèrement le droit actuel.
+La DGFiP publie les revenus déclarés en 2024 par tranche de revenu fiscal de référence (IRCOM, 25 tranches, 41~millions de foyers). Ces foyers sont découpés en 54,7~millions d'adultes, qui totalisent 1\,499~Md€ de revenus après cotisations ; le revenu médian d'un adulte est d'environ 20\,000~€. Deux recoupements : la CSG et la CRDS recalculées sur cette base donnent 143,1~Md€ pour 146,6 constatés, soit 2~\% d'écart ; appliqué à cette base, le barème réel d'aujourd'hui d'un salarié seul rapporterait 309,3~Md€.
 
-\paragraph{Recette à tenir.} Le nouvel impôt simulé ne peut pas compter sur ce que la réforme ne supprime pas : la recette qu'il doit dégager dans le modèle part de la recette actuelle du périmètre (IR au barème net, CSG et CRDS des revenus imposés au barème, CEHR de ces revenus, avantages d'invalidité maintenus : 228{,}5~Md€), relevée de 3{,}7~Md€ (avantages gardés ou en extinction), relevée de l'écart inexpliqué (10{,}1~Md€, erreur du modèle qui gonfle aussi le nouvel impôt simulé), diminuée de 4{,}7~Md€ (niches hors modèle, recette réelle que le modèle ne voit pas), relevée de 0{,}7~Md€ (fuite de 10~\% sur la recette attendue de la suppression du crédit emploi à domicile, 7{,}0~Md€ ; hypothèse des auteurs du 17/12/2026, sans source [H]) et de 1{,}2~Md€ (ajustement de 1{,}045~Md€ et minimum vieillesse, 0{,}20) : 228{,}5 + 3{,}7 + 10{,}1 $-$ 4{,}7 + 0{,}7 + 1{,}2 = 239{,}6~Md€. La décision du 17/12/2026, qui retirait l'écart de la recette à tenir, a été abandonnée le 18/12.
+Le partage des revenus entre conjoints est la principale hypothèse [H] : les données publiques ne le donnent pas. Il est réglé pour que le coût du quotient conjugal ainsi reconstitué égale celui que publie le Conseil des prélèvements obligatoires, 12,5~Md€ (fourchette 10,6 à 13,5). C'est le seul endroit où le droit actuel est simulé foyer par foyer.
 
-\subsection{Frais professionnels : un forfait de 500~€ à la place du forfait de 10~\% et des frais réels}\label{ann:ircsg_frais}
+$y_{1/2}$ est le revenu de mi-hauteur pour lequel la somme des impôts des adultes vaut $B$. L'abattement par enfant est ensuite le montant qui coûte exactement $F$, soit 5\,058~€, arrondi à 5\,060. Il vaut 400~€ d'impôt par enfant au bas du barème et 2\,430~€ au sommet ; le quotient familial actuel est plafonné à 1\,807~€ par demi-part. Chaque millier d'euros d'abattement en plus coûte 2,9~Md€.
 
-\paragraph{Modèle de frais [H, calé].} Pour chaque salarié du modèle, des frais tirés au hasard : trajet domicile-travail (distance aller médiane de 8~km, Insee Première n°~1948, 2023 ; croissant avec le salaire, élasticité 0,2 ; dispersion log-normale calée ; plafond fiscal de 40~km), en voiture pour 74~\% (Insee Première n°~1835) au barème kilométrique 5~CV des revenus 2024, 300~€ par an sinon ; 205 jours ; repas (5~€ par jour pour 25~\% des salariés ; frais supplémentaires de repas au-delà de 5,35~€, plafond 20,70~€ en 2024). Un salarié déclare ses frais réels si le gain d'impôt dépasse un seuil. Dispersion (1,45) et seuil (170~€) reproduisent les déclarations des revenus 2024 : 5,87~M de déclarants, 36,1~Md€ (2025). Le forfait de 10~\% représente aujourd'hui environ 74~Md€ de déductions.
+La baisse moyenne des taux se lit directement : $1 - 251{,}8/309{,}3 = 18{,}6~\%$. Elle est inférieure à ce que suggèrent les taux affichés, parce que la fin de la déduction de 10~\% et de la CSG déductible ne fait pour l'essentiel que rapprocher les taux affichés des taux réels.
 
-\begin{table}[h]\centering\footnotesize
-\caption{Options pour les frais professionnels (nouveau barème)}\label{tab:ircsg4_frais}
-\begin{tabular}{lrrrr}\hline
-Option & Déductions (Md€) & Déclarants (M) & Coût (Md€) & Recette / (a) \\ \hline
-Frais réels inchangés (sans réaction des salariés) & 36 & 5{,}9 & référence & \\
-(a) Forfait supprimé, frais réels gardés & 66 & 18{,}2 & 5{,}1 & 0 \\
-\quad recours deux fois moins élastique & 57 & 13{,}1 & 3{,}6 & $+$1{,}5 \\
-(b) Forfait fixe de 500~€, frais réels au-delà & 72 & 15{,}2 & 6{,}1 & $-$1{,}0 \\
-(b) Forfait fixe de 1\,000~€ & 80 & 12{,}2 & 7{,}4 & \\
-(b) Forfait de 5~\% plafonné à 2\,000~€ & 80 & 11{,}2 & 8{,}3 & \\
-Variante : frais réels au-delà d'une franchise de 1\,000~€, sans forfait & 45 & 12{,}2 & 0{,}6 & $+$4{,}7 \\
-(c) Forfait de 300~€ par salarié, sans frais réels & 10 & 0 & & $+$13{,}0 \\
-\textbf{(c) Forfait de 500~€ par salarié, sans frais réels (retenu)} & 17 & 0 & $-$6{,}2 & $+$11{,}8 \\
-(c) Forfait de 1\,000~€ par salarié, sans frais réels & 35 & 0 & & $+$8{,}0 \\
-Aucune déduction & 0 & 0 & & $+$15{,}2 \\ \hline
-\end{tabular}
-\par\footnotesize Coût : recette perdue par rapport à des frais réels inchangés, au barème avant recalage, statique ($-$ = recette en plus). Recette / (a) : recette en plus par rapport à l'option (a), au barème calé avec l'option (a), statique, régime de croisière (\texttt{sorties/exceptions5.json}). Case vide : non calculé. Déductions et déclarants recalculés le 17/12/2026, ainsi que la recette de l'option retenue ; les colonnes Coût et Recette~/~(a) des autres lignes et la ligne (c) à 300 et 1\,000~€ viennent de \texttt{exceptions5.json}, non recalculé après le 17/12.
-\end{table}
+\subsection{Variantes et sensibilité}
 
-\paragraph{Recommandation : (c), forfait de 500~€ sans frais réels.} Supprimer le forfait de 10~\% en gardant les frais réels (a) inciterait plus de 18~millions de salariés à déclarer leurs frais (contre 5,9~millions), surtout ceux qui vont travailler en voiture : 5,1~Md€ de recette perdue par rapport à des frais réels inchangés (3,6 si le recours est moins élastique ; non recalculé après le 17/12). Un forfait fixe de droit commun avec frais réels au-delà (b) coûte davantage encore. Un forfait de 500~€ pour tout salarié, sans frais réels, rapporte 11,8~Md€ de plus que (a) (environ 6~Md€ de plus que le maintien des frais réels à leur niveau actuel), soit près d'un point de baisse uniforme des taux aux repères 0 à 3,5~Smic ; il vaut à peu près l'abattement de 1,75~\% de la CSG au salaire médian. Si le recours aux frais réels est deux fois moins élastique, la suppression totale des déductions rapporte 13,7~Md€ au lieu de 15,2 par rapport à (a) [H] (non recalculé après le 17/12). Il n'y a plus ni justificatif, ni distance à déclarer, ni contrôle. Perdants : les salariés aux trajets longs en voiture ; dans le modèle de frais [H], 14~\% des salariés ont plus de 5\,000~€ de frais simulés (pour 8\,000~€ de frais à un taux marginal de 30~\%, 2\,400~€ par an).
+Le tableau des variantes de la note (section 3.1) recalcule $y_{1/2}$ et l'abattement quand un choix change. Le résultat le plus utile est le dernier : si les revenus imposables étaient inférieurs de 6~\% à l'estimation, il faudrait soit ramener $y_{1/2}$ à 45\,600~€ (24,3~\% à 2~Smic au lieu de 22,0), soit, à $y_{1/2}$ inchangé, porter le sommet à 52,9~\%.
 
-\paragraph{Droit.} Aucune décision du Conseil constitutionnel imposant la déduction des frais réels de l'impôt sur le revenu n'a été trouvée. La CSG est assise depuis 1991 sur le salaire brut avec une seule réduction forfaitaire représentative de frais professionnels (5~\% à l'origine, 1,75~\% aujourd'hui jusqu'à 4~PASS ; CSS, art.~L.~136-1-1, cité d'après des sources secondaires, non relu sur Légifrance) ; le Conseil l'a admis (déc. n°~90-285~DC du 28/12/1990, cons.~32 à 35) : asseoir la contribution sur le brut, moyennant une déduction forfaitaire représentative de frais professionnels, ne crée pas de disparité manifeste avec les indépendants imposés sur leur revenu net. Le plafonnement du barème kilométrique à 7~CV a été jugé conforme (déc. n°~2012-662~DC du 29/12/2012, cons.~28 à 30) : salariés et indépendants ne se trouvent pas dans une situation identique pour la détermination du revenu imposable. La décision de 1990 s'appuie toutefois sur l'existence d'un forfait : un abattement forfaitaire, même petit, est la voie la plus sûre ; d'où un forfait de 500~€ plutôt qu'aucune déduction.
+\subsection{Ce qui n'est pas chiffré}
 
-\subsection{Décomposition séquentielle}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Qui gagne et qui perd, niches comprises.} Le calcul donne la recette et le barème, pas la distribution des gains et des pertes. Un salarié seul sans niche gagne à tous les niveaux ; la baisse est financée par les couples aux revenus inégaux, les retraités et les utilisateurs des niches supprimées. L'effort net des retraités et la perte des couples à un seul revenu ne sont pas chiffrés.
+\item \textbf{Le coût de la déduction de 10~\% des salariés.} Aucun chiffre publié n'a été trouvé ; il est compris dans l'écart entre 309,3 et 228,7~Md€.
+\item \textbf{Les taux marginaux cumulés au bas de l'échelle.} Le nouvel impôt s'ajoute au retrait de la prime d'activité et des aides au logement quand le salaire monte ; ce cumul n'a pas été calculé.
+\item \textbf{Les réactions de comportement.} Le chiffrage est statique. Le gain d'efficacité de la baisse des taux marginaux n'a pas été recalculé pour ce barème.
+\item \textbf{Le minimum vieillesse.} Le calculer sur la pension nette du nouvel impôt, comme la note le suggère, aurait un coût qui n'est pas compté ici.
+\end{itemize}
 
-Les mesures sont introduites une à une sur les foyers du modèle (statique, avant réaction ; l'ordre change la taille des marches, pas le total). En Md€ : charge observée 226,8 ; résidu +34,2 (dont 16,8 de niches supprimées et 10,1 d'écart inexpliqué, qui reste à la charge du nouvel impôt simulé) ; abattement de 10~\% des pensions +7,3 ; abattement des personnes âgées +0,6 ; CSG des retraités alignée +7,5 ; fin du quotient conjugal +13,4 ; fin du quotient familial +15,0 ; fin de la CSG déductible +24,2 ; fin du forfait de 10~\% (frais réels gardés) +21,0 ; CEHR absorbée $-$0,6 ; invalidité et dépendance gardées $-$1,0 ; franchise de 4\,700~€ par enfant $-$13,9 ; nouveau barème $-$96,5. Ces étapes mélangent des objets de nature différente. Regroupées (graphique « où vont les ressources » de la note), les ressources réellement dégagées sont : vraies niches 21,5~Md€ avant extinctions, 20,6 dans le tableau 2 de la note (dont emploi à domicile 7,0, épargne salariale 2,5, dons 2,2, heures supplémentaires 2,2, garde 1,8, demi-parts 1,3, titres-restaurant, transport et chèques-vacances 0,9, apprentis 0,5), dont la fuite sur l'emploi à domicile [H] retire 0,7 ; alignement des pensions 15,2 ; impôt individuel 13,4 ; modifications techniques de la fusion 47,7 (CSG déductible 24,2, qui n'était qu'un transfert entre CSG et IR, et frais professionnels 23,5 : forfait de 10~\% et frais réels remplacés par le forfait de 500~€) ; remplacement du quotient familial par la franchise +1,1 (15,0 $-$ 13,9) ; minimum vieillesse et CEHR $-$0,8 ; elles financent une baisse des taux de 96,5~Md€ (point haut inchangé à 163\,400~€).
+\subsection{Un point de comparaison}
 
-\subsection{Gagnants et perdants nets des niches}
-
-\paragraph{Méthode.} Pour chaque foyer type et chaque point du modèle : \emph{gain du nouveau système} = nouvel impôt $-$ droit actuel sans niche (frais réels et CEHR compris) ; \emph{perte des niches} = valeur moyenne des niches supprimées dans sa cellule (groupe de revenu, actif ou retraité, avec ou sans enfant pour la garde et la scolarité) ; \emph{net} = somme des deux. L'écart inexpliqué, traité comme une erreur du modèle, n'est plus imputé aux foyers (il l'était du 17 au 18/12/2026). La somme des nets est égale à $+$1,9~Md€ : 1,0 d'avantages qui s'éteignent avant 2032, 0,2 qui finance la règle du minimum vieillesse, dépense qui n'y figure pas, et 0,7 qui compense la fuite sur l'emploi à domicile [H].
-
-\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Moyennes par catégorie (€ par foyer et par an ; $-$ = baisse d'impôt)}\label{tab:ircsg4_moy}
-\begin{tabular}{lrrrr}\hline
-Catégorie & Foyers (M) & Nouveau système & Perte des niches & Net \\ \hline
-Actifs & 27{,}7 & $-$802 & $+$544 & $-$257 \\
-\quad seuls sans enfant & 13{,}9 & $-$720 & $+$307 & $-$413 \\
-\quad couples sans enfant & 3{,}8 & $-$520 & $+$795 & $+$275 \\
-\quad couples, 1 enfant & 2{,}4 & $-$902 & $+$1\,012 & $+$110 \\
-\quad couples, 2 enfants & 2{,}2 & $-$1\,289 & $+$1\,000 & $-$289 \\
-\quad couples, 3 enfants ou plus & 1{,}0 & $-$1\,220 & $+$974 & $-$246 \\
-\quad couples à un seul revenu & 1{,}4 & $+$2\,399 & $+$919 & $+$3\,317 \\
-\quad déclarants seuls avec enfants (parents isolés, concubins) & 4{,}4 & $-$911 & $+$498 & $-$413 \\
-Retraités & 13{,}9 & $+$189 & $+$462 & $+$651 \\
-\quad seuls & 10{,}3 & $+$62 & $+$357 & $+$419 \\
-\quad couples & 3{,}7 & $+$544 & $+$759 & $+$1\,304 \\ \hline
-\multicolumn{5}{l}{Déciles (D1 à D10), net : $+$20, $-$33, $-$60, $-$193, $-$94, $-$134, $-$86, $-$184, $+$118, $+$1\,088} \\
-\multicolumn{5}{l}{\quad dont perte des niches : 98, 109, 131, 179, 369, 422, 458, 509, 805, 2\,048} \\ \hline
-\end{tabular}
-\end{table}
-
-\paragraph{Bénéficiaires.} À partir du coût de chaque cellule et d'un montant conditionnel par bénéficiaire (moyenne nationale, relevée là où la fréquence de recours dépasserait 60~\% [H]), on obtient des moyennes de bénéficiaires d'un dispositif donné, sans supposer l'indépendance des recours (les autres niches du même foyer ne sont pas ajoutées : ce sont des minorants de la perte). Exemples (net, €/an) : actifs du 5\textsuperscript{e} décile qui emploient un salarié à domicile (6~\% des actifs de ce décile) $+$485 ; retraités du 5\textsuperscript{e} décile (16~\%) $+$1\,844 ; familles du 5\textsuperscript{e} décile qui déclarent une garde (8~\%) $-$567 ; bénéficiaires du Girardin (moins de 1~\% des foyers, avantage moyen 15\,000~€) $+$14\,200 à $+$15\,600.
-
-\paragraph{Part de gagnants et de perdants : non publiée.} Elle n'est pas estimable sérieusement : on ne connaît pas la distribution jointe des niches, des revenus et des configurations familiales (le CPO donne les cumuls les plus fréquents, tableau~21, mais pas croisés avec le revenu), et le modèle représente chaque tranche par des foyers types. On ne publie que des moyennes et des cas-types.
-
-\subsection{Cas-types}
-
-\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{3pt}
-\caption{Cas-types : ce que la réforme change, niches comprises}\label{tab:ircsg4_cas}
-\input{sorties/tab_cas_types}
-\par\smallskip\begin{minipage}{0.95\linewidth}\footnotesize OpenFisca-France 176.1, droit des revenus 2025 (IR après réductions et crédits, crédits restitués compris, CSG, CRDS, CEHR). $-$ = le ménage paie moins. Nouveau système : nouvel impôt $-$ charge d'aujourd'hui sans niche ; perte des niches : valeur des niches supprimées ; variation nette = somme. Aujourd'hui, aucun frais réel déclaré ; demain, forfait de 500~€ par salaire. Heures supplémentaires : 10~\% du Smic, IR calculé sans elles (OpenFisca ne modélise plus leur exonération). Garde : 3\,500~€ par enfant. Pinel (4\,000~€ par an) gardé jusqu'à son terme.\end{minipage}
-\end{table}
-
-\paragraph{Julie.} Salariée à 2\,000~€ net par mois, elle obtient 200~€ de plus (224~€ après cotisations). Aujourd'hui, elle en garde 170~€ ; avec le nouvel impôt, 176~€ : le taux marginal sur le supplément passe de 24 à 22~\%. Le barème continu supprime la marche de l'entrée dans l'IR (10,7 $\to$ 23,7~\% vers 1,1~Smic) mais, autour de 1,5~Smic, le taux marginal ne baisse que de deux points (23,8 $\to$ 21,9~\%). Une progression de carrière montre mieux l'effet du barème : un salarié seul qui passe de 2 à 3~Smic (de 3\,600 à 5\,400~€ brut par mois) gagne 1\,608~€ par mois après cotisations ; il en garde 1\,035~€ aujourd'hui (35,7~\% prélevés, IR à 30~\% plus CSG) et 1\,110~€ demain (31,0~\%). De 1,5 à 2~Smic : 579~€ gardés aujourd'hui, 598~€ demain (27,5 $\to$ 25,1~\%). Second conjoint qui reprend un mi-temps au Smic (couple mono-actif à 45\,000~€, deux enfants) : prélèvement sur son salaire brut 9,5~\% $\to$ 3,9~\%.
-
-\subsection{Le minimum vieillesse}\label{ann:ircsg_aspa}
-
-L'ASPA est une allocation différentielle (plafond 2025 pour une personne seule : 12\,411~€ par an ; 12\,523~€ en 2026), exonérée d'IR (CGI, art.~81, 9°) ; les pensions sont retenues en brut dans ses ressources (service-public.gouv.fr ; OpenFisca). Aujourd'hui, une pension à ce niveau ne paie rien (revenu fiscal sous le seuil d'exonération de CSG). Avec le nouvel impôt et la règle actuelle, une pension de 12\,411~€ paierait 723~€ par an (60~€ par mois), et une pension de 8\,000~€ complétée par 4\,411~€ d'ASPA 337~€, sans compensation.
-
-\paragraph{Règle retenue : l'ASPA est calculée sur la pension nette du nouvel impôt.} Le revenu des allocataires est alors inchangé jusqu'au plafond ; les pensions juste au-dessus deviennent éligibles (13\,000~€ : hausse ramenée de 785 à 589~€) ; au-delà de 13\,200~€ environ, la hausse demeure (14\,000~€ : $+$896~€ ; 16\,000~€ : $+$1\,141~€). Coût : 0,20~Md€ par an (fourchette 0,18--0,22) = 752\,800 allocataires fin 2024 (DREES, \emph{Minima sociaux et prestations sociales}, édition 2025, fiche~28) dont l'impôt est compensé, pension propre supposée uniformément répartie sous le plafond (pension de droit direct moyenne des allocataires : 510~€ par mois, même source) [H], soit 0,20~Md€, plus de nouveaux éligibles (coût nul à l'arrondi même à plein recours, chiffre fragile qui repose sur quelques points du modèle ; la moitié au central : seule la moitié des personnes seules éligibles perçoit le minimum vieillesse, DREES, fin 2016). C'est une \emph{dépense} sociale (versée par les caisses, financée par le fonds de solidarité vieillesse), hors du périmètre fiscal ; son coût est pris en compte dans le calage du barème, la refonte restant neutre au total. La règle s'applique dès le premier palier (2029).
-
-\subsection{Efficacité et taux}
-
-\paragraph{Gain d'efficacité statique lié à la modification des incitations fiscales au travail, hors effets comportementaux propres aux dispositifs supprimés.} Cadre standard (chacun réagit au taux net de tous les prélèvements, aujourd'hui comme demain) : 2,4~Md€ par an (1,0 à 5,2 selon les élasticités), dont 0,22 sur les heures et l'effort et 2,2 sur la participation ; environ 209\,000 équivalents temps plein (86\,000--433\,000), offre de travail et non emploi effectif. Ce n'est pas le gain économique net de la réforme : la suppression des niches a ses propres effets, non chiffrés. Heures supplémentaires : leur exonération disparaît, le prix net d'une heure supplémentaire baisse pour les salariés imposables (perte de 50~€ par an au Smic dans notre cas-type, davantage au-delà) ; garde d'enfants : le coût net de la garde augmente pour les parents qui travaillent, ce qui pèse sur l'activité des mères de jeunes enfants ; emploi à domicile : une partie de l'emploi déclaré peut revenir au travail dissimulé (le CPO estime qu'un taux d'aide de 40~\% suffirait à maintenir le travail déclaré moins cher que le dissimulé), ce que la recette ne prend en compte que par la fuite forfaitaire de 10~\% [H], sans effet chiffré sur l'emploi ; dons : baisse des dons.
-
-\paragraph{Taux marginaux.} Le nouvel impôt ne dépasse jamais 48~\% (54,9~\% aujourd'hui au sommet du barème avec la CEHR et la CSG) : la borne de 50~\% est respectée partout. Il monte entre 0,70 et 1,07~Smic (Smic : 10,7 $\to$ 14,9~\% ; 0,75~Smic : 10,7 $\to$ 11,4~\%) : c'est le prix d'un barème sans marche ; en contrepartie, la marche de l'entrée dans l'IR disparaît (1,1~Smic : 23,7 $\to$ 16,3~\%) et le taux moyen baisse (Smic : 10,7 $\to$ 7,9~\%, forfait de 500~€ compris). Pour un premier emploi ou un retour à temps partiel, c'est le taux moyen qui compte ; pour les heures d'un salarié au Smic, le taux marginal : la réforme favorise l'entrée au prix d'un taux un peu plus élevé sur les heures entre 0,70 et 1,07~Smic. Il est aussi un peu plus élevé qu'aujourd'hui entre 1,7 et 1,8~Smic (avant l'entrée dans la tranche à 30~\%), de 66\,000 à 101\,500~€ (39,6~\% à 5~Smic contre 35,6~\%) et de 137\,000 à 157\,000~€.
-
-\paragraph{Progressivité : à peu près celle d'aujourd'hui.} Écart de taux moyen entre un salarié seul au Smic et à 200\,000~€ : 26,8 points aujourd'hui, \textbf{28,7} avec le barème final (28,4 avant le forfait de 500~€) ; le nouvel impôt n'est pas moins progressif que le droit actuel, sauf au-delà de 200\,000~€ (400\,000~€ : 45,5 $\to$ 42,3~\%). Le taux moyen au Smic ne pouvant monter (7,9~\% contre 10,7~\%), réduire l'écart revient à baisser l'impôt au-dessus de 2~Smic, en reculant le seuil du taux de 48~\% : ramener l'écart à 24 points demanderait de le porter à 835\,000~€ et coûterait 3,0~Md€ par an par rapport à un barème à recette constante (4,2 par rapport au barème final), presque entièrement au profit du dixième le plus aisé (tableau~\ref{tab:ircsg4_prog}). Ce choix est écarté. Taux effectifs niches comprises (impôt sur revenu après cotisations, par décile) : D1 4,8 $\to$ 5,8~\% ; D5 10,1 $\to$ 9,7~\% ; D9 15,1 $\to$ 15,3~\% ; D10 21,3 $\to$ 22,2~\%.
-
-\begin{table}[h]\centering\footnotesize
-\caption{Coût d'une progressivité ramenée vers celle d'aujourd'hui (Md€ par an)}\label{tab:ircsg4_prog}
-\begin{tabular}{lrr}\hline
-Barème & Coût & Écart Smic--200~k€ \\ \hline
-Barème final : seuil du taux de 48~\% à 163\,400~€ & $-$1{,}2 & 28{,}3 \\
-Seuil à 835\,000~€ & 3{,}0 & 24{,}0 \\
-Seuil à 2,97~M€ & 4{,}1 & 23{,}5 \\ \hline
-\end{tabular}
-\par\footnotesize Droit actuel : 26,8 points. Écarts calculés avant le forfait de 500~€ ; le coût est l'écart de recette avec un barème à recette constante, les autres taux étant ceux du barème final ; il est négatif pour le barème final, qui lève 1,25~Md€ de plus pour financer le minimum vieillesse (0,20) et l'ajustement de 1,045. Calculs : \texttt{ircsg4\_modele.py}, section 3 bis ; \texttt{sorties/ircsg4.json}, \texttt{final/pour\_atteindre}.
-\end{table}
-
-\subsection{Trajectoire et limites}
-
-Le programme fait monter la fusion en charge sur quatre ans : chaque foyer paie $(1-\lambda)$ fois l'ancien impôt et $\lambda$ fois le nouveau, $\lambda$ passant de 0,25 à 1 ; le solde d'ensemble ne dépend pas de ce rythme, le bloc étant neutre chaque année. Le barème reçoit 1,045~Md€ par an à partir de la troisième année : c'est la correction de deux recettes surestimées par le modèle (réduction Girardin, 0,89~Md€, éteinte avant 2032 en droit actuel ; abattement des personnes âgées simulé à 0,57 contre 0,42 dans les Voies et moyens), et non une baisse d'impôt financée par les autres blocs. Recette des niches supprimées : 5,3~Md€ la première année, 21,5~Md€ à partir de la quatrième ; les reports du Girardin et des souscriptions PME privent le budget de 0,1~Md€ par an les trois premières années, couverts par un barème transitoirement plus élevé ; aucune recette du Pinel. En croisière, par rapport aux prélèvements remplacés : actifs $-$6,7~Md€, retraités $+$9,0, contribution sur les hauts revenus intégrée au barème $-$0,6, fuite sur l'emploi à domicile [H] $-$0,7 (table \texttt{annuel\_final}). Limites : modèle de frais calé sur deux nombres ; répartition des niches par quantile de revenu du foyer (le CPO classe par revenu par part) ; montants conditionnels des bénéficiaires supposés uniformes ; couples homogènes ; écart inexpliqué traité comme une erreur du modèle, sans pouvoir en établir l'origine ; pas de réaction de la demande de travail, des retraités ni des donateurs, et pour les employeurs à domicile une seule fuite forfaitaire de 10~\% [H].
+Landais, Piketty et Saez (\emph{Pour une révolution fiscale}, 2011) proposaient eux aussi un impôt individuel fusionnant impôt sur le revenu et CSG, exprimé en taux effectifs sur le revenu brut : 2~\% au Smic, 10~\% à 2\,000~€ brut par mois et 13~\% à 5\,000~€, jusqu'à 60~\% tout en haut. Notre courbe donne 8,6~\% du brut à 2\,000~€ par mois et 14,8~\% à 5\,000~€. Les deux barèmes ne sont pas directement comparables : le leur inclut les revenus du capital et vise une progressivité plus forte ; ces chiffres sont repris d'un entretien de présentation du livre, non du livre lui-même.
