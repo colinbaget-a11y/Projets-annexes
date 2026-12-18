@@ -95,12 +95,12 @@
    "pfu_assiette_large": 0.139,
    "reserve_plus_values": 0.41961783439490447,
    "heures_sup_cotisations": 1.8808,
-   "cir_tiers_restant": 2.08,
+   "cir_tiers_restant": 1.7455999999999996,
    "is_outre_mer": 0.649,
    "is_niches_sectorielles": 0.508,
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 1.784075064822606,
-   "solde": 11.838875064822608
+   "solde": 11.504475064822607
   },
   "2033": {
    "foncier_taxe_sol": 28.53,
@@ -112,12 +112,12 @@
    "pfu_assiette_large": 0.139,
    "reserve_plus_values": 0.46089171974522297,
    "heures_sup_cotisations": 1.8808,
-   "cir_tiers_restant": 2.08,
+   "cir_tiers_restant": 1.7455999999999996,
    "is_outre_mer": 0.649,
    "is_niches_sectorielles": 0.508,
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.8214194740327114,
-   "solde": 12.127219474032712
+   "solde": 11.792819474032711
   },
   "2034": {
    "foncier_taxe_sol": 28.53,
@@ -129,12 +129,12 @@
    "pfu_assiette_large": 0.139,
    "reserve_plus_values": 0.5013057324840764,
    "heures_sup_cotisations": 1.8808,
-   "cir_tiers_restant": 2.08,
+   "cir_tiers_restant": 1.7455999999999996,
    "is_outre_mer": 0.649,
    "is_niches_sectorielles": 0.508,
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.37966850504713556,
-   "solde": 12.942468505047136
+   "solde": 12.608068505047136
   },
   "2035": {
    "foncier_taxe_sol": 28.53,
@@ -146,12 +146,12 @@
    "pfu_assiette_large": 0.139,
    "reserve_plus_values": 0.5408598726114651,
    "heures_sup_cotisations": 1.8808,
-   "cir_tiers_restant": 2.08,
+   "cir_tiers_restant": 1.7455999999999996,
    "is_outre_mer": 0.649,
    "is_niches_sectorielles": 0.508,
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.3686101990748889,
-   "solde": 13.73241019907489
+   "solde": 13.39801019907489
   },
   "2036": {
    "foncier_taxe_sol": 28.53,
@@ -163,12 +163,12 @@
    "pfu_assiette_large": 0.139,
    "reserve_plus_values": 0.5795541401273886,
    "heures_sup_cotisations": 1.8808,
-   "cir_tiers_restant": 2.08,
+   "cir_tiers_restant": 1.7455999999999996,
    "is_outre_mer": 0.649,
    "is_niches_sectorielles": 0.508,
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.11101067357539718,
-   "solde": 14.002810673575397
+   "solde": 13.668410673575396
   },
   "2037": {
    "foncier_taxe_sol": 28.53,
@@ -180,12 +180,12 @@
    "pfu_assiette_large": 0.139,
    "reserve_plus_values": 0.6182484076433121,
    "heures_sup_cotisations": 1.8808,
-   "cir_tiers_restant": 2.08,
+   "cir_tiers_restant": 1.7455999999999996,
    "is_outre_mer": 0.649,
    "is_niches_sectorielles": 0.508,
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.0,
-   "solde": 14.047800000000002
+   "solde": 13.713400000000002
   },
   "2038": {
    "foncier_taxe_sol": 28.53,
@@ -197,12 +197,12 @@
    "pfu_assiette_large": 0.139,
    "reserve_plus_values": 0.6552229299363058,
    "heures_sup_cotisations": 1.8808,
-   "cir_tiers_restant": 2.08,
+   "cir_tiers_restant": 1.7455999999999996,
    "is_outre_mer": 0.649,
    "is_niches_sectorielles": 0.508,
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.0,
-   "solde": 14.0908
+   "solde": 13.7564
   },
   "2039": {
    "foncier_taxe_sol": 28.53,
@@ -214,12 +214,12 @@
    "pfu_assiette_large": 0.139,
    "reserve_plus_values": 0.6913375796178345,
    "heures_sup_cotisations": 1.8808,
-   "cir_tiers_restant": 2.08,
+   "cir_tiers_restant": 1.7455999999999996,
    "is_outre_mer": 0.649,
    "is_niches_sectorielles": 0.508,
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.0,
-   "solde": 14.1298
+   "solde": 13.795399999999999
   },
   "2040": {
    "foncier_taxe_sol": 28.53,
@@ -231,12 +231,12 @@
    "pfu_assiette_large": 0.139,
    "reserve_plus_values": 0.727452229299363,
    "heures_sup_cotisations": 1.8808,
-   "cir_tiers_restant": 2.08,
+   "cir_tiers_restant": 1.7455999999999996,
    "is_outre_mer": 0.649,
    "is_niches_sectorielles": 0.508,
    "is_boite_brevets": 0.777,
    "is_deduction_des_2028": 0.0,
-   "solde": 14.166800000000002
+   "solde": 13.832400000000002
   }
  },
  "calendriers": {
@@ -337,12 +337,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.41961783439490447,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 1.784075064822606,
-     "solde": 11.838875064822608
+     "solde": 11.504475064822607
     },
     "2033": {
      "foncier_taxe_sol": 28.53,
@@ -354,12 +354,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.46089171974522297,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.8214194740327114,
-     "solde": 12.127219474032712
+     "solde": 11.792819474032711
     },
     "2034": {
      "foncier_taxe_sol": 28.53,
@@ -371,12 +371,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.5013057324840764,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.37966850504713556,
-     "solde": 12.942468505047136
+     "solde": 12.608068505047136
     },
     "2035": {
      "foncier_taxe_sol": 28.53,
@@ -388,12 +388,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.5408598726114651,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.3686101990748889,
-     "solde": 13.73241019907489
+     "solde": 13.39801019907489
     },
     "2036": {
      "foncier_taxe_sol": 28.53,
@@ -405,12 +405,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.5795541401273886,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.11101067357539718,
-     "solde": 14.002810673575397
+     "solde": 13.668410673575396
     },
     "2037": {
      "foncier_taxe_sol": 28.53,
@@ -422,12 +422,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.6182484076433121,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.047800000000002
+     "solde": 13.713400000000002
     },
     "2038": {
      "foncier_taxe_sol": 28.53,
@@ -439,12 +439,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.6552229299363058,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.0908
+     "solde": 13.7564
     },
     "2039": {
      "foncier_taxe_sol": 28.53,
@@ -456,12 +456,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.6913375796178345,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.1298
+     "solde": 13.795399999999999
     },
     "2040": {
      "foncier_taxe_sol": 28.53,
@@ -473,12 +473,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.166800000000002
+     "solde": 13.832400000000002
     },
     "2041": {
      "foncier_taxe_sol": 28.53,
@@ -490,12 +490,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.201799999999999
+     "solde": 13.867399999999998
     },
     "2042": {
      "foncier_taxe_sol": 28.53,
@@ -507,12 +507,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.233800000000002
+     "solde": 13.899400000000002
     },
     "2043": {
      "foncier_taxe_sol": 28.53,
@@ -524,12 +524,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.2638
+     "solde": 13.9294
     },
     "2044": {
      "foncier_taxe_sol": 28.53,
@@ -541,12 +541,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.291800000000002
+     "solde": 13.957400000000002
     },
     "2045": {
      "foncier_taxe_sol": 28.53,
@@ -558,12 +558,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.317799999999998
+     "solde": 13.983399999999998
     },
     "2046": {
      "foncier_taxe_sol": 28.53,
@@ -575,12 +575,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.3428
+     "solde": 14.0084
     },
     "2047": {
      "foncier_taxe_sol": 28.53,
@@ -592,12 +592,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.3658
+     "solde": 14.0314
     },
     "2048": {
      "foncier_taxe_sol": 28.53,
@@ -609,12 +609,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.386800000000001
+     "solde": 14.0524
     },
     "2049": {
      "foncier_taxe_sol": 28.53,
@@ -626,12 +626,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.4068
+     "solde": 14.0724
     },
     "2050": {
      "foncier_taxe_sol": 28.53,
@@ -643,12 +643,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.424800000000001
+     "solde": 14.0904
     }
    },
    "cumul": {
@@ -657,25 +657,25 @@
     "2029": 5.134669174757282,
     "2030": 12.688001685900112,
     "2031": 21.375682310846337,
-    "2032": 33.214557375668946,
-    "2033": 45.34177684970166,
-    "2034": 58.2842453547488,
-    "2035": 72.01665555382368,
-    "2036": 86.01946622739908,
-    "2037": 100.06726622739907,
-    "2038": 114.15806622739908,
-    "2039": 128.28786622739906,
-    "2040": 142.45466622739906,
-    "2041": 156.65646622739905,
-    "2042": 170.89026622739905,
-    "2043": 185.15406622739906,
-    "2044": 199.44586622739905,
-    "2045": 213.76366622739906,
-    "2046": 228.10646622739907,
-    "2047": 242.47226622739907,
-    "2048": 256.85906622739907,
-    "2049": 271.26586622739904,
-    "2050": 285.69066622739905
+    "2032": 32.880157375668944,
+    "2033": 44.672976849701655,
+    "2034": 57.28104535474879,
+    "2035": 70.67905555382367,
+    "2036": 84.34746622739907,
+    "2037": 98.06086622739907,
+    "2038": 111.81726622739907,
+    "2039": 125.61266622739907,
+    "2040": 139.44506622739908,
+    "2041": 153.31246622739909,
+    "2042": 167.2118662273991,
+    "2043": 181.1412662273991,
+    "2044": 195.0986662273991,
+    "2045": 209.08206622739908,
+    "2046": 223.09046622739908,
+    "2047": 237.12186622739907,
+    "2048": 251.17426622739907,
+    "2049": 265.2466662273991,
+    "2050": 279.3370662273991
    },
    "foncier_net": {
     "2027": -1.093,
@@ -710,7 +710,7 @@
    "annees_deficit": [
     "2027"
    ],
-   "cumul_2028_2050": 286.78366622739907
+   "cumul_2028_2050": 280.4300662273991
   },
   "B": {
    "annuel": {
@@ -809,12 +809,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.41961783439490447,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 1.784075064822606,
-     "solde": 8.838875064822606
+     "solde": 8.504475064822605
     },
     "2033": {
      "foncier_taxe_sol": 17.118,
@@ -826,12 +826,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.46089171974522297,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.8214194740327114,
-     "solde": 9.720219474032712
+     "solde": 9.385819474032711
     },
     "2034": {
      "foncier_taxe_sol": 19.971,
@@ -843,12 +843,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.5013057324840764,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.37966850504713556,
-     "solde": 11.137468505047137
+     "solde": 10.803068505047136
     },
     "2035": {
      "foncier_taxe_sol": 22.824,
@@ -860,12 +860,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.5408598726114651,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.3686101990748889,
-     "solde": 12.53841019907489
+     "solde": 12.20401019907489
     },
     "2036": {
      "foncier_taxe_sol": 25.677,
@@ -877,12 +877,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.5795541401273886,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.11101067357539718,
-     "solde": 13.426810673575396
+     "solde": 13.092410673575396
     },
     "2037": {
      "foncier_taxe_sol": 28.53,
@@ -894,12 +894,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.6182484076433121,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.0988
+     "solde": 13.7644
     },
     "2038": {
      "foncier_taxe_sol": 28.53,
@@ -911,12 +911,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.6552229299363058,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 13.914800000000001
+     "solde": 13.580400000000001
     },
     "2039": {
      "foncier_taxe_sol": 28.53,
@@ -928,12 +928,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.6913375796178345,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 13.965800000000002
+     "solde": 13.631400000000001
     },
     "2040": {
      "foncier_taxe_sol": 28.53,
@@ -945,12 +945,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.0138
+     "solde": 13.6794
     },
     "2041": {
      "foncier_taxe_sol": 28.53,
@@ -962,12 +962,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.0578
+     "solde": 13.7234
     },
     "2042": {
      "foncier_taxe_sol": 28.53,
@@ -979,12 +979,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.099800000000002
+     "solde": 13.765400000000001
     },
     "2043": {
      "foncier_taxe_sol": 28.53,
@@ -996,12 +996,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.1388
+     "solde": 13.8044
     },
     "2044": {
      "foncier_taxe_sol": 28.53,
@@ -1013,12 +1013,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.175800000000002
+     "solde": 13.841400000000002
     },
     "2045": {
      "foncier_taxe_sol": 28.53,
@@ -1030,12 +1030,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.209800000000001
+     "solde": 13.8754
     },
     "2046": {
      "foncier_taxe_sol": 28.53,
@@ -1047,12 +1047,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.2408
+     "solde": 13.9064
     },
     "2047": {
      "foncier_taxe_sol": 28.53,
@@ -1064,12 +1064,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.270800000000001
+     "solde": 13.9364
     },
     "2048": {
      "foncier_taxe_sol": 28.53,
@@ -1081,12 +1081,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.297800000000002
+     "solde": 13.963400000000002
     },
     "2049": {
      "foncier_taxe_sol": 28.53,
@@ -1098,12 +1098,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.323799999999999
+     "solde": 13.989399999999998
     },
     "2050": {
      "foncier_taxe_sol": 28.53,
@@ -1115,12 +1115,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.3478
+     "solde": 14.013399999999999
     }
    },
    "cumul": {
@@ -1129,25 +1129,25 @@
     "2029": 0.4206691747572817,
     "2030": 3.021001685900112,
     "2031": 8.126682310846336,
-    "2032": 16.965557375668944,
-    "2033": 26.685776849701654,
-    "2034": 37.82324535474879,
-    "2035": 50.36165555382368,
-    "2036": 63.78846622739908,
-    "2037": 77.88726622739908,
-    "2038": 91.80206622739908,
-    "2039": 105.76786622739908,
-    "2040": 119.78166622739909,
-    "2041": 133.8394662273991,
-    "2042": 147.93926622739912,
-    "2043": 162.07806622739912,
-    "2044": 176.25386622739913,
-    "2045": 190.46366622739913,
-    "2046": 204.70446622739914,
-    "2047": 218.97526622739915,
-    "2048": 233.27306622739914,
-    "2049": 247.59686622739915,
-    "2050": 261.9446662273991
+    "2032": 16.63115737566894,
+    "2033": 26.016976849701653,
+    "2034": 36.820045354748785,
+    "2035": 49.02405555382367,
+    "2036": 62.116466227399066,
+    "2037": 75.88086622739907,
+    "2038": 89.46126622739907,
+    "2039": 103.09266622739906,
+    "2040": 116.77206622739907,
+    "2041": 130.49546622739908,
+    "2042": 144.26086622739908,
+    "2043": 158.06526622739906,
+    "2044": 171.90666622739906,
+    "2045": 185.78206622739907,
+    "2046": 199.68846622739906,
+    "2047": 213.62486622739905,
+    "2048": 227.58826622739906,
+    "2049": 241.57766622739905,
+    "2050": 255.59106622739904
    },
    "foncier_net": {
     "2027": -0.328,
@@ -1183,7 +1183,7 @@
     "2027",
     "2029"
    ],
-   "cumul_2028_2050": 262.2726662273991
+   "cumul_2028_2050": 255.91906622739907
   },
   "C": {
    "annuel": {
@@ -1282,12 +1282,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.41961783439490447,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 1.784075064822606,
-     "solde": 7.133875064822607
+     "solde": 6.799475064822606
     },
     "2033": {
      "foncier_taxe_sol": 8.559,
@@ -1299,12 +1299,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.46089171974522297,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.8214194740327114,
-     "solde": 7.688219474032712
+     "solde": 7.353819474032711
     },
     "2034": {
      "foncier_taxe_sol": 9.986,
@@ -1316,12 +1316,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.5013057324840764,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.37966850504713556,
-     "solde": 8.776468505047136
+     "solde": 8.442068505047136
     },
     "2035": {
      "foncier_taxe_sol": 11.412,
@@ -1333,12 +1333,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.5408598726114651,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.3686101990748889,
-     "solde": 9.84541019907489
+     "solde": 9.511010199074889
     },
     "2036": {
      "foncier_taxe_sol": 12.839,
@@ -1350,12 +1350,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.5795541401273886,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.11101067357539718,
-     "solde": 10.400810673575396
+     "solde": 10.066410673575396
     },
     "2037": {
      "foncier_taxe_sol": 14.265,
@@ -1367,12 +1367,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.6182484076433121,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 10.7368
+     "solde": 10.4024
     },
     "2038": {
      "foncier_taxe_sol": 15.692,
@@ -1384,12 +1384,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.6552229299363058,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 11.0758
+     "solde": 10.741399999999999
     },
     "2039": {
      "foncier_taxe_sol": 17.118,
@@ -1401,12 +1401,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.6913375796178345,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 11.4138
+     "solde": 11.0794
     },
     "2040": {
      "foncier_taxe_sol": 18.545,
@@ -1418,12 +1418,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 11.7558
+     "solde": 11.4214
     },
     "2041": {
      "foncier_taxe_sol": 19.971,
@@ -1435,12 +1435,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 12.0988
+     "solde": 11.7644
     },
     "2042": {
      "foncier_taxe_sol": 21.398,
@@ -1452,12 +1452,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 12.442800000000002
+     "solde": 12.108400000000001
     },
     "2043": {
      "foncier_taxe_sol": 22.824,
@@ -1469,12 +1469,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 12.788799999999998
+     "solde": 12.454399999999998
     },
     "2044": {
      "foncier_taxe_sol": 24.25,
@@ -1486,12 +1486,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 13.1358
+     "solde": 12.8014
     },
     "2045": {
      "foncier_taxe_sol": 25.677,
@@ -1503,12 +1503,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 13.4848
+     "solde": 13.1504
     },
     "2046": {
      "foncier_taxe_sol": 27.104,
@@ -1520,12 +1520,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 13.8338
+     "solde": 13.4994
     },
     "2047": {
      "foncier_taxe_sol": 28.53,
@@ -1537,12 +1537,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.1848
+     "solde": 13.850399999999999
     },
     "2048": {
      "foncier_taxe_sol": 28.53,
@@ -1554,12 +1554,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.105800000000002
+     "solde": 13.771400000000002
     },
     "2049": {
      "foncier_taxe_sol": 28.53,
@@ -1571,12 +1571,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.1448
+     "solde": 13.8104
     },
     "2050": {
      "foncier_taxe_sol": 28.53,
@@ -1588,12 +1588,12 @@
      "pfu_assiette_large": 0.139,
      "reserve_plus_values": 0.727452229299363,
      "heures_sup_cotisations": 1.8808,
-     "cir_tiers_restant": 2.08,
+     "cir_tiers_restant": 1.7455999999999996,
      "is_outre_mer": 0.649,
      "is_niches_sectorielles": 0.508,
      "is_boite_brevets": 0.777,
      "is_deduction_des_2028": 0.0,
-     "solde": 14.180800000000001
+     "solde": 13.846400000000001
     }
    },
    "cumul": {
@@ -1602,25 +1602,25 @@
     "2029": -0.5893308252427185,
     "2030": 0.9490016859001116,
     "2031": 4.672682310846336,
-    "2032": 11.806557375668943,
-    "2033": 19.494776849701655,
-    "2034": 28.271245354748793,
-    "2035": 38.11665555382368,
-    "2036": 48.51746622739908,
-    "2037": 59.254266227399086,
-    "2038": 70.33006622739909,
-    "2039": 81.74386622739908,
-    "2040": 93.49966622739908,
-    "2041": 105.59846622739907,
-    "2042": 118.04126622739908,
-    "2043": 130.83006622739907,
-    "2044": 143.96586622739906,
-    "2045": 157.45066622739907,
-    "2046": 171.28446622739907,
-    "2047": 185.46926622739906,
-    "2048": 199.57506622739908,
-    "2049": 213.71986622739908,
-    "2050": 227.90066622739909
+    "2032": 11.472157375668942,
+    "2033": 18.825976849701654,
+    "2034": 27.26804535474879,
+    "2035": 36.77905555382368,
+    "2036": 46.84546622739908,
+    "2037": 57.24786622739908,
+    "2038": 67.98926622739907,
+    "2039": 79.06866622739906,
+    "2040": 90.49006622739907,
+    "2041": 102.25446622739906,
+    "2042": 114.36286622739907,
+    "2043": 126.81726622739906,
+    "2044": 139.61866622739905,
+    "2045": 152.76906622739904,
+    "2046": 166.26846622739905,
+    "2047": 180.11886622739905,
+    "2048": 193.89026622739905,
+    "2049": 207.70066622739904,
+    "2050": 221.54706622739903
    },
    "foncier_net": {
     "2027": -0.164,
@@ -1656,7 +1656,7 @@
     "2027",
     "2029"
    ],
-   "cumul_2028_2050": 228.06466622739907
+   "cumul_2028_2050": 221.71106622739907
   }
  },
  "notes": "Bouclage v5 (orientations du 18/12/2026, soir : PFU à assiette large rendu par une baisse du taux ; niches d'IS\nrestantes). Diffère de bouclage4.py par trois lignes : « pfu_assiette_large » (pfu5.json) remplace « pfu_30 »,\n« assurance_vie » et « livrets_epargne_logement » ; « is_niches_sectorielles » (is7.json, nouvelles suppressions,\n« is_boite_brevets » et « is_deduction_des_2028 » (is8.json, décision du 18/12 au soir),\nmoitié en 2029, en entier dès 2030, comme les crédits culture) ; la réserve des plus-values à la succession suit le\nnouveau taux du PFU (proportionnellement). Le reste est identique à bouclage4.py :\n\nBouclage v4 : solde public de l'ensemble des mesures, années de caisse, Md€ de 2025.\n\nEntrées : foncier3.json (scénario central `parametres.json:scenario_foncier`, taxe nationale de 0,5 % sur le sol et\nsuppression des droits de mutation ; `calendriers` A, B, C), is5.json (taux réduit, crédits culture, déduction\nimmédiate, revalorisation des déficits ; doublons de la partie III retirés), ircsg4.json (`annuel_final` : fusion à\nrecette constante), pfu_options.json (PFU ramené à 30 %), pfu3.json (fin de l'effacement des plus-values : réserve non\ncomptée), parametres.json:niches_1812 (niches supprimées en plus le 18/12/2026 : cotisations des heures\nsupplémentaires, tiers restant du CIR, niches outre-mer de l'IS, assurance-vie, livrets réglementés). Après 2040, l'impôt sur les sociétés, l'impôt sur le revenu et le PFU sont en régime permanent : on prolonge\nleurs valeurs de 2040 (montants constants en euros de 2025) ; le foncier suit sa propre trajectoire jusqu'en 2050.\nSorties : sorties/bouclage5.json (« annuel » : scénario central 2027-2040 ; « calendriers » : A, B, C, 2027-2050, avec\nsolde cumulé, déficit annuel maximal et besoin de financement cumulé maximal) et bouclage4.txt.\n"

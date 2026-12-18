@@ -38,6 +38,13 @@ G, AREF = _P["croissance_nominale"], _P["annee_reference"]
 D = lambda y: (1 + G) ** (int(y) - AREF)
 K25 = (1 + G) ** (AREF - 2025)          # niveaux 2025 (foncier, impôt sur le revenu, pertes) portés en euros de l'année de référence
 _N18 = _P["niches_1812"]
+# CIR : coût des Voies et moyens du PLF 2027 (dépense 200302, prévision 2027 : 7,382 Md€ ; réalisé 2025 : 7,273),
+# moins les 5,2 Md€ comptés en partie III. Remplace l'ancien 7,8 - 5,2 = 2,6 (contrôle du 18/12/2026).
+import csv as _csv
+_VM = {r["code"]: r for r in _csv.DictReader(open(Path(__file__).resolve().parent.parent / "ir_simple/donnees/vm_plf2027_tome2.csv", encoding="utf-8"))}
+CIR_VM_2027 = int(_VM["200302"]["p2027"]) / 1000
+CIR_PARTIE_III = 5.2
+CIR_RESTE = CIR_VM_2027 - CIR_PARTIE_III
 _A18 = _N18["annee_depart"]
 _DB = _P["doublons_partie3"]
 _NP = json.loads((S / "is3.json").read_text(encoding="utf-8"))["niches_paquet"]
@@ -69,8 +76,8 @@ def ligne_annee(y, f):
              # niches supprimées en plus le 18/12/2026 (parametres.json:niches_1812), Md€ de 2025
              "heures_sup_cotisations": (K25 * _N18["heures_sup_cotisations_salariales_Md"]
                                         * (1 - _N18["taux_marginal_nouvel_impot_heures_sup"]) if int(y) >= _A18 else 0.0),
-             "cir_tiers_restant": (_N18["cir_tiers_restant_Md"] * _N18["cir_tiers_restant_decote"]
-                                   if int(y) >= _N18["cir_tiers_restant_annee"] else 0.0),   # 7,8 → 2,6 Md€ après la partie III, décote de 20 %
+             "cir_tiers_restant": (CIR_RESTE * _N18["cir_tiers_restant_decote"]
+                                   if int(y) >= _N18["cir_tiers_restant_annee"] else 0.0),   # 7,38 - 5,2 = 2,18 Md€, décote de 20 %
              "is_outre_mer": K25 * _N18["outre_mer_is_Md"] * (0.5 if int(y) == _A18 else (1.0 if int(y) > _A18 else 0.0)),
              "is_niches_sectorielles": K25 * NICHES_IS7 * (0.5 if int(y) == 2029 else (1.0 if int(y) >= 2030 else 0.0)),
              "is_boite_brevets": K25 * IS8["brevets"][yc],

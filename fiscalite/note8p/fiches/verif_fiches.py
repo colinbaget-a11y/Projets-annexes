@@ -41,8 +41,8 @@ bloc = lambda a, BB=None: (lambda X: dict(                     # noqa: E731
     is_=sum(X[k] for k in IS_CLES), ep=X["pfu_assiette_large"], solde=X["solde"]))((BB or B)[a])
 DOC = {  # année : (impôt sur le revenu et heures sup., foncier, sociétés, épargne, solde) tels qu'écrits page 1
     "2027": (0.0, -1.1, 0.0, 0.0, -1.1), "2028": (1.9, 2.9, 0.3, 0.0, 5.1), "2029": (1.9, 5.0, -5.8, 0.1, 1.1),
-    "2030": (1.9, 7.1, -1.5, 0.1, 7.6), "2031": (1.9, 6.3, 0.4, 0.1, 8.7), "2032": (1.9, 6.4, 3.4, 0.1, 11.8),
-    "2035": (1.9, 6.6, 5.1, 0.1, 13.7), "2040": (1.9, 6.8, 5.4, 0.1, 14.2)}
+    "2030": (1.9, 7.1, -1.5, 0.1, 7.6), "2031": (1.9, 6.3, 0.4, 0.1, 8.7), "2032": (1.9, 6.4, 3.1, 0.1, 11.5),
+    "2035": (1.9, 6.6, 4.8, 0.1, 13.4), "2040": (1.9, 6.8, 5.0, 0.1, 13.8)}
 for a, v in DOC.items():
     b = bloc(a)
     for nom, x, y in zip(("revenu", "foncier", "sociétés", "épargne", "solde"), v, (b["hs"], b["fon"], b["is_"], b["ep"], b["solde"])):
@@ -56,7 +56,7 @@ ok("épargne : recettes nouvelles", 4.9, P5["resultats"]["lep_garde"]["recette"]
 ok("épargne : baisse du taux à 27 %", 4.8, P5["resultats"]["lep_garde"]["recette"] - P5["marge_taux_retenu"])
 ok("solde de 2029 si 100 % des achats sont imposables", -1.9,
    B["2029"]["solde"] + I8["deduction_50_des_2028"]["2029"] / 0.75 * 0.25, 0.051)
-for cal, (v32, v29) in (("B", (8.8, -2.3)), ("C", (7.1, -3.1))):
+for cal, (v32, v29) in (("B", (8.5, -2.3)), ("C", (6.8, -3.1))):
     ok(f"calendrier {cal} : solde 2032", v32, B5["calendriers"][cal]["annuel"]["2032"]["solde"])
     ok(f"calendrier {cal} : solde 2029", v29, B5["calendriers"][cal]["annuel"]["2029"]["solde"])
 
@@ -126,10 +126,14 @@ ok("pertes revalorisées : plein effet en 2033", B["2033"]["is_revalorisation_de
 ok("taux réduit", 2.8, IS5["taux_reduit"]["2032"])
 ok("crédits culture", 0.5, IS5["culture"]["2032"])
 ok("taux réduit + culture", 3.3, IS5["taux_reduit"]["2032"] + IS5["culture"]["2032"])
-ok("crédit d'impôt recherche : 2,6 x 0,8", 2.6 * 0.8, B["2032"]["cir_tiers_restant"], 0.001)
-ok("crédit d'impôt recherche : 7,8 - 5,2", 7.8 - 5.2, P["niches_1812"]["cir_tiers_restant_Md"], 0.001)
+import csv
+VM = {r["code"]: r for r in csv.DictReader(open(N / "ir_simple/donnees/vm_plf2027_tome2.csv", encoding="utf-8"))}
+ok("crédit d'impôt recherche : coût 2027 (Voies et moyens)", 7.4, int(VM["200302"]["p2027"]) / 1000)
+ok("crédit d'impôt recherche : réalisé 2025", 7.3, int(VM["200302"]["r2025"]) / 1000)
+ok("crédit d'impôt recherche : (7,4 - 5,2) x 0,8", 1.7, (int(VM["200302"]["p2027"]) / 1000 - 5.2) * 0.8)
+ok("crédit d'impôt recherche, modèle", 1.7, B["2032"]["cir_tiers_restant"])
+ok("épargne salariale à l'entrée, 120108 (page 6)", 3.1, int(VM["120108"]["r2025"]) / 1000)
 ok("crédit d'impôt recherche avant 2032", 0.0, B["2031"]["cir_tiers_restant"], 0.001)
-ok("crédit d'impôt recherche sur le coût exécuté de 2025", 1.7, (7.3 - 5.2) * 0.8)
 ok("outre-mer", 0.65, B["2032"]["is_outre_mer"], 0.005)
 ok("outre-mer, moitié en 2028", 0.65 / 2, B["2028"]["is_outre_mer"], 0.005)
 ok("autres crédits sectoriels et petites niches", 0.51, I7["totaux"]["N"], 0.005)
@@ -150,7 +154,7 @@ ok("inventaire : taxe au tonnage", 0.32, I7["taxe_tonnage"]["p2027"], 0.005)
 ok("inventaire : hors champ", 3.6, I7["totaux"]["L"] + I7["totaux"]["S"], 0.07)
 ok("inventaire : éteintes", 0.7, I7["totaux"]["E"])
 ok("inventaire : à arbitrer = brevets + tonnage", I7["totaux"]["X"], I7["boite_brevets"]["statique"] + I7["taxe_tonnage"]["p2027"], 0.001)
-for a, v in (("2028", 0.3), ("2029", -5.8), ("2030", -1.5), ("2031", 0.4), ("2032", 3.4), ("2035", 5.1), ("2040", 5.4)):
+for a, v in (("2028", 0.3), ("2029", -5.8), ("2030", -1.5), ("2031", 0.4), ("2032", 3.1), ("2035", 4.8), ("2040", 5.0)):
     ok(f"total sociétés {a}", v, bloc(a)["is_"], 0.051)
     ok(f"ligne déduction du tableau {a}", -round(-I8["deduction_50_des_2028"][a], 1),
        IS5["deduction"][a] + B[a]["is_deduction_des_2028"], 0.051)
@@ -203,6 +207,5 @@ ok("plus-values au décès : 27 / 31,4", 0.86, 27 / 31.4, 0.005)
 ok("réserve plus-values 2040", 0.73, B["2040"]["reserve_plus_values"], 0.006)
 ok("réserve plus-values 2040, avant réforme", 0.85, B["2040"]["reserve_plus_values"] * 31.4 / 27, 0.006)
 ok("impôts de production : 25 % x 75 %", 0.19, 0.25 * 0.75, 0.01)
-ok("CIR : deux tiers en partie III", 5.2, 7.8 * 2 / 3)
 ok("baisse du taux à la charge de l'État", 4.8, R["recette"] - P5["marge_taux_retenu"])
 print(f"\n{n} vérifications passées.")
