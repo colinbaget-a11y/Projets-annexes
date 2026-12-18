@@ -1,0 +1,259 @@
+{
+ "note": "PFU à assiette large (orientations du 18/12/2026, soir) : taux atteignable à recettes constantes.\n\nPrincipe. Chaque revenu financier qui entre dans le prélèvement forfaitaire unique (PFU) paie le même taux. Les\navantages supprimés rapportent ΔR au taux actuel ; on rend ΔR en baissant la part « impôt sur le revenu » du PFU\n(12,8 %) sur toute l'assiette élargie B. La baisse vaut Δi = ΔR / B et le PFU passe de 31,4 % à 31,4 % − Δi.\nLes prélèvements sociaux gardent leur taux de 2026 (18,6 % ; 17,2 % sur l'assurance-vie, l'épargne logement et le PEP,\nexclus de la hausse de 2026) : la baisse porte sur l'impôt, pas sur la CSG (choix de présentation, discuté en sortie).\n\nCe qui n'est PAS compté comme recette nouvelle : les revenus déjà imposés au PFU (assurance-vie de moins de huit ans,\nPEL et CEL ouverts depuis 2018, gains des PER), les prélèvements sociaux déjà payés (assurance-vie, épargne logement,\népargne salariale, PEP), l'entrée de l'intéressement et de la participation (comptée dans la réforme de l'impôt sur le\nrevenu, dépense 120108), la déduction des versements sur un PER (report d'impôt, gardée dans la réforme de l'IR).\n\nÉtiquettes : [D] donnée publiée, [H] hypothèse des auteurs, [R] résultat du calcul.\nSorties : sorties/pfu5.json et sorties/pfu5.md. Montants en Md€ de 2025.\n",
+ "donnees": {
+  "base_pfu_actuelle": 81.988,
+  "encours_livret_a_bleu": 440.0,
+  "encours_ldds": 165.0,
+  "encours_lep": 83.8,
+  "taux_livret_a": 0.017,
+  "taux_lep": 0.025,
+  "av_produits_plus8": 6.92881,
+  "av_produits_moins8": 1.0826330000000002,
+  "vm": {
+   "140119": {
+    "libelle": "Assurance-vie (taux de 7,5 % et abattement après huit ans)",
+    "cout": 0.574,
+    "fiabilite": "Ordre de grandeur"
+   },
+   "140109": {
+    "libelle": "Épargne salariale : revenus des plans",
+    "cout": 0.698,
+    "fiabilite": "Ordre de grandeur"
+   },
+   "150701": {
+    "libelle": "Épargne salariale : gains de cession des titres",
+    "cout": 0.111,
+    "fiabilite": "Ordre de grandeur"
+   },
+   "140123": {
+    "libelle": "Plans d'épargne populaire (PEP)",
+    "cout": 0.122,
+    "fiabilite": "Ordre de grandeur"
+   },
+   "140122": {
+    "libelle": "FCPR et sociétés de capital-risque (revenus)",
+    "cout": 0.008,
+    "fiabilite": "Ordre de grandeur"
+   },
+   "140120": {
+    "libelle": "Contrats d'assurance investis en actions d'avant 2014",
+    "cout": 0.002,
+    "fiabilite": "Ordre de grandeur"
+   },
+   "140126": {
+    "libelle": "Impatriés : 50 % des revenus de capitaux étrangers",
+    "cout": 0.006,
+    "fiabilite": "Très bonne"
+   },
+   "150712": {
+    "libelle": "Impatriés : 50 % des plus-values étrangères",
+    "cout": 0.003,
+    "fiabilite": "Très bonne"
+   },
+   "150515": {
+    "libelle": "Abattement de 500 000 € des dirigeants de PME partant à la retraite",
+    "cout": 0.063,
+    "fiabilite": "Bonne"
+   },
+   "150518": {
+    "libelle": "Abattement majoré des titres de PME (régime d'avant 2018)",
+    "cout": 0.083,
+    "fiabilite": "Bonne"
+   },
+   "140101": {
+    "libelle": "Épargne logement d'avant 2018",
+    "cout": 0.158,
+    "fiabilite": "Bonne"
+   },
+   "140102": {
+    "libelle": "Livret A",
+    "cout": 0.584,
+    "fiabilite": "Bonne"
+   },
+   "140103": {
+    "libelle": "Livret bleu",
+    "cout": 0.045,
+    "fiabilite": "Bonne"
+   },
+   "140104": {
+    "libelle": "LDDS",
+    "cout": 0.243,
+    "fiabilite": "Bonne"
+   },
+   "140106": {
+    "libelle": "Livret jeune",
+    "cout": 0.009,
+    "fiabilite": "Bonne"
+   },
+   "140105": {
+    "libelle": "LEP",
+    "cout": 0.088,
+    "fiabilite": "Bonne"
+   },
+   "140117": {
+    "libelle": "PEA : dividendes capitalisés",
+    "cout": 0.526,
+    "fiabilite": "Ordre de grandeur"
+   },
+   "150708": {
+    "libelle": "PEA : plus-values",
+    "cout": 0.118,
+    "fiabilite": "Ordre de grandeur"
+   }
+  }
+ },
+ "lignes": [
+  {
+   "cle": "livrets",
+   "libelle": "Livrets A, bleu, LDDS et jeune : intérêts au PFU (impôt et prélèvements sociaux)",
+   "assiette": 10.391,
+   "recette_taux_actuel": 3.263,
+   "statut": "D×H",
+   "calcul": "(440 + 165) Md€ × 1,7 % = 10,29, livret jeune ajouté (+1,0 %) ; taxés à 31,4 %"
+  },
+  {
+   "cle": "assurance_vie",
+   "libelle": "Assurance-vie : fin du taux de 7,5 % et de l'abattement après huit ans",
+   "assiette": 8.011,
+   "recette_taux_actuel": 0.574,
+   "statut": "D",
+   "calcul": "coût VM 0,57 ; calcul direct entre 0,37 et 0,89 ; les contrats de moins de huit ans (déjà au PFU) entrent dans l'assiette, sans recette nouvelle"
+  },
+  {
+   "cle": "epargne_salariale",
+   "libelle": "Épargne salariale : revenus et gains des plans (PEE, PERCO)",
+   "assiette": 6.32,
+   "recette_taux_actuel": 0.809,
+   "statut": "D/H",
+   "calcul": "PS déjà payés ; l'entrée (intéressement, participation) est comptée dans la réforme de l'IR ; assiette = coût / 12,8 % [H]"
+  },
+  {
+   "cle": "pep",
+   "libelle": "Plans d'épargne populaire",
+   "assiette": 0.953,
+   "recette_taux_actuel": 0.122,
+   "statut": "D/H",
+   "calcul": "fermés depuis 2003 ; PS déjà payés ; assiette = coût / 12,8 % [H]"
+  },
+  {
+   "cle": "autres",
+   "libelle": "Autres régimes : FCPR, contrats d'avant 2014, impatriés, abattements sur plus-values de titres",
+   "assiette": 1.289,
+   "recette_taux_actuel": 0.165,
+   "statut": "D/H",
+   "calcul": "coûts de l'ordre de la dizaine de M€ ; assiette = coût / 12,8 % [H]"
+  },
+  {
+   "cle": "epargne_logement",
+   "libelle": "Épargne logement d'avant 2018",
+   "assiette": 0.0,
+   "recette_taux_actuel": 0.0,
+   "statut": "H",
+   "calcul": "coût 2027 : 0,158 ; s'éteint de lui-même (PEL de plus de douze ans imposés) ; CEL non compté"
+  },
+  {
+   "cle": "lep",
+   "libelle": "Livret d'épargne populaire (si supprimé)",
+   "assiette": 2.095,
+   "recette_taux_actuel": 0.658,
+   "statut": "D×H",
+   "calcul": "83,8 Md€ × 2,5 %"
+  }
+ ],
+ "resultats": {
+  "lep_garde": {
+   "base": 108.95309552293578,
+   "recette": 4.932821892201834,
+   "baisse_points": 4.52747291715399,
+   "pfu": 26.87252708284601,
+   "part_ir": 8.27252708284601
+  },
+  "lep_supprime": {
+   "base": 111.04809552293578,
+   "recette": 5.590651892201834,
+   "baisse_points": 5.034441937860289,
+   "pfu": 26.36555806213971,
+   "part_ir": 7.765558062139711
+  }
+ },
+ "sensibilites": {
+  "livret_A_1,5 %": {
+   "base": 107.73060699082568,
+   "recette": 4.548960493119265,
+   "baisse_points": 4.222533057394407,
+   "pfu": 27.177466942605594,
+   "part_ir": 8.577466942605593
+  },
+  "livret_A_2,5 %": {
+   "base": 113.84304965137615,
+   "recette": 6.468267488532109,
+   "baisse_points": 5.681741229122036,
+   "pfu": 25.718258770877966,
+   "part_ir": 7.118258770877964
+  },
+  "livret_A_3 %": {
+   "base": 116.89927098165137,
+   "recette": 7.42792098623853,
+   "baisse_points": 6.354120880193021,
+   "pfu": 25.04587911980698,
+   "part_ir": 6.44587911980698
+  },
+  "épargne salariale, PEP, autres : assiette = coût / 30 %": {
+   "base": 104.0439288562691,
+   "recette": 4.932821892201834,
+   "baisse_points": 4.741095368492142,
+   "pfu": 26.658904631507855,
+   "part_ir": 8.058904631507858
+  }
+ },
+ "partage": {
+  "etat": -1.933,
+  "securite_sociale": 1.933
+ },
+ "taux_retenu": 0.27,
+ "marge_taux_retenu": 0.139,
+ "trajectoire_solde": {
+  "2027": 0.0,
+  "2028": 0.028,
+  "2029": 0.056,
+  "2030": 0.083,
+  "2031": 0.111,
+  "2032": 0.139,
+  "2033": 0.139,
+  "2034": 0.139,
+  "2035": 0.139,
+  "2036": 0.139,
+  "2037": 0.139,
+  "2038": 0.139,
+  "2039": 0.139,
+  "2040": 0.139
+ },
+ "pfu_par_annee": {
+  "2027": 31.4,
+  "2028": 30.52,
+  "2029": 29.64,
+  "2030": 28.76,
+  "2031": 27.88,
+  "2032": 27.0,
+  "2033": 27.0,
+  "2034": 27.0,
+  "2035": 27.0,
+  "2036": 27.0,
+  "2037": 27.0,
+  "2038": 27.0,
+  "2039": 27.0,
+  "2040": 27.0
+ },
+ "pea_avantage_points": {
+  "aujourd'hui": 12.8,
+  "réforme": 8.400000000000002
+ },
+ "benefice_distribue": {
+  "aujourd'hui": 48.55,
+  "réforme": 45.25
+ },
+ "av_calcul_direct": [
+  0.367,
+  0.887
+ ]
+}

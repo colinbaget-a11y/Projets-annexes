@@ -1,4 +1,4 @@
-"""Vérification du document « Le chiffrage en cinq pages » (note8p/fiches/fiches.pdf).
+"""Vérification du document « Le chiffrage en six pages » (note8p/fiches/fiches.pdf).
 Chaque calcul fait à la main dans le document est refait ici, puis comparé à la sortie des modèles.
 Lancer depuis `fiscalite/` : python3 note8p/fiches/verif_fiches.py   (s'arrête à la première incohérence)
 """
@@ -12,12 +12,15 @@ sys.path[:0] = [str(N / "ir_simple"), str(N)]
 import ir_simple as m                                         # noqa: E402
 
 J = lambda f: json.loads((N / f).read_text(encoding="utf-8"))  # noqa: E731
-B = J("sorties/bouclage4.json")["annuel"]
+B5 = J("sorties/bouclage5.json")
+B = B5["annuel"]
 IR = J("ir_simple/sorties/ir_lisse_final.json")
 NR = J("ir_simple/sorties/note_report.json")
 P = J("parametres.json")
 IS5 = J("sorties/is5.json")["50"]["composantes"]
-PFU = J("sorties/pfu_options.json")
+P5 = J("sorties/pfu5.json")
+I7 = J("sorties/is7.json")
+I8 = J("sorties/is8.json")
 n = 0
 
 
@@ -30,21 +33,32 @@ def ok(nom, main, modele, tol=0.051):
 
 
 print("Page 1 : l'ensemble")
-bloc = lambda a: dict(                                        # noqa: E731
-    hs=B[a]["heures_sup_cotisations"] + B[a]["ir_financement_externe"],
-    fon=B[a]["foncier_taxe_sol"] + B[a]["foncier_dmto"] + B[a]["foncier_autres"],
-    is_=B[a]["is_net_prudent"] + B[a]["is_revalorisation_deficits"] + B[a]["cir_tiers_restant"] + B[a]["is_outre_mer"],
-    ep=B[a]["pfu_30"] + B[a]["assurance_vie"] + B[a]["livrets_epargne_logement"], solde=B[a]["solde"])
+IS_CLES = ("is_net_prudent", "is_revalorisation_deficits", "cir_tiers_restant", "is_outre_mer", "is_niches_sectorielles",
+           "is_boite_brevets", "is_deduction_des_2028")
+bloc = lambda a, BB=None: (lambda X: dict(                     # noqa: E731
+    hs=X["heures_sup_cotisations"] + X["ir_financement_externe"],
+    fon=X["foncier_taxe_sol"] + X["foncier_dmto"] + X["foncier_autres"],
+    is_=sum(X[k] for k in IS_CLES), ep=X["pfu_assiette_large"], solde=X["solde"]))((BB or B)[a])
 DOC = {  # année : (impôt sur le revenu et heures sup., foncier, sociétés, épargne, solde) tels qu'écrits page 1
-    "2027": (0.0, -1.1, 0.0, 0.0, -1.1), "2028": (1.9, 2.9, 0.3, -0.9, 4.2), "2029": (1.9, 5.0, -1.1, -0.6, 5.2),
-    "2030": (1.9, 7.1, -2.1, -0.2, 6.6), "2031": (1.9, 6.3, -3.3, 0.1, 5.0), "2032": (1.9, 6.4, 0.3, 0.4, 9.1),
-    "2035": (1.9, 6.6, 3.5, 0.4, 12.4), "2040": (1.9, 6.8, 4.1, 0.4, 13.2)}
+    "2027": (0.0, -1.1, 0.0, 0.0, -1.1), "2028": (1.9, 2.9, 0.3, 0.0, 5.1), "2029": (1.9, 5.0, -5.8, 0.1, 1.1),
+    "2030": (1.9, 7.1, -1.5, 0.1, 7.6), "2031": (1.9, 6.3, 0.4, 0.1, 8.7), "2032": (1.9, 6.4, 3.4, 0.1, 11.8),
+    "2035": (1.9, 6.6, 5.1, 0.1, 13.7), "2040": (1.9, 6.8, 5.4, 0.1, 14.2)}
 for a, v in DOC.items():
     b = bloc(a)
     for nom, x, y in zip(("revenu", "foncier", "sociétés", "épargne", "solde"), v, (b["hs"], b["fon"], b["is_"], b["ep"], b["solde"])):
         ok(f"{a} {nom}", x, y, 0.051)
     assert abs(b["hs"] + b["fon"] + b["is_"] + b["ep"] - b["solde"]) < 1e-9          # les quatre blocs font le solde
 ok("ir : neutre", 0.0, B["2032"]["ir_financement_externe"], 0.001)
+for a, v in (("2032", -3.2), ("2040", -0.7)):
+    ok(f"déduction dès 2028, {a}", v, I8["deduction_50_des_2028"][a])
+ok("outre-mer et autres crédits sectoriels", 1.2, B["2032"]["is_outre_mer"] + B["2032"]["is_niches_sectorielles"])
+ok("épargne : recettes nouvelles", 4.9, P5["resultats"]["lep_garde"]["recette"])
+ok("épargne : baisse du taux à 27 %", 4.8, P5["resultats"]["lep_garde"]["recette"] - P5["marge_taux_retenu"])
+ok("solde de 2029 si 100 % des achats sont imposables", -1.9,
+   B["2029"]["solde"] + I8["deduction_50_des_2028"]["2029"] / 0.75 * 0.25, 0.051)
+for cal, (v32, v29) in (("B", (8.8, -2.3)), ("C", (7.1, -3.1))):
+    ok(f"calendrier {cal} : solde 2032", v32, B5["calendriers"][cal]["annuel"]["2032"]["solde"])
+    ok(f"calendrier {cal} : solde 2029", v29, B5["calendriers"][cal]["annuel"]["2029"]["solde"])
 
 print("Page 2 : impôt sur le revenu")
 ok("recette à tenir 228,7 + 10,2 - 4,3", 228.7 + 10.2 - 4.3, IR["cible"], 0.15)
@@ -95,39 +109,100 @@ ok("taux communal sur le sol (%)", 0.62, 400 * 45.3 / (6560 + 4 * 5705), 0.005)
 
 print("Page 4 : impôt sur les sociétés")
 ok("une machine : impôt avancé (€)", 11, 0.25 * (50 + 5.8 - 11.6), 0.1)
-ok("premier exercice, à la main", 3.5, 0.25 * 0.75 * 0.25 * 84 * (1 - 0.116))
-ok("premier exercice, en euros de 2025", 3.4, 0.25 * 0.75 * 0.25 * 84 * (1 - 0.116) / 1.03, 0.06)
 ok("première annuité actuelle (€) : moitié linéaire, moitié dégressif, sept ans, achat à mi-année", 11.6, 0.5 * (100 / 7 / 2) + 0.5 * (100 * 2.25 / 7 / 2), 0.06)
-ok("premier exercice, modèle", 3.4, -IS5["deduction"]["2029"])
-ok("pic de 2031", 7.0, -IS5["deduction"]["2031"])
-ok("pic de 2031 si 100 % des achats sont imposables", 9.3, -IS5["deduction"]["2031"] / 0.75)
+main = 0.25 * 0.75 * 0.5 * (84 * (1 - 0.116) + 31 * (1 - 0.167))
+ok("premier exercice, à la main", 9.4, main)
+ok("premier exercice, en euros de 2025", 9.1, main / 1.03, 0.06)
+ok("premier exercice, modèle", 9.1, -I8["deduction_50_des_2028"]["2029"])
+for a, v in (("2030", 6.7), ("2031", 4.6), ("2032", 3.2), ("2035", 1.0), ("2040", 0.7)):
+    ok(f"déduction {a}", v, -I8["deduction_50_des_2028"][a])
+ok("déduction : contrôle du modèle contre is5 (écart)", 0.0, I8["controle_ecart_is5"], 0.01)
+ok("2029 si 100 % des achats sont imposables", 12.1, -I8["deduction_50_des_2028"]["2029"] / 0.75, 0.06)
 ok("pertes revalorisées", 1.2, 0.25 * 35 * (1.0337 ** 4 - 1))
 ok("pertes revalorisées, modèle", 1.2, -B["2040"]["is_revalorisation_deficits"])
+ok("pertes : bas de fourchette (25 Md€, 2 ans)", 0.4, 0.25 * 25 * (1.0337 ** 2 - 1), 0.06)
+ok("pertes : haut de fourchette (40 Md€, 6 ans)", 2.2, 0.25 * 40 * (1.0337 ** 6 - 1), 0.06)
+ok("pertes revalorisées : plein effet en 2033", B["2033"]["is_revalorisation_deficits"], B["2040"]["is_revalorisation_deficits"], 0.02)
 ok("taux réduit", 2.8, IS5["taux_reduit"]["2032"])
 ok("crédits culture", 0.5, IS5["culture"]["2032"])
+ok("taux réduit + culture", 3.3, IS5["taux_reduit"]["2032"] + IS5["culture"]["2032"])
 ok("crédit d'impôt recherche : 2,6 x 0,8", 2.6 * 0.8, B["2032"]["cir_tiers_restant"], 0.001)
 ok("crédit d'impôt recherche : 7,8 - 5,2", 7.8 - 5.2, P["niches_1812"]["cir_tiers_restant_Md"], 0.001)
 ok("crédit d'impôt recherche avant 2032", 0.0, B["2031"]["cir_tiers_restant"], 0.001)
+ok("crédit d'impôt recherche sur le coût exécuté de 2025", 1.7, (7.3 - 5.2) * 0.8)
 ok("outre-mer", 0.65, B["2032"]["is_outre_mer"], 0.005)
 ok("outre-mer, moitié en 2028", 0.65 / 2, B["2028"]["is_outre_mer"], 0.005)
-ok("crédit d'impôt recherche sur le coût exécuté de 2025", 1.7, (7.3 - 5.2) * 0.8)
+ok("autres crédits sectoriels et petites niches", 0.51, I7["totaux"]["N"], 0.005)
+ok("dont niches outre-mer oubliées le 18/12", 0.04, I7["outre_mer_complement"], 0.005)
+ok("dont échéance légale 2027-2028", 0.32, I7["dont_sous_echeance"], 0.0051)
+ok("autres crédits sectoriels, moitié en 2029", 0.51 / 2, B["2029"]["is_niches_sectorielles"], 0.0051)
+ok("boîte à brevets : coût 2026", 1.55, I7["boite_brevets"]["statique"], 0.005)
+ok("boîte à brevets : moitié comptée", 0.8, I8["brevets"]["2029"])
+ok("boîte à brevets, modèle", 0.8, B["2032"]["is_boite_brevets"])
+ok("démarrage à 50 % : surcoût de 2029", 5.7, -I8["surcout_50"]["2029"])
+ok("démarrage à 50 % : cumul 2028-2040", -0.6, I8["cumul_2028_2040"]["surcout_50"])
 ok("taux réduit, calcul direct : 10 points sur 30,6 Md€", 3.1, 0.10 * 30.6)
-ok("pertes revalorisées : plein effet en 2033", B["2033"]["is_revalorisation_deficits"], B["2040"]["is_revalorisation_deficits"], 0.02)
-for a, v in (("2028", 0.3), ("2029", -1.1), ("2030", -2.1), ("2031", -3.3), ("2032", 0.3), ("2035", 3.5), ("2040", 4.1)):
+ok("inventaire : supprimées ici", 10.2, I7["totaux"]["A"] + I7["boite_brevets"]["statique"])
+ok("inventaire : dont recherche", 7.4, [l["montant"] for l in I7["lignes"] if l["code"] == "200302"][0])
+ok("inventaire : partie III", 2.8, I7["totaux"]["P3"])
+ok("inventaire : nouvelles", 0.5, I7["totaux"]["N"])
+ok("inventaire : taxe au tonnage", 0.32, I7["taxe_tonnage"]["p2027"], 0.005)
+ok("inventaire : hors champ", 3.6, I7["totaux"]["L"] + I7["totaux"]["S"], 0.07)
+ok("inventaire : éteintes", 0.7, I7["totaux"]["E"])
+ok("inventaire : à arbitrer = brevets + tonnage", I7["totaux"]["X"], I7["boite_brevets"]["statique"] + I7["taxe_tonnage"]["p2027"], 0.001)
+for a, v in (("2028", 0.3), ("2029", -5.8), ("2030", -1.5), ("2031", 0.4), ("2032", 3.4), ("2035", 5.1), ("2040", 5.4)):
     ok(f"total sociétés {a}", v, bloc(a)["is_"], 0.051)
+    ok(f"ligne déduction du tableau {a}", -round(-I8["deduction_50_des_2028"][a], 1),
+       IS5["deduction"][a] + B[a]["is_deduction_des_2028"], 0.051)
 
 print("Page 5 : épargne")
-ok("total prélevé aujourd'hui (€)", 48.6, 25 + 75 * 0.314)
-ok("total prélevé, réforme (€)", 47.5, 25 + 75 * 0.30)
-ok("total prélevé à 25 % (€)", 43.8, 25 + 75 * 0.25)
-ok("total avec la contribution sur les hauts revenus à 3 et 4 % (€)", 50, 25 + 75 * 0.335, 0.5)
-ok("baisse à 30 % : 0,014 x 82", 0.014 * 82, PFU["30"]["statique"], 0.01)
-ok("baisse à 30 %, retenu", 1.2, -B["2032"]["pfu_30"], 0.001)
-ok("livrets hors LEP", 1.04, B["2032"]["livrets_epargne_logement"], 0.005)
-ok("assurance-vie", 0.58, B["2032"]["assurance_vie"], 0.005)
-ok("livrets + assurance-vie, 2032", 1.6, B["2032"]["livrets_epargne_logement"] + B["2032"]["assurance_vie"])
-for a, v in (("2028", 0.3), ("2029", 0.6), ("2030", 1.0), ("2031", 1.3), ("2032", 1.6)):
-    ok(f"livrets + assurance-vie {a} (un cinquième par an)", v, B[a]["livrets_epargne_logement"] + B[a]["assurance_vie"], 0.051)
-ok("variante à 25 %, avec réaction", 3.8, PFU["25"]["central"])
-ok("variante à 25 %, sans réaction", 5.2, PFU["25"]["statique"])
+R = P5["resultats"]["lep_garde"]
+L5 = {l["cle"]: l for l in P5["lignes"] if l["cle"] != "lep"}   # le LEP est gardé : hors assiette
+ok("déjà au prélèvement : 79,6 x 1,03", 79.6 * 1.03, P5["donnees"]["base_pfu_actuelle"], 0.06)
+ok("livrets : assiette", 10.4, L5["livrets"]["assiette"])
+ok("livrets : recette", 3.26, L5["livrets"]["recette_taux_actuel"], 0.006)
+ok("livrets : 605 x 1,7 %", 10.3, 605 * 0.017)
+ok("livrets : 10,4 x 31,4 %", 3.3, L5["livrets"]["assiette"] * 0.314)
+ok("assurance-vie : assiette", 8.0, L5["assurance_vie"]["assiette"])
+ok("assurance-vie : recette", 0.57, L5["assurance_vie"]["recette_taux_actuel"], 0.006)
+ok("assurance-vie : contrôle haut", 0.89, P5["av_calcul_direct"][1], 0.006)
+ok("assurance-vie : contrôle bas", 0.37, P5["av_calcul_direct"][0], 0.006)
+ok("assurance-vie : 6,9 x 12,8 %", 0.89, P5["donnees"]["av_produits_plus8"] * 0.128, 0.006)
+ok("épargne salariale : assiette", 6.3, L5["epargne_salariale"]["assiette"])
+ok("épargne salariale : recette", 0.81, L5["epargne_salariale"]["recette_taux_actuel"], 0.006)
+reste = [l for c, l in L5.items() if c not in ("livrets", "assurance_vie", "epargne_salariale", "epargne_logement")]
+ok("PEP et résiduels : assiette", 2.2, sum(l["assiette"] for l in reste))
+ok("PEP et résiduels : recette", 0.29, sum(l["recette_taux_actuel"] for l in reste), 0.006)
+ok("épargne logement : rien", 0.0, L5.get("epargne_logement", {"recette_taux_actuel": 0})["recette_taux_actuel"], 0.001)
+ok("total assiette", 109.0, R["base"])
+ok("total recette", 4.93, R["recette"], 0.006)
+ok("somme des lignes = total", R["base"], P5["donnees"]["base_pfu_actuelle"] + sum(l["assiette"] for l in L5.values()), 0.005)   # lignes arrondies au millième
+ok("baisse (points)", 4.5, R["baisse_points"])
+ok("taux exact (%)", 26.9, R["pfu"])
+ok("marge à 27 %", 0.1, P5["marge_taux_retenu"])
+ok("marge à 27 % : (27 - 26,87) % x 109", P5["marge_taux_retenu"], (27 - R["pfu"]) / 100 * R["base"], 0.002)
+for a, v in (("2028", 30.5), ("2029", 29.6), ("2030", 28.8), ("2031", 27.9), ("2032", 27.0)):
+    ok(f"taux {a}", v, P5["pfu_par_annee"][a])
+for a, v in (("2028", 0.03), ("2029", 0.06), ("2030", 0.08), ("2031", 0.11), ("2032", 0.14)):
+    ok(f"solde épargne {a}", v, P5["trajectoire_solde"][a], 0.006)
+    ok(f"solde épargne {a}, bouclage", v, B[a]["pfu_assiette_large"], 0.006)
+ok("part impôt après réforme (%)", 8.4, 12.8 - (31.4 - 27))
+ok("LEP supprimé : taux exact", 26.4, P5["resultats"]["lep_supprime"]["pfu"])
+for k, v in (("livret_A_1,5 %", 27.2), ("livret_A_2,5 %", 25.7), ("livret_A_3 %", 25.0)):
+    ok(f"sensibilité {k}", v, P5["sensibilites"][k]["pfu"])
+ok("État et sécurité sociale", 1.9, P5["partage"]["securite_sociale"])
+ok("État et sécurité sociale (État)", -1.9, P5["partage"]["etat"])
+ok("bénéfice distribué aujourd'hui (%)", 48.6, 25 + 75 * 0.314)
+ok("bénéfice distribué, réforme (%)", 45.3, P5["benefice_distribue"]["réforme"])
+ok("bénéfice distribué, réforme, à la main (%)", 45.3, 25 + 75 * 0.27)
+ok("bénéfice distribué au sommet, CEHR 4 % (%)", 48.3, 25 + 75 * 0.31)
+ok("avantage du PEA (points)", 8.4, P5["pea_avantage_points"]["réforme"])
+
+print("Page 6 : interactions")
+ok("plus-values au décès : 27 / 31,4", 0.86, 27 / 31.4, 0.005)
+ok("réserve plus-values 2040", 0.73, B["2040"]["reserve_plus_values"], 0.006)
+ok("réserve plus-values 2040, avant réforme", 0.85, B["2040"]["reserve_plus_values"] * 31.4 / 27, 0.006)
+ok("impôts de production : 25 % x 75 %", 0.19, 0.25 * 0.75, 0.01)
+ok("CIR : deux tiers en partie III", 5.2, 7.8 * 2 / 3)
+ok("baisse du taux à la charge de l'État", 4.8, R["recette"] - P5["marge_taux_retenu"])
 print(f"\n{n} vérifications passées.")

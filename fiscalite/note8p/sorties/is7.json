@@ -1,0 +1,708 @@
+{
+ "note": "Inventaire des dépenses fiscales touchant l'impôt sur les sociétés (orientations du 18/12/2026, soir).\n\nSource : Voies et moyens, PLF 2027, tome II, tel qu'extrait dans ir_simple/donnees/vm_plf2027_tome2.csv (420 fiches ;\nl'exhaustivité de l'extraction n'a pas été recontrôlée sur le document imprimé). Champ : codes 20xxxx à 32xxxx (impôts\nsur les bénéfices, IR et IS, et IS seul). Chaque dépense reçoit une seule catégorie :\n  A  déjà supprimée dans notre bloc (note du 18/12)       P3 comptée dans la partie III (Corentin)\n  N  nouvelle suppression (crédits sectoriels et niches dérogatoires restantes)\n  X  arbitrage à rendre (montant important, logique propre)  L  politique du logement (prêts aidés, HLM)\n  S  régime d'organisme ou de transparence (pas une niche au sens de la note)\n  E  éteinte ou en extinction en droit actuel (rien à gagner en 2028)   I  dépense de l'IR des exploitants (hors IS)\nMontant retenu : prévision 2027, à défaut 2026 (M€ courants, lus comme Md€ de 2025 à 3 % près).\nSorties : sorties/is7.json, sorties/is7.md.\n",
+ "lignes": [
+  {
+   "code": "200302",
+   "titre": "Crédit d’impôt en faveur de la recherche",
+   "montant": 7.382,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "200310",
+   "titre": "Crédit d’impôt en faveur de l’innovation",
+   "montant": 0.35,
+   "categorie": "E",
+   "note": "crédit innovation : prorogé jusqu'au 31/12/2027 seulement (LF 2025)",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "200311",
+   "titre": "Crédit d’impôt en faveur de la recherche collaborative",
+   "montant": 0.032,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "200401",
+   "titre": "Déduction exceptionnelle de 40 % du prix de revient de certains biens limitativement énumérés, pratiquée sur la durée normale d’utilisation du bien",
+   "montant": 0.207,
+   "categorie": "E",
+   "note": "suramortissement de 40 % des biens acquis en 2015-2017 : reste de l'amortissement d'achats passés",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "200402",
+   "titre": "Déduction exceptionnelle en faveur des acquisitions de véhicules de 2,6 tonnes et plus fonctionnant exclusivement au gaz naturel, ou au biométhane, ou au carburant ED95, ou au B100, ou au dual fuel de type 1 A",
+   "montant": 0.014,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "200403",
+   "titre": "Déduction exceptionnelle de 40 % en faveur des entreprises investissant dans des équipements de réfrigération et de traitement de l’air utilisant des fluides autres que les hydrofluorocarbures (HFC)",
+   "montant": 0.004,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210203",
+   "titre": "Déduction sur cinq ans du prix d’acquisition des œuvres originales d’artistes vivants et d’instruments de musique",
+   "montant": 0.004,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "210305",
+   "titre": "Crédit d’impôt pour investissement en Corse",
+   "montant": 0.098,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210307",
+   "titre": "Exonération des dons reçus par une entreprise ayant subi un sinistre survenu à la suite d’une catastrophe naturelle ou d’un événement ayant des conséquences dommageables",
+   "montant": 0.0,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "210308",
+   "titre": "Crédit d’impôt famille",
+   "montant": 0.217,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210309",
+   "titre": "Réduction d’impôt au titre des dons faits par les entreprises à des œuvres ou organismes d’intérêt général",
+   "montant": 1.894,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210313",
+   "titre": "Crédits d’impôt « Prêt à taux zéro » et « Prêt à taux zéro renforcé PTZ+ »",
+   "montant": 1.165,
+   "categorie": "L",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210315",
+   "titre": "Crédit d’impôt au titre des dépenses engagées pour la formation du chef d’entreprise",
+   "montant": 0.007,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210316",
+   "titre": "Crédit d’impôt en faveur des entreprises agricoles utilisant le mode de production biologique",
+   "montant": 0.191,
+   "categorie": "N",
+   "note": "agriculture biologique : prorogé par la LF 2026, échéance non vérifiée",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210318",
+   "titre": "Crédit d’impôt en faveur des métiers d’art",
+   "montant": 0.042,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210321",
+   "titre": "Crédit d’impôt « Eco prêt à taux zéro »",
+   "montant": 0.354,
+   "categorie": "L",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210322",
+   "titre": "Abattement applicable aux bénéfices des entreprises provenant d’exploitations situées dans les zones franches d’activité nouvelle génération (ZFANG) dans les départements d’outre-mer",
+   "montant": 0.137,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "210324",
+   "titre": "Crédit d’impôt en faveur de la compétitivité et de l’emploi",
+   "montant": 0.04,
+   "categorie": "E",
+   "note": "CICE supprimé en 2019 : créances anciennes",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210325",
+   "titre": "Crédit d’impôt à raison des investissements productifs réalisés dans les départements d’outre-mer",
+   "montant": 0.347,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210326",
+   "titre": "Taxation au taux de 10 % des revenus issus de certains actifs de propriété industrielle",
+   "montant": 1.554,
+   "categorie": "X",
+   "note": "boîte à brevets (taux de 10 %) : gardée par décision du 18/12",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210328",
+   "titre": "Crédit d’impôt au titre des dépenses engagées par les PME pour la rénovation énergétique de leurs bâtiments à usage tertiaire",
+   "montant": 0.005,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210329",
+   "titre": "Crédit d’impôt en faveur des entreprises agricoles qui n’utilisent pas de produits phytopharmaceutiques contenant la substance active du glyphosate au cours des années 2021 à 2023",
+   "montant": 0.081,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210330",
+   "titre": "Crédit d’impôt en faveur des entreprises agricoles disposant d’une certification d’exploitation à haute valeur environnementale en cours de validité au 31 décembre 2021 ou délivrée au cours de l’une des années entre 2022 et 2027",
+   "montant": 0.008,
+   "categorie": "N",
+   "note": "haute valeur environnementale : certifications délivrées jusqu'en 2027",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "210332",
+   "titre": "Faculté temporaire de déduction fiscale de l’amortissement du fonds commercial",
+   "montant": 0.029,
+   "categorie": "E",
+   "note": "amortissement du fonds commercial acquis en 2022-2025 : reste d'achats passés",
+   "fiabilite": "Ordre de grandeur"
+  },
+  {
+   "code": "210333",
+   "titre": "Crédit d’impôt au titre des investissements dans l’industrie verte (C3IV)",
+   "montant": 0.116,
+   "categorie": "N",
+   "note": "industrie verte : prorogé jusqu'au 31/12/2028 (LF 2026, d'après Bercy)",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "210334",
+   "titre": "Crédit d’impôt au titre des prêts avance mutation ne portant pas intérêt",
+   "montant": 0.0,
+   "categorie": "L",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "220102",
+   "titre": "Exonération du bénéfice réalisé par les entreprises qui exercent une activité dans une zone urbaine de 3 e génération ou qui créent une activité dans une zone franche urbaine-territoire entrepreneur (ZFU-TE) entre le 1er janvier 2006 et le 31 décembre 2025",
+   "montant": 0.086,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "220104",
+   "titre": "Exonération d’impôt sur les bénéfices pour les entreprises créées ou reprises dans les ZRR",
+   "montant": 0.379,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "220109",
+   "titre": "Exonération d’impôt sur les bénéfices pour les entreprises créées ou reprises dans les zones France Ruralités Revitalisation (FRR), ainsi que dans les communes anciennement classées en zone de revitalisation rurale (ZRR) et bénéficiant des effets du classement en FRR",
+   "montant": 0.05,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "220110",
+   "titre": "Exonération d’impôt sur les bénéfices pour les activités commerciales, artisanales ou de santé créées ou reprises dans un quartier prioritaire de la politique de la ville (QPV)",
+   "montant": 0.013,
+   "categorie": "N",
+   "note": "zonage nouveau en 2027 : famille des zonages de la partie III, à lui signaler",
+   "fiabilite": ""
+  },
+  {
+   "code": "230101",
+   "titre": "Déduction des versements à fonds perdus effectués en faveur de certains organismes de construction",
+   "montant": 0.0,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": ""
+  },
+  {
+   "code": "230102",
+   "titre": "Déduction exceptionnelle en faveur de l’investissement des PME dans la robotique et la digitalisation industrielles",
+   "montant": 0.002,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "230105",
+   "titre": "Déduction exceptionnelle en faveur de l’investissement des entreprises utilisatrices d’engins fonctionnant au GNR dans l’acquisition de matériels fonctionnant avec des carburants alternatifs",
+   "montant": 0.004,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "230106",
+   "titre": "Déduction exceptionnelle en faveur de l’investissement des PME de commerce de détail de gazole non routier dans des installations de stockage, matériels de manutention et de distribution de gazole",
+   "montant": 0.0,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "230303",
+   "titre": "Majoration de la base de calcul des amortissements des immobilisations acquises au moyen de primes de développement régional, de développement artisanal ou d’aménagement du territoire",
+   "montant": 0.001,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "230403",
+   "titre": "Déduction spéciale prévue en faveur des entreprises de presse",
+   "montant": 0.0,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "230409",
+   "titre": "Provision pour investissement des sommes excédant l’obligation légale de la participation et portées à la réserve spéciale de participation",
+   "montant": 0.003,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "230411",
+   "titre": "Provision pour risque d’intervention du fonds de garantie des dépôts et de résolution",
+   "montant": 0.002,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "230510",
+   "titre": "Exonération des plus-values de cession de bateaux affectés au transport fluvial de marchandises",
+   "montant": 0.0,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Ordre de grandeur"
+  },
+  {
+   "code": "230601",
+   "titre": "Application du taux réduit d’imposition aux distributions d’actifs effectués, directement ou indirectement, par certaines sociétés de capital-risque",
+   "montant": 0.0,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": ""
+  },
+  {
+   "code": "230602",
+   "titre": "Exonération totale ou partielle des bénéfices réalisés par les entreprises nouvelles qui se créent dans les zones d’aide à finalité régionale (ZAFR) ou qui sont créées entre le 1 er janvier 1995 et le 31 décembre 2010 dans les zones de revitalisation rurale (ZRR) et de redynamisation urbaine (ZRU)",
+   "montant": 0.037,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "230604",
+   "titre": "Exonération totale ou partielle des bénéfices réalisés par les jeunes entreprises innovantes à impact (existantes au 1er janvier 2004 ou créées entre le 1er janvier 2004 et le 31 décembre 2023)",
+   "montant": 0.007,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "230605",
+   "titre": "Exonération du bénéfice réalisé par les entreprises créées en zones de restructuration de la défense (ZRD)",
+   "montant": 0.001,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "230606",
+   "titre": "Exonération d’impôt sur les bénéfices pour les entreprises qui exercent ou créent une activité dans les bassins d’emploi à redynamiser (BER)",
+   "montant": 0.005,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "230607",
+   "titre": "Exonération des bénéfices réalisés en France et des revenus de source française perçus par des organismes chargés de l’organisation en France d’une compétition sportive internationale et de leurs filiales, directement liés à l’organisation de la compétition sportive internationale.",
+   "montant": 0.0,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "230608",
+   "titre": "Exonération d’impôt sur les bénéfices pour les entreprises créées dans les bassins urbains à dynamiser (BUD)",
+   "montant": 0.001,
+   "categorie": "P3",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "230609",
+   "titre": "Exonération d’impôt sur les bénéfices pour les entreprises créées dans les zones de développement prioritaire (ZDP)",
+   "montant": 0.001,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "250201",
+   "titre": "Exonération des plus-values et profits constatés à raison de la perception d’indemnités d’abattage",
+   "montant": 0.0,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": ""
+  },
+  {
+   "code": "250301",
+   "titre": "Crédit d’impôt au titre des dépenses de mécanisation collective",
+   "montant": 0.03,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": ""
+  },
+  {
+   "code": "300101",
+   "titre": "Exonération sous certaines conditions : - des coopératives agricoles et de leurs unions ; - des coopératives artisanales et de leurs unions ; - des coopératives d’entreprises de transport ; - des coopératives artisanales de transport fluvial ; - des coopératives maritimes et de leurs unions",
+   "montant": 0.147,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "300102",
+   "titre": "Exonération des organismes d’HLM et des offices publics d’aménagement et de construction (OPAC)",
+   "montant": 0.5,
+   "categorie": "L",
+   "note": "organismes HLM",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "300110",
+   "titre": "Exonération des unions d’économie sociale",
+   "montant": 0.005,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "300203",
+   "titre": "Exonération des sociétés de capital-risque (SCR)",
+   "montant": 0.102,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "300204",
+   "titre": "Exonération d’impôt sur les sociétés de la valeur nette de l’avantage en nature consenti par les personnes morales qui ont pour objet de transférer gratuitement à leurs membres la jouissance d’un bien meuble ou immeuble",
+   "montant": 0.0,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": ""
+  },
+  {
+   "code": "300206",
+   "titre": "Exonérations des produits retirés par les sociétés d’investissements immobiliers cotées, ainsi que par leurs filiales ou des filiales de sociétés de placement à prépondérance immobilière à capital variable ou des filiales conjointes de ces dernières sociétés, et provenant de la location d’immeubles, de la sous-location des immeubles pris en crédit-bail ou dont la jouissance a été conférée à titre temporaire par l’État, une collectivité territoriale ou leurs établissements publics, de certains droits réels immobiliers et de certaines plus-values de cession",
+   "montant": 0.471,
+   "categorie": "S",
+   "note": "SIIC : exonération contre obligation de distribuer (impôt payé par l'actionnaire)",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "300208",
+   "titre": "Exonération des établissements publics de recherche, des établissements publics d’enseignement supérieur, des personnes morales créées pour la gestion d’un pôle de recherche et d’enseignement supérieur et des fondations d’utilité publique du secteur de la recherche pour leurs revenus tirés d’activités relevant d’une mission de service public",
+   "montant": 0.022,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "300209",
+   "titre": "Exonération des droits d’adhésion perçus par les sociétés d’assurance mutuelles",
+   "montant": 0.004,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "300210",
+   "titre": "Exonération des sociétés de placement à prépondérance immobilière à capital variable (SPPICAV)",
+   "montant": 0.642,
+   "categorie": "S",
+   "note": "SPPICAV : même logique de transparence",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "300211",
+   "titre": "Exonération en matière d’impôt sur les sociétés des revenus patrimoniaux perçus par les fondations reconnues d’utilité publique et les fonds de dotation au titre des activités non lucratives",
+   "montant": 0.136,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "300303",
+   "titre": "Exonération, sur agrément, des bénéfices réinvestis dans l’entreprise pour les sociétés de recherche et d’exploitation minière dans les départements d’outre-mer",
+   "montant": 0.0,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "310206",
+   "titre": "Amortissement exceptionnel sur cinq ans des investissements réalisés dans les petites et moyennes entreprises innovantes",
+   "montant": 0.001,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320105",
+   "titre": "Taxation à taux réduit de certains revenus mobiliers perçus par des organismes sans but lucratif",
+   "montant": 0.085,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320113",
+   "titre": "Déduction des investissements productifs réalisés dans les départements et collectivités d’outre-mer et des souscriptions au capital de sociétés qui réalisent de tels investissements",
+   "montant": 0.019,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "320115",
+   "titre": "Non-assujettissement à l’impôt sur les sociétés des résultats des activités des associations conventionnées (art. L. 5132-7 du code du travail) et des associations de services aux personnes agréées (art. L. 7232-1 du code du travail) ou autorisées (art. L. 313-1 du code de l’action sociale et des familles) et taxation au taux réduit des revenus de leur patrimoine foncier, agricole et mobilier",
+   "montant": 0.027,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "320116",
+   "titre": "Franchise d’impôt sur les sociétés pour les activités lucratives accessoires de certains organismes sans but lucratif lorsque les recettes correspondantes n’excèdent pas une limite indexée, chaque année, sur la prévision de l’indice des prix à la consommation, hors tabac, retenue dans le projet de loi de finances",
+   "montant": 0.0,
+   "categorie": "S",
+   "note": "",
+   "fiabilite": ""
+  },
+  {
+   "code": "320118",
+   "titre": "Réduction d’impôt sur les sociétés pour les entreprises ayant effectué des versements en faveur de l’achat de Trésors Nationaux et autres biens culturels spécifiques",
+   "montant": 0.001,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320119",
+   "titre": "Détermination du résultat imposable des entreprises de transport maritime en fonction du tonnage de leurs navires",
+   "montant": 0.32,
+   "categorie": "X",
+   "note": "taxe au tonnage : régime européen, très volatil (1,44 Md€ en 2025, 0,32 prévu en 2027)",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320121",
+   "titre": "Crédit d’impôt pour dépenses de production déléguée d’œuvres cinématographiques ou audiovisuelles",
+   "montant": 0.145,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320122",
+   "titre": "Déduction pour les groupements d’employeurs des sommes inscrites à un compte d’affectation spéciale et destinées à couvrir leur responsabilité solidaire pour le paiement des dettes salariales",
+   "montant": 0.001,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Bonne"
+  },
+  {
+   "code": "320128",
+   "titre": "Crédit d’impôt pour la production phonographique",
+   "montant": 0.034,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320129",
+   "titre": "Crédit d’impôt pour dépenses de production d’œuvres audiovisuelles",
+   "montant": 0.169,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320131",
+   "titre": "Réduction d’impôt pour souscription au capital des sociétés de presse",
+   "montant": 0.0,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320135",
+   "titre": "Crédit d’impôt pour les entreprises de création de jeux vidéo",
+   "montant": 0.053,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320136",
+   "titre": "Crédit d’impôt à raison des investissements effectués dans le secteur du logement social dans les départements d’outre-mer",
+   "montant": 0.168,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320138",
+   "titre": "Déduction de la part des excédents mis en réserves impartageables par les sociétés coopératives d’intérêt collectif",
+   "montant": 0.001,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Ordre de grandeur"
+  },
+  {
+   "code": "320140",
+   "titre": "Crédit d’impôt pour dépenses de production exécutive d’œuvres cinématographiques et audiovisuelles étrangères",
+   "montant": 0.149,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320141",
+   "titre": "Imposition au taux réduit de 19 % des plus-values de cession de locaux professionnels ou de terrains à bâtir, situés dans les zones les plus tendues, au profit d’une personne morale, sous réserve que le cessionnaire s’engage à transformer ces immeubles en locaux dont la surface d’habitation représente au moins 75 % ou à y construire de tels locaux dans un délai de 4 ans, ou un délai de 6 ans s’agissant des programmes immobiliers les plus importants. Une prolongation de ce délai, n’excédant pas une année et renouvelable une fois, peut être accordée sur demande de l’acquéreur",
+   "montant": 0.004,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Ordre de grandeur"
+  },
+  {
+   "code": "320142",
+   "titre": "Crédit d’impôt pour dépenses de production de spectacles vivants",
+   "montant": 0.057,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320143",
+   "titre": "Réduction d’impôt pour mise à disposition d’une flotte de vélos",
+   "montant": 0.006,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320145",
+   "titre": "Crédit d’impôt en faveur des représentations théâtrales d’œuvres dramatiques ou de cirques",
+   "montant": 0.005,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320146",
+   "titre": "Réduction d’impôt sur les sociétés à raison des investissements productifs neufs et des investissements dans le secteur du logement intermédiaire et social réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie",
+   "montant": 0.024,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320147",
+   "titre": "Créance d’impôt sur les sociétés en faveur du logement locatif intermédiaire",
+   "montant": 0.004,
+   "categorie": "N",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320148",
+   "titre": "Crédit d’impôt pour dépenses d’édition d’œuvres musicales",
+   "montant": 0.001,
+   "categorie": "A",
+   "note": "",
+   "fiabilite": "Très bonne"
+  },
+  {
+   "code": "320149",
+   "titre": "Crédit d’impôt au titre des dépenses d’achat de carburants d’aviation durables",
+   "montant": 0.0,
+   "categorie": "E",
+   "note": "",
+   "fiabilite": ""
+  }
+ ],
+ "totaux": {
+  "A": 8.647,
+  "P3": 2.768,
+  "N": 0.508,
+  "X": 1.874,
+  "L": 2.019,
+  "S": 1.643,
+  "E": 0.744,
+  "I": 0
+ },
+ "libelles": {
+  "A": "Déjà supprimées dans notre bloc",
+  "P3": "Comptées dans la partie III",
+  "N": "Nouvelles suppressions",
+  "X": "À arbitrer",
+  "L": "Logement (hors champ)",
+  "S": "Organismes et transparence (hors champ)",
+  "E": "Éteintes ou en extinction",
+  "I": "IR des exploitants"
+ },
+ "outre_mer_complement": 0.043,
+ "nouvelles_hors_outre_mer": 0.465,
+ "dont_sous_echeance": 0.315,
+ "boite_brevets": {
+  "statique": 1.554,
+  "realise_2025": 1.232
+ },
+ "taxe_tonnage": {
+  "p2027": 0.32,
+  "r2025": 1.437
+ }
+}
