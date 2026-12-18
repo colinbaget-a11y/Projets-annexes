@@ -1,0 +1,51 @@
+\documentclass[10.5pt,a4paper]{article}
+% Récapitulatif : assiettes touchées et niches supprimées, impôt par impôt (18/12/2026). Vérifié par verif_fiches.py.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{newpxtext,newpxmath}
+\usepackage[a4paper,left=1.9cm,right=1.9cm,top=1.5cm,bottom=1.4cm,headsep=10pt,footskip=18pt]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\definecolor{encre}{HTML}{1A1A1A}
+\definecolor{bleu}{HTML}{1F3A68}
+\definecolor{gris}{HTML}{555555}
+\definecolor{fond}{HTML}{F3F5F9}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.2em}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+
+\usepackage{graphicx}
+\newcounter{fiche}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\scshape\color{gris}Fondation Robert de Sorbon\ \textperiodcentered\ Taxer mieux plutôt que davantage}
+\fancyhead[R]{\footnotesize\scshape\color{gris}Récapitulatif des assiettes et des niches}
+\fancyfoot[C]{\footnotesize\color{gris}\thepage}
+
+% En-tête de page : titre et résumé
+\newcommand{\fiche}[2]{\clearpage\stepcounter{fiche}\setcounter{etape}{0}%
+  {\centering{\LARGE\bfseries\color{bleu}#1\par}\vspace{5pt}
+  \begin{minipage}{0.9\linewidth}\small\textsc{En bref.}\ \itshape #2\end{minipage}\par}\vspace{5pt}%
+  {\color{gris}\hrule height 0.3pt}\vspace{3pt}}
+\newcounter{etape}
+\newcommand{\etape}[1]{\stepcounter{etape}\par\vspace{3pt}\noindent{\bfseries\color{bleu}\arabic{etape}.\ #1}\par\vspace{1pt}}
+\newcommand{\rubrique}[1]{\par\vspace{3pt}\noindent{\bfseries\color{bleu}#1}\par\vspace{1pt}}
+% Encadré « ce qui change »
+\newcommand{\change}[1]{\par\noindent\colorbox{fond}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{\color{bleu}Ce qui change.}\ #1}}\par\vspace{2pt}}
+\newcommand{\fragile}[1]{\par\vspace{3pt}\noindent{\bfseries\color{bleu}Ce qui peut faire bouger le chiffre}\par
+  \begin{itemize}\small #1\end{itemize}}
+\newcommand{\sources}[1]{\par\vfill{\color{gris}\hrule height 0.3pt}\vspace{2pt}{\raggedright\scriptsize\color{gris}#1\par}}
+\newcommand{\Md}{\ifmmode\text{\,Md€}\else\,Md€\fi}
+
+\begin{document}
+\input{fiche_recap}
+\end{document}

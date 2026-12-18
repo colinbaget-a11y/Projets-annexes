@@ -108,7 +108,12 @@ ok("taux communal sur le bâti (%)", 0.15, 100 * 45.3 / (6560 + 4 * 5705), 0.005
 ok("taux communal sur le sol (%)", 0.62, 400 * 45.3 / (6560 + 4 * 5705), 0.005)
 
 print("Page 4 : impôt sur les sociétés")
-ok("une machine : impôt avancé (€)", 11, 0.25 * (50 + 5.8 - 11.6), 0.1)
+ok("machine de 100 € sur cinq ans : impôt en moins l'année 1 (€)", 10, 0.25 * ((50 + 50 / 5) - 100 / 5), 0.001)
+ok("machine : impôt en plus les années 2 à 5 (€)", 2.5, 0.25 * (100 / 5 - 50 / 5), 0.001)
+ok("machine : total identique (€)", 0, -10 + 4 * 2.5, 0.001)
+ok("perte de 100 revalorisée quatre ans (€)", 114, 100 * 1.0337 ** 4, 0.5)
+ok("perte : impôt en moins (€)", 3.5, 0.25 * (100 * 1.0337 ** 4 - 100), 0.06)
+ok("taux réduit : hausse maximale par société (€)", 4250, 0.10 * 42500, 0.1)
 ok("première annuité actuelle (€) : moitié linéaire, moitié dégressif, sept ans, achat à mi-année", 11.6, 0.5 * (100 / 7 / 2) + 0.5 * (100 * 2.25 / 7 / 2), 0.06)
 main = 0.25 * 0.75 * 0.5 * (84 * (1 - 0.116) + 31 * (1 - 0.167))
 ok("premier exercice, à la main", 9.4, main)
@@ -208,4 +213,44 @@ ok("réserve plus-values 2040", 0.73, B["2040"]["reserve_plus_values"], 0.006)
 ok("réserve plus-values 2040, avant réforme", 0.85, B["2040"]["reserve_plus_values"] * 31.4 / 27, 0.006)
 ok("impôts de production : 25 % x 75 %", 0.19, 0.25 * 0.75, 0.01)
 ok("baisse du taux à la charge de l'État", 4.8, R["recette"] - P5["marge_taux_retenu"])
+
+print("Récapitulatif (recap.pdf)")
+import pandas as pd
+NI = pd.read_csv(N / "ir_simple/sorties/niches.csv", dtype={"code": str}).set_index("code")
+vm = lambda c, k="r2025": int(VM[c][k]) / 1000                 # noqa: E731
+ok("IR : dérogations nettes 309,3 - 251,8", 57.5, IR["recette_bareme_actuel"] - IR["besoin"], 0.06)
+ok("IR : taux actuels sur l'assiette élargie", 309.3, IR["recette_bareme_actuel"])
+ok("IR : assiette (Md€)", 1499, IR["base"], 0.6)
+for c, v in (("120401", 5.35), ("120146", 2.21), ("110110", 0.93), ("110246", 6.88), ("120108", 3.08)):
+    ok(f"IR : {c}", v, NI.loc[c, "r2025"], 0.0051)
+autres_E = NI[(NI.traitement == "E") & (NI.index != "120108")].r2025
+ok("IR : autres revenus exonérés", 3.47, autres_E.sum(), 0.0051)
+ok("IR : IJ ALD salariés + indépendants", 0.58, NI.loc["120204", "r2025"] + NI.loc["190212", "r2025"], 0.0051)
+ok("IR : nombre d'autres revenus exonérés (lignes)", 11, len(autres_E), 0)
+ok("IR : demi-parts", 1.36, NI[NI.traitement == "D"].r2025.sum(), 0.0051)
+ok("IR : dons 66 -> 50 %", 0.53, NI.loc["110201", "r2025"] * (1 - 50 / 66), 0.0051)
+ok("IR : éteintes", 2.71, NI[NI.traitement == "X"].r2025.sum(), 0.0051)
+ok("IR : non tranchés", 2.2, NI[NI.traitement == "A"].r2025.sum())
+ok("IR : garde", 1.79, NI.loc["110203", "r2025"], 0.0051)
+ok("foncier : valeur du sol", 6656, S, 0.6)
+ok("IS : bénéfices imposables 2025", 287, 30.6 + 256.8, 0.6)
+CULT = ("320129", "320140", "320121", "320142", "320135", "320128", "320145", "320148")
+ok("IS : crédits culture (8, 2027)", 0.61, sum(vm(c, "p2027") for c in CULT), 0.0051)
+ok("IS : outre-mer 2025", 0.65, sum(vm(c) for c in ("210325", "320136", "210322")), 0.0051)
+ok("IS : boîte à brevets 2026", 1.55, vm("210326", "p2026"), 0.0051)
+tot_pub = vm("200302", "p2027") + 2.8 + vm("210326", "p2026") + sum(vm(c, "p2027") for c in CULT) + 0.649 + I7["totaux"]["N"]
+ok("IS : total coût publié", 13.5, tot_pub)
+tot_cpt = sum(B["2040"][k] for k in ("cir_tiers_restant", "is_outre_mer", "is_niches_sectorielles", "is_boite_brevets")) \
+    + IS5["taux_reduit"]["2040"] + IS5["culture"]["2040"]
+ok("IS : total compté (à terme)", 7.0, tot_cpt)
+ok("IS : hors champ", 3.7, I7["totaux"]["L"] + I7["totaux"]["S"])
+liv = sum(vm(c, "p2027") for c in ("140102", "140103", "140104", "140106"))
+ok("épargne : livrets, coût publié 2027", 0.88, liv, 0.0051)
+ok("épargne : épargne logement 2027", 0.16, vm("140101", "p2027"), 0.0051)
+ok("épargne : assiette ajoutée", 27.0, sum(l["assiette"] for l in L5.values()))
+ok("épargne : coûts publiés", 2.71, liv + vm("140119", "p2027") + L5["epargne_salariale"]["recette_taux_actuel"]
+   + sum(l["recette_taux_actuel"] for l in reste) + vm("140101", "p2027"), 0.0051)
+ok("épargne : LEP 2027", 0.09, vm("140105", "p2027"), 0.0051)
+ok("épargne : PEA dividendes 2026", 0.53, vm("140117", "p2026"), 0.0051)
+ok("épargne : PEA gains 2026", 0.12, vm("150708", "p2026"), 0.0051)
 print(f"\n{n} vérifications passées.")
