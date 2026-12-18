@@ -1,0 +1,57 @@
+\fiche{Impôt sur le revenu, CSG et CRDS : la recette à retrouver}{Le nouvel impôt doit rapporter exactement ce que
+rapportent les prélèvements qu'il remplace. On part des recettes de 2025, puis on sépare ce que le modèle calcule lui-même
+de ce qu'il faut ajouter ou retrancher à part. Résultat : 234,7\Md{} après l'abattement pour enfants, 251,8\Md{} avant.}
+
+{\small Chaque paragraphe dit d'où vient son nombre : \Don publié par l'administration ; \Hyp supposé par les auteurs ;
+\Cho décidé par la réforme ; \Cal calculé à partir des précédents.\par}
+
+\etape{Les recettes remplacées en 2025 : 228,7\Md}
+\Don La DGFiP donne l'impôt sur les revenus de 2025 : 101,7\Md{} au barème, moins 19,6\Md{} de réductions et crédits
+d'impôt, soit 82,1\Md{} nets. L'impôt forfaitaire sur les revenus financiers reste hors de la fusion. La Commission des
+comptes de la sécurité sociale donne la CSG sur les mêmes revenus ; la CSG sur les placements reste à part.
+\begin{center}\small\begin{tabular}{@{}lr@{}}\toprule
+Prélèvements remplacés en 2025 & Md€ \\ \midrule
+Impôt sur le revenu net (barème moins réductions et crédits) & 82,1 \\
+CSG sur les revenus d'activité & 110,7 \\
+CSG sur les pensions & 25,4 \\
+CSG sur le chômage, les indemnités journalières et autres revenus de remplacement & 2,8 \\
+CRDS (estimée par les auteurs, non vérifiée à la source) & 7,7 \\ \midrule
+\textbf{Recette de départ} & \textbf{228,7} \\
+\bottomrule\end{tabular}\end{center}
+
+\etape{Les avantages gardés : +10,2\Md}
+Le modèle calcule l'impôt \emph{avant} les réductions et crédits. Si le barème rapporte 100~€ et que le ménage garde un
+crédit de 10~€, l'État n'encaisse que 90~€ : il faut relever la cible du barème du coût des avantages maintenus.
+
+\Cal Des 19,6\Md{} de réductions et crédits, on retire 3,8\Md{} de crédit sur les revenus étrangers (hors champ),
+6,9\Md{} de crédit pour l'emploi à domicile (supprimé) et 0,5\Md{} de baisse de la réduction pour dons (66 → 50~\%) :
+il reste 8,4\Md{} de réductions et crédits gardés (garde d'enfants, dépendance, dons à 50~\%\dots). S'y ajoutent
+1,2\Md{} d'avantages d'âge et d'invalidité que le modèle ne simule pas, et 0,6\Md{} de contribution sur les hauts revenus
+que le barème absorbe : $8{,}4 + 1{,}2 + 0{,}6 = 10{,}2$\Md.
+
+\etape{Les niches que le modèle ne voit pas : $-$4,3\Md}
+\Hyp Le coût de chaque niche est estimé séparément par l'administration ; supprimées ensemble, leurs effets se
+recoupent en partie, et les ménages réagissent. On suppose que 15~\% du gain théorique est perdu.
+
+\Cal Groupe A, des revenus exonérés absents de nos données (participation et intéressement 3,1, apprentis, titres-restaurant,
+étudiants\dots) : 6,6\Md{} ; ils manquent à l'assiette du modèle, on demande donc au barème $0{,}85\times6{,}6 = 5{,}6$\Md{}
+de moins. Groupe B, des avantages que le modèle a déjà retirés en entier (emploi à domicile 6,9, dons 0,5, demi-parts 1,4) :
+8,8\Md{} ; on remet le manque à gagner de 15~\%, $0{,}15\times8{,}8 = 1{,}3$\Md. Correction nette : $-5{,}6 + 1{,}3 = -4{,}3$\Md.
+
+\etape{La recette à demander au barème}
+\calc{$228{,}7 + 10{,}2 - 4{,}3 = \mathbf{234{,}7}$\Md{} après l'abattement pour enfants \qquad $234{,}7 + 17{,}1 =
+\mathbf{251{,}8}$\Md{} avant}
+\Don Le quotient familial procure 17,1\Md{} aux familles (Conseil des prélèvements obligatoires, revenus 2023).
+\Cho Ce montant leur est rendu sous forme d'abattement par enfant (page suivante) : le barème doit donc rapporter
+251,8\Md{} avant abattement. Les 1,9\Md{} des heures supplémentaires (page suivante) sont la seule recette nette du bloc : tout
+le reste sert à baisser les taux.
+
+\fragile{
+\item \textbf{La perte de 15~\%} est une hypothèse : sans perte, la cible serait plus basse de 2,3\Md{} ; avec 30~\%,
+plus haute d'autant, soit 1~\% de la recette du barème.
+\item \textbf{La CRDS} (7,7\Md) et la contribution sur les hauts revenus (0,6\Md) viennent du modèle de la note, non
+vérifiées à la source.}
+
+\sources{Sources : DGFiP, \emph{Statistiques} n\textsuperscript{o}~53 (impôt 2025) ; CCSS, octobre 2026 (CSG 2025) ;
+Voies et moyens, PLF 2027, tome~II (coûts 2025 des niches) ; CPO, rapport particulier n\textsuperscript{o}~2, 2024 (quotient
+familial). Programme \texttt{note8p/ir\_simple/ir\_simple.py}. Md€ courants de 2025.}

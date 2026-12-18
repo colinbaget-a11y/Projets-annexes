@@ -1,0 +1,56 @@
+\fiche{Sociétés : déduire tout de suite la moitié des investissements}{Une société déduit déjà le prix de ses machines
+de son bénéfice, mais par morceaux, sur plusieurs années. La réforme lui permet d'en déduire la moitié dès l'achat. Le total
+déduit ne change pas : c'est une avance d'impôt, qui coûte 9,1\Md{} la première année (2029) et 0,7\Md{} à terme.}
+
+\etape{Le mécanisme sur un exemple}
+\Hyp Une société gagne 100~€ par an avant de compter sa machine, achetée 100~€ le 1\textsuperscript{er} janvier et utilisée
+cinq ans ; son bénéfice est taxé à 25~\%. \textbf{Sans la réforme}, on répartit le coût en cinq parts : elle déduit 20~€ par
+an, est imposée sur 80~€ et paie 20~€ chaque année. \Cho \textbf{Avec la réforme}, elle déduit 50~€ tout de suite et répartit
+l'autre moitié sur cinq ans, 10~€ par an : la première année elle déduit 60~€, puis 10~€.
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Année & 1 & 2 & 3 & 4 & 5 & Total \\ \midrule
+Impôt sans la réforme & 20 € & 20 € & 20 € & 20 € & 20 € & 100 € \\
+Impôt avec la réforme & 10 € & 22,50 € & 22,50 € & 22,50 € & 22,50 € & 100 € \\
+Écart & $-$10 € & +2,50 € & +2,50 € & +2,50 € & +2,50 € & 0 € \\
+\bottomrule\end{tabular}\end{center}
+\Cal La société garde 10~€ l'année où elle paie sa machine et les rend par quarts ensuite. Elle emprunte donc 10~€ de moins
+quand elle investit et économise les intérêts : si la date à laquelle on reçoit son argent était indifférente, les
+entreprises ne paieraient pas d'intérêts à leur banque. Une société en perte, qui ne paie pas d'impôt, n'y gagne rien tout
+de suite.
+
+\etape{Du cas type au coût national}
+\Don En 2025, les sociétés non financières ont investi 84\Md{} en équipements et 77,5\Md{} en logiciels et bases de
+données, dont une partie produite pour leur propre usage (Insee, comptes nationaux).
+\Hyp On ne retient que les logiciels achetés, estimés à 40~\% : 31\Md. Achats éligibles : $84 + 31 = 115$\Md{} par an, en
+hausse de 3~\% par an en euros courants. On suppose que 75~\% des achats sont faits par des sociétés qui peuvent déduire
+tout de suite (aucune donnée française ne le mesure).
+
+\Hyp Dans le plan réel, un équipement est acheté en moyenne à mi-année et amorti sur sept ans, pour moitié en annuités
+constantes, pour moitié en dégressif (coefficient 2,25) : 11,6~€ sur 100 sont déjà déduits la première année. Un logiciel,
+amorti sur trois ans, l'est d'un sixième la première demi-année.
+\Cho La moitié du prix est déduite d'emblée, dès l'exercice 2028, équipements et logiciels ensemble ; l'autre moitié suit
+l'ancien plan.
+
+\Cal Premier exercice : la réforme avance la moitié de ce qui restait à déduire.
+\calc{$0{,}25\times0{,}75\times0{,}5\times[\,84\times(1-0{,}116) + 31\times(1-0{,}167)\,] \approx 9{,}4$\Md, payés en 2029 :
+\textbf{9,1}\Md{} en euros de 2025}
+\Cal L'année suivante, une nouvelle génération d'achats ouvre la même avance, mais l'État récupère déjà les annuités que
+la première ne déduit plus : dans l'exemple, il accorde 10~€ à la seconde machine quand il récupère 2,50~€ sur la
+première, et ne manque plus que de 7,50~€. Le calcul national suit chaque génération d'achats de cette façon.
+\begin{center}\small\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Encaissement & 2029 & 2030 & 2031 & 2032 & 2033 & 2035 & À terme \\ \midrule
+Coût de la déduction (Md€ de 2025) & 9,1 & 6,7 & 4,6 & 3,2 & 2,5 & 1,0 & 0,7 \\
+\bottomrule\end{tabular}\end{center}
+Le coût ne s'annule pas : les achats augmentent chaque année, et l'avance accordée aux nouveaux dépasse un peu ce que
+rendent les anciens.
+
+\fragile{
+\item \textbf{La part de 75~\%} n'est mesurée nulle part (environ 50~\% aux États-Unis). À 100~\%, le coût de 2029 passe de
+9,1 à 12,1\Md.
+\item \textbf{Le démarrage à 50~\% dès 2028}, logiciels compris, coûte 5,7\Md{} de plus en 2029 qu'un démarrage progressif
+(25~\% en 2028, logiciels en 2030), mais presque rien en cumul 2028-2040 ($-$0,6\Md) ; la fin de la boîte à brevets le
+finance (page suivante).}
+
+\sources{Sources : Insee, comptes nationaux, tableau 8.212 (2025) ; CGI, art.~39~A (coefficient dégressif). Exemple fictif
+pour isoler le mécanisme. Programmes \texttt{note8p/calculs/is8\_deduction\_brevets.py} et \texttt{fiscalite/is/simulation\_is.py}.
+Md€ de 2025, par année d'encaissement.}
