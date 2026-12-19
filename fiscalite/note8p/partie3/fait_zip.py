@@ -13,8 +13,8 @@ EXCLUS_DOSSIERS = {"__pycache__", "audit", "plan_p3", "envoi_corentin"}
 EXCLUS_SUFFIXES = {".aux", ".log", ".out", ".toc", ".pyc", ".zip"}
 
 # Seuls documents joints : le Word de la partie III et sa source, les fiches et l'annexe A-Z. Les anciennes notes
-# (PDF, Word) ne partent pas : elles sont périmées et alourdissent l'envoi. Les figures restent, les programmes
-# de calcul les réécrivent.
+# (PDF, Word) et leurs figures ne partent pas : elles sont périmées et alourdissent l'envoi. Le dossier
+# note8p/figures part vide, parce que les programmes de calcul y réécrivent leurs figures.
 DOCS_GARDES = {"Partie-III-Sorbon.docx", "Partie-III-Sorbon-texte-Colin.docx", "fiches_chiffrage_vdef.pdf",
                "annexe_chiffrages_A_Z.pdf"}
 
@@ -22,6 +22,8 @@ DOCS_GARDES = {"Partie-III-Sorbon.docx", "Partie-III-Sorbon-texte-Colin.docx", "
 def garde(p):
     rel = p.relative_to(RAC).parts
     if p.suffix in (".pdf", ".docx") and p.name not in DOCS_GARDES and "fiche" not in rel and "fiches" not in rel:
+        return False
+    if rel[:3] == ("fiscalite", "note8p", "figures") or p.name in ("fiches.pdf", "recap.pdf"):
         return False
     if any(x in EXCLUS_DOSSIERS or x.startswith("version-") for x in rel):
         return False
@@ -33,7 +35,9 @@ n = 0
 with zipfile.ZipFile(DEST, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for i in INCLUS:
         b = RAC / i
-        for p in ([b] if b.is_file() else sorted(b.rglob("*"))):
+        for p in ([b] if b.is_file() else [b] + sorted(b.rglob("*"))):
+            if p.is_dir() and p.relative_to(RAC).parts[:3] == ("fiscalite", "note8p", "figures"):
+                z.writestr(p.relative_to(RAC).as_posix() + "/", "")          # dossier vide, pour que les programmes y écrivent
             if garde(p):
                 z.write(p, p.relative_to(RAC).as_posix())
                 n += 1

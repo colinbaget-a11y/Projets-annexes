@@ -81,6 +81,7 @@ sol et bâti dans les mêmes proportions, pour couvrir le déficit des première
 Les documents suivants datent d'avant le 19 décembre (contribution de 0,5 %, suppression complète des droits de
 mutation, prélèvement à 27 %) et ne doivent pas être cités : `note8p/vdef/note/` (ancienne note « Propositions »),
 `note8p/note.*`, `note8p/annexe_technique.*`, `note8p/document_travail.*`, `note8p/fiches/*.tex` (anciennes fiches),
-`note8p/figures/`, `note8p/tableaux/`. Dans l'archive envoyée, les PDF et Word de ces anciennes notes ont été retirés ;
-leurs sources (`.tex`, `.md`) y sont encore parce que certains programmes les réécrivent. Les dossiers `foncier/`, `is/`, `ir_csg/`, `pfu/`, `donnees/` et `lvt/donnees/`
+`note8p/figures/`, `note8p/tableaux/`. Dans l'archive envoyée, les PDF et Word de ces anciennes notes ont été retirés
+et `note8p/figures/` est vide (les programmes de calcul y réécrivent leurs figures) ; les sources `.tex` et `.md` y
+sont encore parce que certains programmes les réécrivent. Les dossiers `foncier/`, `is/`, `ir_csg/`, `pfu/`, `donnees/` et `lvt/donnees/`
 ne sont là que parce que les programmes y lisent des données.
