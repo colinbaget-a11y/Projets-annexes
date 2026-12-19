@@ -553,6 +553,17 @@ for gras, suite in [
      f"heures supplémentaires {fr(lig['Impôt sur le revenu (heures supplémentaires)'][4], 1, True)}, épargne "
      f"{fr(lig['Épargne'][4], 1, True)}) et {fr(A['2040']['solde'], 1, True)} Md€ à terme, après cinq années de "
      f"déficit (tableau de la section 1.8)."),
+    ("Notes de bas de page : dix-sept références retrouvées, trois à corriger.",
+     " Note 8 : le passage sur l'autofinancement du PFU est p. 216 du rapport de France Stratégie, et non p. 218. "
+     "Note 13 : l'enquête OpinionWay sur le désir d'enfant pour l'Unaf a été publiée le 11 janvier 2024, et non en "
+     "janvier 2026. Note 6 : référence à préciser (rapport n° 494, 2025-2026, de Laurence Muller-Bronn, Sénat, "
+     "1er avril 2026). Non retrouvées à la source : l'article du Monde de la note 1 (accès payant ; ailleurs la "
+     "formule est citée sans « fiscale »), l'étude de l'OCDE de 1997 de la note 2, les chapitres 1 et 6 de la "
+     "note 7, la page de l'administration fiscale australienne de la note 10. Deux phrases du corps du texte vont "
+     "un peu plus loin que leur source : « notamment en habitat collectif » (note 19 : l'étude compte des logements "
+     "par surface, pas des types d'immeuble) et l'effet « de court terme, sans pouvoir établir sa persistance » "
+     "(note 14 : le résumé de Bérard et Trannoy dit qu'aucun effet de moyen terme n'est observé). Auteurs à ajouter : "
+     "Anita Nyberg (note 2) ; Gaessler, Hall et Harhoff (note 5)."),
     ("Non vérifié dans les chiffrages.",
      " Les taux de 2026 de la contribution exceptionnelle (« près de 36 % ») et le texte définitif de la loi de "
      "finances pour 2027 ; la CRDS (7,7 Md€) est une estimation des auteurs."),
