@@ -12,8 +12,17 @@ INCLUS = ["fiscalite/CLAUDE.md", "fiscalite/LISEZ-MOI-programmes.md", "fiscalite
 EXCLUS_DOSSIERS = {"__pycache__", "audit", "plan_p3", "envoi_corentin"}
 EXCLUS_SUFFIXES = {".aux", ".log", ".out", ".toc", ".pyc", ".zip"}
 
+# Seuls documents joints : le Word de la partie III et sa source, les fiches et l'annexe A-Z. Les anciennes notes
+# (PDF, Word) ne partent pas : elles sont périmées et alourdissent l'envoi. Les figures restent, les programmes
+# de calcul les réécrivent.
+DOCS_GARDES = {"Partie-III-Sorbon.docx", "Partie-III-Sorbon-texte-Colin.docx", "fiches_chiffrage_vdef.pdf",
+               "annexe_chiffrages_A_Z.pdf"}
+
+
 def garde(p):
     rel = p.relative_to(RAC).parts
+    if p.suffix in (".pdf", ".docx") and p.name not in DOCS_GARDES and "fiche" not in rel and "fiches" not in rel:
+        return False
     if any(x in EXCLUS_DOSSIERS or x.startswith("version-") for x in rel):
         return False
     if p.suffix in EXCLUS_SUFFIXES or p.name.startswith("POUR_CORENTIN") or p.name == ".DS_Store":

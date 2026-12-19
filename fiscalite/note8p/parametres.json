@@ -97,5 +97,9 @@
   "livrets_dans_assiette": false,
   "taux_variante_avec_livrets": 0.28,
   "note": "Décision du 19/12/2026 (texte de la partie III, 1.5.a et 2.3) : scénario central = PFU ramené de 31,4 à 30 %, assurance-vie, épargne salariale, PEP et régimes résiduels alignés sur le droit commun, livrets réglementés laissés hors de l'assiette dans l'attente d'un arbitrage ; variante = livrets A, bleu, LDDS et jeune dans l'assiette (LEP gardé) et taux à 28 %. Remplace le taux de 27 % avec livrets (18/12/2026). Lu par calculs/pfu5_assiette_large.py."
+ },
+ "variante_foncier_plus": {
+  "montant_md": 5.0,
+  "note": "Variante évoquée le 19/12/2026 pour couvrir le déficit des premières années : relever l'ensemble des impôts fonciers (sol et bâti, mêmes proportions) de 5 Md€, aux mêmes trois paliers que la contribution. Ordre de grandeur ajouté au solde dans le Word de la partie III ; non passé dans le modèle foncier (ni capitalisation ni déductibilité)."
  }
 }

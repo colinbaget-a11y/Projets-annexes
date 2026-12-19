@@ -2,12 +2,13 @@
 
 État au 19 décembre 2026. Ce dossier contient tout ce qu'il faut pour refaire les chiffrages de Colin
 (impôt sur le revenu et CSG, impôt sur les sociétés, épargne, fiscalité immobilière) et le Word de la partie III.
-Les chiffrages de Corentin (TVA, cotisations, impôts de production, transmissions, carbone) n'y sont pas.
+TVA, cotisations, impôts de production, transmissions et carbone sont chiffrés ailleurs et restent à réunir.
 
 ## Par où commencer
 
-- `note8p/partie3/Partie-III-Sorbon.docx` : la partie III. Texte de Colin, encadrés « Plan de Corentin » dans les
-  sections à rédiger, dix graphiques, comptes provisoires au 1.8, vérification des chiffres en fin de document.
+- `note8p/partie3/Partie-III-Sorbon.docx` : la partie III, dans la mise en page des parties I et II. Sections
+  rédigées par Colin, rappel du plan du 14 décembre dans les sections qui restent à écrire, cinq graphiques,
+  chiffrages disponibles au 1.8, vérification des chiffres en fin de document.
 - `note8p/vdef/fiches/fiches_chiffrage_vdef.pdf` : onze pages, une fiche par réforme (ce qui change, calcul, limites).
 - `note8p/annexe_az/annexe_chiffrages_A_Z.pdf` : dix-sept pages, chaque chiffre avec sa source et son statut
   (donnée publiée, calcul, hypothèse). C'est le document à donner à une IA pour qu'elle retrouve tout.
@@ -41,7 +42,7 @@ Python 3 avec `numpy`, `pandas`, `matplotlib` et `python-docx`. Depuis le dossie
     python3 note8p/fiches/verif_fiches.py             # 395 contrôles : chaque nombre des fiches contre les sorties
     python3 note8p/annexe_az/build_annexe.py          # annexe A-Z (puis controle.py : 80 contrôles)
     python3 note8p/annexe_az/controle.py
-    python3 note8p/partie3/figures_partie3.py         # les dix graphiques de la partie III
+    python3 note8p/partie3/figures_partie3.py         # les cinq graphiques de la partie III
     python3 note8p/partie3/monte_partie3.py           # le Word, à partir du texte source sans le modifier
 
 Les résultats sont écrits dans `note8p/sorties/` (un `.json` par bloc, lu par les étapes suivantes). Changer un
@@ -58,10 +59,28 @@ paramètre puis relancer la chaîne suffit à tout mettre à jour, fiches compri
 | Fiscalité immobilière | +1,8 | +3,1 | +4,8 | +4,1 | +4,2 | +4,3 | +4,4 |
 | Solde | −2,8 | −7,5 | −1,5 | −0,3 | +2,5 | +4,3 | +4,7 |
 
+Variante à l'étude (dernière ligne du tableau du 1.8 dans le Word) : relever de 5 Md€ l'ensemble des impôts fonciers,
+sol et bâti dans les mêmes proportions, pour couvrir le déficit des premières années. Le solde passerait à −1,2 en
+2028, −4,2 en 2029, +3,5 en 2030, +7,5 en 2032 et +9,7 en 2040. C'est une addition au solde, pas un calcul du modèle.
+
+## Ce qu'il faut savoir avant de s'en servir
+
+- L'impôt sur le revenu fusionné est construit à recettes constantes : il n'entre pas dans le solde (seule la fin de
+  l'exonération des heures supplémentaires y figure). Le rapport ne montre que les courbes de taux ; le détail du
+  chiffrage (`note8p/ir_simple/`) n'a donc pas besoin d'être repris pour boucler les comptes.
+- Les chiffrages les plus sensibles aux hypothèses sont ceux de l'immobilier (valeur des terrains, qui est un solde
+  comptable de l'Insee ; rendement exigé de 3 % ; droits de mutation en moyenne de cycle) et de la déduction immédiate
+  (part des achats faits par des entreprises imposables : le creux de 2029 passe de −7,5 à −10,6 Md€ si elle est de
+  100 %). Les fiches donnent ces sensibilités.
+- Quatre chiffres du texte ne correspondent pas encore aux chiffrages ; ils sont signalés en commentaire dans le Word.
+- Avant de proposer des coupes dans les sections rédigées : Colin considère que chaque passage y répond au précédent.
+  Supprimer un passage oblige en général à reprendre ceux qui suivent ; mieux vaut proposer les coupes que les faire.
+
 ## Ce qui n'est plus à jour dans ce dossier
 
 Les documents suivants datent d'avant le 19 décembre (contribution de 0,5 %, suppression complète des droits de
 mutation, prélèvement à 27 %) et ne doivent pas être cités : `note8p/vdef/note/` (ancienne note « Propositions »),
 `note8p/note.*`, `note8p/annexe_technique.*`, `note8p/document_travail.*`, `note8p/fiches/*.tex` (anciennes fiches),
-`note8p/figures/`, `note8p/tableaux/`. Les dossiers `foncier/`, `is/`, `ir_csg/`, `pfu/`, `donnees/` et `lvt/donnees/`
+`note8p/figures/`, `note8p/tableaux/`. Dans l'archive envoyée, les PDF et Word de ces anciennes notes ont été retirés ;
+leurs sources (`.tex`, `.md`) y sont encore parce que certains programmes les réécrivent. Les dossiers `foncier/`, `is/`, `ir_csg/`, `pfu/`, `donnees/` et `lvt/donnees/`
 ne sont là que parce que les programmes y lisent des données.

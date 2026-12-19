@@ -2,10 +2,12 @@
 
 Entrée  : source/Partie-III-Sorbon-texte-Colin.docx (texte de Colin du 19/12/2026, intact).
 Sortie  : Partie-III-Sorbon.docx.
-Ajouts  : 1. une note de lecture en tête (correspondance avec le plan de Corentin du 14/12) ;
-          2. un encadré « Plan de Corentin » en tête de chaque section qu'il doit rédiger ;
-          3. dix graphiques (fig/*.png, produits par figures_partie3.py) et leurs légendes ;
-          4. les comptes des quatre réformes de Colin en 1.8 (lus dans sorties/bouclage5.json) ;
+Forme   : mise en page des parties I et II échangées avec la fondation (Cambria 10,5, interligne 1,15, mêmes marges).
+Ajouts  : 1. une courte note de lecture en tête (le plan suivi est celui du 14/12) ;
+          2. un rappel « Plan du 14 décembre » en tête de chaque section qui reste à écrire ;
+          3. cinq graphiques (fig/*.png, produits par figures_partie3.py) : taux marginal et moyen, valeur des
+             terrains, régularité comparée des droits de mutation, logement de 300 000 euros ;
+          4. en 1.8, le tableau des chiffrages disponibles (sorties/bouclage5.json) et la variante foncière ;
           5. quatre commentaires en marge là où le texte et les chiffrages diffèrent ;
           6. une section finale « Vérification des chiffres du texte ».
 Lancer : python3 note8p/partie3/monte_partie3.py
@@ -18,7 +20,7 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt, RGBColor
+from docx.shared import Cm, Pt, RGBColor, Twips
 from docx.text.paragraph import Paragraph
 from docx.text.run import Run
 
@@ -27,11 +29,70 @@ N8 = ICI.parent
 FIG = ICI / "fig"
 doc = Document(ICI / "source/Partie-III-Sorbon-texte-Colin.docx")
 body = doc.element.body
-LARGEUR = 9242                      # largeur du texte en twips (A4, marges de 2,35 cm)
-BLEU, BLEU_FOND, GRIS_FOND = "173F8A", "E4ECF7", "F1F1EE"
+LARGEUR = 11906 - 2 * 1320          # largeur du texte en twips (A4, marges des parties I et II)
+BLEU, BLEU_FOND, GRIS_FOND = "003399", "EEF2FA", "F1F1EE"
 B5 = json.loads((N8 / "sorties/bouclage5.json").read_text(encoding="utf-8"))
 P5 = json.loads((N8 / "sorties/pfu5.json").read_text(encoding="utf-8"))
 IS8 = json.loads((N8 / "sorties/is8.json").read_text(encoding="utf-8"))
+PARAM = json.loads((N8 / "parametres.json").read_text(encoding="utf-8"))
+FIGJ = json.loads((ICI / "figures_partie3.json").read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------------------------ mise en page des parties I et II du rapport
+# Relevée sur les Word échangés avec la fondation : Cambria 10,5 points, interligne 1,15, 6 points après le paragraphe,
+# texte justifié, marges de 2,2 cm (haut, bas) et 2,33 cm (côtés), titres en bleu 003399. Seule la forme change.
+def mise_en_page():
+    sec = doc.sections[0]
+    sec.top_margin = sec.bottom_margin = Twips(1250)
+    sec.left_margin = sec.right_margin = Twips(1320)
+    sec.header_distance = sec.footer_distance = Twips(620)
+
+    par_id = {st.style_id: st for st in doc.styles}      # par identifiant : python-docx traduit mal « Heading 1 »
+
+    def regle(nom, taille, apres, avant=0, couleur="1A1A19", justifie=False, interligne=1.15, gras=None, italique=None):
+        st = par_id[nom.replace(" ", "")]
+        st.font.size = Pt(taille)
+        st.font.color.rgb = RGBColor.from_string(couleur)
+        if gras is not None:
+            st.font.bold = gras
+        if italique is not None:
+            st.font.italic = italique
+        rf = st.element.rPr.find(qn("w:rFonts"))
+        if rf is not None:                       # les titres pointaient vers la police du thème, qui l'emporte sur Cambria
+            for a in list(rf.attrib):
+                if a.endswith("Theme") or a.endswith("theme"):
+                    del rf.attrib[a]
+            for a in ("w:ascii", "w:hAnsi", "w:cs"):
+                rf.set(qn(a), "Cambria")
+        pf = st.paragraph_format
+        pf.space_after, pf.space_before, pf.line_spacing = Pt(apres), Pt(avant), interligne
+        if justifie:
+            pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+
+    for nom in ("Normal", "Body Text", "First Paragraph"):
+        regle(nom, 10.5, 6, justifie=True)
+    regle("Compact", 10.5, 3, justifie=True)
+    regle("Block Text", 10, 4)
+    regle("Footnote Text", 9, 2, interligne=1.0)
+    regle("Heading 1", 15, 10, avant=0, couleur="003399", interligne=1.1, gras=True)
+    regle("Heading 2", 13, 6, avant=16, couleur="003399", interligne=1.1, gras=True)
+    regle("Heading 3", 11.5, 5, avant=12, couleur="003399", interligne=1.1, gras=True)
+    regle("Heading 4", 10.5, 4, avant=9, couleur="003399", interligne=1.1, gras=True, italique=True)
+    h1 = par_id["Heading1"].element.get_or_add_pPr()
+    bd = OxmlElement("w:pBdr")
+    bas = OxmlElement("w:bottom")
+    for k, v in (("val", "single"), ("sz", "6"), ("space", "6"), ("color", "C9D3EA")):
+        bas.set(qn(f"w:{k}"), v)
+    bd.append(bas)
+    ancre = h1.find(qn("w:widowControl"))             # ordre du schéma : pBdr vient après widowControl
+    (ancre.addnext(bd) if ancre is not None else h1.insert(0, bd))
+    for t in body.iter(qn("w:tbl")):             # tableaux du texte : 9 points comme dans les parties I et II
+        for z in t.iter(qn("w:sz"), qn("w:szCs")):
+            if z.get(qn("w:val")) == "20":
+                z.set(qn("w:val"), "18")
+
+
+mise_en_page()
 
 
 def fr(x, d=1, signe=False):
@@ -144,6 +205,8 @@ def tableau(lignes, largeurs, entete=True, taille=9, fond_entete="E9EEF4", bordu
                 r.italic = True if "i" in f else None
             pf = p.paragraph_format
             pf.space_before, pf.space_after, pf.first_line_indent = Pt(2.5), Pt(2.5), Cm(0)
+            pf.line_spacing = 1.0
+            pf.keep_with_next = i < len(lignes) - 1          # le tableau ne se coupe pas entre deux pages
             p.alignment = WD_ALIGN_PARAGRAPH.RIGHT if (j > 0 and _nombre(morceaux)) else WD_ALIGN_PARAGRAPH.LEFT
     return tbl
 
@@ -235,9 +298,9 @@ def figure(noms, largeur_cm, titre, note):
             tcW.set(qn("w:type"), "dxa")
             tcW.set(qn("w:w"), str(col))
             image(nom, c.paragraphs[0])
-    tbl = encadre([haut,
-                   paragraphe([(titre, "b")], taille=9.5, centre=True, apres=20, avant=60, garde=True),
-                   paragraphe([(note, "i")], taille=8.5, centre=True, couleur="485460", apres=60)],
+    tbl = encadre([paragraphe([(titre, "b")], taille=9.5, couleur=BLEU, apres=60, avant=40, garde=True),
+                   haut,
+                   paragraphe(note, taille=8, couleur="555555", apres=60, avant=40)],
                   fond="FFFFFF", trait=None)
     tbl.tr_lst[0].get_or_add_trPr().append(OxmlElement("w:cantSplit"))
     return [espace(3), tbl, espace(6)]
@@ -284,17 +347,16 @@ def commente(debut_par, phrase, texte, n=0):
     doc.add_comment(runs=run, text=texte, author="Vérification des chiffrages", initials="VC")
 
 
-def titre_plan(suite="section à rédiger par Corentin"):
-    return paragraphe([("Plan de Corentin (14 décembre)", "b"), (" — " + suite, "b")], taille=10, couleur=BLEU,
-                      apres=70, garde=True)
+def titre_plan(suite=None):
+    return paragraphe([("Plan du 14 décembre", "b")], taille=9.5, couleur=BLEU, apres=50, garde=True)
 
 
 def cite(texte):
-    return paragraphe(texte, taille=10, apres=70)
+    return paragraphe(texte, taille=9.5, apres=50)
 
 
 def puce(texte):
-    return paragraphe(texte, style="Compact", taille=10, puce=True, apres=40)
+    return paragraphe(texte, style="Compact", taille=9.5, puce=True, apres=30)
 
 
 # ================================================================== 1. sections de Corentin : son plan en encadré
@@ -327,8 +389,8 @@ bloc_corentin("1.4.a. Les impôts de production", [
          "supprimer la C3S, la CVAE et la CFE, en rendant aux collectivités une ressource propre par une fiscalité "
          "foncière modernisée plutôt que par une dotation. »"),
     cite("Le plan prévoyait aussi de « sécuriser l'assiette de l'IS pour que les grands groupes paient le taux "
-         "affiché », avec un encadré possible sur un impôt progressif : la section 1.4.b, rédigée par Colin, retient "
-         "un taux unique de 25 %."),
+         "affiché », avec un encadré possible sur un impôt progressif : la section 1.4.b retient un taux unique de "
+         "25 %."),
 ])
 
 bloc_corentin("1.5.b. Les donations, les successions", [
@@ -380,7 +442,7 @@ bloc_corentin("2.2. De la constitution à la transmission", [
 ])
 
 bloc_corentin("2.3. Jusqu", [
-    titre_plan("premier jet de Colin ci-dessous, à compléter par Corentin"),
+    titre_plan(),
     cite("Mesure annoncée dans le bloc « Capital » : « fiscalité incitative à la prise de risque et au financement "
          "de l'innovation ». « Sur la taxation du capital, l'idée n'est pas d'alourdir la taxation mais de favoriser "
          "la prise de risque pour financer l'avenir du pays. »"),
@@ -411,41 +473,28 @@ a = tableau_suivant(par_qui_commence("L’un des principaux bénéfices économi
 note_tableau = par_qui_commence("Calculs des auteurs pour un salarié célibataire")
 apres(note_tableau, figure(["fig_taux_marginal", "fig_taux_moyen"], 7.6, 
     "Graphiques 1 et 2 — Taux marginal et taux moyen d'imposition d'un salarié célibataire sans enfant",
-    "Lecture : le « lissage seul » applique un barème continu de 8 à 50 % en conservant les niches et les quotients ; "
+    "Note : le « lissage seul » applique un barème continu de 8 à 50 % en conservant les niches et les quotients ; "
     "l'écart avec la réforme mesure ce que permet l'élargissement de l'assiette. Impôt sur le revenu, CSG, CRDS et "
     "contribution sur les hauts revenus, en proportion du revenu après cotisations. Calculs des auteurs, législation "
     "et revenus de 2025."))
 
-apres(par_qui_commence("Le second volet de notre réforme concerne l’assiette"),
-      figure(["fig_is_machine", "fig_is_cout"], 7.6, 
-          "Graphiques 3 et 4 — La déduction immédiate : pour une machine de 100 000 euros, et pour les finances publiques",
-          "À gauche, l'exemple du texte : machine amortie sur cinq ans, dont la moitié du prix est déduite l'année de "
-          "l'achat. À droite, moindres recettes d'impôt sur les sociétés si la mesure s'applique dès l'exercice 2028, "
-          "en Md€ de 2025 par année d'encaissement. Calculs des auteurs."))
+V = FIGJ["variations_annuelles_2008_2024"]
+apres(par_qui_commence("La valeur du sol présente également"),
+      figure(["fig_sol_pib", "fig_sol_variations"], 7.6,
+          "Graphiques 3 et 4 — La valeur des terrains : une assiette devenue considérable, plus régulière que les ventes",
+          f"Note : à gauche, valeur des terrains sous les bâtiments et des logements hors terrain, en % du PIB, de 1978 à "
+          f"2024 ; la valeur des terrains est un solde (prix de marché moins coût de reconstruction), révisé d'une "
+          f"publication à l'autre. À droite, recettes des droits de mutation des collectivités et valeur des terrains "
+          f"bâtis : de 2022 à 2024, les premières ont baissé de {fr(-V['dmto_2022_2024_pct'], 0)} %, la seconde de "
+          f"{fr(-V['sol_2022_2024_pct'], 0)} %. Avant 2008, la valeur des terrains avait en revanche augmenté de 16 à "
+          f"39 % par an pendant neuf ans. Source : Insee, comptes de patrimoine et comptes nationaux ; calculs des auteurs."))
 
-apres(tableau_suivant(par_qui_commence("Nous proposons en second lieu de financer")),
-      figure(["fig_pfu_distribue", "fig_pfu_taux"], 7.6, 
-          "Graphiques 5 et 6 — Le taux du prélèvement forfaitaire : ce qu'il laisse à l'actionnaire, ce que l'assiette permet",
-          "À gauche, ce qu'il reste de 100 euros de bénéfice après l'impôt sur les sociétés à 25 % et le prélèvement "
-          "forfaitaire. À droite, taux qui maintient les recettes selon les avantages supprimés : assurance-vie, "
-          "épargne salariale et régimes résiduels, puis livrets réglementés hors livret d'épargne populaire. Calculs "
-          "des auteurs, sans effet de comportement."))
-
-apres(par_qui_commence("Plusieurs expériences étrangères méritent"),
-      figure(["fig_foncier_menage", "fig_foncier_recettes"], 7.6, 
-          "Graphiques 7 et 8 — Moins de droits à l'achat, une contribution chaque année : pour un ménage, et pour les finances publiques",
-          "À gauche, l'exemple du texte : 18 000 euros de droits aujourd'hui ; après la réforme, 9 000 euros puis 250 "
-          "ou 500 euros par an selon la part du terrain dans le prix (valeur du terrain constante, sans "
-          "actualisation). À droite, effet en 2032 pour l'ensemble des administrations, en Md€ de 2025 ; droits de "
-          "mutation évalués sur la moyenne des ventes de 2016 à 2025. Calculs des auteurs."))
-
-apres(par_qui_commence("Commençons par nous mettre à la place du propriétaire"),
-      figure(["fig_foncier_construire"], 7.6, 
-          "Graphique 9 — Construire ou attendre : l'impôt foncier de deux parcelles voisines",
-          "Terrain de 200 000 euros ; immeuble de 600 000 euros une fois construit. Après la réforme : contribution "
-          "nationale de 0,25 % du sol et taxe locale où le sol est imposé quatre fois plus que le bâti, à recette "
-          "communale inchangée (taux moyens nationaux, hypothèse de chiffrage). Construire ajoute 870 euros d'impôt "
-          "par an, contre 2 150 aujourd'hui. Calculs des auteurs."))
+apres(par_qui_commence("Le remplacement d’une partie des droits de mutation"),
+      figure(["fig_foncier_menage"], 7.6,
+          "Graphique 5 — Ce que paie l'acheteur d'un logement de 300 000 euros, selon le temps qu'il y passe",
+          "Note : 18 000 euros de droits aujourd'hui ; après la réforme, 9 000 euros à l'achat puis 250 ou 500 euros par "
+          "an selon que le terrain représente un tiers ou les deux tiers du prix. Les deux situations se rejoignent au "
+          "bout de 36 et de 18 ans. Valeur du terrain constante, sans actualisation. Calculs des auteurs."))
 
 # ================================================================== 3. comptes de Colin en 1.8
 A = B5["annuel"]
@@ -459,38 +508,45 @@ lig = {
     "Fiscalité immobilière": [A[a]["foncier_taxe_sol"] + A[a]["foncier_dmto"] + A[a]["foncier_autres"] for a in ANS],
     "Solde": [A[a]["solde"] for a in ANS],
 }
-rows = [["Md€ de 2025"] + [a if a != "2040" else "2040" for a in ANS]] + \
-       [[k] + [fr(v, 1, True) for v in vals] for k, vals in lig.items()]
+PLUS = PARAM.get("variante_foncier_plus", {}).get("montant_md", 5.0)         # variante : impôts fonciers relevés
+part = {"2027": 0.0, "2028": 1 / 3, "2029": 2 / 3}                              # mêmes trois paliers que la contribution
+sv = {a: A[a]["solde"] + PLUS * part.get(a, 1.0) for a in A}
+rows = [["Md€ de 2025"] + list(ANS)] + \
+       [[[(c, "b" if k == "Solde" else "")] for c in [k] + [fr(v, 1, True) for v in vals]] for k, vals in lig.items()] + \
+       [[[(c, "i")] for c in [f"Variante : solde avec {fr(PLUS, 0)} Md€ de plus sur les impôts fonciers"]
+         + [fr(sv[a], 1, True) for a in ANS]]]
 calB, calC = B5["calendriers"]["B"]["annuel"], B5["calendriers"]["C"]["annuel"]
 ded29 = -IS8["deduction_50_des_2028"]["2029"]
 surt = -(A["2032"]["is_fin_surtaxe"] + A["2032"]["is_fin_csb"])
-h18 = par_qui_commence("1.8. Les comptes de la réforme")
+TF25 = json.loads((N8.parent / "foncier/donnees/croissance_tf.json").read_text(encoding="utf-8"))["tfpb_2025"] / 1e9
+hausse = 100 * PLUS / (TF25 + A["2032"]["foncier_taxe_sol"])
 a_completer = par_qui_commence("À compléter après rapprochement")
 apres(a_completer, [
     encadre([
-        paragraphe([("Chiffrages de Colin à ce stade — hors texte publié", "b")], taille=10, couleur=BLEU, apres=70,
+        paragraphe([("Chiffrages disponibles à ce stade — hors texte publié", "b")], taille=9.5, couleur=BLEU, apres=50,
                    garde=True),
-        cite("Effet sur les recettes publiques des quatre réformes de Colin, par année d'encaissement, sans aucun effet "
-             "favorable de comportement. Le nouvel impôt sur le revenu est construit à recettes constantes : seule la "
-             "fin de l'exonération de cotisations des heures supplémentaires rapporte."),
+        cite("Impôt sur le revenu, impôt sur les sociétés, épargne et fiscalité immobilière : effet sur les recettes "
+             "publiques par année d'encaissement, sans aucun effet favorable de comportement. Le nouvel impôt sur le "
+             "revenu est construit à recettes constantes : seule la fin de l'exonération de cotisations des heures "
+             "supplémentaires rapporte. TVA, cotisations, impôts de production, transmissions et carbone restent à "
+             "ajouter."),
     ], fond=GRIS_FOND, trait="8A8A8A"),
     espace(3),
-    tableau(rows, [3242] + [857] * 7, gras_derniere=True),
+    tableau(rows, [3266] + [857] * 7),
     espace(3),
-    ] + figure(["fig_comptes"], 15.6, 
-        "Graphique 10 — Les comptes des quatre réformes de Colin, par bloc et par année",
-        "Md€ de 2025, par année d'encaissement, ensemble des administrations publiques. Les réformes de Corentin "
-        "(TVA, cotisations, impôts de production, transmissions, carbone) n'y figurent pas. Calculs des auteurs.") + [
     encadre([
         cite(f"Le solde est négatif de 2027 à 2031 et atteint {fr(A['2029']['solde'])} Md€ en 2029 : le retour de "
              f"l'impôt sur les sociétés à 25 % pour tous ({fr(-surt)} Md€ par an) et la déduction immédiate "
              f"({fr(-ded29)} Md€ en 2029) coûtent avant que la contribution sur le sol n'atteigne son plein rendement. "
              f"Il s'établit à {fr(A['2032']['solde'], 1, True)} Md€ en 2032 et {fr(A['2040']['solde'], 1, True)} Md€ à "
-             f"terme."),
-        cite(f"Si la réforme foncière était étalée sur dix ans au lieu de trois, le solde serait de "
-             f"{fr(calB['2029']['solde'])} Md€ en 2029 et de {fr(calB['2032']['solde'], 1, True)} Md€ en 2032 ; sur "
-             f"vingt ans, de {fr(calC['2029']['solde'])} et {fr(calC['2032']['solde'])} Md€. Le détail de chaque ligne "
-             f"est dans les fiches de chiffrage et dans l'annexe A-Z jointes."),
+             f"terme. Étaler la réforme foncière sur dix ans donnerait {fr(calB['2029']['solde'])} Md€ en 2029 et "
+             f"{fr(calB['2032']['solde'], 1, True)} Md€ en 2032."),
+        cite(f"Variante (dernière ligne) : relever de {fr(PLUS, 0)} Md€ l'ensemble des impôts fonciers, sol et bâti dans "
+             f"les mêmes proportions, soit environ {fr(hausse, 0)} % de plus sur {fr(TF25, 1)} Md€ de taxe foncière et "
+             f"{fr(A['2032']['foncier_taxe_sol'], 1)} Md€ de contribution nationale, aux mêmes trois paliers. Ordre de "
+             f"grandeur, non passé dans le modèle (ni baisse des prix ni déductibilité). Le creux de 2029 est réduit à "
+             f"{fr(sv['2029'])} Md€ ; en contrepartie le solde atteint {fr(sv['2032'], 1, True)} Md€ en 2032 et "
+             f"{fr(sv['2040'], 1, True)} Md€ à terme, pour un déficit qui ne dure que jusqu'en 2031."),
     ], fond=GRIS_FOND, trait="8A8A8A"),
     espace(4)])
 
@@ -521,7 +577,7 @@ h = doc.add_paragraph("Vérification des chiffres du texte (19 décembre) — ho
 body.remove(h._p)
 fin.append(h._p)
 fin.append(paragraphe("Chaque chiffre du texte a été rapproché des fiches de chiffrage et de l'annexe A-Z. Le texte n'a "
-                      "pas été modifié ; les quatre écarts sont signalés par un commentaire en marge.", taille=10.5))
+                      "pas été modifié ; les quatre écarts sont signalés par un commentaire en marge.", taille=9.5))
 for gras, suite in [
     ("Impôt sur le revenu : aligné.",
      " Recettes remplacées (138,9 Md€ de CSG, 82,1 d'impôt sur le revenu, 7,7 de CRDS), barème de 8 à 50 %, taux "
@@ -533,9 +589,9 @@ for gras, suite in [
     ("Impôt sur les sociétés : aligné, sauf deux dates.",
      " Taux unique de 25 %, déduction immédiate de 50 %, pertes revalorisées, fin du crédit d'impôt recherche et de la "
      "boîte à brevets, taxe au tonnage gardée. Le coût de la déduction culmine en 2029 (9,1 Md€) et non en 2031 "
-     "(commentaires). Le crédit d'impôt recherche n'est compté ici que pour ce que la partie de Corentin ne compte "
-     "pas déjà (1,7 Md€ à partir de 2032, contre 5,2 chez lui) ; mécénat, zonages et crédit famille lui sont laissés ; "
-     "le retour d'impôt sur les sociétés lié à la baisse des impôts de production n'est pas compté."),
+     "(commentaires). Pour éviter un double compte avec le chiffrage des aides aux entreprises, le crédit d'impôt "
+     "recherche n'est compté ici que pour 1,7 Md€ à partir de 2032 ; mécénat, zonages et crédit famille n'y figurent "
+     "pas ; le retour d'impôt sur les sociétés lié à la baisse des impôts de production n'est pas compté."),
     ("Épargne : chiffrage refait pour suivre le texte.",
      " Les fiches retenaient 27 % avec les livrets ; elles retiennent maintenant 30 % sans les livrets, conformément "
      "au 2.3 (+0,3 Md€ par an), et 28 % avec les livrets en variante (+1,2 Md€). Le 1.5.a inclut pourtant les livrets "
@@ -548,7 +604,7 @@ for gras, suite in [
      "fortune immobilière n'est pas comptée."),
     ("Comptes : les 11,5 et 14 Md€ de la note ci-dessus sont périmés.",
      f" Ils dataient d'avant le retour à 25 % pour tous (−6,9 Md€ par an) et d'avant le passage à 0,25 %. Solde des "
-     f"quatre réformes de Colin : {fr(A['2032']['solde'], 1, True)} Md€ en 2032 (sociétés "
+     f"quatre réformes chiffrées ici : {fr(A['2032']['solde'], 1, True)} Md€ en 2032 (sociétés "
      f"{fr(lig['Impôt sur les sociétés'][4], 1, True)}, immobilier {fr(lig['Fiscalité immobilière'][4], 1, True)}, "
      f"heures supplémentaires {fr(lig['Impôt sur le revenu (heures supplémentaires)'][4], 1, True)}, épargne "
      f"{fr(lig['Épargne'][4], 1, True)}) et {fr(A['2040']['solde'], 1, True)} Md€ à terme, après cinq années de "
@@ -568,66 +624,24 @@ for gras, suite in [
      " Les taux de 2026 de la contribution exceptionnelle (« près de 36 % ») et le texte définitif de la loi de "
      "finances pour 2027 ; la CRDS (7,7 Md€) est une estimation des auteurs."),
 ]:
-    fin.append(paragraphe([(gras, "b"), (suite, "")], style="Compact", taille=10.5, puce=True, apres=60))
+    fin.append(paragraphe([(gras, "b"), (suite, "")], style="Compact", taille=9.5, puce=True, apres=40))
 dernier = par_qui_commence("Comptes.")
 apres(dernier, fin)
 
 # ================================================================== 6. note de lecture en tête
-L1, L2, L3, L4 = 3742, 2900, 1500, 1100
-corr = [
-    ["Plan de Corentin (14 décembre)", "Dans ce document", "Rédaction", "État"],
-    ["Mouvement d'ensemble : le système qu'on peut construire, les choix qui restent ouverts, pourquoi il est difficile d'y arriver",
-     "Ouverture, puis sections 1, 2 et 3", "Colin", "Rédigé"],
-    ["1. Un système simplifié recentré sur dix grands impôts", "1.1. Les principaux prélèvements", "Colin", "Rédigé"],
-    ["1. Travail : cotisations plus faibles, TVA plus large, TVA emploi", "1.2. Protection sociale et TVA emploi", "Corentin", "À rédiger"],
-    ["1. Réforme CSG / IR", "1.3. Fusion de l'IR et de la CSG", "Colin", "Rédigé"],
-    ["1. Entreprises : impôts de production contre aides", "1.4.a. Impôts de production et aides", "Corentin", "À rédiger"],
-    ["1. Entreprises : réforme de l'IS", "1.4.b. Impôt sur les sociétés", "Colin", "Rédigé"],
-    ["1. PFU ramené à 30 % ; neutralité entre placements", "1.5.a. Épargne", "Colin", "Rédigé"],
-    ["1. Capital : transmissions et holdings", "1.5.b. Donations, successions, holdings", "Corentin", "À rédiger"],
-    ["1. Capital : super taxe foncière", "1.6. Fiscalité immobilière", "Colin", "Rédigé"],
-    ["1. Externalités : accise carbone", "1.7. Carbone et autres accises", "Corentin", "À rédiger"],
-    ["—", "1.8. Les comptes de la réforme", "Commun", "Chiffres de Colin"],
-    ["Éléments à trancher : taux réduits de TVA, TVA sociale", "2.1. Du travail vers la consommation", "Corentin", "À rédiger"],
-    ["Éléments à trancher : transmission", "2.2. De la constitution à la transmission", "Corentin", "À rédiger"],
-    ["1. Capital : prise de risque ; éléments à trancher : plus-values", "2.3. Jusqu'où favoriser la prise de risque ?", "Colin, puis Corentin", "Premier jet"],
-    ["2. Passer du système actuel au système cible", "3. Même titre", "Corentin", "À rédiger"],
-]
 tete = [
     encadre([
-        paragraphe([("Note de lecture — hors texte publié", "b")], taille=11, couleur=BLEU, apres=80, garde=True),
-        cite("Cette troisième partie suit le plan proposé par Corentin le 14 décembre. Son titre, celui de la section 1 "
-             "(« À quoi ressemblerait concrètement un système fiscal plus simple et plus efficace ? ») et celui de la "
-             "dernière section (« Passer du système actuel au système cible ») sont les siens, de même que le "
-             "découpage en blocs : travail et protection sociale, entreprises, capital, externalités."),
-        cite("Les sections rédigées sont celles de Colin. Celles de Corentin restent à écrire : chacune s'ouvre sur un "
-             "encadré bleu qui cite son plan, suivi des points d'attention de Colin. Les graphiques ont été ajoutés à "
-             "partir des chiffrages ; quatre commentaires en marge signalent les endroits où le texte et les "
-             "chiffrages ne disent pas encore la même chose (détail en fin de document)."),
+        paragraphe([("Note de lecture — hors texte publié", "b")], taille=9.5, couleur=BLEU, apres=50, garde=True),
+        cite("Cette troisième partie suit le plan de Corentin du 14 décembre : mêmes blocs (travail et protection "
+             "sociale, entreprises, capital, externalités), même titre pour la section 1 et pour la transition. Trois "
+             "déplacements : les éléments à trancher forment la section 2, la transition devenant la section 3 ; le "
+             "capital est partagé entre épargne et transmissions (1.5) et immobilier (1.6) ; une section 1.8 réunit les "
+             "comptes. Les sections qui restent à écrire s'ouvrent sur un rappel du plan."),
+        cite("Quatre commentaires en marge signalent des chiffres du texte qui ne correspondent pas encore aux "
+             "chiffrages ; le détail est en fin de document."),
     ]),
-    espace(4),
-    tableau(corr, [L1, L2, L3, L4], taille=8.5),
-    espace(4),
-    encadre([
-        paragraphe([("Ce qui change par rapport au plan du 14 décembre", "b")], taille=10, couleur=BLEU, apres=70,
-                   garde=True),
-        puce("Les « éléments à trancher avec la fondation » deviennent la section 2, « Les grands arbitrages » : c'est "
-             "le deuxième temps annoncé par le plan (« les choix qui restent ouverts à l'intérieur de ce système »). "
-             "La transition, section 2 du plan, devient la section 3 sans changer de titre."),
-        puce("Le bloc « Capital » est scindé : épargne et transmissions d'un côté (1.5), fiscalité immobilière de "
-             "l'autre (1.6), parce que celle-ci porte aussi la fiscalité locale. La prise de risque est traitée parmi "
-             "les arbitrages (2.3)."),
-        puce("Le financement de la protection sociale (1.2) passe avant l'impôt sur le revenu, et une section 1.8 "
-             "réunit les comptes des deux auteurs. Sur l'impôt sur les sociétés, le texte tranche l'option laissée "
-             "ouverte par le plan (assiette seule ou impôt progressif) en faveur d'un taux unique de 25 %."),
-    ]),
+    espace(6),
 ]
-saut = doc.add_paragraph()
-body.remove(saut._p)
-br = OxmlElement("w:br")
-br.set(qn("w:type"), "page")
-saut.add_run()._r.append(br)
-tete.append(saut._p)
 h1 = par_qui_commence("Troisième partie")
 premier = tete[0]
 h1._p.addprevious(premier)
