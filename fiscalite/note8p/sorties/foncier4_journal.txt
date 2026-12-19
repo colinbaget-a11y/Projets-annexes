@@ -1,13 +1,13 @@
 [ROTATION] valeur vendue chaque année / valeur du parc (DVF 2025, modèle) : 3.14 % (un logement change de main en moyenne tous les 32 ans) ; maisons 2.96 %, appartements 3.41 % ; communes P10/P50/P90 1.73/3.15/4.52 % ; Paris (appartements) 3.77 %
 [ROTATION] repère [E] : durée de détention des biens revendus en Île-de-France 13,7 ans (appartements) et 15,8 ans (maisons) en 2024 (Notaires du Grand Paris) ; l'écart avec l'intervalle moyen du parc vient des logements gardés jusqu'au décès et transmis sans vente (pas de droits de mutation à titre onéreux).
-[CAP r = 3 %] logements des ménages (8948 Md€) : taxe foncière −6.60 % (−591 Md€) ; droits (a) 0 ; (b) +2.30 % ; (c) +4.89 % → net (a) -6.60 %, (b) -4.31 % (-385 Md€), (c) -1.72 % (-154 Md€) ; logements gagnants (b) 18 %, (c) 42 %
-   net par dixième de prix (c) : +3.9 +2.7 +2.3 +0.4 -0.7 -1.5 -2.7 -3.9 -3.9 -5.3 ; (b) : +0.3 -0.5 -1.1 -2.7 -3.7 -4.6 -5.8 -6.7 -7.0 -9.0
-[CAP r = 4 %] logements des ménages (8948 Md€) : taxe foncière −4.95 % (−443 Md€) ; droits (a) 0 ; (b) +1.98 % ; (c) +3.67 % → net (a) -4.95 %, (b) -2.97 % (-266 Md€), (c) -1.29 % (-115 Md€) ; logements gagnants (b) 22 %, (c) 42 %
-   net par dixième de prix (c) : +3.0 +2.0 +1.7 +0.3 -0.5 -1.1 -2.0 -2.9 -2.9 -4.0 ; (b) : +0.6 -0.1 -0.5 -1.7 -2.5 -3.1 -4.0 -4.7 -5.0 -6.4
-[H UNIFORME] gain (c) si tout le parc était revendu tous les H ans, en % de la valeur, r = 3 % : H = 10 : 19.4 % ; H = 12 : 16.1 % ; H = 15 : 12.9 % ; H = 40 : 4.8 %
-[DMTO] droits supprimés (part 1.00) : 18.82 Md€ (moyenne de cycle si parametres.json foncier.dmto_cycle ; 16.15 aux ventes de 2025) ; 14.43 au niveau moyen de 2023-2024 ; 20.02 au niveau de 2022
-[ENSEMBLE] tous biens privés : taxe −951 Md€ ; droits (c) +627 ; net (c) −324 Md€ (r = 3 %) ; (c) est l'ancien cas κ = 100 %, qui est donc la borne haute, pas une hypothèse arbitraire
-[CAS] point mort (années entre deux ventes au-delà desquelles le propriétaire perd, cas c) et intervalle moyen de la commune : orleans 21 ans / 29 ans ; lyon 16 ans / 37 ans ; massy 16 ans / 39 ans ; sgdb 19 ans / 26 ans
-[POINT MORT] parc : quartiles 18 / 30 / 53 ans
+[CAP r = 3 %] logements des ménages (8948 Md€) : taxe foncière −3.56 % (−318 Md€) ; droits (a) 0 ; (b) +1.12 % ; (c) +2.44 % → net (a) -3.56 %, (b) -2.44 % (-218 Md€), (c) -1.11 % (-100 Md€) ; logements gagnants (b) 18 %, (c) 39 %
+   net par dixième de prix (c) : +2.1 +1.3 +1.1 -0.1 -0.7 -1.1 -1.8 -2.4 -2.3 -3.0 ; (b) : +0.2 -0.3 -0.6 -1.7 -2.2 -2.7 -3.4 -3.8 -3.9 -4.9
+[CAP r = 4 %] logements des ménages (8948 Md€) : taxe foncière −2.67 % (−239 Md€) ; droits (a) 0 ; (b) +0.96 % ; (c) +1.83 % → net (a) -2.67 %, (b) -1.71 % (-153 Md€), (c) -0.83 % (-75 Md€) ; logements gagnants (b) 21 %, (c) 39 %
+   net par dixième de prix (c) : +1.6 +1.0 +0.8 -0.0 -0.5 -0.8 -1.4 -1.8 -1.8 -2.3 ; (b) : +0.3 -0.1 -0.3 -1.1 -1.5 -1.8 -2.4 -2.7 -2.8 -3.5
+[H UNIFORME] gain (c) si tout le parc était revendu tous les H ans, en % de la valeur, r = 3 % : H = 10 : 9.7 % ; H = 12 : 8.1 % ; H = 15 : 6.5 % ; H = 40 : 2.4 %
+[DMTO] droits supprimés (part 0.50) : 9.41 Md€ (moyenne de cycle si parametres.json foncier.dmto_cycle ; 8.07 aux ventes de 2025) ; 7.21 au niveau moyen de 2023-2024 ; 10.01 au niveau de 2022
+[ENSEMBLE] tous biens privés : taxe −512 Md€ ; droits (c) +314 ; net (c) −198 Md€ (r = 3 %) ; (c) est l'ancien cas κ = 100 %, qui est donc la borne haute, pas une hypothèse arbitraire
+[CAS] point mort (années entre deux ventes au-delà desquelles le propriétaire perd, cas c) et intervalle moyen de la commune : orleans 17 ans / 29 ans ; lyon 14 ans / 37 ans ; massy 15 ans / 39 ans ; sgdb 18 ans / 26 ans
+[POINT MORT] parc : quartiles 16 / 28 / 53 ans
 [LOYERS] 1998-2025 : prix des logements anciens ×3.01, loyers (IPC) ×1.51 ; rapport loyers/prix 2025 = 50 (1998 = 100), minimum 45 en 2022 ; OAT 10 ans 1998 4.6 %, 2007 4.3 %, 2015 0.8 %, 2020 -0.1 %, 2022 1.7 %, 2025 3.4 %
-[IFI] 2024 : 2.2 Md€, 186000 foyers, patrimoine net taxable 467 Md€ (taux moyen 0.47 %) ; 2025 : 2.3 Md€, 193600 foyers [E, DGFiP via sources secondaires]. Le remplacer à recette égale : +0.040 point sur le sol privé (hors financement central)
+[IFI] 2024 : 2.2 Md€, 186000 foyers, patrimoine net taxable 467 Md€ (taux moyen 0.47 %) ; 2025 : 2.3 Md€, 193600 foyers [E, DGFiP via sources secondaires]. Le remplacer à recette égale : +0.037 point sur le sol privé (hors financement central)

@@ -43,6 +43,8 @@ clés, les scripts et les notes de lecture.
 - `plan-rapport*`, `rapport-commun-docx.js`, `rapport_commun.docx` : plan du rapport pour le think
   tank Robert de Sorbon (coauteurs Corentin Deredec et Léo Amsellem ; commanditaires Jean-François
   et Simon). Les versions de travail des coauteurs ne sont pas versionnées.
+- `note8p/` : chiffrages du rapport Sorbon (IR-CSG, IS, épargne, immobilier) et Word de la partie III
+  (`note8p/partie3/`) ; paramètres dans `note8p/parametres.json`, mode d'emploi dans `LISEZ-MOI-programmes.md`.
 - `lvt/` : note « Taxer le terrain » sur la taxe sur la valeur foncière, données françaises,
   figures `lvt_*`, notes de lecture vérifiées (`lvt/README.md`).
 - `dette/` : « À quoi a servi la dette publique ? », attribution de la dette par fonction et par

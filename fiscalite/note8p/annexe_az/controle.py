@@ -13,6 +13,9 @@ B = J("sorties/bouclage5.json")["annuel"]
 P5 = J("sorties/pfu5.json")
 IRF = J("ir_simple/sorties/ir_lisse_final.json")
 IRB = J("ir_simple/sorties/ir_simple.json")["budget"]
+PAR = J("parametres.json")
+F3 = J("sorties/foncier3.json")
+FO = F3["annuel_par_scenario"][PAR["scenario_foncier"]]
 n = 0
 
 
@@ -57,16 +60,34 @@ yd = IRF["y_demi"]
 T = 0.08 * y + (IRF["haut"] - 0.08) * (y - yd * math.atan(y / yd))
 ok(abs(T - 1785) < 2, f"Smic : {T:.0f}")
 ok("1\\,785" in md, "exemple Smic dans le texte")
-ok(abs(25 + 75 * 0.27 - 45.25) < 1e-9 and abs(25 + 75 * 0.314 - 48.55) < 1e-9, "imposition d'un bénéfice distribué")
-present("45,3 %")
+TP = P5["taux_retenu"]
+ok(abs(TP - 0.30) < 1e-9 and not P5["livrets_dans_assiette"], "scénario central : PFU à 30 %, livrets hors de l'assiette")
+ok(abs(25 + 75 * TP - 47.5) < 1e-9 and abs(25 + 75 * 0.314 - 48.55) < 1e-9, "imposition d'un bénéfice distribué")
+ok(abs(25 + 75 * (TP + 0.04) - 50.5) < 1e-9, "bénéfice distribué avec la contribution sur les hauts revenus")
+present("47,5 %")
+present("50,5 %")
+ok("45,3" not in md and "48,3 %" not in md, "ancienne imposition d'un bénéfice distribué (PFU à 27 %)")
 ok(abs(2.35 * 0.8 - B["2032"]["heures_sup_cotisations"]) < 0.01, "heures supplémentaires")
 
 # 2. foncier
-E = 0.005 * 6655.9 * 0.03 / 0.035
-ok(abs(E - 28.53) < 0.005, f"taxe sur le sol {E:.3f}")
-ok(abs(16.15 * 0.665 / 0.571 - 18.81) < 0.01, "DMTO moyen")
-ok(abs(3000 / 0.035 - 85714) < 1, "exemple terrain")
-ok(abs((0.20 * 0.21 + 0.25 * 0.17) * 28.53 - 2.41) < 0.01, "déductibilité")
+t, X = PAR["foncier"]["taux_sol_national"], PAR["foncier"]["part_dmto_supprimee"]
+ok(abs(t - 0.0025) < 1e-12 and X == 0.5, "scénario central : 0,25 % du sol, droits divisés par deux")
+E = t * 6655.9 * 0.03 / (0.03 + t)
+ok(abs(E - 15.36) < 0.005, f"taxe sur le sol {E:.3f}")
+ok(abs(E - FO["2032"]["taxe_fonciere_nouvelle"]) < 0.005, "taxe sur le sol : texte = foncier3.json")
+present("**15,36 Md€**")
+ok(abs(16.15 * 0.665 / 0.571 - 18.81) < 0.01, "DMTO moyen (totalité)")
+ok(abs(X * 16.15 * 0.665 / 0.571 + FO["2032"]["dmto"]) < 0.01, "moitié des DMTO = foncier3.json")
+present("**9,4 Md€**")
+ok(abs(3000 / (0.03 + t) - 92308) < 1, "exemple terrain")
+present("92 300 €")
+ok(abs(100 * t / (0.03 + t) - 7.69) < 0.01, "baisse de la valeur du sol 7,7 %")
+ok(abs((0.20 * 0.21 + 0.25 * 0.17) * E + FO["2032"]["deductibilite_is_ir"]) < 0.01, "déductibilité")
+ok(abs(FO["2032"]["taxe_fonciere_nouvelle"] + FO["2032"]["dmto"] + FO["2032"]["report_paiement"]
+       + FO["2032"]["deductibilite_is_ir"] + FO["2032"]["calendrier_ventes"] - FO["2032"]["net"]) < 0.005, "foncier net 2032")
+ok(abs(FO["2032"]["net"] - 4.17) < 0.01 and abs(FO["2040"]["net"] - 4.38) < 0.01, "foncier net : 4,17 en 2032, 4,38 en 2040")
+ok("28,5" not in md.split("# 2. Foncier")[1].split("# 3. Imp")[0] and "14,3" not in md, "anciens chiffres du foncier à 0,5 %")
+ok("suppression des droits de mutation" not in md and "droits de mutation supprimés" not in md.lower(), "droits supprimés en entier")
 ok(200 + 4 * 75 == 500 and abs(1e6 / 500e6 - 0.002) < 1e-12, "exemple commune")
 
 # 3. IS
@@ -81,17 +102,39 @@ present("**1,75 Md€**")
 ok(5 * 20 == 10 + 4 * 22.5, "exemple machine")
 
 # 4. PFU
-R = P5["resultats"]["lep_garde"]
+R = P5["resultats"]["sans_livrets"]                 # scénario central
 ok(abs(R["recette"] / R["base"] * 100 - R["baisse_points"]) < 0.005, "Δi")
 ok(abs(31.4 - R["baisse_points"] - R["pfu"]) < 0.005, "taux exact")
+present("**29,71 %**")
+lig = {l["cle"]: l for l in P5["lignes"]}
+ok(abs(P5["donnees"]["base_pfu_actuelle"] + sum(l["assiette"] for k, l in lig.items() if k not in ("lep", "livrets")) - R["base"]) < 0.005,
+   "assiette centrale = somme des lignes hors livrets")
+ok(abs(sum(l["recette_taux_actuel"] for k, l in lig.items() if k not in ("lep", "livrets")) - R["recette"]) < 0.005,
+   "recette centrale = somme des lignes hors livrets")
+marge = R["recette"] - (0.314 - TP) * R["base"]
+ok(abs(marge - P5["marge_taux_retenu"]) < 0.002 and abs(marge - 0.29) < 0.005, f"marge à 30 % : {marge:.3f}")
+ok(abs(P5["trajectoire_solde"]["2032"] - B["2032"]["pfu_assiette_large"]) < 0.005, "épargne : pfu5 = bouclage")
+RV, VAR = P5["resultats"]["lep_garde"], P5["variante_avec_livrets"]     # variante avec les livrets
+ok(abs(31.4 - RV["baisse_points"] - RV["pfu"]) < 0.005, "variante : taux exact")
 ok(abs(605 * 0.017 - 10.29) < 0.01, "intérêts des livrets")
+ok(abs(RV["base"] - R["base"] - lig["livrets"]["assiette"]) < 0.005, "variante = central + livrets")
+ok(abs(RV["recette"] - (0.314 - 0.28) * RV["base"] - VAR["marge"]) < 0.002 and abs(VAR["marge"] - 1.23) < 0.005, "variante : marge à 28 %")
+ok(abs(RV["recette"] - (0.314 - TP) * RV["base"] - VAR["marge_au_taux_retenu"]) < 0.002, "variante : marge à 30 %")
 present("**26,87 %**")
+present("1,23 Md€")
+ok(abs(B["2040"]["reserve_plus_values"] / (TP / 0.314) * (0.27 / 0.314) - 0.73) < 0.01, "réserve plus-values : rapport 30/31,4")
 
 # 5. bouclage : la somme des lignes donne le solde
 for a, v in B.items():
     s = sum(x for k, x in v.items() if k not in ("solde", "reserve_plus_values") and isinstance(x, (int, float)))
     ok(abs(s - v["solde"]) < 0.01, f"solde {a} : {s:.3f} contre {v['solde']:.3f}")
-present("+4,61")
-present("+6,94")
+present("+2,52")
+present("+4,67")
+present("−7,52")
+C = J("sorties/bouclage5.json")["calendriers"]
+ok(abs(C["B"]["annuel"]["2032"]["solde"] - 0.55) < 0.01 and abs(C["C"]["annuel"]["2032"]["solde"] + 0.55) < 0.01, "calendriers B et C en 2032")
+present("−9,72")
+present("−10,19")
+ok("+4,61" not in md and "+6,94" not in md, "ancien solde")
 
 print(f"{n} vérifications passées")

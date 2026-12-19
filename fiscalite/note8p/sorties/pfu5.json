@@ -1,5 +1,5 @@
 {
- "note": "PFU à assiette large (orientations du 18/12/2026, soir) : taux atteignable à recettes constantes.\n\nPrincipe. Chaque revenu financier qui entre dans le prélèvement forfaitaire unique (PFU) paie le même taux. Les\navantages supprimés rapportent ΔR au taux actuel ; on rend ΔR en baissant la part « impôt sur le revenu » du PFU\n(12,8 %) sur toute l'assiette élargie B. La baisse vaut Δi = ΔR / B et le PFU passe de 31,4 % à 31,4 % − Δi.\nLes prélèvements sociaux gardent leur taux de 2026 (18,6 % ; 17,2 % sur l'assurance-vie, l'épargne logement et le PEP,\nexclus de la hausse de 2026) : la baisse porte sur l'impôt, pas sur la CSG (choix de présentation, discuté en sortie).\n\nCe qui n'est PAS compté comme recette nouvelle : les revenus déjà imposés au PFU (assurance-vie de moins de huit ans,\nPEL et CEL ouverts depuis 2018, gains des PER), les prélèvements sociaux déjà payés (assurance-vie, épargne logement,\népargne salariale, PEP), l'entrée de l'intéressement et de la participation (comptée dans la réforme de l'impôt sur le\nrevenu, dépense 120108), la déduction des versements sur un PER (report d'impôt, gardée dans la réforme de l'IR).\n\nÉtiquettes : [D] donnée publiée, [H] hypothèse des auteurs, [R] résultat du calcul.\nSorties : sorties/pfu5.json et sorties/pfu5.md. Montants en Md€ de 2025.\n",
+ "note": "PFU à assiette large (orientations du 18/12/2026, soir ; scénario central du 19/12/2026 : 30 %, livrets hors de\nl'assiette, variante à 28 % avec les livrets) : taux atteignable à recettes constantes.\n\nPrincipe. Chaque revenu financier qui entre dans le prélèvement forfaitaire unique (PFU) paie le même taux. Les\navantages supprimés rapportent ΔR au taux actuel ; on rend ΔR en baissant la part « impôt sur le revenu » du PFU\n(12,8 %) sur toute l'assiette élargie B. La baisse vaut Δi = ΔR / B et le PFU passe de 31,4 % à 31,4 % − Δi.\nLes prélèvements sociaux gardent leur taux de 2026 (18,6 % ; 17,2 % sur l'assurance-vie, l'épargne logement et le PEP,\nexclus de la hausse de 2026) : la baisse porte sur l'impôt, pas sur la CSG (choix de présentation, discuté en sortie).\n\nCe qui n'est PAS compté comme recette nouvelle : les revenus déjà imposés au PFU (assurance-vie de moins de huit ans,\nPEL et CEL ouverts depuis 2018, gains des PER), les prélèvements sociaux déjà payés (assurance-vie, épargne logement,\népargne salariale, PEP), l'entrée de l'intéressement et de la participation (comptée dans la réforme de l'impôt sur le\nrevenu, dépense 120108), la déduction des versements sur un PER (report d'impôt, gardée dans la réforme de l'IR).\n\nÉtiquettes : [D] donnée publiée, [H] hypothèse des auteurs, [R] résultat du calcul.\nSorties : sorties/pfu5.json et sorties/pfu5.md. Montants en Md€ de 2025.\n",
  "donnees": {
   "base_pfu_actuelle": 81.988,
   "encours_livret_a_bleu": 440.0,
@@ -174,6 +174,13 @@
    "baisse_points": 5.034441937860289,
    "pfu": 26.36555806213971,
    "part_ir": 7.765558062139711
+  },
+  "sans_livrets": {
+   "base": 98.561943,
+   "recette": 1.67,
+   "baisse_points": 1.6943659481225934,
+   "pfu": 29.705634051877404,
+   "part_ir": 11.105634051877407
   }
  },
  "sensibilites": {
@@ -210,47 +217,54 @@
   "etat": -1.933,
   "securite_sociale": 1.933
  },
- "taux_retenu": 0.27,
- "marge_taux_retenu": 0.139,
+ "taux_retenu": 0.3,
+ "marge_taux_retenu": 0.29,
  "trajectoire_solde": {
   "2027": 0.0,
-  "2028": 0.028,
-  "2029": 0.056,
-  "2030": 0.083,
-  "2031": 0.111,
-  "2032": 0.139,
-  "2033": 0.139,
-  "2034": 0.139,
-  "2035": 0.139,
-  "2036": 0.139,
-  "2037": 0.139,
-  "2038": 0.139,
-  "2039": 0.139,
-  "2040": 0.139
+  "2028": 0.058,
+  "2029": 0.116,
+  "2030": 0.174,
+  "2031": 0.232,
+  "2032": 0.29,
+  "2033": 0.29,
+  "2034": 0.29,
+  "2035": 0.29,
+  "2036": 0.29,
+  "2037": 0.29,
+  "2038": 0.29,
+  "2039": 0.29,
+  "2040": 0.29
  },
  "pfu_par_annee": {
   "2027": 31.4,
-  "2028": 30.52,
-  "2029": 29.64,
-  "2030": 28.76,
-  "2031": 27.88,
-  "2032": 27.0,
-  "2033": 27.0,
-  "2034": 27.0,
-  "2035": 27.0,
-  "2036": 27.0,
-  "2037": 27.0,
-  "2038": 27.0,
-  "2039": 27.0,
-  "2040": 27.0
+  "2028": 31.12,
+  "2029": 30.84,
+  "2030": 30.56,
+  "2031": 30.28,
+  "2032": 30.0,
+  "2033": 30.0,
+  "2034": 30.0,
+  "2035": 30.0,
+  "2036": 30.0,
+  "2037": 30.0,
+  "2038": 30.0,
+  "2039": 30.0,
+  "2040": 30.0
  },
  "pea_avantage_points": {
   "aujourd'hui": 12.8,
-  "réforme": 8.400000000000002
+  "réforme": 11.399999999999999
  },
  "benefice_distribue": {
   "aujourd'hui": 48.55,
-  "réforme": 45.25
+  "réforme": 47.5
+ },
+ "livrets_dans_assiette": false,
+ "variante_avec_livrets": {
+  "taux": 0.28,
+  "marge": 1.228,
+  "benefice_distribue": 46.0,
+  "marge_au_taux_retenu": 3.407
  },
  "av_calcul_direct": [
   0.367,

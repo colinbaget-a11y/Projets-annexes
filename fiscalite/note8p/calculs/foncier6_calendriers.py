@@ -1,5 +1,5 @@
-"""Foncier, scénario central du 16/12/2026 : taxe nationale de 0,5 % du sol, suppression des droits de mutation,
-trois calendriers de déploiement. Vérifications, sensibilités, tableaux 7 et 9, figures g18 à g21.
+"""Foncier, scénario central (parametres.json : taux sur le sol et part des droits de mutation supprimée ; depuis le
+19/12/2026, 0,25 % et la moitié des droits), trois calendriers de déploiement. Vérifications, sensibilités, tableaux 7 et 9, figures g18 à g21.
 
 Lancer depuis fiscalite/ après foncier3_calculs.py et bouclage4.py :
   python3 note8p/calculs/foncier6_calendriers.py  -> sorties/foncier6.json, foncier6.md, tableaux/tab7.tex, tab9.tex,
@@ -8,8 +8,8 @@ Lancer depuis fiscalite/ après foncier3_calculs.py et bouclage4.py :
 
 Formule [S] : un terrain vaut la valeur actuelle de ses loyers, S = R/r. Une taxe annuelle t sur sa valeur réduit le
 revenu net à R − t·S', d'où S' = R/(r + t) = S·r/(r + t) et une recette T = t·S' = S·r·t/(r + t).
-Calendriers [C] : A, trois paliers égaux 2028-2030 ; B, +0,05 point et −1/10 des droits par an ; C, +0,025 point et
-−1/20 par an. Recette annuelle = règle de trois sur la recette finale (foncier3.trajectoire) ; on vérifie ici l'écart
+Calendriers [C] : A, trois paliers égaux 2028-2030 ; B, un dixième du taux final et de la baisse des droits par an ;
+C, un vingtième par an. Recette annuelle = règle de trois sur la recette finale (foncier3.trajectoire) ; on vérifie ici l'écart
 avec une capitalisation anticipée, année par année, d'un barème connu à l'avance :
   S_a·(1 + r + t_a) = R + S_(a+1)   (on touche le loyer, on paie la taxe de l'année, on revend au prix de l'an suivant).
 Statuts : [E] empirique publié, [S] simulation, [H] hypothèse, [C] choix de politique.
@@ -40,7 +40,10 @@ PF = P["foncier"]
 S0, R_, TF = fc.SOL_TOT, 0.03, PF["taux_sol_national"]
 import dmto_cycle  # noqa: E402
 _CC = dmto_cycle.coefficient(fc.RAP_PERM)[0]          # moyenne de cycle des droits (17/12/2026) ; 1 = ventes de 2025
-D_FR, D_LOG = fc.D_FR * _CC, fc.D_LOG_FR * _CC
+PART = PF.get("part_dmto_supprimee", 1.0)              # part des droits de mutation supprimée (0,5 depuis le 19/12)
+D_FR, D_LOG = fc.D_FR * _CC * PART, fc.D_LOG_FR * _CC * PART
+TXT_T = f"{100 * TF:.2f}".rstrip("0").rstrip(".").replace(".", ",")        # « 0,25 »
+TXT_D = "droits de mutation supprimés" if PART == 1 else f"droits de mutation réduits de {100 * PART:.0f} %"
 CAL = PF["calendriers"]
 ANS = [str(a) for a in range(2027, 2051)]
 rec = lambda t, S=S0, r=R_: S * r * t / (r + t)   # noqa: E731
@@ -62,11 +65,11 @@ J["verification"] = dict(S=S0, r=R_, t=TF, recette_brute=E, recette_statique=TF 
                          baisse_valeur_sol_pct=100 * TF / (R_ + TF), dmto=D_FR, deductibilite=ded_terme,
                          net_regime_permanent=net_perm, net_2040=traj["2040"]["net"],
                          report_2040=traj["2040"]["report_paiement"])
-L += ["# Foncier : taxe de 0,5 % sur le sol, droits supprimés, trois calendriers", "",
+L += [f"# Foncier : taxe de {TXT_T} % sur le sol, {TXT_D}, trois calendriers", "",
       "## 1. Vérification", "",
-      f"- Recette brute : {S0:.0f} × 0,03 × 0,005 / 0,035 = **{fr(E, 2)} Md€** (sans capitalisation : {fr(TF*S0, 1)}).",
-      f"- Valeur du sol après capitalisation : {S0:.0f} × 0,03/0,035 = {S0*R_/(R_+TF):.0f} Md€ (−{fr(100*TF/(R_+TF))} %).",
-      f"- Droits de mutation supprimés : −{fr(D_FR, 2)} Md€ (taux permanent, moyenne de cycle ; {fr(fc.D_FR, 2)} aux ventes de 2025 ; logements {fr(D_LOG, 1)}).",
+      f"- Recette brute : {S0:.0f} × 0,03 × {fr(TF, 4)} / {fr(R_ + TF, 4)} = **{fr(E, 2)} Md€** (sans capitalisation : {fr(TF*S0, 1)}).",
+      f"- Valeur du sol après capitalisation : {S0:.0f} × 0,03/{fr(R_ + TF, 4)} = {S0*R_/(R_+TF):.0f} Md€ (−{fr(100*TF/(R_+TF))} %).",
+      f"- Droits de mutation en moins ({100 * PART:.0f} % des droits) : −{fr(D_FR, 2)} Md€ (taux permanent, moyenne de cycle ; {fr(fc.D_FR * PART, 2)} aux ventes de 2025 ; logements {fr(D_LOG, 1)}).",
       f"- Déductibilité (IS, revenus fonciers) : −{fr(ded_terme, 2)} Md€.",
       f"- Net en régime permanent : {fr(net_perm, 2)} Md€ ; en 2040, {fr(traj['2040']['net'], 2)} Md€ parce que le stock de"
       f" taxe reportée par les propriétaires modestes se remplit encore ({fr(traj['2040']['report_paiement'], 2)} Md€).", ""]
@@ -162,9 +165,9 @@ for k in CAL:
         lig.append(lab + " & " + " & ".join(("\\textbf{" + c + "}") if gras else c for c in cel) + r" \\")
 lig = [x.replace("−", "$-$") for x in lig]
 src7 = ("Source : calculs des auteurs (valeurs DVF, comptes de patrimoine de l'Insee, droits de 2025 au taux permanent)."
-        " Années d'encaissement, Md€ de 2025. Taxe de 0,5~\\% de la valeur du sol, droits de mutation supprimés, au même"
-        " rythme : A, trois paliers égaux de 2028 à 2030 ; B, +0,05 point et un dixième des droits en moins chaque année ;"
-        " C, +0,025 point et un vingtième. Recette de l'année : taux de l'année appliqué à la valeur du sol une fois la taxe"
+        f" Années d'encaissement, Md€ de 2025. Taxe de {TXT_T}~\\% de la valeur du sol, {TXT_D}, au même"
+        " rythme : A, trois paliers égaux de 2028 à 2030 ; B, un dixième du taux final et de la baisse des droits chaque"
+        " année ; C, un vingtième. Recette de l'année : taux de l'année appliqué à la valeur du sol une fois la taxe"
         " entièrement capitalisée (borne basse). La ligne déductibilité comprend le calendrier des ventes autour de chaque"
         " baisse de droits. Ensemble : nouvel impôt sur le revenu, foncier, impôt sur les sociétés (déduction de 50~\\%)"
         " et prélèvement forfaitaire unique à 30~\\% ; après 2040, ces trois derniers sont prolongés à leur niveau de 2040.")
@@ -231,7 +234,7 @@ ax.plot(100 * tt, tt * S0, color=NAIF, lw=1.6, ls="--", label="Sans capitalisati
 ax.plot(100 * tt, rec(tt), color=PROP, lw=1.9, label="Avec capitalisation : $S\\,rt/(r+t)$")
 ax.plot([100 * TF], [E], "o", color=PROP, ms=5, zorder=3)
 ax.plot([100 * TF], [TF * S0], "o", color=NAIF, ms=4, zorder=3)
-ax.annotate(f"0,5 % : {_fr(E, 1)} Md€", (100 * TF, E), xytext=(0.62, 20), fontsize=6.8, color=PROP,
+ax.annotate(f"{TXT_T} % : {_fr(E, 1)} Md€", (100 * TF, E), xytext=(0.62, 20), fontsize=6.8, color=PROP,
             arrowprops=dict(arrowstyle="-", color=PROP, lw=0.6))
 ax.annotate(f"{_fr(TF * S0, 1)} Md€", (100 * TF, TF * S0), xytext=(0.2, 40), fontsize=6.8, color=ENCRE2,
             arrowprops=dict(arrowstyle="-", color=ENCRE2, lw=0.6))
@@ -270,7 +273,7 @@ ax.legend(fontsize=6.4, loc="lower left")
 axes(ax)
 sauver(fig, "g19_devalorisation", "calculs des auteurs (note8p/calculs/foncier6_calendriers.py) ; part du terrain par"
        " logement : modèle de logements de la note (valeurs DVF).",
-       f"Taxe nationale de 0,5 % sur le sol ; la construction garde sa valeur (coût de remplacement), toute la baisse porte"
+       f"Taxe nationale de {TXT_T} % sur le sol ; la construction garde sa valeur (coût de remplacement), toute la baisse porte"
        f" sur le terrain : −{_fr(100 * TF / (R_ + TF), 1)} % de sa valeur. Pointillés verticaux : part du terrain du"
        f" logement P10, médian et P90. Ligne en tirets : si l'acheteur paie d'autant plus cher que les droits disparaissent"
        f" (droits payés chaque année : {_fr(100 * delta, 2)} % de la valeur des logements). La refonte de la taxe"
@@ -281,7 +284,7 @@ sauver(fig, "g19_devalorisation", "calculs des auteurs (note8p/calculs/foncier6_
 xa = [int(a) for a in ANS]
 for nom, cle, ylab, note in (
         ("g20_foncier_calendriers", "foncier_net", "Solde net de la réforme foncière, Md€",
-         "Taxe de 0,5 % sur le sol moins droits de mutation supprimés, déductibilité, report de paiement et calendrier des"
+         f"Taxe de {TXT_T} % sur le sol moins {TXT_D}, déductibilité, report de paiement et calendrier des"
          " ventes. Md€ de 2025, années d'encaissement."),
         ("g21_solde_calendriers", "solde_ensemble", "Solde de l'ensemble de la réforme, Md€",
          "Nouvel impôt sur le revenu (neutre), réforme foncière, impôt sur les sociétés (déduction immédiate de 50 %),"

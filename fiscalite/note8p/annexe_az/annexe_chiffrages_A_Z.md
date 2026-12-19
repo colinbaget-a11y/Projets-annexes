@@ -35,9 +35,10 @@ courants est divisé par $1{,}03^{a-2025}$ : la croissance nominale est fixée �
 L'impôt sur les sociétés d'un exercice est encaissé l'année suivante : la déduction des achats de 2028 réduit les
 recettes de 2029.
 
-**Neutralité [C].** Le nouvel impôt sur le revenu et la réforme de l'épargne sont calculés à recette constante : tout ce
-que rapporte la suppression des avantages est rendu en baisse de taux. Une erreur sur leur assiette déplace leurs
-taux, pas le solde. Le solde de l'ensemble n'est affecté à rien : c'est la marge de sécurité du chiffrage.
+**Neutralité [C].** Le nouvel impôt sur le revenu est calculé à recette constante : tout ce que rapporte la suppression
+des avantages est rendu en baisse de taux ; une erreur sur son assiette déplace ses taux, pas le solde. La réforme de
+l'épargne l'est presque : le taux retenu, 30 %, est arrondi au-dessus du taux exact et laisse 0,3 Md€ par an.
+Le solde de l'ensemble n'est affecté à rien : c'est la marge de sécurité du chiffrage.
 
 **Comportements [C].** Aucune réaction favorable n'est comptée (plus de travail, plus de ventes immobilières, plus
 d'investissement). Les réactions défavorables sont couvertes par des décotes forfaitaires, sans modèle : 15 % sur les
@@ -167,8 +168,8 @@ est de 35,7 % aujourd'hui, 30,8 % avec le lissage seul et 22,6 % avec la réform
 Le taux moyen d'un salarié seul baisse à tous les niveaux : de 10,7 à 9,3 % au Smic, de 17,7 à 13,2 % à 2 Smic,
 de 23,7 à 17,5 % à 3 Smic, de 28,5 à 24,7 % à 5 Smic, de 39,3 à 36,7 % à 12 Smic. La courbe dépasse le taux marginal actuel de
 4,9 points au plus entre 76 000 et 101 000 € de revenu après cotisations, juste avant l'entrée dans la tranche à 41 % ; de 2,3 points au plus entre 15 000 et 20 000 €, juste avant la tranche à 30 % ; de moins d'un point entre 148 000 et 157 000 €, juste avant que la déduction de 10 % soit plafonnée.
-Le sommet de 50 % est un peu au-dessus de l'imposition totale d'un bénéfice distribué après réforme : 25 % d'impôt sur les
-sociétés puis 27 % de prélèvement forfaitaire sur les 75 restants, soit $25 + 75 \times 0{,}27 = 45{,}3$ % (48,3 %
+Le sommet de 50 % est voisin de l'imposition totale d'un bénéfice distribué après réforme : 25 % d'impôt sur les
+sociétés puis 30 % de prélèvement forfaitaire sur les 75 restants, soit $25 + 75 \times 0{,}30 = 47{,}5$ % (50,5 %
 avec la contribution sur les hauts revenus de 4 %).
 
 ## 1.5 Les niches, une par une
@@ -265,14 +266,16 @@ utilisateurs des niches supprimées, dont l'effort net n'est pas chiffré. Si le
 faudrait 55 % en haut au lieu de 50 % pour la même recette. Les taux marginaux cumulés avec la prime d'activité et les
 aides au logement ne sont pas calculés. Le lissage optionnel sur cinq ans des revenus professionnels n'est pas chiffré.
 
-# 2. Foncier : une taxe sur le sol à la place des droits de mutation
+# 2. Foncier : une taxe sur le sol contre la moitié des droits de mutation
 
 ## 2.1 Ce que fait la réforme
 
-Les droits de mutation à titre onéreux (DMTO), payés à chaque achat immobilier, sont supprimés en trois paliers
-(2028, 2029, 2030 : taux de 5,81 → 3,87 → 1,94 → 0 %). En contrepartie, une taxe nationale de 0,5 % par an porte sur la
-seule valeur du sol, hors constructions [C]. La taxe foncière communale demeure, sur une base où chaque euro de sol
-compte pour quatre euros de bâti [C], le conseil municipal votant le taux.
+Les droits de mutation à titre onéreux (DMTO), payés à chaque achat immobilier, sont divisés par deux dans un premier
+temps, en trois paliers (2028, 2029, 2030 : taux de 5,81 → 4,84 → 3,87 → 2,90 %) [C]. En contrepartie, une taxe nationale
+de 0,25 % par an porte sur la seule valeur du sol, hors constructions [C]. La taxe foncière communale demeure, sur une
+base où chaque euro de sol compte pour quatre euros de bâti [C], le conseil municipal votant le taux. Le chiffrage
+antérieur au 19/12/2026 portait sur une taxe de 0,5 % et la suppression complète des droits ; aller plus loin que la
+moitié n'est pas chiffré ici.
 
 ## 2.2 L'assiette : la valeur du sol
 
@@ -280,59 +283,60 @@ compte pour quatre euros de bâti [C], le conseil municipal votant le taux.
 associations, hors terres agricoles et biens publics : 6 656 Md€, dont 565 de terrains non bâtis ; bâti 6 560 Md€.
 
 **Capitalisation [H/K].** Une taxe annuelle permanente fait baisser le prix du sol : un terrain qui rapporte 3 000 € de
-loyer par an vaut 100 000 € si l'acheteur exige 3 % ; s'il doit payer 0,5 % de taxe et veut encore 3 % net, les
-3 000 € doivent représenter 3,5 % du prix, qui tombe à 3 000 / 0,035 ≈ 86 000 €. Appliqué à tout le sol, avec un
-rendement exigé $r$ = 3 % [H] : valeur après réforme $S\,r/(r+t)$ = 6 656 × 3/3,5 = 5 705 Md€, et taxe
-$E = t\,S\,r/(r+t)$ = 0,5 % × 5 705 = **28,53 Md€** (33,3 sans baisse des prix). Sensibilité : 27,7 Md€ si
-$r$ = 2,5 %, 29,6 Md€ si $r$ = 4 %. Sans les terrains non bâtis : 26,1 Md€. On suppose que la
-suppression des droits ne fait pas remonter le prix du sol [H] ; si elle le faisait, la recette atteindrait 29,9 à
-31,2 Md€.
+loyer par an vaut 100 000 € si l'acheteur exige 3 % ; s'il doit payer 0,25 % de taxe et veut encore 3 % net, les
+3 000 € doivent représenter 3,25 % du prix, qui tombe à 3 000 / 0,0325 ≈ 92 300 €. Appliqué à tout le sol, avec un
+rendement exigé $r$ = 3 % [H] : valeur après réforme $S\,r/(r+t)$ = 6 656 × 3/3,25 = 6 144 Md€
+(soit −7,7 %), et taxe $E = t\,S\,r/(r+t)$ = 0,25 % × 6 144 = **15,36 Md€** (16,6 sans baisse des prix).
+Sensibilité : 15,1 Md€ si $r$ = 2,5 %, 15,7 Md€ si $r$ = 4 %. Sans les terrains non bâtis : 14,1 Md€. On
+suppose que la baisse des droits ne fait pas remonter le prix du sol [H] ; si elle le faisait, la recette atteindrait
+15,7 à 16,1 Md€.
 
-## 2.3 Les droits de mutation supprimés
+## 2.3 Les droits de mutation divisés par deux
 
 **Donnée et correction [D/K].** Les droits ont rapporté 16,15 Md€ sur les ventes de 2025, une fois retirée la hausse
 temporaire de taux (montant reconstitué par les auteurs à partir de l'OFGL et des fichiers de ventes DVF). Les ventes de
 2025 sont basses : les droits représentent 0,571 % du PIB en 2025 contre 0,665 % en moyenne de 2016 à 2025. Pour retirer
-un niveau moyen et non un creux, on multiplie par le rapport des deux : 16,15 × 0,665 / 0,571 = **18,8 Md€**
-[K]. L'Insee indique 17,7 Md€ de droits en 2025 contre 16,7 pour l'OFGL ; l'écart de périmètre n'est pas expliqué. Sur
-les seules ventes de 2025, le solde gagnerait 2,7 Md€ par an.
+un niveau moyen et non un creux, on multiplie par le rapport des deux : 16,15 × 0,665 / 0,571 = 18,8 Md€ pour
+la totalité des droits ; la moitié supprimée coûte donc **9,4 Md€** [K]. L'Insee indique 17,7 Md€ de droits en
+2025 contre 16,7 pour l'OFGL ; l'écart de périmètre n'est pas expliqué. Sur les seules ventes de 2025, le solde gagnerait
+1,3 Md€ par an.
 
 ## 2.4 Ce que la taxe coûte ailleurs
 
 **Déductibilité [D/H].** La taxe est déductible du bénéfice des sociétés et des revenus fonciers des bailleurs (droit en
 vigueur). Les auteurs estiment qu'environ 21 % de la taxe est payée par des sociétés et 17 % par des bailleurs, avec des
-taux effectifs d'économie de 20 % et 25 % [H] : $(0{,}20 \times 21~\% + 0{,}25 \times 17~\%) \times 28{,}53 \approx$
-**2,4 Md€** par an, encaissés l'année suivante.
+taux effectifs d'économie de 20 % et 25 % [H] : $(0{,}20 \times 21~\% + 0{,}25 \times 17~\%) \times 15{,}36 \approx$
+**1,3 Md€** par an, encaissés l'année suivante.
 
 **Report de paiement [C/H].** Les propriétaires occupants modestes peuvent différer la hausse jusqu'à la vente ou la
 succession. Provision : 25 % des hausses des propriétaires occupants sont dues par des ménages éligibles, la moitié
-choisit le report, intérêt de 3 %, 1/15 du stock remboursé chaque année. Coût net : 0,9 Md€ en 2032,
-0,5 en 2040.
+choisit le report, intérêt de 3 %, 1/15 du stock remboursé chaque année. Coût net : 0,5 Md€ en 2032,
+0,3 en 2040.
 
 **Achats différés [H].** En 2027, une partie des acheteurs attend la baisse des droits : 3 % des ventes annuelles
-décalées de décembre à janvier par point de baisse annoncée (calé sur Bérard et Trannoy, 2018) : −1,1 Md€.
+décalées de décembre à janvier par point de baisse annoncée (calé sur Bérard et Trannoy, 2018) : −0,5 Md€.
 
 ## 2.5 Taxe communale à deux taux
 
 Pour simuler la bascule, chaque commune garde sa recette [C] : base sol + bâti/4, taux $t_c$ = recette / base. Exemple
 fictif : une commune lève 1 M€ sur 200 M€ de bâti et 75 M€ de sol ; base pondérée $200 + 4 \times 75$ = 500 M€ ; taux du
-bâti 0,2 %, du sol 0,8 % ; le bâti paie 400 000 €, le sol 600 000 €. Taux communal moyen obtenu : 0,617 % du sol et
-0,154 % du bâti.
+bâti 0,2 %, du sol 0,8 % ; le bâti paie 400 000 €, le sol 600 000 €. Taux communal moyen obtenu : 0,582 % du sol et
+0,146 % du bâti.
 
 ## 2.6 Trajectoire (calendrier A, Md€ de 2025)
 
 |  | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2035 | 2040 |
 | -------------------------- | -----: | -----: | ------: | ------: | ------: | ------: | ------: | ------: |
-| Taxe sur le sol | +0,0 | +9,5 | +19,0 | +28,5 | +28,5 | +28,5 | +28,5 | +28,5 |
-| Droits de mutation | +0,0 | −6,3 | −12,5 | −18,8 | −18,8 | −18,8 | −18,8 | −18,8 |
-| Achats différés | −1,1 | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 | +0,0 |
-| Report de paiement | +0,0 | −0,4 | −0,7 | −1,0 | −1,0 | −0,9 | −0,7 | −0,5 |
-| Déductibilité | +0,0 | +0,0 | −0,8 | −1,6 | −2,4 | −2,4 | −2,4 | −2,4 |
-| **Net** | −1,1 | +2,9 | +5,0 | +7,1 | +6,3 | +6,4 | +6,6 | +6,8 |
+| Taxe sur le sol | +0,0 | +5,1 | +10,2 | +15,4 | +15,4 | +15,4 | +15,4 | +15,4 |
+| Droits de mutation | +0,0 | −3,1 | −6,3 | −9,4 | −9,4 | −9,4 | −9,4 | −9,4 |
+| Achats différés | −0,5 | +0,0 | +0,0 | +0,3 | +0,0 | +0,0 | +0,0 | +0,0 |
+| Report de paiement | +0,0 | −0,2 | −0,4 | −0,6 | −0,5 | −0,5 | −0,4 | −0,3 |
+| Déductibilité | +0,0 | +0,0 | −0,4 | −0,9 | −1,3 | −1,3 | −1,3 | −1,3 |
+| **Net** | −0,5 | +1,8 | +3,1 | +4,8 | +4,1 | +4,2 | +4,3 | +4,4 |
 
 Calendriers B et C [C] : la bascule se fait en dix ou vingt paliers au lieu de trois. Le foncier dégage alors
-3,4 et
-1,7 Md€ en 2032 (au lieu de 6,4) ;
+2,2 et
+1,1 Md€ en 2032 (au lieu de 4,2) ;
 le niveau final est voisin.
 
 ## 2.7 Limites
@@ -608,13 +612,15 @@ dans le chiffrage (is8).
 
 ## 4.1 Ce que fait la réforme
 
-Les intérêts des livrets A, bleu, de développement durable et jeune, les produits de l'assurance-vie (fin du taux de
-7,5 % et de l'abattement après huit ans), les revenus et gains de l'épargne salariale, les plans d'épargne populaire
-et quelques régimes résiduels passent au prélèvement forfaitaire unique (PFU), par cinquièmes de 2028 à 2032 [C]. Ce que
-cela rapporte est rendu à tous les épargnants par une baisse du taux, de 31,4 % à 27 % [C]. Gardés : le livret d'épargne
-populaire (LEP) ; le PEA, fusionné avec le PEA-PME en une enveloppe de 150 000 € réservée aux entreprises européennes,
-cotées ou non, sans les fonds qui répliquent par contrat d'échange un indice hors d'Europe ; le plan d'épargne retraite
-et l'épargne logement, inchangés.
+Les produits de l'assurance-vie (fin du taux de 7,5 % et de l'abattement après huit ans), les revenus et gains de
+l'épargne salariale, les plans d'épargne populaire et quelques régimes résiduels passent au prélèvement forfaitaire
+unique (PFU), par cinquièmes de 2028 à 2032 [C]. Ce que cela rapporte finance une baisse du taux pour tous les
+épargnants, de 31,4 % à 30 % [C]. Les livrets réglementés (A, bleu, de développement durable, jeune) restent hors de
+l'assiette dans le scénario central, dans l'attente d'un arbitrage sur l'épargne réglementée et ses emplois ; une
+variante les y fait entrer et ramène le taux à 28 % (4.5). Gardés dans les deux cas : le livret d'épargne populaire
+(LEP) ; le PEA, fusionné avec le PEA-PME en une enveloppe de 150 000 € réservée aux entreprises européennes, cotées ou
+non, sans les fonds qui répliquent par contrat d'échange un indice hors d'Europe ; le plan d'épargne retraite et
+l'épargne logement, inchangés. Le chiffrage antérieur au 19/12/2026 retenait 27 % avec les livrets.
 
 ## 4.2 La règle
 
@@ -632,18 +638,19 @@ sur un PER (report d'impôt).
 | Ligne | Assiette $B$ | Recette $\Delta R$ | Statut | Calcul |
 | -------------------------------- | ----: | -------: | ---- | -------------------------------- |
 | Revenus déjà au PFU (dividendes, intérêts, plus-values) | 81,99 | — | D/H | 79,6 Md€ déclarés en 2024 (cases 2042) × 1,03 |
-| Livrets A, bleu, LDDS et jeune : intérêts au PFU (impôt et prélèvements sociaux) | 10,39 | 3,26 | D×H | (440 + 165) Md€ × 1,7 % = 10,29, livret jeune ajouté (+1,0 %) ; taxés à 31,4 % |
 | Assurance-vie : fin du taux de 7,5 % et de l'abattement après huit ans | 8,01 | 0,57 | D | coût VM 0,57 ; calcul direct entre 0,37 et 0,89 ; les contrats de moins de huit ans (déjà au PFU) entrent dans l'assiette, sans recette nouvelle |
 | Épargne salariale : revenus et gains des plans (PEE, PERCO) | 6,32 | 0,81 | D/H | PS déjà payés ; l'entrée (intéressement, participation) est comptée dans la réforme de l'IR ; assiette = coût / 12,8 % [H] |
 | Plans d'épargne populaire | 0,95 | 0,12 | D/H | fermés depuis 2003 ; PS déjà payés ; assiette = coût / 12,8 % [H] |
 | Autres régimes : FCPR, contrats d'avant 2014, impatriés, abattements sur plus-values de titres | 1,29 | 0,17 | D/H | coûts de l'ordre de la dizaine de M€ ; assiette = coût / 12,8 % [H] |
 | Épargne logement d'avant 2018 | 0,00 | 0,00 | H | coût 2027 : 0,158 ; s'éteint de lui-même (PEL de plus de douze ans imposés) ; CEL non compté |
-| **Total (LEP gardé)** | 108,95 | 4,93 | K |  |
+| **Total du scénario central (sans les livrets)** | 98,56 | 1,67 | K |  |
+| Variante : Livrets A, bleu, LDDS et jeune : intérêts au PFU (impôt et prélèvements sociaux) | 10,39 | 3,26 | D×H | (440 + 165) Md€ × 1,7 % = 10,29, livret jeune ajouté (+1,0 %) ; taxés à 31,4 % |
+| **Total de la variante (livrets compris, LEP gardé)** | 108,95 | 4,93 | K |  |
 
-**Pourquoi les livrets font les deux tiers de la recette [D/H/K].** Encours fin 2025 (Banque de France) : livret A et
+**Pourquoi les livrets feraient les deux tiers de la recette de la variante [D/H/K].** Encours fin 2025 (Banque de France) : livret A et
 bleu 440 Md€, LDDS 165 Md€. Taux du livret A :
 1,7 % depuis le 1er août 2026, supposé maintenu [H]. Intérêts : 605 × 1,7 % = 10,3 Md€ (10,4 avec
-le livret jeune), qui échappent aujourd'hui à l'impôt *et* aux prélèvements sociaux : taxés à 31,4 %, ils rapportent
+le livret jeune), qui échappent aujourd'hui à l'impôt *et* aux prélèvements sociaux : taxés à 31,4 %, ils rapporteraient
 3,26 Md€. Le coût publié de ces exonérations n'est que de
 0,88 Md€ en 2027 : il ne compte que l'impôt, au taux marginal des détenteurs.
 
@@ -654,36 +661,51 @@ portés en 2025 : 6,93 Md€. S'ils n'étaient pas taxés du tout, les passer à
 (1,08 Md€) entrent dans l'assiette, sans recette nouvelle.
 
 **Lignes tirées d'un coût [H].** Pour l'épargne salariale, le PEP et les régimes résiduels, seul le coût publié est
-connu ; l'assiette est estimée par coût / 12,8 %. Avec coût / 30 %, le taux exact serait 26,66 %.
+connu ; l'assiette est estimée par coût / 12,8 %. Avec coût / 30 %, le taux exact de la variante serait 26,66 % au lieu de 26,87 %.
 
 **Épargne logement d'avant 2018 [H].** Rien n'est compté : l'exonération des PEL s'arrête à douze ans et tous les plans
 d'avant 2018 l'atteignent en 2029 ; le CEL n'est pas isolé dans le coût publié.
 
 ## 4.4 Le résultat
 
-Baisse : $\Delta i$ = 4,93 / 108,95 = 4,53 points, d'où un taux exact de
-**26,87 %** (part impôt 8,27 %). Retenu : **27 %** [C], qui laisse 0,14 Md€ par an. Si le LEP était
-aussi supprimé : 26,37 %. Le taux baisse au rythme où s'éteignent les avantages :
+**Scénario central, sans les livrets [K].** Baisse à recettes constantes : $\Delta i$ = 1,67 / 98,56 = 1,69 points, d'où
+un taux exact de **29,71 %** (part impôt 11,11 %). Retenu : **30 %** [C] ; la baisse de 1,4 point coûte
+1,38 Md€ sur l'assiette élargie et laisse 0,29 Md€ par an. Le taux baisse au rythme où s'éteignent
+les avantages :
 
 |  | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 |
 | --------------------------- | --------: | --------: | --------: | --------: | --------: | --------: |
-| Taux du PFU (%) | 31,4 | 30,5 | 29,6 | 28,8 | 27,9 | 27,0 |
-| Solde (Md€) | +0,00 | +0,03 | +0,06 | +0,08 | +0,11 | +0,14 |
+| Taux du PFU (%) | 31,4 | 31,1 | 30,8 | 30,6 | 30,3 | 30,0 |
+| Solde (Md€) | +0,00 | +0,06 | +0,12 | +0,17 | +0,23 | +0,29 |
 
-**Sensibilité au taux du livret A** (taux exact) : à 1,5 %, 27,18 % ; à 2,5 %,
+**Partage entre administrations [K].** Les placements du scénario central paient déjà les prélèvements sociaux : la
+recette nouvelle et la baisse du taux portent toutes deux sur la part impôt (12,8 → 11,4 %), donc sur
+l'État ; la sécurité sociale n'est pas touchée.
+
+**Effets voulus ou acceptés [K].** Un bénéfice distribué paie au total $25 + 75 \times 0{,}30$ = 47,5 % au lieu de
+$25 + 75 \times 0{,}314$ = 48,6 % (50,5 % au sommet avec la contribution sur les hauts revenus). L'avantage du PEA, qui ne
+porte que sur l'impôt, passe de 12,8 à 11,4 points. Le recentrage du PEA sur l'Europe
+n'est pas chiffré : les fonds éligibles qui répliquent un indice hors d'Europe gèrent plus de 30 Md€ toutes enveloppes
+confondues (L'Agefi cité par Meilleurtaux, avril 2026, non vérifié à la source).
+
+## 4.5 Variante : les livrets dans l'assiette, taux à 28 %
+
+Si les intérêts des livrets A, bleu, de développement durable et jeune entraient dans l'assiette (LEP gardé), la recette
+nouvelle passerait de 1,67 à 4,93 Md€ et l'assiette de 98,56 à 108,95 Md€ : $\Delta i$ = 4,93 / 108,95 =
+4,53 points, soit un taux exact de **26,87 %** (part impôt 8,27 %). À **28 %** [C], il resterait
+1,23 Md€ par an ; garder 30 % avec les livrets laisserait 3,41 Md€. Si le LEP entrait aussi : taux exact de
+26,37 %. Un bénéfice distribué paierait alors 46,0 % (49,0 % avec la contribution sur les hauts
+revenus) et l'avantage du PEA tomberait à 9,4 points.
+
+**Sensibilité au taux du livret A** (taux exact de la variante) : à 1,5 %, 27,18 % ; à 2,5 %,
 25,72 % ; à 3 %, 25,05 %. Aucun effet de comportement n'est
 chiffré : si une partie de l'épargne des livrets partait vers des placements moins taxés, l'assiette se réduirait et le
 taux exact monterait.
 
-**Partage entre administrations [K].** La baisse porte sur l'impôt (État) ; la recette nouvelle vient pour
-1,93 Md€ des prélèvements sociaux sur les livrets (sécurité sociale). L'ensemble est neutre, mais
-l'État perd 1,93 Md€ et la sécurité sociale les gagne, sauf transfert.
-
-**Effets voulus ou acceptés [K].** Un bénéfice distribué paie au total $25 + 75 \times 0{,}27$ = 45,3 % au lieu de
-$25 + 75 \times 0{,}314$ = 48,6 % (48,3 % au sommet avec la contribution sur les hauts revenus). L'avantage du PEA, qui ne
-porte que sur l'impôt, baisse d'un tiers (8,4 points au lieu de 12,8). Le recentrage du PEA sur l'Europe
-n'est pas chiffré : les fonds éligibles qui répliquent un indice hors d'Europe gèrent plus de 30 Md€ toutes enveloppes
-confondues (L'Agefi cité par Meilleurtaux, avril 2026, non vérifié à la source).
+**Partage entre administrations dans la variante [K].** La baisse porte sur l'impôt (État) ; la recette nouvelle vient
+pour 1,93 Md€ des prélèvements sociaux sur les livrets (sécurité sociale). Au taux exact, l'ensemble est
+neutre, mais l'État perd 1,93 Md€ et la sécurité sociale les gagne, sauf transfert ; à 28 %, l'État perd
+0,71 Md€. La variante n'est pas dans le bouclage.
 
 # 5. Le bouclage année par année
 
@@ -693,25 +715,25 @@ le revenu est neutre par construction ; la ligne « revenu » ne contient que le
 |  | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2035 | 2040 |
 | ---------------------------------------- | ----: | ----: | -----: | ----: | ----: | ----: | ----: | ----: |
 | Revenu (heures supplémentaires) | +0,00 | +1,88 | +1,88 | +1,88 | +1,88 | +1,88 | +1,88 | +1,88 |
-| Foncier | −1,09 | +2,87 | +4,96 | +7,08 | +6,35 | +6,41 | +6,58 | +6,79 |
+| Foncier | −0,55 | +1,78 | +3,15 | +4,80 | +4,13 | +4,17 | +4,26 | +4,38 |
 | Impôt sur les sociétés | +0,00 | −6,57 | −12,66 | −8,38 | −6,54 | −3,82 | −2,09 | −1,87 |
-| Épargne | +0,00 | +0,03 | +0,06 | +0,08 | +0,11 | +0,14 | +0,14 | +0,14 |
-| **Solde** | −1,09 | −1,79 | −5,77 | +0,66 | +1,80 | +4,61 | +6,51 | +6,94 |
-| Réserve plus-values au décès (hors solde) | +0,00 | +0,00 | +0,00 | +0,18 | +0,39 | +0,42 | +0,54 | +0,73 |
+| Épargne | +0,00 | +0,06 | +0,12 | +0,17 | +0,23 | +0,29 | +0,29 | +0,29 |
+| **Solde** | −0,55 | −2,85 | −7,52 | −1,53 | −0,30 | +2,52 | +4,34 | +4,67 |
+| Réserve plus-values au décès (hors solde) | +0,00 | +0,00 | +0,00 | +0,19 | +0,42 | +0,47 | +0,60 | +0,81 |
 
-Le foncier monte en trois marches de 2028 à 2030 ; en 2027, des acheteurs attendent la fin des droits. La déduction
-immédiate coûte surtout en 2029 : c'est l'année faible du chiffrage (−5,8 Md€). Le retour à 25 % pour tous
-(fin de la contribution exceptionnelle et de la contribution sociale) retire 6,9 Md€ chaque année à partir de 2028 : sans lui, le solde serait de +11,5 Md€ en 2032.
+Le foncier monte en trois marches de 2028 à 2030 ; en 2027, des acheteurs attendent la baisse des droits. La déduction
+immédiate coûte surtout en 2029 : c'est l'année faible du chiffrage (−7,5 Md€). Le retour à 25 % pour tous
+(fin de la contribution exceptionnelle et de la contribution sociale) retire 6,9 Md€ chaque année à partir de 2028 : sans lui, le solde serait de +9,4 Md€ en 2032.
 
-**Calendriers fonciers [C].** Solde du calendrier B (dix paliers) : −9,24 en 2029,
-+1,61 en 2032, +6,79 en 2040 ; calendrier C (vingt paliers) :
-−9,98, −0,09, +4,53. Avec 100 % des
+**Calendriers fonciers [C].** Solde du calendrier B (dix paliers) : −9,72 en 2029,
++0,55 en 2032, +4,59 en 2040 ; calendrier C (vingt paliers) :
+−10,19, −0,55, +3,12. Avec 100 % des
 achats faits par des sociétés imposables, le solde de 2029 du calendrier A tomberait à
-−8,8 Md€.
+−10,6 Md€.
 
 **Réserve des plus-values au décès.** La partie III propose que les héritiers reprennent le prix d'acquisition initial
 et paient l'impôt sur la plus-value à la revente. Sa recette dépend du taux du PFU : la réserve, hors solde, est réduite
-dans le rapport 27/31,4 (0,73 Md€ en 2040).
+dans le rapport 30/31,4 (0,81 Md€ en 2040).
 
 # 6. Interactions, doubles comptes et récapitulatif
 
@@ -721,7 +743,7 @@ dans le rapport 27/31,4 (0,73 Md€ en 2040).
   (1,75 Md€ après décote). Pas de double compte tant que la somme reste égale au coût total.
 - **Mécénat, zonages, crédit famille, Corse** : 2,768 Md€ de niches de l'impôt sur les sociétés comptées en
   partie III ; rien ici. Un zonage créé en 2027 (code 220110, 0,013 Md€) est compté ici : à retirer si la partie III l'ajoute.
-- **Plus-values au décès** : leur recette baisse d'environ 14 % avec le PFU à 27 % (27/31,4 = 0,86).
+- **Plus-values au décès** : leur recette baisse d'environ 4 % avec le PFU à 30 % (30/31,4 = 0,96).
 - **Impôts de production** : ils sont déduits du bénéfice ; les supprimer augmente le bénéfice imposable. Chaque
   milliard supprimé rend environ 0,19 Md€ d'impôt sur les sociétés (25 % × 75 % de sociétés imposables [H]). Non compté
   ici ; à compter une fois, en partie III, en net.
@@ -734,27 +756,27 @@ dans le rapport 27/31,4 (0,73 Md€ en 2040).
 - **Épargne retraite** : la déduction des versements est gardée (report d'impôt, la sortie est imposée).
 - **Crédits communs à l'impôt sur le revenu et à l'impôt sur les sociétés** (agriculture biologique, métiers d'art…) :
   comptés en entier dans l'impôt sur les sociétés ; la liste des niches de l'impôt sur le revenu ne les reprend pas.
-- **Option pour le barème** des revenus du capital : non simulée ; la part impôt du PFU (8,4 %) devient presque égale au
+- **Option pour le barème** des revenus du capital : non simulée ; la part impôt du PFU (11,4 %) reste au-dessus du
   premier taux du barème (8 %).
 
 ## 6.3 Entre les blocs
 
-- **Taxe sur le sol et impôt sur les sociétés** : la déductibilité (2,4 Md€) est déjà dans le bloc foncier.
+- **Taxe sur le sol et impôt sur les sociétés** : la déductibilité (1,3 Md€) est déjà dans le bloc foncier.
 - **Brevets et déduction** : la suppression de la boîte à brevets (0,78 Md€ par an comptés) finance le
   démarrage de la déduction à 50 % dès 2028, mais pas en 2029.
 - **Anciens suramortissements** de 40 % : ils s'éteignent seuls ; rien n'est compté.
-- **Partage entre administrations** : l'épargne déplace 1,9 Md€ de l'État vers la sécurité sociale ;
-  la suppression des droits de mutation prive les départements et les communes de leur recette ; le partage du produit
-  de la taxe sur le sol n'est pas fixé.
+- **Partage entre administrations** : la baisse des droits de mutation prive les départements et les communes de la
+  moitié de cette recette ; le partage du produit de la taxe sur le sol n'est pas fixé. L'épargne ne déplace rien dans le
+  scénario central ; dans la variante avec les livrets, 1,9 Md€ passeraient de l'État à la sécurité sociale.
 
 ## 6.4 Récapitulatif : assiettes touchées et niches supprimées
 
 | Impôt | Assiette avant → après | Niches supprimées : coût publié | Compté dans le solde |
 |---|---|---:|---:|
 | IR, CSG, CRDS | revenus après cotisations : 1 499 Md€ sans quotients ni abattements ; taux actuels 309,9 Md€ → 251,8 | dérogations nettes 58,1 Md€ (dont emploi à domicile 6,88, abattement pensions 5,35, participation 3,08) | 0 (rendu en taux) ; heures sup. +1,9 |
-| Foncier | sol 6 656 Md€ (→ 5 705 après capitalisation) | droits de mutation 18,8 Md€ | +6,4 (2032) |
+| Foncier | sol 6 656 Md€ (→ 6 144 après capitalisation) | moitié des droits de mutation 9,4 Md€ | +4,2 (2032) |
 | Impôt sur les sociétés | bénéfices imposables 287 Md€ (2025) | 13,5 Md€ (CIR 7,38, taux réduit 2,8, brevets 1,55, culture 0,61, outre-mer 0,65, autres 0,51) | +7,0 à terme, moins déduction et pertes |
-| Épargne | revenus au PFU 82,0 → 109,0 Md€ | 2,71 Md€ (livrets 0,88, assurance-vie 0,57, épargne salariale 0,81, PEP et résiduels 0,29, épargne logement 0,16) | 0 (rendu en taux) ; recette 4,93 |
+| Épargne | revenus au PFU 82,0 → 98,6 Md€ | 1,83 Md€ (assurance-vie 0,57, épargne salariale 0,81, PEP et résiduels 0,29, épargne logement 0,16) ; livrets 0,88 dans la variante seulement | +0,3 (recette 1,67, baisse du taux 1,38) |
 
 # 7. Ce qui n'est pas chiffré, sources et programmes
 

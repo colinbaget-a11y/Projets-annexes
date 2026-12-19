@@ -1,0 +1,150 @@
+{
+ "is_deduction": {
+  "2028": 0.0,
+  "2029": 9.11,
+  "2030": 6.66,
+  "2031": 4.6,
+  "2032": 3.24,
+  "2033": 2.46,
+  "2034": 1.7,
+  "2035": 0.96,
+  "2036": 0.74,
+  "2037": 0.74,
+  "2038": 0.74,
+  "2039": 0.74,
+  "2040": 0.74
+ },
+ "pfu_taux": {
+  "aujourdhui": 31.4,
+  "sans_livrets": 29.71,
+  "avec_livrets": 26.87
+ },
+ "benefice_distribue_reste": {
+  "31.4": 51.45,
+  "30": 52.5,
+  "25": 56.25,
+  "15": 63.75
+ },
+ "foncier_point_mort_ans": {
+  "terrain_un_tiers": 36.0,
+  "terrain_deux_tiers": 18.0
+ },
+ "foncier_2032": {
+  "taxe": 15.36,
+  "dmto": -9.412,
+  "autres": -1.781,
+  "net": 4.167
+ },
+ "foncier_construire": {
+  "aujourdhui": [
+   716,
+   2865
+  ],
+  "reforme": [
+   1664,
+   2537
+  ],
+  "terrain": 200000,
+  "immeuble": 600000
+ },
+ "comptes": {
+  "2027": {
+   "Foncier": -0.55,
+   "Heures supplémentaires": 0.0,
+   "Épargne": 0.0,
+   "Impôt sur les sociétés": 0.0,
+   "solde": -0.55
+  },
+  "2028": {
+   "Foncier": 1.78,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.06,
+   "Impôt sur les sociétés": -6.57,
+   "solde": -2.85
+  },
+  "2029": {
+   "Foncier": 3.15,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.12,
+   "Impôt sur les sociétés": -12.66,
+   "solde": -7.52
+  },
+  "2030": {
+   "Foncier": 4.8,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.17,
+   "Impôt sur les sociétés": -8.38,
+   "solde": -1.53
+  },
+  "2031": {
+   "Foncier": 4.13,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.23,
+   "Impôt sur les sociétés": -6.54,
+   "solde": -0.3
+  },
+  "2032": {
+   "Foncier": 4.17,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.29,
+   "Impôt sur les sociétés": -3.82,
+   "solde": 2.52
+  },
+  "2033": {
+   "Foncier": 4.2,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.29,
+   "Impôt sur les sociétés": -3.59,
+   "solde": 2.78
+  },
+  "2034": {
+   "Foncier": 4.23,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.29,
+   "Impôt sur les sociétés": -2.83,
+   "solde": 3.57
+  },
+  "2035": {
+   "Foncier": 4.26,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.29,
+   "Impôt sur les sociétés": -2.09,
+   "solde": 4.34
+  },
+  "2036": {
+   "Foncier": 4.29,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.29,
+   "Impôt sur les sociétés": -1.87,
+   "solde": 4.58
+  },
+  "2037": {
+   "Foncier": 4.31,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.29,
+   "Impôt sur les sociétés": -1.87,
+   "solde": 4.61
+  },
+  "2038": {
+   "Foncier": 4.33,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.29,
+   "Impôt sur les sociétés": -1.87,
+   "solde": 4.63
+  },
+  "2039": {
+   "Foncier": 4.36,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.29,
+   "Impôt sur les sociétés": -1.87,
+   "solde": 4.65
+  },
+  "2040": {
+   "Foncier": 4.38,
+   "Heures supplémentaires": 1.88,
+   "Épargne": 0.29,
+   "Impôt sur les sociétés": -1.87,
+   "solde": 4.67
+  }
+ }
+}

@@ -2,7 +2,7 @@
 
 Les tableaux et la plupart des nombres du texte sont lus dans les sorties (bouclage5, pfu5, is5, is7, is8, foncier3,
 ir_simple). Lancer depuis n'importe où : python3 note8p/annexe_az/build_annexe.py
-Puis : pandoc annexe_chiffrages_A_Z.md -o annexe_chiffrages_A_Z.pdf --pdf-engine=lualatex --toc (voir README).
+Puis : pandoc annexe_chiffrages_A_Z.md -o annexe_chiffrages_A_Z.pdf --pdf-engine=pdflatex --toc (voir README).
 """
 import csv
 import json
@@ -20,7 +20,10 @@ I5 = J("sorties/is5.json")["50"]["composantes"]
 I7 = J("sorties/is7.json")
 I8 = J("sorties/is8.json")
 F3 = J("sorties/foncier3.json")
-FO = F3["annuel_par_scenario"]["B_E28.53"]
+PAR0 = J("parametres.json")
+FO = F3["annuel_par_scenario"][PAR0["scenario_foncier"]]      # scénario central lu dans parametres.json
+SCF = F3["scenarios"][PAR0["scenario_foncier"]]
+F6 = J("sorties/foncier6.json")
 IRF = J("ir_simple/sorties/ir_lisse_final.json")
 IRB = J("ir_simple/sorties/ir_simple.json")["budget"]
 NR = J("ir_simple/sorties/note_report.json")
@@ -105,9 +108,10 @@ courants est divisé par $1{{,}}03^{{a-2025}}$ : la croissance nominale est fix�
 L'impôt sur les sociétés d'un exercice est encaissé l'année suivante : la déduction des achats de 2028 réduit les
 recettes de 2029.
 
-**Neutralité [C].** Le nouvel impôt sur le revenu et la réforme de l'épargne sont calculés à recette constante : tout ce
-que rapporte la suppression des avantages est rendu en baisse de taux. Une erreur sur leur assiette déplace leurs
-taux, pas le solde. Le solde de l'ensemble n'est affecté à rien : c'est la marge de sécurité du chiffrage.
+**Neutralité [C].** Le nouvel impôt sur le revenu est calculé à recette constante : tout ce que rapporte la suppression
+des avantages est rendu en baisse de taux ; une erreur sur son assiette déplace ses taux, pas le solde. La réforme de
+l'épargne l'est presque : le taux retenu, {f(100*P5['taux_retenu'],0)} %, est arrondi au-dessus du taux exact et laisse {f(P5['marge_taux_retenu'],1)} Md€ par an.
+Le solde de l'ensemble n'est affecté à rien : c'est la marge de sécurité du chiffrage.
 
 **Comportements [C].** Aucune réaction favorable n'est comptée (plus de travail, plus de ventes immobilières, plus
 d'investissement). Les réactions défavorables sont couvertes par des décotes forfaitaires, sans modèle : 15 % sur les
@@ -123,6 +127,7 @@ recoupés avec d'autres sources (rapports du Sénat sur le PLF 2027).
 """)
 
 # ------------------------------------------------------------------ 1. IR
+TP = 100 * P5["taux_retenu"]            # taux du PFU retenu (%), scénario central
 robs = IRB["IR_net"] + IRB["CSG_ccss_total"] + IRB["CRDS"]
 rici_adj = IRB["RICI"] - IRB["CI_etr"]
 A = IRB["RICI_kept_new"] + IRB["DP_kept"] + IRB["CEHR_bar"]
@@ -249,8 +254,8 @@ est de {f(FN['points']['40000']['marginal'][0])} % aujourd'hui, {f(FN['points'][
 Le taux moyen d'un salarié seul baisse à tous les niveaux : de {moy('1','avant')} à {moy('1','apres')} % au Smic, de {moy('2','avant')} à {moy('2','apres')} % à 2 Smic,
 de {moy('3','avant')} à {moy('3','apres')} % à 3 Smic, de {moy('5','avant')} à {moy('5','apres')} % à 5 Smic, de {moy('12','avant')} à {moy('12','apres')} % à 12 Smic. La courbe dépasse le taux marginal actuel de
 {f(NR['exces_max'])} points au plus entre 76 000 et 101 000 € de revenu après cotisations, juste avant l'entrée dans la tranche à 41 % ; de 2,3 points au plus entre 15 000 et 20 000 €, juste avant la tranche à 30 % ; de moins d'un point entre 148 000 et 157 000 €, juste avant que la déduction de 10 % soit plafonnée.
-Le sommet de 50 % est un peu au-dessus de l'imposition totale d'un bénéfice distribué après réforme : 25 % d'impôt sur les
-sociétés puis 27 % de prélèvement forfaitaire sur les 75 restants, soit $25 + 75 \\times 0{{,}}27 = 45{{,}}3$ % (48,3 %
+Le sommet de 50 % est voisin de l'imposition totale d'un bénéfice distribué après réforme : 25 % d'impôt sur les
+sociétés puis {f(TP,0)} % de prélèvement forfaitaire sur les 75 restants, soit $25 + 75 \\times 0{{,}}{TP:.0f} = {f(25+0.75*TP).replace(',', '{,}')}$ % ({f(25+0.75*(TP+4))} %
 avec la contribution sur les hauts revenus de 4 %).
 
 ## 1.5 Les niches, une par une
@@ -294,16 +299,24 @@ aides au logement ne sont pas calculés. Le lissage optionnel sur cinq ans des r
 """)
 
 # ------------------------------------------------------------------ 2. foncier
-Ssol, r, t = 6655.9, 0.03, 0.005
+Ssol, r, t = 6655.9, 0.03, PAR["foncier"]["taux_sol_national"]
+XD = PAR["foncier"]["part_dmto_supprimee"]            # part des droits de mutation supprimée (0,5 = divisés par deux)
+assert XD == 0.5, "le texte de la partie 2 est écrit pour des droits divisés par deux"
 E = t * Ssol * r / (r + t)
-w(f"""# 2. Foncier : une taxe sur le sol à la place des droits de mutation
+rec = lambda rr, S=Ssol: t * S * rr / (rr + t)   # noqa: E731
+TXD = F3["indicateurs_annuels"][PAR["scenario_foncier"]]
+SB = F6["sensibilite_recette_brute"]
+pc = lambda x, d=2: f(100 * x, d)                # noqa: E731
+w(f"""# 2. Foncier : une taxe sur le sol contre la moitié des droits de mutation
 
 ## 2.1 Ce que fait la réforme
 
-Les droits de mutation à titre onéreux (DMTO), payés à chaque achat immobilier, sont supprimés en trois paliers
-(2028, 2029, 2030 : taux de 5,81 → 3,87 → 1,94 → 0 %). En contrepartie, une taxe nationale de 0,5 % par an porte sur la
-seule valeur du sol, hors constructions [C]. La taxe foncière communale demeure, sur une base où chaque euro de sol
-compte pour quatre euros de bâti [C], le conseil municipal votant le taux.
+Les droits de mutation à titre onéreux (DMTO), payés à chaque achat immobilier, sont divisés par deux dans un premier
+temps, en trois paliers (2028, 2029, 2030 : taux de {f(TXD['2027']['taux_dmto_pct'],2)} → {f(TXD['2028']['taux_dmto_pct'],2)} → {f(TXD['2029']['taux_dmto_pct'],2)} → {f(TXD['2030']['taux_dmto_pct'],2)} %) [C]. En contrepartie, une taxe nationale
+de {pc(t)} % par an porte sur la seule valeur du sol, hors constructions [C]. La taxe foncière communale demeure, sur une
+base où chaque euro de sol compte pour quatre euros de bâti [C], le conseil municipal votant le taux. Le chiffrage
+antérieur au 19/12/2026 portait sur une taxe de 0,5 % et la suppression complète des droits ; aller plus loin que la
+moitié n'est pas chiffré ici.
 
 ## 2.2 L'assiette : la valeur du sol
 
@@ -311,29 +324,30 @@ compte pour quatre euros de bâti [C], le conseil municipal votant le taux.
 associations, hors terres agricoles et biens publics : {f(Ssol,0)} Md€, dont 565 de terrains non bâtis ; bâti 6 560 Md€.
 
 **Capitalisation [H/K].** Une taxe annuelle permanente fait baisser le prix du sol : un terrain qui rapporte 3 000 € de
-loyer par an vaut 100 000 € si l'acheteur exige 3 % ; s'il doit payer 0,5 % de taxe et veut encore 3 % net, les
-3 000 € doivent représenter 3,5 % du prix, qui tombe à 3 000 / 0,035 ≈ 86 000 €. Appliqué à tout le sol, avec un
-rendement exigé $r$ = 3 % [H] : valeur après réforme $S\\,r/(r+t)$ = {f(Ssol,0)} × 3/3,5 = {f(Ssol*r/(r+t),0)} Md€, et taxe
-$E = t\\,S\\,r/(r+t)$ = 0,5 % × {f(Ssol*r/(r+t),0)} = **{f(E,2)} Md€** ({f(t*Ssol)} sans baisse des prix). Sensibilité : {f(t*Ssol*0.025/0.03)} Md€ si
-$r$ = 2,5 %, {f(t*Ssol*0.04/0.045)} Md€ si $r$ = 4 %. Sans les terrains non bâtis : {f(t*(Ssol-565)*r/(r+t))} Md€. On suppose que la
-suppression des droits ne fait pas remonter le prix du sol [H] ; si elle le faisait, la recette atteindrait 29,9 à
-31,2 Md€.
+loyer par an vaut 100 000 € si l'acheteur exige 3 % ; s'il doit payer {pc(t)} % de taxe et veut encore 3 % net, les
+3 000 € doivent représenter {pc(r+t)} % du prix, qui tombe à 3 000 / {f(r+t,4)} ≈ {f(round(3000/(r+t),-2),0)} €. Appliqué à tout le sol, avec un
+rendement exigé $r$ = 3 % [H] : valeur après réforme $S\\,r/(r+t)$ = {f(Ssol,0)} × 3/{pc(r+t)} = {f(Ssol*r/(r+t),0)} Md€
+(soit −{f(100*t/(r+t))} %), et taxe $E = t\\,S\\,r/(r+t)$ = {pc(t)} % × {f(Ssol*r/(r+t),0)} = **{f(E,2)} Md€** ({f(t*Ssol)} sans baisse des prix).
+Sensibilité : {f(rec(0.025))} Md€ si $r$ = 2,5 %, {f(rec(0.04))} Md€ si $r$ = 4 %. Sans les terrains non bâtis : {f(rec(r, Ssol-565))} Md€. On
+suppose que la baisse des droits ne fait pas remonter le prix du sol [H] ; si elle le faisait, la recette atteindrait
+{f(SB['droits capitalisés à moitié (κ = 0,5)'])} à {f(SB['droits capitalisés entièrement (κ = 1)'])} Md€.
 
-## 2.3 Les droits de mutation supprimés
+## 2.3 Les droits de mutation divisés par deux
 
 **Donnée et correction [D/K].** Les droits ont rapporté 16,15 Md€ sur les ventes de 2025, une fois retirée la hausse
 temporaire de taux (montant reconstitué par les auteurs à partir de l'OFGL et des fichiers de ventes DVF). Les ventes de
 2025 sont basses : les droits représentent 0,571 % du PIB en 2025 contre 0,665 % en moyenne de 2016 à 2025. Pour retirer
-un niveau moyen et non un creux, on multiplie par le rapport des deux : 16,15 × 0,665 / 0,571 = **{f(-FO['2032']['dmto'],1)} Md€**
-[K]. L'Insee indique 17,7 Md€ de droits en 2025 contre 16,7 pour l'OFGL ; l'écart de périmètre n'est pas expliqué. Sur
-les seules ventes de 2025, le solde gagnerait 2,7 Md€ par an.
+un niveau moyen et non un creux, on multiplie par le rapport des deux : 16,15 × 0,665 / 0,571 = {f(F3['dmto_total'],1)} Md€ pour
+la totalité des droits ; la moitié supprimée coûte donc **{f(-FO['2032']['dmto'],1)} Md€** [K]. L'Insee indique 17,7 Md€ de droits en
+2025 contre 16,7 pour l'OFGL ; l'écart de périmètre n'est pas expliqué. Sur les seules ventes de 2025, le solde gagnerait
+{f(-FO['2032']['dmto']-XD*F3['dmto_ventes_2025'])} Md€ par an.
 
 ## 2.4 Ce que la taxe coûte ailleurs
 
 **Déductibilité [D/H].** La taxe est déductible du bénéfice des sociétés et des revenus fonciers des bailleurs (droit en
 vigueur). Les auteurs estiment qu'environ 21 % de la taxe est payée par des sociétés et 17 % par des bailleurs, avec des
-taux effectifs d'économie de 20 % et 25 % [H] : $(0{{,}}20 \\times 21~\\% + 0{{,}}25 \\times 17~\\%) \\times 28{{,}}53 \\approx$
-**2,4 Md€** par an, encaissés l'année suivante.
+taux effectifs d'économie de 20 % et 25 % [H] : $(0{{,}}20 \\times 21~\\% + 0{{,}}25 \\times 17~\\%) \\times {f(E,2).replace(',', '{,}')} \\approx$
+**{f(-FO['2032']['deductibilite_is_ir'])} Md€** par an, encaissés l'année suivante.
 
 **Report de paiement [C/H].** Les propriétaires occupants modestes peuvent différer la hausse jusqu'à la vente ou la
 succession. Provision : 25 % des hausses des propriétaires occupants sont dues par des ménages éligibles, la moitié
@@ -347,8 +361,8 @@ décalées de décembre à janvier par point de baisse annoncée (calé sur Bér
 
 Pour simuler la bascule, chaque commune garde sa recette [C] : base sol + bâti/4, taux $t_c$ = recette / base. Exemple
 fictif : une commune lève 1 M€ sur 200 M€ de bâti et 75 M€ de sol ; base pondérée $200 + 4 \\times 75$ = 500 M€ ; taux du
-bâti 0,2 %, du sol 0,8 % ; le bâti paie 400 000 €, le sol 600 000 €. Taux communal moyen obtenu : 0,617 % du sol et
-0,154 % du bâti.
+bâti 0,2 %, du sol 0,8 % ; le bâti paie 400 000 €, le sol 600 000 €. Taux communal moyen obtenu : {f(SCF['taux']['tc_sol'],3)} % du sol et
+{f(SCF['taux']['tc_bati'],3)} % du bâti.
 
 ## 2.6 Trajectoire (calendrier A, Md€ de 2025)
 """)
@@ -535,19 +549,25 @@ w(f"""
 """)
 
 # ------------------------------------------------------------------ 4. PFU
-R = P5["resultats"]["lep_garde"]
+assert not P5["livrets_dans_assiette"], "le texte de la partie 4 est écrit pour le scénario central sans les livrets"
+R = P5["resultats"]["sans_livrets"]          # scénario central : livrets hors de l'assiette
+RV = P5["resultats"]["lep_garde"]            # variante : livrets A, bleu, LDDS et jeune dans l'assiette, LEP gardé
+VAR = P5["variante_avec_livrets"]
+TV = 100 * VAR["taux"]
 Ll = {l["cle"]: l for l in P5["lignes"]}
 w(f"""# 4. Revenus de l'épargne : un seul taux, plus bas
 
 ## 4.1 Ce que fait la réforme
 
-Les intérêts des livrets A, bleu, de développement durable et jeune, les produits de l'assurance-vie (fin du taux de
-7,5 % et de l'abattement après huit ans), les revenus et gains de l'épargne salariale, les plans d'épargne populaire
-et quelques régimes résiduels passent au prélèvement forfaitaire unique (PFU), par cinquièmes de 2028 à 2032 [C]. Ce que
-cela rapporte est rendu à tous les épargnants par une baisse du taux, de 31,4 % à 27 % [C]. Gardés : le livret d'épargne
-populaire (LEP) ; le PEA, fusionné avec le PEA-PME en une enveloppe de 150 000 € réservée aux entreprises européennes,
-cotées ou non, sans les fonds qui répliquent par contrat d'échange un indice hors d'Europe ; le plan d'épargne retraite
-et l'épargne logement, inchangés.
+Les produits de l'assurance-vie (fin du taux de 7,5 % et de l'abattement après huit ans), les revenus et gains de
+l'épargne salariale, les plans d'épargne populaire et quelques régimes résiduels passent au prélèvement forfaitaire
+unique (PFU), par cinquièmes de 2028 à 2032 [C]. Ce que cela rapporte finance une baisse du taux pour tous les
+épargnants, de 31,4 % à {f(TP,0)} % [C]. Les livrets réglementés (A, bleu, de développement durable, jeune) restent hors de
+l'assiette dans le scénario central, dans l'attente d'un arbitrage sur l'épargne réglementée et ses emplois ; une
+variante les y fait entrer et ramène le taux à {f(TV,0)} % (4.5). Gardés dans les deux cas : le livret d'épargne populaire
+(LEP) ; le PEA, fusionné avec le PEA-PME en une enveloppe de 150 000 € réservée aux entreprises européennes, cotées ou
+non, sans les fonds qui répliquent par contrat d'échange un indice hors d'Europe ; le plan d'épargne retraite et
+l'épargne logement, inchangés. Le chiffrage antérieur au 19/12/2026 retenait 27 % avec les livrets.
 
 ## 4.2 La règle
 
@@ -564,14 +584,16 @@ sur un PER (report d'impôt).
 """)
 w(tab(["Ligne", "Assiette $B$", "Recette $\\Delta R$", "Statut", "Calcul"],
       [["Revenus déjà au PFU (dividendes, intérêts, plus-values)", f(P5["donnees"]["base_pfu_actuelle"], 2), "—", "D/H", "79,6 Md€ déclarés en 2024 (cases 2042) × 1,03"]]
-      + [[l["libelle"], f(l["assiette"], 2), f(l["recette_taux_actuel"], 2), l["statut"], l["calcul"]] for l in P5["lignes"] if l["cle"] != "lep"]
-      + [["**Total (LEP gardé)**", f(R["base"], 2), f(R["recette"], 2), "K", ""]],
+      + [[l["libelle"], f(l["assiette"], 2), f(l["recette_taux_actuel"], 2), l["statut"], l["calcul"]] for l in P5["lignes"] if l["cle"] not in ("lep", "livrets")]
+      + [["**Total du scénario central (sans les livrets)**", f(R["base"], 2), f(R["recette"], 2), "K", ""]]
+      + [["Variante : " + l["libelle"], f(l["assiette"], 2), f(l["recette_taux_actuel"], 2), l["statut"], l["calcul"]] for l in P5["lignes"] if l["cle"] == "livrets"]
+      + [["**Total de la variante (livrets compris, LEP gardé)**", f(RV["base"], 2), f(RV["recette"], 2), "K", ""]],
       ["l", "r", "r", "l", "l"]))
 w(f"""
-**Pourquoi les livrets font les deux tiers de la recette [D/H/K].** Encours fin 2025 (Banque de France) : livret A et
+**Pourquoi les livrets feraient les deux tiers de la recette de la variante [D/H/K].** Encours fin 2025 (Banque de France) : livret A et
 bleu {f(P5['donnees']['encours_livret_a_bleu'],0)} Md€, LDDS {f(P5['donnees']['encours_ldds'],0)} Md€. Taux du livret A :
 {f(100*P5['donnees']['taux_livret_a'],1)} % depuis le 1er août 2026, supposé maintenu [H]. Intérêts : 605 × 1,7 % = 10,3 Md€ (10,4 avec
-le livret jeune), qui échappent aujourd'hui à l'impôt *et* aux prélèvements sociaux : taxés à 31,4 %, ils rapportent
+le livret jeune), qui échappent aujourd'hui à l'impôt *et* aux prélèvements sociaux : taxés à 31,4 %, ils rapporteraient
 {f(Ll['livrets']['recette_taux_actuel'],2)} Md€. Le coût publié de ces exonérations n'est que de
 {f(sum(vm(c) for c in ('140102','140103','140104','140106')),2)} Md€ en 2027 : il ne compte que l'impôt, au taux marginal des détenteurs.
 
@@ -582,35 +604,50 @@ portés en 2025 : {f(P5['donnees']['av_produits_plus8'],2)} Md€. S'ils n'étai
 ({f(P5['donnees']['av_produits_moins8'],2)} Md€) entrent dans l'assiette, sans recette nouvelle.
 
 **Lignes tirées d'un coût [H].** Pour l'épargne salariale, le PEP et les régimes résiduels, seul le coût publié est
-connu ; l'assiette est estimée par coût / 12,8 %. Avec coût / 30 %, le taux exact serait {f(P5['sensibilites']['épargne salariale, PEP, autres : assiette = coût / 30 %']['pfu'],2)} %.
+connu ; l'assiette est estimée par coût / 12,8 %. Avec coût / 30 %, le taux exact de la variante serait {f(P5['sensibilites']['épargne salariale, PEP, autres : assiette = coût / 30 %']['pfu'],2)} % au lieu de {f(RV['pfu'],2)} %.
 
 **Épargne logement d'avant 2018 [H].** Rien n'est compté : l'exonération des PEL s'arrête à douze ans et tous les plans
 d'avant 2018 l'atteignent en 2029 ; le CEL n'est pas isolé dans le coût publié.
 
 ## 4.4 Le résultat
 
-Baisse : $\\Delta i$ = {f(R['recette'],2)} / {f(R['base'],2)} = {f(R['baisse_points'],2)} points, d'où un taux exact de
-**{f(R['pfu'],2)} %** (part impôt {f(R['part_ir'],2)} %). Retenu : **27 %** [C], qui laisse {f(P5['marge_taux_retenu'],2)} Md€ par an. Si le LEP était
-aussi supprimé : {f(P5['resultats']['lep_supprime']['pfu'],2)} %. Le taux baisse au rythme où s'éteignent les avantages :
+**Scénario central, sans les livrets [K].** Baisse à recettes constantes : $\\Delta i$ = {f(R['recette'],2)} / {f(R['base'],2)} = {f(R['baisse_points'],2)} points, d'où
+un taux exact de **{f(R['pfu'],2)} %** (part impôt {f(R['part_ir'],2)} %). Retenu : **{f(TP,0)} %** [C] ; la baisse de {f(31.4-TP)} point coûte
+{f((31.4-TP)/100*R['base'],2)} Md€ sur l'assiette élargie et laisse {f(P5['marge_taux_retenu'],2)} Md€ par an. Le taux baisse au rythme où s'éteignent
+les avantages :
 """)
 w(tab(["", "2027", "2028", "2029", "2030", "2031", "2032"],
       [["Taux du PFU (%)"] + [f(P5["pfu_par_annee"][a], 1) for a in ("2027", "2028", "2029", "2030", "2031", "2032")],
        ["Solde (Md€)"] + [f(P5["trajectoire_solde"][a], 2, True) for a in ("2027", "2028", "2029", "2030", "2031", "2032")]]))
 w(f"""
-**Sensibilité au taux du livret A** (taux exact) : à 1,5 %, {f(P5['sensibilites']['livret_A_1,5 %']['pfu'],2)} % ; à 2,5 %,
+**Partage entre administrations [K].** Les placements du scénario central paient déjà les prélèvements sociaux : la
+recette nouvelle et la baisse du taux portent toutes deux sur la part impôt (12,8 → {f(P5['pea_avantage_points']['réforme'],1)} %), donc sur
+l'État ; la sécurité sociale n'est pas touchée.
+
+**Effets voulus ou acceptés [K].** Un bénéfice distribué paie au total $25 + 75 \\times 0{{,}}{TP:.0f}$ = {f(P5['benefice_distribue']['réforme'])} % au lieu de
+$25 + 75 \\times 0{{,}}314$ = 48,6 % ({f(25+0.75*(TP+4))} % au sommet avec la contribution sur les hauts revenus). L'avantage du PEA, qui ne
+porte que sur l'impôt, passe de 12,8 à {f(P5['pea_avantage_points']['réforme'],1)} points. Le recentrage du PEA sur l'Europe
+n'est pas chiffré : les fonds éligibles qui répliquent un indice hors d'Europe gèrent plus de 30 Md€ toutes enveloppes
+confondues (L'Agefi cité par Meilleurtaux, avril 2026, non vérifié à la source).
+
+## 4.5 Variante : les livrets dans l'assiette, taux à {f(TV,0)} %
+
+Si les intérêts des livrets A, bleu, de développement durable et jeune entraient dans l'assiette (LEP gardé), la recette
+nouvelle passerait de {f(R['recette'],2)} à {f(RV['recette'],2)} Md€ et l'assiette de {f(R['base'],2)} à {f(RV['base'],2)} Md€ : $\\Delta i$ = {f(RV['recette'],2)} / {f(RV['base'],2)} =
+{f(RV['baisse_points'],2)} points, soit un taux exact de **{f(RV['pfu'],2)} %** (part impôt {f(RV['part_ir'],2)} %). À **{f(TV,0)} %** [C], il resterait
+{f(VAR['marge'],2)} Md€ par an ; garder {f(TP,0)} % avec les livrets laisserait {f(VAR['marge_au_taux_retenu'],2)} Md€. Si le LEP entrait aussi : taux exact de
+{f(P5['resultats']['lep_supprime']['pfu'],2)} %. Un bénéfice distribué paierait alors {f(VAR['benefice_distribue'],1)} % ({f(25+0.75*(TV+4))} % avec la contribution sur les hauts
+revenus) et l'avantage du PEA tomberait à {f(TV-18.6)} points.
+
+**Sensibilité au taux du livret A** (taux exact de la variante) : à 1,5 %, {f(P5['sensibilites']['livret_A_1,5 %']['pfu'],2)} % ; à 2,5 %,
 {f(P5['sensibilites']['livret_A_2,5 %']['pfu'],2)} % ; à 3 %, {f(P5['sensibilites']['livret_A_3 %']['pfu'],2)} %. Aucun effet de comportement n'est
 chiffré : si une partie de l'épargne des livrets partait vers des placements moins taxés, l'assiette se réduirait et le
 taux exact monterait.
 
-**Partage entre administrations [K].** La baisse porte sur l'impôt (État) ; la recette nouvelle vient pour
-{f(P5['partage']['securite_sociale'],2)} Md€ des prélèvements sociaux sur les livrets (sécurité sociale). L'ensemble est neutre, mais
-l'État perd {f(-P5['partage']['etat'],2)} Md€ et la sécurité sociale les gagne, sauf transfert.
-
-**Effets voulus ou acceptés [K].** Un bénéfice distribué paie au total $25 + 75 \\times 0{{,}}27$ = 45,3 % au lieu de
-$25 + 75 \\times 0{{,}}314$ = 48,6 % (48,3 % au sommet avec la contribution sur les hauts revenus). L'avantage du PEA, qui ne
-porte que sur l'impôt, baisse d'un tiers ({f(P5['pea_avantage_points']['réforme'],1)} points au lieu de 12,8). Le recentrage du PEA sur l'Europe
-n'est pas chiffré : les fonds éligibles qui répliquent un indice hors d'Europe gèrent plus de 30 Md€ toutes enveloppes
-confondues (L'Agefi cité par Meilleurtaux, avril 2026, non vérifié à la source).
+**Partage entre administrations dans la variante [K].** La baisse porte sur l'impôt (État) ; la recette nouvelle vient
+pour {f(P5['partage']['securite_sociale'],2)} Md€ des prélèvements sociaux sur les livrets (sécurité sociale). Au taux exact, l'ensemble est
+neutre, mais l'État perd {f(-P5['partage']['etat'],2)} Md€ et la sécurité sociale les gagne, sauf transfert ; à {f(TV,0)} %, l'État perd
+{f(P5['partage']['securite_sociale']-VAR['marge'],2)} Md€. La variante n'est pas dans le bouclage.
 """)
 
 # ------------------------------------------------------------------ 5. bouclage
@@ -628,7 +665,7 @@ blocs = [("Revenu (heures supplémentaires)", lambda a: B[a]["heures_sup_cotisat
 w(tab([""] + ANS, [[lib] + [f(fn(a), 2, True) for a in ANS] for lib, fn in blocs]))
 cal = B5["calendriers"]
 w(f"""
-Le foncier monte en trois marches de 2028 à 2030 ; en 2027, des acheteurs attendent la fin des droits. La déduction
+Le foncier monte en trois marches de 2028 à 2030 ; en 2027, des acheteurs attendent la baisse des droits. La déduction
 immédiate coûte surtout en 2029 : c'est l'année faible du chiffrage ({f(B['2029']['solde'],1,True)} Md€). Le retour à 25 % pour tous
 (fin de la contribution exceptionnelle et de la contribution sociale) retire {f(-B['2032']['is_fin_surtaxe']-B['2032']['is_fin_csb'],1)} Md€ chaque année à partir de 2028 : sans lui, le solde serait de {f(B['2032']['solde']-B['2032']['is_fin_surtaxe']-B['2032']['is_fin_csb'],1,True)} Md€ en 2032.
 
@@ -640,10 +677,14 @@ achats faits par des sociétés imposables, le solde de 2029 du calendrier A tom
 
 **Réserve des plus-values au décès.** La partie III propose que les héritiers reprennent le prix d'acquisition initial
 et paient l'impôt sur la plus-value à la revente. Sa recette dépend du taux du PFU : la réserve, hors solde, est réduite
-dans le rapport 27/31,4 ({f(B['2040']['reserve_plus_values'],2)} Md€ en 2040).
+dans le rapport {f(TP,0)}/31,4 ({f(B['2040']['reserve_plus_values'],2)} Md€ en 2040).
 """)
 
 # ------------------------------------------------------------------ 6. interactions
+cout_liv = sum(vm(c) for c in ("140102", "140103", "140104", "140106"))
+_Lp = {l["cle"]: l["recette_taux_actuel"] for l in P5["lignes"]}
+cout_res = _Lp["pep"] + _Lp["autres"]
+cout_ep = _Lp["assurance_vie"] + _Lp["epargne_salariale"] + cout_res + vm("140101")
 w(f"""# 6. Interactions, doubles comptes et récapitulatif
 
 ## 6.1 Avec la partie III du rapport
@@ -652,7 +693,7 @@ w(f"""# 6. Interactions, doubles comptes et récapitulatif
   ({f(B['2032']['cir_tiers_restant'],2)} Md€ après décote). Pas de double compte tant que la somme reste égale au coût total.
 - **Mécénat, zonages, crédit famille, Corse** : {f(I7['totaux']['P3'],3)} Md€ de niches de l'impôt sur les sociétés comptées en
   partie III ; rien ici. Un zonage créé en 2027 (code 220110, 0,013 Md€) est compté ici : à retirer si la partie III l'ajoute.
-- **Plus-values au décès** : leur recette baisse d'environ 14 % avec le PFU à 27 % (27/31,4 = 0,86).
+- **Plus-values au décès** : leur recette baisse d'environ {f(100*(1-TP/31.4),0)} % avec le PFU à {f(TP,0)} % ({f(TP,0)}/31,4 = {f(TP/31.4,2)}).
 - **Impôts de production** : ils sont déduits du bénéfice ; les supprimer augmente le bénéfice imposable. Chaque
   milliard supprimé rend environ 0,19 Md€ d'impôt sur les sociétés (25 % × 75 % de sociétés imposables [H]). Non compté
   ici ; à compter une fois, en partie III, en net.
@@ -665,27 +706,27 @@ w(f"""# 6. Interactions, doubles comptes et récapitulatif
 - **Épargne retraite** : la déduction des versements est gardée (report d'impôt, la sortie est imposée).
 - **Crédits communs à l'impôt sur le revenu et à l'impôt sur les sociétés** (agriculture biologique, métiers d'art…) :
   comptés en entier dans l'impôt sur les sociétés ; la liste des niches de l'impôt sur le revenu ne les reprend pas.
-- **Option pour le barème** des revenus du capital : non simulée ; la part impôt du PFU (8,4 %) devient presque égale au
+- **Option pour le barème** des revenus du capital : non simulée ; la part impôt du PFU ({f(P5['pea_avantage_points']['réforme'],1)} %) reste au-dessus du
   premier taux du barème (8 %).
 
 ## 6.3 Entre les blocs
 
-- **Taxe sur le sol et impôt sur les sociétés** : la déductibilité (2,4 Md€) est déjà dans le bloc foncier.
+- **Taxe sur le sol et impôt sur les sociétés** : la déductibilité ({f(-FO['2032']['deductibilite_is_ir'])} Md€) est déjà dans le bloc foncier.
 - **Brevets et déduction** : la suppression de la boîte à brevets ({f(I8['brevets']['2032'],2)} Md€ par an comptés) finance le
   démarrage de la déduction à 50 % dès 2028, mais pas en 2029.
 - **Anciens suramortissements** de 40 % : ils s'éteignent seuls ; rien n'est compté.
-- **Partage entre administrations** : l'épargne déplace {f(P5['partage']['securite_sociale'],1)} Md€ de l'État vers la sécurité sociale ;
-  la suppression des droits de mutation prive les départements et les communes de leur recette ; le partage du produit
-  de la taxe sur le sol n'est pas fixé.
+- **Partage entre administrations** : la baisse des droits de mutation prive les départements et les communes de la
+  moitié de cette recette ; le partage du produit de la taxe sur le sol n'est pas fixé. L'épargne ne déplace rien dans le
+  scénario central ; dans la variante avec les livrets, {f(P5['partage']['securite_sociale'],1)} Md€ passeraient de l'État à la sécurité sociale.
 
 ## 6.4 Récapitulatif : assiettes touchées et niches supprimées
 
 | Impôt | Assiette avant → après | Niches supprimées : coût publié | Compté dans le solde |
 |---|---|---:|---:|
 | IR, CSG, CRDS | revenus après cotisations : {f(IRF['base'],0)} Md€ sans quotients ni abattements ; taux actuels {f(IRF['recette_bareme_actuel'])} Md€ → {f(besoin)} | dérogations nettes {f(IRF['recette_bareme_actuel']-besoin)} Md€ (dont emploi à domicile 6,88, abattement pensions 5,35, participation 3,08) | 0 (rendu en taux) ; heures sup. +{f(B['2032']['heures_sup_cotisations'],1)} |
-| Foncier | sol {f(Ssol,0)} Md€ (→ {f(Ssol*r/(r+t),0)} après capitalisation) | droits de mutation {f(-FO['2032']['dmto'],1)} Md€ | +{f(FO['2032']['net'],1)} (2032) |
+| Foncier | sol {f(Ssol,0)} Md€ (→ {f(Ssol*r/(r+t),0)} après capitalisation) | moitié des droits de mutation {f(-FO['2032']['dmto'],1)} Md€ | +{f(FO['2032']['net'],1)} (2032) |
 | Impôt sur les sociétés | bénéfices imposables 287 Md€ (2025) | 13,5 Md€ (CIR 7,38, taux réduit 2,8, brevets 1,55, culture 0,61, outre-mer 0,65, autres 0,51) | +7,0 à terme, moins déduction et pertes |
-| Épargne | revenus au PFU {f(P5['donnees']['base_pfu_actuelle'],1)} → {f(R['base'],1)} Md€ | 2,71 Md€ (livrets 0,88, assurance-vie 0,57, épargne salariale 0,81, PEP et résiduels 0,29, épargne logement 0,16) | 0 (rendu en taux) ; recette {f(R['recette'],2)} |
+| Épargne | revenus au PFU {f(P5['donnees']['base_pfu_actuelle'],1)} → {f(R['base'],1)} Md€ | {f(cout_ep,2)} Md€ (assurance-vie {f(_Lp['assurance_vie'],2)}, épargne salariale {f(_Lp['epargne_salariale'],2)}, PEP et résiduels {f(cout_res,2)}, épargne logement {f(vm('140101'),2)}) ; livrets {f(cout_liv,2)} dans la variante seulement | +{f(P5['marge_taux_retenu'],1)} (recette {f(R['recette'],2)}, baisse du taux {f((31.4-TP)/100*R['base'],2)}) |
 """)
 
 # ------------------------------------------------------------------ 7. non chiffré, sources, programmes

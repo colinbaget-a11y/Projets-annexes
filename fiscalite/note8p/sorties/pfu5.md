@@ -15,13 +15,15 @@
 |---|---:|---:|---:|---:|---:|
 | lep_garde | 108,95 | 4,93 | 4,53 | 26,87 | 8,27 |
 | lep_supprime | 111,05 | 5,59 | 5,03 | 26,37 | 7,77 |
+| sans_livrets | 98,56 | 1,67 | 1,69 | 29,71 | 11,11 |
 | livret_A_1,5 % | 107,73 | 4,55 | 4,22 | 27,18 | 8,58 |
 | livret_A_2,5 % | 113,84 | 6,47 | 5,68 | 25,72 | 7,12 |
 | livret_A_3 % | 116,90 | 7,43 | 6,35 | 25,05 | 6,45 |
 | épargne salariale, PEP, autres : assiette = coût / 30 % | 104,04 | 4,93 | 4,74 | 26,66 | 8,06 |
 
 Partage (LEP gardé) : État -1,93 Md€, sécurité sociale +1,93 Md€.
-Taux retenu 27,0 % : marge 0,14 Md€ par an à partir de 2032.
-PFU par année : 2027 31,4 ; 2028 30,5 ; 2029 29,6 ; 2030 28,8 ; 2031 27,9 ; 2032 27,0
-Avantage du PEA (points d'impôt évités) : 12,8 → 8,4.
-Bénéfice distribué, total prélevé : 48,5 → 45,2 %.
+Taux retenu 30,0 % (livrets hors de l'assiette) : marge 0,29 Md€ par an à partir de 2032.
+Variante, livrets dans l'assiette (LEP gardé) : à 28,0 %, marge 1,23 Md€ ; à 30,0 %, marge 3,41 Md€.
+PFU par année : 2027 31,4 ; 2028 31,1 ; 2029 30,8 ; 2030 30,6 ; 2031 30,3 ; 2032 30,0
+Avantage du PEA (points d'impôt évités) : 12,8 → 11,4.
+Bénéfice distribué, total prélevé : 48,5 → 47,5 %.

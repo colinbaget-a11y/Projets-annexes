@@ -1,4 +1,5 @@
-"""PFU à assiette large (orientations du 18/12/2026, soir) : taux atteignable à recettes constantes.
+"""PFU à assiette large (orientations du 18/12/2026, soir ; scénario central du 19/12/2026 : 30 %, livrets hors de
+l'assiette, variante à 28 % avec les livrets) : taux atteignable à recettes constantes.
 
 Principe. Chaque revenu financier qui entre dans le prélèvement forfaitaire unique (PFU) paie le même taux. Les
 avantages supprimés rapportent ΔR au taux actuel ; on rend ΔR en baissant la part « impôt sur le revenu » du PFU
@@ -114,7 +115,18 @@ def taux(avec_lep, taux_livret=None, fuite_livrets=0.0):
     return dict(base=B, recette=dR, baisse_points=100 * di, pfu=100 * (PFU0 - di), part_ir=100 * (IR - di))
 
 
-R = {"lep_garde": taux(False), "lep_supprime": taux(True)}
+def taux_sans(cles_exclues):
+    """Taux à recettes constantes quand certaines lignes restent hors de l'assiette (livrets non touchés)."""
+    B, dR = D["base_pfu_actuelle"], 0.0
+    for cle, _, b, r, *_ in lignes:
+        if cle not in cles_exclues:
+            B, dR = B + b, dR + r
+    di = dR / B
+    return dict(base=B, recette=dR, baisse_points=100 * di, pfu=100 * (PFU0 - di), part_ir=100 * (IR - di))
+
+
+_PP = json.loads((ICI / "parametres.json").read_text(encoding="utf-8"))["pfu"]
+R = {"lep_garde": taux(False), "lep_supprime": taux(True), "sans_livrets": taux_sans(("livrets",))}
 SENS = {"livret_A_1,5 %": taux(False, 0.015), "livret_A_2,5 %": taux(False, 0.025),
         "livret_A_3 %": taux(False, 0.030),
         # Pas de scénario de fuite des livrets : aucun effet de comportement n'est chiffré (consigne) ; le sens de
@@ -132,11 +144,16 @@ c = R["lep_garde"]
 gain_ps = int_livrets * PS
 gain_ir_brut = c["recette"] - gain_ps
 cout_ir = c["recette"]                         # la baisse rend tout ΔR, et elle porte sur l'impôt
-etat, secu = gain_ir_brut - cout_ir, gain_ps
+etat, secu = gain_ir_brut - cout_ir, gain_ps   # partage au taux exact, livrets dans l'assiette (variante)
 
 # Taux retenu et trajectoire (convention : avantages et taux par cinquièmes de 2028 à 2032)
-T_RETENU = 0.27                                  # [H] arrondi au point supérieur du taux exact (marge de prudence)
+# Décision du 19/12/2026 (parametres.json:pfu) : 30 %, livrets hors de l'assiette ; variante : 28 % avec les livrets.
+T_RETENU = _PP["taux_retenu"]                    # [C]
+c = R["lep_garde"] if _PP["livrets_dans_assiette"] else R["sans_livrets"]
 marge = c["recette"] - (PFU0 - T_RETENU) * c["base"]
+T_VAR = _PP["taux_variante_avec_livrets"]        # [C] variante : livrets dans l'assiette
+marge_var = R["lep_garde"]["recette"] - (PFU0 - T_VAR) * R["lep_garde"]["base"]
+marge_30_avec_livrets = R["lep_garde"]["recette"] - (PFU0 - T_RETENU) * R["lep_garde"]["base"]
 traj = {str(a): round(min(1.0, max(0.0, (a - 2027) / 5)) * marge, 3) for a in range(2027, 2041)}
 pfu_annee = {str(a): round(100 * (PFU0 - min(1.0, max(0.0, (a - 2027) / 5)) * (PFU0 - T_RETENU)), 2)
              for a in range(2027, 2041)}
@@ -151,6 +168,9 @@ out = dict(note=__doc__, donnees=D, lignes=[dict(cle=a, libelle=b, assiette=roun
            resultats=R, sensibilites=SENS, partage=dict(etat=round(etat, 3), securite_sociale=round(secu, 3)),
            taux_retenu=T_RETENU, marge_taux_retenu=round(marge, 3), trajectoire_solde=traj, pfu_par_annee=pfu_annee,
            pea_avantage_points=pea_avantage, benefice_distribue=distrib,
+           livrets_dans_assiette=_PP["livrets_dans_assiette"],
+           variante_avec_livrets=dict(taux=T_VAR, marge=round(marge_var, 3), benefice_distribue=25 + 75 * T_VAR,
+                                      marge_au_taux_retenu=round(marge_30_avec_livrets, 3)),
            av_calcul_direct=[round(x, 3) for x in av_bornes])
 (ICI / "sorties/pfu5.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -163,7 +183,8 @@ md += ["", "| Cas | Assiette | Recette rendue | Baisse (points) | PFU | dont imp
 md += [f"| {k} | {f(v['base'])} | {f(v['recette'])} | {f(v['baisse_points'])} | {f(v['pfu'])} | {f(v['part_ir'])} |"
        for k, v in list(R.items()) + list(SENS.items())]
 md += ["", f"Partage (LEP gardé) : État {f(etat)} Md€, sécurité sociale +{f(secu)} Md€.",
-       f"Taux retenu {f(100 * T_RETENU, 1)} % : marge {f(marge)} Md€ par an à partir de 2032.",
+       f"Taux retenu {f(100 * T_RETENU, 1)} % ({'livrets dans' if _PP['livrets_dans_assiette'] else 'livrets hors de'} l'assiette) : marge {f(marge)} Md€ par an à partir de 2032.",
+       f"Variante, livrets dans l'assiette (LEP gardé) : à {f(100 * T_VAR, 1)} %, marge {f(marge_var)} Md€ ; à {f(100 * T_RETENU, 1)} %, marge {f(marge_30_avec_livrets)} Md€.",
        f"PFU par année : " + " ; ".join(f"{a} {f(v, 1)}" for a, v in pfu_annee.items() if int(a) <= 2032),
        f"Avantage du PEA (points d'impôt évités) : {f(pea_avantage['aujourd\'hui'], 1)} → {f(pea_avantage['réforme'], 1)}.",
        f"Bénéfice distribué, total prélevé : {f(distrib['aujourd\'hui'], 1)} → {f(distrib['réforme'], 1)} %."]
